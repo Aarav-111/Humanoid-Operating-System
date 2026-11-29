@@ -1,6 +1,19 @@
 // -----------------------------------------------------------------------------
-// SHELL-X v0.46 - XYZ + A-AXIS GRIPPER + Z LIMIT SWITCH + JOYSTICK
+// SHELL-X v0.47 - XYZ + A-AXIS GRIPPER + Z LIMIT SWITCH + JOYSTICK
 // Arduino Uno + CNC Shield V3
+//
+// CHANGES FROM v0.46 (gripper only)
+//   - New commands G+ and G-: relative gripper jog from wherever it is.
+//       G+ = move toward G90 (closing), G- = move away from G90 (toward G0).
+//     No angle limit: at G90, G+ keeps moving the same way; at G0, G- keeps
+//     moving the same way. The move runs (with the usual gentle start) until
+//     S, SW, or another gripper command (Gn, G+, G-). The opposite jog or a Gn
+//     slows down, stops, reverses, as before. A joystick jog takes over while
+//     the stick is held, and stops the move when released.
+//   - Position is still counted, so a later Gn is relative to the counted
+//     position, which can now be below 0 or above 90 degrees. STATUS shows it.
+//     A_DONE is not printed for G+ / G-.
+//   - Everything else unchanged from v0.46.
 //
 // CHANGES FROM v0.45 (Z speed settings only)
 //   - Hardware confirmed: A4988, NO microstepping, 8 mm lead, ~200 g, 12 V.
@@ -533,6 +546,7 @@ bool aReversing = false;       // Decelerating before a direction change
 unsigned long aDecelLeft = 0;  // Steps left in that deceleration
 unsigned long aHalfUs = 0;     // Current HIGH/LOW half duration
 unsigned long aLastStepMicros = 0;
+bool aSerialJog = false;           // v0.47: G+ / G- jog in progress
 bool aSerialTargetValid = false;   // A G move is in progress (resumes after a jog)
 long aSerialTargetSteps = 0;
 
@@ -875,6 +889,7 @@ void stopGripper() {
   aTargetSteps = aPositionSteps; // Nothing resumes after a stop
   aLimitSteps = aPositionSteps;
   aSerialTargetValid = false;    // The G move is finished or cancelled
+  aSerialJog = false;
   digitalWrite(A_STEP_PIN, LOW);
 }
 
@@ -931,6 +946,7 @@ void requestGripper(float deg) {
   }
 
   aQuietMove = false;
+  aSerialJog = false;
   Serial.print(F("RUN:A_TO_DEG:"));
   Serial.println((int)deg);
   aSetTargetSteps(aDegToSteps(deg));
@@ -1030,6 +1046,21 @@ void serviceGripper() {
   aStepIndex++;
 }
 
+// v0.47: G+ (dir +1, toward G90) and G- (dir -1, away from G90). Same idea as
+// the joystick jog, but started by serial: no angle limits, runs until S, SW or
+// another gripper command.
+void requestGripperJog(int8_t dir) {
+  if (!aConfigured()) {
+    Serial.println(F("ERR:A_STEPS_PER_REV_NOT_SET"));
+    return;
+  }
+  aQuietMove = true;              // No A_DONE: this move has no end angle
+  aSerialJog = true;
+  aSerialTargetValid = false;     // Cancels a running Gn
+  Serial.println(dir > 0 ? F("RUN:A_JOG_PLUS") : F("RUN:A_JOG_MINUS"));
+  aSetTargetSteps(aPositionSteps + (long)dir * A_JOG_FAR_STEPS);
+}
+
 // Joystick gripper jog: keep moving in dir (+1 toward G90, -1 toward G0)
 // for as long as the stick is held. No angle limits, no G target logic.
 // Position is still counted, so STATUS stays meaningful.
@@ -1068,11 +1099,12 @@ void printGripperStatus() {
     Serial.print(F("NOT_CONFIGURED"));
     return;
   }
-  Serial.print(aRunning ? (joyGripDir != 0 ? F("JOG") : F("MOVING")) : F("IDLE"));
+  Serial.print(aRunning ? ((joyGripDir != 0 || aSerialJog) ? F("JOG") : F("MOVING")) : F("IDLE"));
   Serial.print(F(" A_POS_DEG:"));
   Serial.print(aStepsToDeg(aPositionSteps), 1);
   Serial.print(F(" A_TARGET_DEG:"));
-  Serial.print(aStepsToDeg(aTargetSteps), 1);
+  if (aRunning && (joyGripDir != 0 || aSerialJog)) Serial.print(F("JOG"));
+  else Serial.print(aStepsToDeg(aTargetSteps), 1);
 }
 
 // -----------------------------------------------------------------------------
@@ -1409,7 +1441,7 @@ void printStatus() {
 }
 
 void printHelp() {
-  Serial.println(F("--- SHELL-X v0.46 COMMANDS ---"));
+  Serial.println(F("--- SHELL-X v0.47 COMMANDS ---"));
   Serial.println(F("U/D, R/L       : XY continuous movement"));
   Serial.println(F("UQ/DQ/RQ/LQ    : XY at 3x slower speed"));
   Serial.println(F("HU             : Z up (15 mm/s, with acceleration)"));
@@ -1417,6 +1449,7 @@ void printHelp() {
   Serial.println(F("G0             : gripper to 0 deg (open)"));
   Serial.println(F("G1..G89        : gripper to that angle (deg)"));
   Serial.println(F("G90            : gripper to 90 deg (closed)"));
+  Serial.println(F("G+ / G-        : gripper keeps moving toward / away from G90, no limit"));
   Serial.println(F("S              : stop all motion incl. gripper + joystick (immediate)"));
   Serial.println(F("READ           : limit switch state"));
   Serial.println(F("JREAD          : joystick raw values + button"));
@@ -1462,6 +1495,10 @@ void processCommand(char *line) {
     Serial.println(F("STOPPED"));
     return;
   }
+
+  // v0.47: G+ / G-: jog toward / away from G90, no limits.
+  if (strcmp(line, "G+") == 0) { requestGripperJog(1); return; }
+  if (strcmp(line, "G-") == 0) { requestGripperJog(-1); return; }
 
   // Gn: gripper to n degrees, n = 0..90 (whole numbers only).
   if (line[0] == 'G') {
@@ -1564,7 +1601,7 @@ void setup() {
   zBelow = limitRawPressed;
   lastLimitSampleMs = millis();
 
-  Serial.println(F("SHELL-X v0.46 READY"));
+  Serial.println(F("SHELL-X v0.47 READY"));
   Serial.println(F("A AXIS=GRIPPER (STEP D12, DIR D13) | LIMIT SWITCH=Y+ (D10)"));
   Serial.println(F("JOYSTICK: URX=A0 (Z) URY=A1 (gripper) SW=D9 (STOP)"));
   Serial.println(F("SMOOTH ACCEL/DECEL | SEAMLESS COMMAND SWITCHING"));

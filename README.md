@@ -19,8 +19,7 @@
 
 **The HOS website is live:** [https://sites.google.com/view/prolabsrobotics/HOS](https://sites.google.com/view/prolabsrobotics/HOS)
 
-### BREAKING: 30 November 2026: K9D-v1 tops the LIBERO-PRO leaderboard at 88.3%
-<!-- libero-pro:update -->
+### BREAKING: K9D-v1 tops the LIBERO-PRO leaderboard at 88.3%
 
 K9D-v1 scored 88.3% on the official LIBERO-PRO benchmark, the toughest benchmark for general purpose robots, #1 on the public comparison table!
 

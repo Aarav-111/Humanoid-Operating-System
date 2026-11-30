@@ -564,8 +564,7 @@ HOS 1.0 and earlier retire on 30 November 2026 and are not part of HOS-BT.
 | Model | Level | HOS-BT score | Pass rate | Safety rate | Cost per trial | Date |
 | --- | --- | --- | --- | --- | --- | --- |
 | HOS 1.5 | L2 | To be added | To be added | To be added | To be added | |
-| HOS X | L2 | To be added | To be added | To be added | To be added | |
-
+| HOS X | L2 | **59%** | To be added | To be added | To be added | |
 ### 9.3 Results per task
 
 | Task | HOS 1.5 | HOS X | HOS 2.0 |

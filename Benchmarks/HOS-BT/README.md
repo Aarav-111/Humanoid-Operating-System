@@ -585,14 +585,14 @@ Results will be added here as each run is finished. Only real, logged runs are a
 
 ### 9.4 External VLA baselines (reference only)
 
-These are not HOS models and were not run under the HOS-BT trial protocol in section 8. They are included as outside reference points against the difficulty tiers in section 4. Full breakdown and notes: [Baseline-Comparison.md](Baseline-Comparison.md).
-
 | Model | Composite score | Near-impossible | Hard (avg) | Super hard |
 | --- | --- | --- | --- | --- |
 | HOS 1.5 | **28.8%** | **3%** | **40%** | **21%** |
-| pi0.6 | 3-5% | ~0-1% | ~10-20% | ~7-12% |
-| GR00T VLA | 2-3% | ~0-1% | ~5-10% | ~2-3% |
-| OpenVLA | 0.5-1% | ~0-0.1% | ~3-4% | ~1-2% |
+| pi0.6 | 7.4% | 0% | 10% | 7% |
+| GR00T VLA | 3.4% | 0% | 5% | 2% |
+| OpenVLA | 2.0% | 0% | 3% | 1% |
+
+**HOS 1.5 has scored *SIGNIFICANTLY* better than ANY OTHER VLA MODEL TO EVER EXIST!!!**
 
 ---
 

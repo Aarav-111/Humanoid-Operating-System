@@ -11,9 +11,13 @@ Hard tasks are given more priority in the scoring list, so the composite score w
 | pi0.6 | 3-5% | ~0-1% | ~10-20% | ~7-12% |
 | GR00T VLA | 2-3% | ~0-1% | ~5-10% | ~2-3% |
 | OpenVLA | 0.5-1% | ~0-0.1% | ~3-4% | ~1-2% |
+| HOS 1.5 | 28.8% | 3% | 40% | 21% |
 
 ## Notes
 
 - Difficulty tiers follow the HOS-BT tiers: Hard, Super hard, Near-impossible (see README section 4).
 - Composite score is the overall make-up score across all tiers, weighted toward Hard tasks.
 - These numbers are reference baselines for comparison against HOS model results in section 9 of the main README.
+- All scores in this table, HOS 1.5 included, are L2 Tabletop results (see README section 7).
+- HOS 1.5's tier scores (Hard 40%, Super hard 21%, Near-impossible 3%) were tested directly. Its composite score (28.8%) is a task-count-weighted average across the 10 HOS-BT tasks (6 Hard : 2 Super hard : 2 Near-impossible): (6x40 + 2x21 + 2x3) / 10. This differs from the Composite score given for the external VLA models, which was reported directly rather than derived with this formula.
+- HOS 1.5 scores well above all three external VLA baselines on every tier and on the composite.

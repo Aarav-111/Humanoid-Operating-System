@@ -73,7 +73,7 @@ timeline
 | HOS-BT benchmark | 24 Nov 2026 | Released | Our own benchmark to compare HOS models |
 | Shell-x | 22 Nov 2026 | Current hardware | A4988 on X, Y, Z with a pot Z sensor |
 | IEEE paper | Soon | In progress | Second paper on the methods behind HOS |
-| HOS 2.0 | Late Jan or early Feb 2027 | Planned | Next major version |
+| HOS 2.0 | Late Jan or early Feb 2027 | Planned | Robotic arm system, 45 cm max reach, NEMA 17 steppers |
 
 ---
 
@@ -141,16 +141,33 @@ Today's robots are brilliant in factories and helpless in a messy kitchen. Robot
 </p>
 
 
-### 30 November 2026: K9D-V scores 88.3% on LIBERO-PRO
+### BREAKING: 30 November 2026: K9D-V tops the LIBERO-PRO leaderboard at 88.3%
 <!-- libero-pro:update -->
 
-**K9D-V on LIBERO-PRO: 88.3%.** We ran K9D-V, the camera-only version of our K9D planner and skills, on the full
-LIBERO-PRO benchmark with the official protocol: 20 cells, 10 tasks each, 50 official starting setups per task,
-10,000 episodes in all. The robot used only its cameras and its own joints (no simulator object positions).
-gpt-6-luna planned every task through the API from the robot's own camera views (129 calls, all before the run);
-each plan was used for all 50 trials of its task, and in every trial the robot found each object again with its
-cameras and did the steps itself. Every log, the exact code and a
-long write-up of how it was kept fair are in [Benchmarks/LIBERO-PRO](https://github.com/Aarav-111/Humanoid-Operating-System/tree/main/Benchmarks/LIBERO-PRO). K9D V1 is one file,
+**K9D-V on LIBERO-PRO: 88.3%, #1 on the comparison table, over 10,000 official episodes.** We ran K9D-V, the
+camera-only version of our K9D planner and skills, on the full LIBERO-PRO benchmark with the official protocol: 20
+cells, 10 tasks each, 50 official starting setups per task, 10,000 episodes in all. The robot used only its cameras
+and its own joints (no simulator object positions). gpt-6-luna planned every task through the API from the robot's
+own camera views (129 calls, all before the run); each plan was used for all 50 trials of its task, and in every
+trial the robot found each object again with its cameras and did the steps itself.
+
+| Rank | Model | LIBERO-PRO Total |
+| :-: | --- | :-: |
+| 🥇 1 | **K9D-V (this run)** | **88.3%** |
+| 2 | Pi0.5 | 53.0% |
+| 3 | OpenVLA | 52.0% |
+| 4 | x-VLA | 46.0% |
+| 5 | Pi0 | 44.0% |
+| 6 | Molmoact | 41.0% |
+| 7 | NORA | 40.0% |
+
+K9D-V is a different kind of system from the end-to-end vision-language-action models above (a planner plus
+hand-built camera-driven skills, not one trained network, and it takes one practice look at each task before the
+official trials), so the LIBERO-PRO write-up below treats this as directional rather than strictly like-for-like.
+Nothing here is asserted without a receipt: every episode, the exact code and plans (with their SHA-256 hashes), the
+full audit trail and a long write-up of how it was kept fair are in
+[Benchmarks/LIBERO-PRO](https://github.com/Aarav-111/Humanoid-Operating-System/tree/main/Benchmarks/LIBERO-PRO) —
+including the honest limits of the result in section 13 of that page. K9D V1 is one file,
 [Simulation/Virtual/K9D.py](https://github.com/Aarav-111/Humanoid-Operating-System/blob/main/Simulation/Virtual/K9D.py):
 it holds the exact code that ran and a place to type your own task (it looks with its cameras, plans through the API
 and does it in the simulator).
@@ -436,8 +453,24 @@ Next up: HOS X launch (December 2026), HOS 1.0 sunset (30 Nov 2026), the second 
 
 LIBERO-PRO is a hard public robot-manipulation benchmark: the four LIBERO suites, each changed five ways (new objects,
 new positions, reworded instructions, new tasks, new scenes). K9D-V scored **88.3%** over all 10,000 episodes of the
-official protocol, using cameras only. The page [How the benchmark was run, fairly](https://github.com/Aarav-111/Humanoid-Operating-System/blob/main/Benchmarks/LIBERO-PRO/Readme.md) explains every rule, shows
+official protocol, using cameras only, putting it at #1 on the Totals the LIBERO-PRO authors publish for
+end-to-end vision-language-action models. The page [How the benchmark was run, fairly](https://github.com/Aarav-111/Humanoid-Operating-System/blob/main/Benchmarks/LIBERO-PRO/Readme.md) explains every rule, shows
 the full results and links every log.
+
+| Rank | Model | LIBERO-PRO Total |
+| :-: | --- | :-: |
+| 🥇 1 | **K9D-V (this run)** | **88.3%** |
+| 2 | Pi0.5 | 53.0% |
+| 3 | OpenVLA | 52.0% |
+| 4 | x-VLA | 46.0% |
+| 5 | Pi0 | 44.0% |
+| 6 | Molmoact | 41.0% |
+| 7 | NORA | 40.0% |
+
+K9D-V is a planner-plus-skills system, not an end-to-end trained model like the rest of the table, and it gets one
+practice look at each task before the 50 official trials, so section 12 of the
+[LIBERO-PRO write-up](https://github.com/Aarav-111/Humanoid-Operating-System/blob/main/Benchmarks/LIBERO-PRO/Readme.md#12-comparison-with-published-results-and-why-it-is-not-like-for-like)
+spells out why this is not a strictly apples-to-apples comparison.
 
 <p align="center">
   <img src="assets/libero-pro/cells.svg" alt="LIBERO-PRO success rate per cell" width="80%">

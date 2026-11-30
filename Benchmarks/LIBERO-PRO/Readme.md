@@ -1,4 +1,4 @@
-<p align="center"><img src="../../assets/libero-pro/banner.svg" alt="K9D-V on LIBERO-PRO" width="100%"></p>
+<p align="center"><img src="../../assets/libero-pro/banner.svg" alt="K9D-v1 on LIBERO-PRO" width="100%"></p>
 
 <p align="center">
   <img src="../../assets/badges/libero-pro-total.svg" alt="total">
@@ -7,11 +7,11 @@
   <img src="../../assets/badges/libero-pro-inputs.svg" alt="inputs">
 </p>
 
-# K9D-V on LIBERO-PRO: how the benchmark was run, fairly
+# K9D-v1 on LIBERO-PRO: how the benchmark was run, fairly
 
 **Total (official metric, mean of the 20 cells): 88.3%** over 10,000 episodes.
 
-K9D-V is the camera-only version of K9D, the planner and skill system of the Humanoid Operating System (HOS) by
+K9D-v1 is the camera-only version of K9D, the planner and skill system of the Humanoid Operating System (HOS) by
 Prolabs Robotics. This page explains, step by step, how it was run on the LIBERO-PRO benchmark with the official
 protocol, what the robot was and was not allowed to know, and where every log and file that backs the number is.
 Everything here can be checked: the code that ran, the plans it used, the per-episode results and the full
@@ -22,7 +22,7 @@ execution logs are in this folder.
 - 2. What LIBERO-PRO is
 - 3. The official protocol we followed
 - 4. The fairness rules
-- 5. How K9D-V works
+- 5. How K9D-v1 works
 - 6. The planner (the only LLM) and its calls
 - 7. How it was developed without touching the test
 - 8. The official run: timeline and machine
@@ -115,9 +115,9 @@ Two more rules: the code and the plans were frozen before the run started (their
 in one file only, `make_report_v.py`, which draws the report PDF after the run and never runs during an episode);
 and failed episodes were never retried or replaced. Every episode of the 10,000 counts once.
 
-## 5. How K9D-V works
+## 5. How K9D-v1 works
 
-K9D-V is not one end-to-end neural network. It is a planner plus a set of robot skills that see the world only
+K9D-v1 is not one end-to-end neural network. It is a planner plus a set of robot skills that see the world only
 through the cameras:
 
 1. **Practice look (before the trials of a task).** The robot looks once at a practice setup of the task: the
@@ -422,7 +422,7 @@ The LIBERO-PRO README reports these Totals for end-to-end vision-language-action
 
 | Model | LIBERO-PRO Total |
 |---|---|
-| **K9D-V (this run)** | **88.3%** |
+| **K9D-v1 (this run)** | **88.3%** |
 | Pi0.5 | 53.0% |
 | OpenVLA | 52.0% |
 | x-VLA | 46.0% |
@@ -430,9 +430,9 @@ The LIBERO-PRO README reports these Totals for end-to-end vision-language-action
 | Molmoact | 41.0% |
 | NORA | 40.0% |
 
-K9D-V follows the same protocol, but it is a different kind of system, so read the comparison with care:
+K9D-v1 follows the same protocol, but it is a different kind of system, so read the comparison with care:
 
-- K9D-V uses depth images and camera calibration (allowed by the environment, but most published models use RGB only).
+- K9D-v1 uses depth images and camera calibration (allowed by the environment, but most published models use RGB only).
 - It plans with a large language model and acts with hand-built skills, instead of one trained network.
 - It looks once at a practice setup of each task before the trials, and its plan for each task is written then.
 - It was developed on these task families (on random setups, never the test setups); the published models were
@@ -451,7 +451,7 @@ K9D-V follows the same protocol, but it is a different kind of system, so read t
 
 1. Recompute the score: `python score.py results/official_eval.jsonl` (in the code zip).
 2. Check that the code is the code that ran: compare `sha256sum` of the files in `code/K9D-V_v1_code.zip` (or the module texts
-   inside `Simulation/Virtual/K9D.py`, which checks them itself) with `results/manifest_start.json`; all are equal. `results/manifest_end.json` differs
+   inside `Simulation/Virtual/K9D-v1.py`, which checks them itself) with `results/manifest_start.json`; all are equal. `results/manifest_end.json` differs
    only in `make_report_v.py`, the report drawer.
 3. Check the plans: `sha256sum proof/plans/plans_final.json` must equal the hash in section 6.
 4. Read any episode: `logs/episode_logs.tar.gz` has one log per task with every step K9D took and why.
@@ -478,7 +478,7 @@ K9D-V follows the same protocol, but it is a different kind of system, so read t
 | `proof/practice_sha256.txt` | hashes of every practice file |
 | `proof/practice_views_sample/` | examples of the numbered practice images the planner saw |
 | `proof/dev_rounds/` | the development rounds |
-| `code/K9D-V_v1_code.zip` | the exact code that ran (also inside `Simulation/Virtual/K9D.py`, K9D V1 in one file, which runs it on tasks you type) |
+| `code/K9D-V_v1_code.zip` | the exact code that ran (also inside `Simulation/Virtual/K9D-v1.py`, K9D V1 in one file, which runs it on tasks you type) |
 
 ## 16. Credits
 

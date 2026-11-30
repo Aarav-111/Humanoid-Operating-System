@@ -3,7 +3,7 @@
 <rect width="100%" height="100%" rx="16" fill="#0f1426"/>
 <text x="24" y="40" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#ffffff">LIBERO-PRO Total</text>
 <text x="24" y="64" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#9aa4c7">Other models: Totals reported in the LIBERO-PRO README (end-to-end vision-language-action models)</text>
-<text x="200" y="110" text-anchor="end" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#ffd76a">K9D-V (this run)</text>
+<text x="200" y="110" text-anchor="end" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#ffd76a">K9D-v1 (this run)</text>
 <rect x="216" y="92" width="640" height="26" rx="13" fill="#1d2440"/>
 <rect x="216" y="92" width="565" height="26" rx="13" fill="url(#g)"/>
 <text x="771" y="111" text-anchor="end" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#0b1020">88.3%</text>
@@ -31,5 +31,5 @@
 <rect x="216" y="368" width="640" height="26" rx="13" fill="#1d2440"/>
 <rect x="216" y="368" width="256" height="26" rx="13" fill="#5b6bb3"/>
 <text x="482" y="387" text-anchor="start" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#ffffff">40.0%</text>
-<text x="24" y="454" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#9aa4c7">K9D-V uses depth, camera calibration, an LLM planner and hand-built skills; it is a different kind of system (see section 12).</text>
+<text x="24" y="454" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#9aa4c7">K9D-v1 uses depth, camera calibration, an LLM planner and hand-built skills; it is a different kind of system (see section 12).</text>
 </svg>

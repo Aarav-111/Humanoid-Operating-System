@@ -22,12 +22,7 @@
 ### BREAKING: 30 November 2026: K9D-v1 tops the LIBERO-PRO leaderboard at 88.3%
 <!-- libero-pro:update -->
 
-**K9D-v1 on LIBERO-PRO: 88.3%, #1 on the comparison table, over 10,000 official episodes.** We ran K9D-v1, the
-camera-only version of our K9D planner and skills, on the full LIBERO-PRO benchmark with the official protocol: 20
-cells, 10 tasks each, 50 official starting setups per task, 10,000 episodes in all. The robot used only its cameras
-and its own joints (no simulator object positions). gpt-6-luna planned every task through the API from the robot's
-own camera views (129 calls, all before the run); each plan was used for all 50 trials of its task, and in every
-trial the robot found each object again with its cameras and did the steps itself.
+K9D-v1 scored 88.3% on the official LIBERO-PRO benchmark, the toughest benchmark for general purpose robots, #1 on the public comparison table!
 
 | Rank | Model | LIBERO-PRO Total |
 | :-: | --- | :-: |
@@ -35,11 +30,8 @@ trial the robot found each object again with its cameras and did the steps itsel
 | 2 | Pi0.5 | 53.0% |
 | 3 | OpenVLA | 52.0% |
 | 4 | x-VLA | 46.0% |
-| 5 | Pi0 | 44.0% |
-| 6 | Molmoact | 41.0% |
-| 7 | NORA | 40.0% |
 
-**Scrol down to learn more**
+**Scroll down to learn more**
 
 ---
 

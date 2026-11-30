@@ -451,7 +451,7 @@ Next up: HOS X launch (December 2026), HOS 1.0 sunset (30 Nov 2026), the second 
   <a href="https://github.com/Aarav-111/Humanoid-Operating-System/blob/main/Benchmarks/LIBERO-PRO/Readme.md"><img src="assets/libero-pro/banner.svg" alt="K9D-V on LIBERO-PRO: 88.3%" width="100%"></a>
 </p>
 
-LIBERO-PRO is a hard public robot-manipulation benchmark: the four LIBERO suites, each changed five ways (new objects,
+**LIBERO-PRO is the toughest benchmark for general purpose robots.** It is a hard public robot-manipulation benchmark: the four LIBERO suites, each changed five ways (new objects,
 new positions, reworded instructions, new tasks, new scenes). K9D-V scored **88.3%** over all 10,000 episodes of the
 official protocol, using cameras only, putting it at #1 on the Totals the LIBERO-PRO authors publish for
 end-to-end vision-language-action models. The page [How the benchmark was run, fairly](https://github.com/Aarav-111/Humanoid-Operating-System/blob/main/Benchmarks/LIBERO-PRO/Readme.md) explains every rule, shows

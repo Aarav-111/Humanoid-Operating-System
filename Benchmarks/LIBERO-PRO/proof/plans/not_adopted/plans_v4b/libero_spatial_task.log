@@ -1,0 +1,11 @@
+libero_spatial_task-0 {'A': {'kind': 'bowl', 'marks': [14, 19]}, 'B': {'kind': 'plate', 'marks': [5, 7]}} [['pick', 'A'], ['place_on', 'B']] ["A's marks [14, 19] are not one object of the SEEN line"]
+libero_spatial_task-1 {'A': {'kind': 'bowl', 'marks': [1, 2]}, 'B': {'kind': 'plate', 'marks': [7, 8]}} [['pick', 'A'], ['place_on', 'B']] 
+libero_spatial_task-2 {'A': {'kind': 'bowl', 'marks': [7, 11, 12]}, 'B': {'kind': 'plate', 'marks': [6, 8]}} [['pick', 'A'], ['place_on', 'B']] 
+libero_spatial_task-3 {'A': {'kind': 'bowl', 'marks': [7, 13, 14]}, 'B': {'kind': 'plate', 'marks': [6, 8]}} [['pick', 'A'], ['place_on', 'B']] 
+libero_spatial_task-4 {'A': {'kind': 'bowl', 'marks': [2, 6, 7]}, 'B': {'kind': 'plate', 'marks': [9, 10]}} [['pick', 'A'], ['place_on', 'B']] 
+libero_spatial_task-5 {'A': {'kind': 'bowl', 'marks': [1, 6, 9]}, 'B': {'kind': 'plate', 'marks': [8, 10]}} [['pick', 'A'], ['place_on', 'B']] 
+libero_spatial_task-6 {'A': {'kind': 'bowl', 'marks': [17, 18]}, 'B': {'kind': 'plate', 'marks': [9, 10]}} [['pick', 'A'], ['place_on', 'B']] 
+libero_spatial_task-7 {'A': {'kind': 'bowl', 'marks': [4, 9, 11]}, 'B': {'kind': 'plate', 'marks': [6, 8]}} [['pick', 'A'], ['place_on', 'B']] 
+libero_spatial_task-8 {'A': {'kind': 'bowl', 'marks': [13, 16]}, 'B': {'kind': 'plate', 'marks': [6]}} [['pick', 'A'], ['place_on', 'B']] 
+libero_spatial_task-9 {'A': {'kind': 'bowl', 'marks': [17, 18]}, 'B': {'kind': 'plate', 'marks': [5]}} [['pick', 'A'], ['place_on', 'B']] 
+call 235 61.4 s 38986 in 9619 out

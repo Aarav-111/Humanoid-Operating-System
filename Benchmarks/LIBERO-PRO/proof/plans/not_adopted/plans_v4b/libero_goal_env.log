@@ -1,0 +1,11 @@
+libero_goal_env-0 {'MIDDLE_DRAWER': {'kind': 'drawer', 'marks': [5]}} [['open', 'MIDDLE_DRAWER']] 
+libero_goal_env-1 {'BOWL': {'kind': 'bowl', 'marks': [10, 11]}, 'STOVE': {'kind': 'stove_burner', 'marks': [21]}} [['pick', 'BOWL'], ['place_on', 'STOVE']] 
+libero_goal_env-2 {'WINE': {'kind': 'bottle', 'marks': [19]}, 'CABINET_TOP': {'kind': 'cabinet_top', 'marks': [16, 21, 24, 30, 32, 35]}} [['pick', 'WINE'], ['place_on', 'CABINET_TOP']] 
+libero_goal_env-3 {'TOP_DRAWER': {'kind': 'drawer', 'marks': [5]}, 'BOWL': {'kind': 'bowl', 'marks': [9, 10]}} [['open', 'TOP_DRAWER'], ['pick', 'BOWL'], ['place_in', 'TOP_DRAWER']] 
+libero_goal_env-4 {'BOWL': {'kind': 'bowl', 'marks': [11, 12]}, 'CABINET_TOP': {'kind': 'cabinet_top', 'marks': [15, 21, 23, 30, 32, 36]}} [['pick', 'BOWL'], ['place_on', 'CABINET_TOP']] 
+libero_goal_env-5 {'PLATE': {'kind': 'plate', 'marks': [2, 3]}, 'STOVE': {'kind': 'stove_burner', 'marks': [22]}} [['push', 'PLATE', 'STOVE', 'front']] 
+libero_goal_env-6 {'CREAM_CHEESE': {'kind': 'box', 'marks': [9]}, 'BOWL': {'kind': 'bowl', 'marks': [11, 12]}} [['pick', 'CREAM_CHEESE'], ['place_on', 'BOWL']] 
+libero_goal_env-7 {'STOVE_KNOB': {'kind': 'stove_knob', 'marks': [34]}} [['turn_on', 'STOVE_KNOB']] 
+libero_goal_env-8 {'BOWL': {'kind': 'bowl', 'marks': [10, 11]}, 'PLATE': {'kind': 'plate', 'marks': [2, 3]}} [['pick', 'BOWL'], ['place_on', 'PLATE']] 
+libero_goal_env-9 {'WINE': {'kind': 'bottle', 'marks': [20]}, 'RACK': {'kind': 'rack', 'marks': [26]}} [['pick', 'WINE'], ['place_on', 'RACK']] 
+call 231 92.1 s 48263 in 14534 out

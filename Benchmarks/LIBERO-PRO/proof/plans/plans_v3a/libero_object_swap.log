@@ -1,0 +1,11 @@
+libero_object_swap-0 {'SOUP': {'kind': 'can', 'marks': [18, 19]}, 'BASKET': {'kind': 'basket', 'marks': [8, 11, 13, 14, 15]}} [['pick', 'SOUP'], ['place_in', 'BASKET']] 
+libero_object_swap-1 {'CREAM_CHEESE': {'kind': 'box', 'marks': [14]}, 'BASKET': {'kind': 'basket', 'marks': [9, 10, 11, 12, 13]}} [['pick', 'CREAM_CHEESE'], ['place_in', 'BASKET']] 
+libero_object_swap-2 {'SALAD_DRESSING': {'kind': 'bottle', 'marks': [15]}, 'BASKET': {'kind': 'basket', 'marks': [6, 8, 9]}} [['pick', 'SALAD_DRESSING'], ['place_in', 'BASKET']] 
+libero_object_swap-3 {'BBQ_SAUCE': {'kind': 'bottle', 'marks': [13]}, 'BASKET': {'kind': 'basket', 'marks': [7, 8, 9, 10, 11, 12]}} [['pick', 'BBQ_SAUCE'], ['place_in', 'BASKET']] 
+libero_object_swap-4 {'KETCHUP': {'kind': 'bottle', 'marks': [1, 2, 3]}, 'BASKET': {'kind': 'basket', 'marks': [6, 10, 11, 12, 13, 14]}} [['pick', 'KETCHUP'], ['place_in', 'BASKET']] 
+libero_object_swap-5 {'TOMATO_SAUCE': {'kind': 'can', 'marks': [19]}, 'BASKET': {'kind': 'basket', 'marks': [7, 12, 13, 14, 15, 16, 17, 18]}} [['pick', 'TOMATO_SAUCE'], ['place_in', 'BASKET']] 
+libero_object_swap-6 {'BUTTER': {'kind': 'box', 'marks': [4]}, 'BASKET': {'kind': 'basket', 'marks': [5, 6, 7, 8, 9, 10]}} [['pick', 'BUTTER'], ['place_in', 'BASKET']] 
+libero_object_swap-7 {'MILK': {'kind': 'carton', 'marks': [6, 7, 8]}, 'BASKET': {'kind': 'basket', 'marks': [9, 10, 11, 12]}} [['pick', 'MILK'], ['place_in', 'BASKET']] 
+libero_object_swap-8 {'CHOCOLATE_PUDDING': {'kind': 'box', 'marks': [4]}, 'BASKET': {'kind': 'basket', 'marks': [9, 10, 11]}} [['pick', 'CHOCOLATE_PUDDING'], ['place_in', 'BASKET']] 
+libero_object_swap-9 {'ORANGE_JUICE': {'kind': 'carton', 'marks': [13, 14, 16]}, 'BASKET': {'kind': 'basket', 'marks': [6, 7, 8, 9, 10]}} [['pick', 'ORANGE_JUICE'], ['place_in', 'BASKET']] 
+call 179 63.1 s 37460 in 8836 out

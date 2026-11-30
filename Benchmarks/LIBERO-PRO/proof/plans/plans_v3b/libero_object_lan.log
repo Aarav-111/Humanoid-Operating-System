@@ -1,0 +1,11 @@
+libero_object_lan-0 {'A': {'kind': 'can', 'marks': [16]}, 'B': {'kind': 'basket', 'marks': [8, 11, 13, 14, 15]}} [['pick', 'A'], ['place_in', 'B']] 
+libero_object_lan-1 {'A': {'kind': 'other_object', 'marks': [6]}, 'B': {'kind': 'basket', 'marks': [7, 8, 9, 10, 11]}} [['pick', 'A'], ['place_in', 'B']] 
+libero_object_lan-2 {'A': {'kind': 'bottle', 'marks': [4, 5, 7]}, 'B': {'kind': 'basket', 'marks': [6, 8, 9]}} [['pick', 'A'], ['place_in', 'B']] 
+libero_object_lan-3 {'A': {'kind': 'bottle', 'marks': [6]}, 'B': {'kind': 'basket', 'marks': [7, 8, 9, 10, 11, 12]}} [['pick', 'A'], ['place_in', 'B']] 
+libero_object_lan-4 {'A': {'kind': 'bottle', 'marks': [13, 14]}, 'B': {'kind': 'basket', 'marks': [4, 8, 9, 10, 11, 12]}} [['pick', 'A'], ['place_in', 'B']] 
+libero_object_lan-5 {'A': {'kind': 'can', 'marks': [8, 10, 12]}, 'B': {'kind': 'basket', 'marks': [9, 13, 14, 15, 16, 17, 18, 19]}} [['pick', 'A'], ['place_in', 'B']] 
+libero_object_lan-6 {'A': {'kind': 'box', 'marks': [13, 16]}, 'B': {'kind': 'basket', 'marks': [7, 8, 9, 10, 11, 12]}} [['pick', 'A'], ['place_in', 'B']] 
+libero_object_lan-7 {'A': {'kind': 'carton', 'marks': [10, 11]}, 'B': {'kind': 'basket', 'marks': [6, 7, 8, 9]}} [['pick', 'A'], ['place_in', 'B']] 
+libero_object_lan-8 {'A': {'kind': 'box', 'marks': [13]}, 'B': {'kind': 'basket', 'marks': [10, 11, 12]}} [['pick', 'A'], ['place_in', 'B']] 
+libero_object_lan-9 {'A': {'kind': 'carton', 'marks': [6, 7, 8, 9]}, 'B': {'kind': 'basket', 'marks': [10, 11, 12, 13, 14]}} [['pick', 'A'], ['place_in', 'B']] 
+call 201 58.8 s 37625 in 7959 out

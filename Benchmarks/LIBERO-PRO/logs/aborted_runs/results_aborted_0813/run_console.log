@@ -1,0 +1,18 @@
+[robosuite WARNING] No private macro file found! (__init__.py:7)
+[robosuite WARNING] It is recommended to use a private macro file (__init__.py:8)
+[robosuite WARNING] To setup, run: python /home/claude/libero/venv/lib/python3.10/site-packages/robosuite/scripts/setup_macros.py (__init__.py:9)
+[robosuite WARNING] No private macro file found! (__init__.py:7)
+[robosuite WARNING] It is recommended to use a private macro file (__init__.py:8)
+[robosuite WARNING] To setup, run: python /home/claude/libero/venv/lib/python3.10/site-packages/robosuite/scripts/setup_macros.py (__init__.py:9)
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+[info] Using default task order for benchmark 'libero_spatial_object' (10 tasks).
+[Warning]: datasets path /home/claude/libero/LIBERO-PRO/libero/libero/../datasets does not exist!
+[info] Using default task order for benchmark 'libero_goal_object' (10 tasks).
+[Warning]: datasets path /home/claude/libero/LIBERO-PRO/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/claude/libero/LIBERO-PRO/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/claude/libero/LIBERO-PRO/libero/libero/../datasets does not exist!

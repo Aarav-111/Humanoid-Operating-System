@@ -1,0 +1,653 @@
+{
+ "libero_object_swap-0": {
+  "entities": {
+   "SOUP": {
+    "kind": "can",
+    "marks": [
+     18,
+     19
+    ]
+   },
+   "BASKET": {
+    "kind": "basket",
+    "marks": [
+     8,
+     11,
+     13,
+     14,
+     15
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "SOUP"
+   ],
+   [
+    "place_in",
+    "BASKET"
+   ]
+  ],
+  "seen": [
+   [
+    3,
+    5,
+    6,
+    7
+   ],
+   [
+    9,
+    10,
+    12
+   ],
+   [
+    1,
+    2,
+    4
+   ],
+   [
+    16
+   ],
+   [
+    17
+   ],
+   [
+    18,
+    19
+   ],
+   [
+    8,
+    11,
+    13,
+    14,
+    15
+   ]
+  ],
+  "errors": []
+ },
+ "libero_object_swap-1": {
+  "entities": {
+   "CREAM_CHEESE": {
+    "kind": "box",
+    "marks": [
+     14
+    ]
+   },
+   "BASKET": {
+    "kind": "basket",
+    "marks": [
+     9,
+     10,
+     11,
+     12,
+     13
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "CREAM_CHEESE"
+   ],
+   [
+    "place_in",
+    "BASKET"
+   ]
+  ],
+  "seen": [
+   [
+    1,
+    3
+   ],
+   [
+    2,
+    4,
+    5
+   ],
+   [
+    6,
+    7,
+    8
+   ],
+   [
+    14
+   ],
+   [
+    15,
+    16
+   ],
+   [
+    17,
+    18
+   ],
+   [
+    9,
+    10,
+    11,
+    12,
+    13
+   ]
+  ],
+  "errors": []
+ },
+ "libero_object_swap-2": {
+  "entities": {
+   "SALAD_DRESSING": {
+    "kind": "bottle",
+    "marks": [
+     15
+    ]
+   },
+   "BASKET": {
+    "kind": "basket",
+    "marks": [
+     6,
+     8,
+     9
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "SALAD_DRESSING"
+   ],
+   [
+    "place_in",
+    "BASKET"
+   ]
+  ],
+  "seen": [
+   [
+    1,
+    2
+   ],
+   [
+    3
+   ],
+   [
+    4,
+    5,
+    7
+   ],
+   [
+    10,
+    11
+   ],
+   [
+    12,
+    13,
+    14
+   ],
+   [
+    15
+   ],
+   [
+    6,
+    8,
+    9
+   ]
+  ],
+  "errors": []
+ },
+ "libero_object_swap-3": {
+  "entities": {
+   "BBQ_SAUCE": {
+    "kind": "bottle",
+    "marks": [
+     13
+    ]
+   },
+   "BASKET": {
+    "kind": "basket",
+    "marks": [
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "BBQ_SAUCE"
+   ],
+   [
+    "place_in",
+    "BASKET"
+   ]
+  ],
+  "seen": [
+   [
+    1,
+    2,
+    3
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    6
+   ],
+   [
+    13
+   ],
+   [
+    14
+   ],
+   [
+    15
+   ],
+   [
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  ],
+  "errors": []
+ },
+ "libero_object_swap-4": {
+  "entities": {
+   "KETCHUP": {
+    "kind": "bottle",
+    "marks": [
+     1,
+     2,
+     3
+    ]
+   },
+   "BASKET": {
+    "kind": "basket",
+    "marks": [
+     6,
+     10,
+     11,
+     12,
+     13,
+     14
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "KETCHUP"
+   ],
+   [
+    "place_in",
+    "BASKET"
+   ]
+  ],
+  "seen": [
+   [
+    1,
+    2,
+    3
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    7,
+    8,
+    9
+   ],
+   [
+    15
+   ],
+   [
+    16
+   ],
+   [
+    17,
+    18,
+    19
+   ],
+   [
+    6,
+    10,
+    11,
+    12,
+    13,
+    14
+   ]
+  ],
+  "errors": []
+ },
+ "libero_object_swap-5": {
+  "entities": {
+   "TOMATO_SAUCE": {
+    "kind": "can",
+    "marks": [
+     19
+    ]
+   },
+   "BASKET": {
+    "kind": "basket",
+    "marks": [
+     7,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "TOMATO_SAUCE"
+   ],
+   [
+    "place_in",
+    "BASKET"
+   ]
+  ],
+  "seen": [
+   [
+    1,
+    4
+   ],
+   [
+    2,
+    3,
+    5,
+    6,
+    8
+   ],
+   [
+    9,
+    10,
+    11
+   ],
+   [
+    19
+   ],
+   [
+    20
+   ],
+   [
+    21
+   ],
+   [
+    7,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18
+   ]
+  ],
+  "errors": []
+ },
+ "libero_object_swap-6": {
+  "entities": {
+   "BUTTER": {
+    "kind": "box",
+    "marks": [
+     4
+    ]
+   },
+   "BASKET": {
+    "kind": "basket",
+    "marks": [
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "BUTTER"
+   ],
+   [
+    "place_in",
+    "BASKET"
+   ]
+  ],
+  "seen": [
+   [
+    1,
+    2
+   ],
+   [
+    3
+   ],
+   [
+    4
+   ],
+   [
+    11
+   ],
+   [
+    12,
+    13,
+    14
+   ],
+   [
+    15,
+    16
+   ],
+   [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  ],
+  "errors": []
+ },
+ "libero_object_swap-7": {
+  "entities": {
+   "MILK": {
+    "kind": "carton",
+    "marks": [
+     6,
+     7,
+     8
+    ]
+   },
+   "BASKET": {
+    "kind": "basket",
+    "marks": [
+     9,
+     10,
+     11,
+     12
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "MILK"
+   ],
+   [
+    "place_in",
+    "BASKET"
+   ]
+  ],
+  "seen": [
+   [
+    1,
+    2,
+    3
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    6,
+    7,
+    8
+   ],
+   [
+    13
+   ],
+   [
+    14,
+    15,
+    16
+   ],
+   [
+    17
+   ],
+   [
+    9,
+    10,
+    11,
+    12
+   ]
+  ],
+  "errors": []
+ },
+ "libero_object_swap-8": {
+  "entities": {
+   "CHOCOLATE_PUDDING": {
+    "kind": "box",
+    "marks": [
+     4
+    ]
+   },
+   "BASKET": {
+    "kind": "basket",
+    "marks": [
+     9,
+     10,
+     11
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "CHOCOLATE_PUDDING"
+   ],
+   [
+    "place_in",
+    "BASKET"
+   ]
+  ],
+  "seen": [
+   [
+    1,
+    2,
+    3
+   ],
+   [
+    4
+   ],
+   [
+    5,
+    6,
+    7,
+    8
+   ],
+   [
+    12,
+    13
+   ],
+   [
+    14
+   ],
+   [
+    15,
+    16
+   ],
+   [
+    9,
+    10,
+    11
+   ]
+  ],
+  "errors": []
+ },
+ "libero_object_swap-9": {
+  "entities": {
+   "ORANGE_JUICE": {
+    "kind": "carton",
+    "marks": [
+     13,
+     14,
+     16
+    ]
+   },
+   "BASKET": {
+    "kind": "basket",
+    "marks": [
+     6,
+     7,
+     8,
+     9,
+     10
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "ORANGE_JUICE"
+   ],
+   [
+    "place_in",
+    "BASKET"
+   ]
+  ],
+  "seen": [
+   [
+    1,
+    2,
+    3
+   ],
+   [
+    4
+   ],
+   [
+    5
+   ],
+   [
+    11,
+    12,
+    15
+   ],
+   [
+    13,
+    14,
+    16
+   ],
+   [
+    17
+   ],
+   [
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  ],
+  "errors": []
+ }
+}

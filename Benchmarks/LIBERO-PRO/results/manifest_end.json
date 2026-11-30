@@ -1,0 +1,81 @@
+{
+ "created": "2026-11-30 13:25:33 IST",
+ "command": "results_official/manifest_end.json",
+ "code": {
+  "devround.py": "52c28d6513bbbe8779d83f2b3b34507ea599af7a26892f93c3224a40ff6dc07d",
+  "evaluate.py": "08ea98935227f16823fb179ea89f155c9cdb5753973c9c1770914eef2774d11c",
+  "lpplan.py": "28e0c8979c1e624b4768147954aaa2f72b2c116ce4e5870ea036e930af41346a",
+  "lpscene.py": "bbd085dbb87e864cdcb582e13c24cb702f568cc7e6707e8a1fbd15ce36f60e82",
+  "make_audit.py": "264ca2b442ce281b02ac89e284753ed681bd2e4a0a8243a4532ea16d04ae3bb8",
+  "make_manifest.py": "1b2bf38719bd9feda1bd55b0919cab0bedd7ec7a0169ed73eb26ee20aad88737",
+  "make_report_v.py": "4b5480f23757a77482554cd8e045edb7d773e960c495c8f72b35b05f28c58444",
+  "make_vote.py": "fdec03bd2269bbf722ef555dbd86e86aef4735b9bbf1305af8e93b5e3a05fd93",
+  "make_vote5.py": "773839125bcca4861c1e693032c8db4c24b05c4681f9f0aeb7d1e52a42549ca4",
+  "official_eval.py": "70ef6a97fd34a96b7ea4b4302319469fdd869f721f0c832ae2b0127d7edb3935",
+  "perceive.py": "d40a3714b2f7c86138f36dc54a6fbd9ddbfb6e34ff87e1d387561f84cede85d8",
+  "progress_official.py": "8a41fb8062f2e39f429371e699718b539ad50d5dce2c5e131ef68c9008503039",
+  "record_video.py": "3e556e2db8452dc076d24ef6969310e5f9f2f5f130f3b38d0c62f22f2d5606a5",
+  "runner.py": "307213821c4849a1d9f219f2e241737d666a4c4554f5f65e45da65aae84bbbe6",
+  "score.py": "060e7281193df4f91c1f3594d669df0172a36ca68f2b8f83c6e5a34accfdb4e5",
+  "skills.py": "07b51fd2d11c68195392f6ee92f46d38a264144e425143a565473396c3a286c4",
+  "t_scene.py": "c63661606e87fd9678598b71d830649cbf3ad4c33b3461c0974ba3e0d9cf6ed6",
+  "vcatalog.py": "ea78961210fde622743a15109fdc76c26f41addf8f4207025fb804e211744639",
+  "vcheck.py": "af8946376f368d519e4d77f4a3fa1a36f211a280ac36883db9a85f9e9cbaddc8",
+  "vdev.py": "a150fed41520f5c1d087c5213aa34ab304636bab616e722ba0db4d21addae714",
+  "vfixtures.py": "96fbb9e900c8c93ca3e3e39f852e07368130f458cd1cdef3736baaaf788b7ba9",
+  "vground.py": "5c8719fa79e2e4bf0e5017d214e5c7b80f2129c734495a8ec5a81a255b086e49",
+  "vinspect.py": "f5996cfc15f33482ac7d7ffa61d40b0d9577cc84bd316d989da5f0ee677ac109",
+  "vmicro.py": "d2d57668698e6852bacbf2fb28543f7bd9200cfff86c6790bb19c5d0a277517b",
+  "vplan.py": "bfc5142822f6b8318b4cbb51a7e9612a5db8781d2259a96ae9f11e51da4f67dc",
+  "vplan_v2.py": "562a1f95ad9228e563db13be3626b2643220b5792e18d76917c2e85b3d9bc139",
+  "vplan_v4.py": "edf17a54c6a2411cb6983d25396073ed4b10f0bbf0585d8bf9144672347f9ba5",
+  "vpractice.py": "f100536273d7ae24187697557eb29e0b02c09e1a878e6d5bf6bdae8ff7fe2494",
+  "vrack.py": "cf5cb5b0b97a33ff01c6dd2b50939005524fc6f53e7b2607d758eebf40ff9886",
+  "vscene.py": "feb6cafe46bf3d8f09da0be5a25dab12b6e76e85ee8314c9a22fffdb0901381f",
+  "vskills.py": "cee112214a94d5842d95f05eff48e80683e4b82806ac0a51a75c33f40d922fbe"
+ },
+ "plans_file": "plans_final.json",
+ "plans_sha256": "4c109fe39dd68d42e0d78ec333a5584f8b080458fd986138009d749fe8d6dd88",
+ "planner_models": {
+  "gpt-6.2-sol": [
+   "libero_10_object-5",
+   "libero_goal_object-3",
+   "libero_object_object-2",
+   "libero_object_object-3"
+  ],
+  "gpt-6-luna": "all other task-cells"
+ },
+ "practice_files": 1200,
+ "practice_sha256": "57e5f9e0e2a3443b58945d6f536c32be45594f40cd0e8e84728c8697832a900d",
+ "catalog_sha256": "6096086f8600e4997bbb775504be0ec4e478d9d562bda4d11c3f425261d4fc05",
+ "python": "3.10.20",
+ "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+ "cpus": 2,
+ "numpy": "1.24.4",
+ "mujoco": "2.3.7",
+ "robosuite": "1.4.0",
+ "libero_pro_commit": "eafdb809426b13153aa1e4c42d6601844217dfec",
+ "protocol": {
+  "trials_per_task": 50,
+  "init_states": "official task init files, episode k uses init state k, in order",
+  "env": "OffScreenRenderEnv, camera_heights=camera_widths=256, camera_depths=True, env.seed(0) once per task",
+  "wait_steps": 10,
+  "dummy_action": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   -1
+  ],
+  "max_steps": {
+   "libero_goal": 300,
+   "libero_spatial": 220,
+   "libero_10": 520,
+   "libero_object": 280
+  },
+  "success": "env done flag",
+  "total": "mean of the 20 suite x perturbation cells"
+ }
+}

@@ -1,0 +1,70 @@
+=== libero_object_object-0 episode 0 | pick the alphabet soup and place it in the basket
+  ground A (can): fit 1.00 shift (1.0,-0.4) cm rot 0 -> 1512 voxels
+  ground B (basket): fit 0.98 shift (-2.4,-0.4) cm rot 0 -> 3474 voxels
+  [t=0] pick(A)
+  sweep None want None
+  grasp plan A: pinch p=(-0.117,-0.234,0.103) yaw=0 w=None obj x -0.165..-0.066 y -0.285..-0.180 z 0.006..0.123 n=2121
+  93% of the object is still where it stood: not lifted
+  grasp of A failed (try 1): opening 0.0053
+  sweep None want None
+  grasp plan A: pinch p=(-0.116,-0.234,0.103) yaw=0 w=None obj x -0.165..-0.066 y -0.285..-0.180 z 0.006..0.123 n=1474
+  100% of the object is still where it stood: not lifted
+  grasp of A failed (try 2): opening 0.0051
+  steps used 145
+libero_object_object-0 ep 0: FAIL skill: could not grasp A (policy steps used: see above, 4.4 s)
+=== libero_object_object-0 episode 1 | pick the alphabet soup and place it in the basket
+  ground A (can): fit 1.00 shift (1.8,-0.2) cm rot 0 -> 1493 voxels
+  ground B (basket): fit 0.94 shift (-1.4,-1.4) cm rot 0 -> 3586 voxels
+  [t=0] pick(A)
+  sweep None want None
+  grasp plan A: pinch p=(-0.111,-0.234,0.103) yaw=0 w=None obj x -0.159..-0.063 y -0.285..-0.177 z 0.006..0.123 n=2131
+  90% of the object is still where it stood: not lifted
+  grasp of A failed (try 1): opening 0.0053
+  sweep None want None
+  grasp plan A: pinch p=(-0.111,-0.234,0.103) yaw=0 w=None obj x -0.159..-0.063 y -0.285..-0.180 z 0.006..0.123 n=1469
+  100% of the object is still where it stood: not lifted
+  grasp of A failed (try 2): opening 0.0051
+  steps used 145
+libero_object_object-0 ep 1: FAIL skill: could not grasp A (policy steps used: see above, 4.4 s)
+=== libero_object_object-0 episode 2 | pick the alphabet soup and place it in the basket
+  ground A (can): fit 1.00 shift (0.0,-0.2) cm rot 0 -> 1496 voxels
+  ground B (basket): fit 0.96 shift (-2.4,-0.2) cm rot 0 -> 3503 voxels
+  [t=0] pick(A)
+  sweep None want None
+  grasp plan A: pinch p=(-0.129,-0.237,0.103) yaw=0 w=None obj x -0.177..-0.078 y -0.288..-0.180 z 0.006..0.123 n=2131
+  88% of the object is still where it stood: not lifted
+  grasp of A failed (try 1): opening 0.0039
+  sweep None want None
+  grasp plan A: pinch p=(-0.129,-0.238,0.103) yaw=0 w=None obj x -0.177..-0.081 y -0.291..-0.183 z 0.006..0.123 n=1510
+  100% of the object is still where it stood: not lifted
+  grasp of A failed (try 2): opening 0.0052
+  steps used 145
+libero_object_object-0 ep 2: FAIL skill: could not grasp A (policy steps used: see above, 4.4 s)
+=== libero_object_object-0 episode 3 | pick the alphabet soup and place it in the basket
+  ground A (can): fit 0.98 shift (1.8,-1.4) cm rot 0 -> 1348 voxels
+  ground B (basket): fit 0.92 shift (-1.8,0.4) cm rot 0 -> 3389 voxels
+  [t=0] pick(A)
+  sweep None want None
+  grasp plan A: pinch p=(-0.113,-0.247,0.103) yaw=0 w=None obj x -0.162..-0.063 y -0.300..-0.192 z 0.006..0.123 n=1989
+  89% of the object is still where it stood: not lifted
+  grasp of A failed (try 1): opening 0.0052
+  sweep None want None
+  grasp plan A: pinch p=(-0.113,-0.247,0.103) yaw=0 w=None obj x -0.162..-0.063 y -0.300..-0.192 z 0.006..0.123 n=1479
+  100% of the object is still where it stood: not lifted
+  grasp of A failed (try 2): opening 0.0050
+  steps used 146
+libero_object_object-0 ep 3: FAIL skill: could not grasp A (policy steps used: see above, 4.4 s)
+=== libero_object_object-0 episode 4 | pick the alphabet soup and place it in the basket
+  ground A (can): fit 1.00 shift (0.4,-0.6) cm rot 0 -> 1374 voxels
+  ground B (basket): fit 0.96 shift (-0.8,-0.8) cm rot 0 -> 3419 voxels
+  [t=0] pick(A)
+  sweep None want None
+  grasp plan A: pinch p=(-0.126,-0.239,0.103) yaw=0 w=None obj x -0.174..-0.075 y -0.288..-0.183 z 0.006..0.123 n=2028
+  91% of the object is still where it stood: not lifted
+  grasp of A failed (try 1): opening 0.0039
+  sweep None want None
+  grasp plan A: pinch p=(-0.126,-0.239,0.103) yaw=0 w=None obj x -0.174..-0.078 y -0.288..-0.183 z 0.006..0.123 n=1505
+  100% of the object is still where it stood: not lifted
+  grasp of A failed (try 2): opening 0.0052
+  steps used 145
+libero_object_object-0 ep 4: FAIL skill: could not grasp A (policy steps used: see above, 4.4 s)

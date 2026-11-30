@@ -1,0 +1,20 @@
+ROUND 1: 10/10  fails: 
+ROUND 2: 9/10  fails: libero_10_object-0 | skill: could not grasp A;
+ROUND 3: 10/10  fails: 
+ROUND 4: 9/10  fails: libero_goal_task-0 | out of steps;
+ROUND 5: 9/10  fails: libero_object_env-2 | skill: could not grasp A;
+ROUND 6: 9/10  fails: libero_10_swap-0 | skill: could not grasp SOUP;
+ROUND 7: 9/10  fails: libero_object_object-3 | plan finished, goal not met;
+ROUND 8: 8/10  fails: libero_spatial_swap-3 | out of steps;libero_10_object-7 | skill: could not grasp A;
+ROUND 9: 8/10  fails: libero_goal_object-3 | out of steps;libero_10_swap-9 | skill: could not grasp YELLOW_WHITE_MUG's handle;
+ROUND 10: 10/10  fails: 
+ROUND 11: 10/10  fails: 
+ROUND 12: 9/10  fails: libero_object_env-1 | skill: could not grasp A;
+ROUND 13: 9/10  fails: libero_10_object-5 | skill: could not grasp A;
+ROUND 14: 8/10  fails: libero_10_task-8 | plan finished, goal not met;libero_object_object-2 | plan finished, goal not met;
+ROUND 15: 7/10  fails: libero_spatial_env-7 | out of steps;libero_10_object-9 | out of steps;libero_10_task-9 | out of steps;
+ROUND 16: 10/10  fails: 
+ROUND 17: 10/10  fails: 
+ROUND 18: 7/10  fails: libero_10_env-5 | skill: could not grasp A;libero_object_object-0 | skill: could not grasp A;libero_goal_env-3 | out of steps;
+ROUND 19: 7/10  fails: libero_10_task-3 | plan finished, goal not met;libero_10_lan-5 | skill: could not grasp A;libero_10_lan-3 | plan finished, goal not met;
+ROUND 20: 8/10  fails: libero_10_swap-1 | skill: could not grasp CREAM_CHEESE;libero_10_swap-8 | plan finished, goal not met;

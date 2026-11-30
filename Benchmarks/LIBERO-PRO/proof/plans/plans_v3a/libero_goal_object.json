@@ -1,0 +1,509 @@
+{
+ "libero_goal_object-0": {
+  "entities": {
+   "D": {
+    "kind": "drawer",
+    "marks": [
+     4,
+     5,
+     9,
+     13
+    ]
+   }
+  },
+  "steps": [
+   [
+    "open",
+    "D"
+   ]
+  ],
+  "seen": [
+   [
+    16,
+    17
+   ],
+   [
+    7,
+    8
+   ],
+   [
+    15
+   ],
+   [
+    24,
+    25
+   ],
+   [
+    32
+   ],
+   [
+    41
+   ],
+   [
+    4,
+    5,
+    9,
+    13
+   ]
+  ],
+  "errors": []
+ },
+ "libero_goal_object-1": {
+  "entities": {
+   "B": {
+    "kind": "bowl",
+    "marks": [
+     14,
+     15
+    ]
+   },
+   "S": {
+    "kind": "stove_burner",
+    "marks": [
+     29
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "B"
+   ],
+   [
+    "place_on",
+    "S"
+   ]
+  ],
+  "seen": [
+   [
+    14,
+    15
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    13
+   ],
+   [
+    23
+   ],
+   [
+    29
+   ],
+   [
+    39
+   ]
+  ],
+  "errors": []
+ },
+ "libero_goal_object-2": {
+  "entities": {
+   "W": {
+    "kind": "bottle",
+    "marks": [
+     26,
+     27,
+     28
+    ]
+   },
+   "C": {
+    "kind": "cabinet_top",
+    "marks": [
+     15
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "W"
+   ],
+   [
+    "place_on",
+    "C"
+   ]
+  ],
+  "seen": [
+   [
+    12,
+    13
+   ],
+   [
+    19,
+    20
+   ],
+   [
+    18
+   ],
+   [
+    26,
+    27,
+    28
+   ],
+   [
+    34
+   ],
+   [
+    44
+   ],
+   [
+    15
+   ]
+  ],
+  "errors": []
+ },
+ "libero_goal_object-3": {
+  "entities": {
+   "D": {
+    "kind": "drawer",
+    "marks": [
+     3,
+     9
+    ]
+   },
+   "B": {
+    "kind": "bowl",
+    "marks": [
+     15,
+     16
+    ]
+   }
+  },
+  "steps": [
+   [
+    "open",
+    "D"
+   ],
+   [
+    "pick",
+    "B"
+   ],
+   [
+    "place_in",
+    "D"
+   ]
+  ],
+  "seen": [
+   [
+    15,
+    16
+   ],
+   [
+    7
+   ],
+   [
+    14
+   ],
+   [
+    25
+   ],
+   [
+    29
+   ],
+   [
+    41
+   ],
+   [
+    3,
+    9
+   ]
+  ],
+  "errors": []
+ },
+ "libero_goal_object-4": {
+  "entities": {
+   "B": {
+    "kind": "bowl",
+    "marks": [
+     19,
+     20
+    ]
+   },
+   "C": {
+    "kind": "cabinet_top",
+    "marks": [
+     14
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "B"
+   ],
+   [
+    "place_on",
+    "C"
+   ]
+  ],
+  "seen": [
+   [
+    19,
+    20
+   ],
+   [
+    8,
+    10
+   ],
+   [
+    16
+   ],
+   [
+    26
+   ],
+   [
+    32
+   ],
+   [
+    41
+   ],
+   [
+    14
+   ]
+  ],
+  "errors": []
+ },
+ "libero_goal_object-5": {
+  "entities": {
+   "P": {
+    "kind": "plate",
+    "marks": [
+     5,
+     7
+    ]
+   },
+   "S": {
+    "kind": "stove_burner",
+    "marks": [
+     28
+    ]
+   }
+  },
+  "steps": [
+   [
+    "push",
+    "P",
+    "S",
+    "front"
+   ]
+  ],
+  "seen": [
+   [
+    14,
+    15
+   ],
+   [
+    5,
+    7
+   ],
+   [
+    11
+   ],
+   [
+    26
+   ],
+   [
+    28
+   ],
+   [
+    40
+   ]
+  ],
+  "errors": []
+ },
+ "libero_goal_object-6": {
+  "entities": {
+   "C": {
+    "kind": "box",
+    "marks": [
+     12
+    ]
+   },
+   "B": {
+    "kind": "bowl",
+    "marks": [
+     14,
+     15
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "C"
+   ],
+   [
+    "place_on",
+    "B"
+   ]
+  ],
+  "seen": [
+   [
+    14,
+    15
+   ],
+   [
+    5
+   ],
+   [
+    12
+   ],
+   [
+    21
+   ],
+   [
+    27
+   ],
+   [
+    36
+   ]
+  ],
+  "errors": []
+ },
+ "libero_goal_object-7": {
+  "entities": {
+   "K": {
+    "kind": "stove_knob",
+    "marks": [
+     39
+    ]
+   }
+  },
+  "steps": [
+   [
+    "turn_on",
+    "K"
+   ]
+  ],
+  "seen": [
+   [
+    14,
+    15
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    12
+   ],
+   [
+    20,
+    21,
+    24
+   ],
+   [
+    28
+   ],
+   [
+    39
+   ]
+  ],
+  "errors": []
+ },
+ "libero_goal_object-8": {
+  "entities": {
+   "B": {
+    "kind": "bowl",
+    "marks": [
+     17,
+     18
+    ]
+   },
+   "P": {
+    "kind": "plate",
+    "marks": [
+     6,
+     7
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "B"
+   ],
+   [
+    "place_on",
+    "P"
+   ]
+  ],
+  "seen": [
+   [
+    17,
+    18
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    14
+   ],
+   [
+    23
+   ],
+   [
+    27
+   ],
+   [
+    39
+   ]
+  ],
+  "errors": []
+ },
+ "libero_goal_object-9": {
+  "entities": {
+   "W": {
+    "kind": "bottle",
+    "marks": [
+     25
+    ]
+   },
+   "R": {
+    "kind": "rack",
+    "marks": [
+     41
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "W"
+   ],
+   [
+    "place_on",
+    "R"
+   ]
+  ],
+  "seen": [
+   [
+    19,
+    20
+   ],
+   [
+    8,
+    11
+   ],
+   [
+    15
+   ],
+   [
+    25
+   ],
+   [
+    32
+   ],
+   [
+    42
+   ],
+   [
+    41
+   ]
+  ],
+  "errors": []
+ }
+}

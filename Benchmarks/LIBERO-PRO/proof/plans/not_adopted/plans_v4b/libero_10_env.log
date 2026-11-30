@@ -1,0 +1,11 @@
+libero_10_env-0 {'A': {'kind': 'can', 'marks': [13]}, 'B': {'kind': 'can', 'marks': [10, 11, 14]}, 'C': {'kind': 'basket', 'marks': [7, 12]}} [['pick', 'A'], ['place_in', 'C'], ['pick', 'B'], ['place_in', 'C']] 
+libero_10_env-1 {'A': {'kind': 'box', 'marks': [1]}, 'B': {'kind': 'box', 'marks': [2]}, 'C': {'kind': 'basket', 'marks': [7]}} [['pick', 'A'], ['place_in', 'C'], ['pick', 'B'], ['place_in', 'C']] 
+libero_10_env-2 {'A': {'kind': 'moka_pot', 'marks': [1, 2, 3, 4, 5]}, 'B': {'kind': 'stove_burner', 'marks': [10]}, 'C': {'kind': 'stove_knob', 'marks': [13]}} [['turn_on', 'C'], ['pick', 'A'], ['place_on', 'B']] 
+libero_10_env-3 {'A': {'kind': 'bowl', 'marks': [9, 13]}, 'B': {'kind': 'drawer', 'marks': [7, 12]}} [['open', 'B'], ['pick', 'A'], ['place_in', 'B'], ['close', 'B']] 
+libero_10_env-4 {'A': {'kind': 'mug', 'marks': [8, 9]}, 'B': {'kind': 'plate', 'marks': [1, 4]}, 'C': {'kind': 'mug', 'marks': [6, 7]}, 'D': {'kind': 'plate', 'marks': [2, 5]}} [['pick', 'A'], ['place_on', 'B'], ['pick', 'C'], ['place_on', 'D']] 
+libero_10_env-5 {'A': {'kind': 'book', 'marks': [3, 4]}, 'B': {'kind': 'caddy_compartment', 'marks': [10]}} [['pick', 'A'], ['place_in', 'B']] 
+libero_10_env-6 {'A': {'kind': 'mug', 'marks': [3, 4, 5]}, 'B': {'kind': 'plate', 'marks': [1]}, 'C': {'kind': 'box', 'marks': [2]}} [['pick', 'A'], ['place_on', 'B'], ['pick', 'C'], ['place_next_to', 'B', 'right']] 
+libero_10_env-7 {'A': {'kind': 'can', 'marks': [3, 4]}, 'B': {'kind': 'box', 'marks': [7]}, 'C': {'kind': 'basket', 'marks': [5, 6]}} [['pick', 'A'], ['place_in', 'C'], ['pick', 'B'], ['place_in', 'C']] 
+libero_10_env-8 {'A': {'kind': 'moka_pot', 'marks': [1, 2, 5]}, 'B': {'kind': 'moka_pot', 'marks': [7, 15]}, 'C': {'kind': 'stove_burner', 'marks': [8, 9, 11, 13, 14, 16]}} [['pick', 'A'], ['place_on', 'C'], ['pick', 'B'], ['place_on', 'C']] 
+libero_10_env-9 {'A': {'kind': 'mug', 'marks': [3, 4]}, 'B': {'kind': 'microwave', 'marks': [11]}, 'C': {'kind': 'microwave_door', 'marks': [1, 2, 7, 9]}} [['pick', 'A'], ['place_in', 'B'], ['close', 'C']] 
+call 238 90.3 s 32758 in 13379 out

@@ -1,0 +1,6 @@
+suite                Obj     Pos     Sem    Task     Env
+libero_goal         0.87    0.94    0.95    0.77    0.82
+libero_spatial      0.97    0.90    0.97    0.98    0.88
+libero_10           0.67    0.70    0.95    0.68    0.87
+libero_object       0.89    1.00    0.97    1.00    0.89
+episodes 10000, cells with data 20/20, mean of cells 0.8827

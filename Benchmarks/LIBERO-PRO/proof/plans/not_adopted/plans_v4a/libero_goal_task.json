@@ -1,0 +1,452 @@
+{
+ "libero_goal_task-0": {
+  "entities": {
+   "BOTTOM_DRAWER": {
+    "kind": "drawer",
+    "marks": [
+     2,
+     6
+    ]
+   }
+  },
+  "steps": [
+   [
+    "open",
+    "BOTTOM_DRAWER"
+   ]
+  ],
+  "seen": [
+   [
+    3,
+    4
+   ],
+   [
+    12,
+    13
+   ],
+   [
+    11
+   ],
+   [
+    19,
+    20
+   ],
+   [
+    2,
+    6
+   ]
+  ],
+  "errors": []
+ },
+ "libero_goal_task-1": {
+  "entities": {
+   "PLATE": {
+    "kind": "plate",
+    "marks": [
+     6
+    ]
+   },
+   "BURNER": {
+    "kind": "stove_burner",
+    "marks": [
+     27
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "PLATE"
+   ],
+   [
+    "place_on",
+    "BURNER"
+   ]
+  ],
+  "seen": [
+   [
+    6
+   ],
+   [
+    13,
+    14
+   ],
+   [
+    12
+   ],
+   [
+    22
+   ],
+   [
+    27
+   ]
+  ],
+  "errors": []
+ },
+ "libero_goal_task-2": {
+  "entities": {
+   "WINE_BOTTLE": {
+    "kind": "bottle",
+    "marks": [
+     19,
+     20
+    ]
+   },
+   "BOWL": {
+    "kind": "bowl",
+    "marks": [
+     14,
+     15
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "WINE_BOTTLE"
+   ],
+   [
+    "place_in",
+    "BOWL"
+   ]
+  ],
+  "seen": [
+   [
+    6,
+    7
+   ],
+   [
+    14,
+    15
+   ],
+   [
+    12
+   ],
+   [
+    19,
+    20
+   ]
+  ],
+  "errors": []
+ },
+ "libero_goal_task-3": {
+  "entities": {
+   "TOP_DRAWER": {
+    "kind": "drawer",
+    "marks": [
+     3,
+     9
+    ]
+   },
+   "CREAM_CHEESE": {
+    "kind": "box",
+    "marks": [
+     13
+    ]
+   }
+  },
+  "steps": [
+   [
+    "open",
+    "TOP_DRAWER"
+   ],
+   [
+    "pick",
+    "CREAM_CHEESE"
+   ],
+   [
+    "place_in",
+    "TOP_DRAWER"
+   ]
+  ],
+  "seen": [
+   [
+    6,
+    7
+   ],
+   [
+    14,
+    16
+   ],
+   [
+    13
+   ],
+   [
+    23
+   ],
+   [
+    3,
+    9
+   ]
+  ],
+  "errors": []
+ },
+ "libero_goal_task-4": {
+  "entities": {
+   "PLATE": {
+    "kind": "plate",
+    "marks": [
+     9,
+     11,
+     13
+    ]
+   },
+   "DRAWER": {
+    "kind": "drawer",
+    "marks": [
+     3,
+     8
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "PLATE"
+   ],
+   [
+    "place_on",
+    "DRAWER"
+   ]
+  ],
+  "seen": [
+   [
+    9,
+    11,
+    13
+   ],
+   [
+    19,
+    20
+   ],
+   [
+    17
+   ],
+   [
+    25
+   ],
+   [
+    3,
+    8
+   ]
+  ],
+  "errors": []
+ },
+ "libero_goal_task-5": {
+  "entities": {
+   "CREAM_CHEESE": {
+    "kind": "box",
+    "marks": [
+     11
+    ]
+   },
+   "BURNER": {
+    "kind": "stove_burner",
+    "marks": [
+     28
+    ]
+   }
+  },
+  "steps": [
+   [
+    "push",
+    "CREAM_CHEESE",
+    "BURNER",
+    "front"
+   ]
+  ],
+  "seen": [
+   [
+    6,
+    7
+   ],
+   [
+    14,
+    15
+   ],
+   [
+    11
+   ],
+   [
+    26
+   ],
+   [
+    28
+   ]
+  ],
+  "errors": []
+ },
+ "libero_goal_task-6": {
+  "entities": {
+   "WINE_BOTTLE": {
+    "kind": "bottle",
+    "marks": [
+     22
+    ]
+   },
+   "BOWL": {
+    "kind": "bowl",
+    "marks": [
+     14,
+     15
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "WINE_BOTTLE"
+   ],
+   [
+    "place_in",
+    "BOWL"
+   ]
+  ],
+  "seen": [
+   [
+    5,
+    7
+   ],
+   [
+    14,
+    15
+   ],
+   [
+    13
+   ],
+   [
+    22
+   ]
+  ],
+  "errors": []
+ },
+ "libero_goal_task-7": {
+  "entities": {
+   "STOVE_KNOB": {
+    "kind": "stove_knob",
+    "marks": [
+     38
+    ]
+   }
+  },
+  "steps": [
+   [
+    "turn_off",
+    "STOVE_KNOB"
+   ]
+  ],
+  "seen": [
+   [
+    6,
+    7,
+    9
+   ],
+   [
+    14,
+    15
+   ],
+   [
+    12
+   ],
+   [
+    20,
+    21,
+    24
+   ],
+   [
+    38
+   ]
+  ],
+  "errors": []
+ },
+ "libero_goal_task-8": {
+  "entities": {
+   "WINE_BOTTLE": {
+    "kind": "bottle",
+    "marks": [
+     22
+    ]
+   },
+   "PLATE": {
+    "kind": "plate",
+    "marks": [
+     6,
+     7
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "WINE_BOTTLE"
+   ],
+   [
+    "place_on",
+    "PLATE"
+   ]
+  ],
+  "seen": [
+   [
+    6,
+    7
+   ],
+   [
+    17,
+    18
+   ],
+   [
+    14
+   ],
+   [
+    22
+   ]
+  ],
+  "errors": []
+ },
+ "libero_goal_task-9": {
+  "entities": {
+   "CREAM_CHEESE": {
+    "kind": "box",
+    "marks": [
+     15
+    ]
+   },
+   "RACK": {
+    "kind": "rack",
+    "marks": [
+     40
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "CREAM_CHEESE"
+   ],
+   [
+    "place_on",
+    "RACK"
+   ]
+  ],
+  "seen": [
+   [
+    8,
+    11
+   ],
+   [
+    19,
+    20
+   ],
+   [
+    15
+   ],
+   [
+    25
+   ],
+   [
+    40
+   ]
+  ],
+  "errors": []
+ }
+}

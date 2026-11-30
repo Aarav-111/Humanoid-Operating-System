@@ -1,0 +1,491 @@
+{
+ "libero_spatial_env-0": {
+  "entities": {
+   "BOWL": {
+    "kind": "bowl",
+    "marks": [
+     11,
+     12
+    ]
+   },
+   "PLATE": {
+    "kind": "plate",
+    "marks": [
+     3,
+     4
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "BOWL"
+   ],
+   [
+    "place_on",
+    "PLATE"
+   ]
+  ],
+  "seen": [
+   [
+    1,
+    2,
+    8,
+    9
+   ],
+   [
+    11,
+    12
+   ],
+   [
+    14,
+    18,
+    20
+   ],
+   [
+    19
+   ],
+   [
+    3,
+    4
+   ]
+  ],
+  "errors": []
+ },
+ "libero_spatial_env-1": {
+  "entities": {
+   "BOWL": {
+    "kind": "bowl",
+    "marks": [
+     14,
+     15,
+     20
+    ]
+   },
+   "PLATE": {
+    "kind": "plate",
+    "marks": [
+     9,
+     10
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "BOWL"
+   ],
+   [
+    "place_on",
+    "PLATE"
+   ]
+  ],
+  "seen": [
+   [
+    3,
+    5,
+    8,
+    12
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    14,
+    15,
+    20
+   ],
+   [
+    19,
+    22
+   ],
+   [
+    9,
+    10
+   ]
+  ],
+  "errors": []
+ },
+ "libero_spatial_env-2": {
+  "entities": {
+   "BOWL": {
+    "kind": "bowl",
+    "marks": [
+     13,
+     14
+    ]
+   },
+   "PLATE": {
+    "kind": "plate",
+    "marks": [
+     5,
+     6
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "BOWL"
+   ],
+   [
+    "place_on",
+    "PLATE"
+   ]
+  ],
+  "seen": [
+   [
+    4,
+    8,
+    10
+   ],
+   [
+    13,
+    14
+   ],
+   [
+    7,
+    11
+   ],
+   [
+    18
+   ],
+   [
+    5,
+    6
+   ]
+  ],
+  "errors": []
+ },
+ "libero_spatial_env-3": {
+  "entities": {
+   "BOWL": {
+    "kind": "bowl",
+    "marks": [
+     5,
+     6
+    ]
+   },
+   "PLATE": {
+    "kind": "plate",
+    "marks": [
+     7,
+     8
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "BOWL"
+   ],
+   [
+    "place_on",
+    "PLATE"
+   ]
+  ],
+  "seen": [
+   [
+    1
+   ],
+   [
+    5,
+    6
+   ],
+   [
+    7,
+    8
+   ]
+  ],
+  "errors": []
+ },
+ "libero_spatial_env-4": {
+  "entities": {
+   "BOWL": {
+    "kind": "bowl",
+    "marks": [
+     2,
+     6
+    ]
+   },
+   "PLATE": {
+    "kind": "plate",
+    "marks": [
+     8
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "BOWL"
+   ],
+   [
+    "place_on",
+    "PLATE"
+   ]
+  ],
+  "seen": [
+   [
+    5,
+    9,
+    10
+   ],
+   [
+    2,
+    6
+   ],
+   [
+    7,
+    11
+   ],
+   [
+    17
+   ],
+   [
+    8
+   ]
+  ],
+  "errors": []
+ },
+ "libero_spatial_env-5": {
+  "entities": {
+   "BOWL": {
+    "kind": "bowl",
+    "marks": [
+     14,
+     16
+    ]
+   },
+   "PLATE": {
+    "kind": "plate",
+    "marks": [
+     5
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "BOWL"
+   ],
+   [
+    "place_on",
+    "PLATE"
+   ]
+  ],
+  "seen": [
+   [
+    1
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    12,
+    15
+   ],
+   [
+    14,
+    16
+   ],
+   [
+    5
+   ]
+  ],
+  "errors": []
+ },
+ "libero_spatial_env-6": {
+  "entities": {
+   "BOWL": {
+    "kind": "bowl",
+    "marks": [
+     1,
+     2
+    ]
+   },
+   "PLATE": {
+    "kind": "plate",
+    "marks": [
+     8,
+     9
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "BOWL"
+   ],
+   [
+    "place_on",
+    "PLATE"
+   ]
+  ],
+  "seen": [
+   [
+    3,
+    7,
+    11
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    15
+   ],
+   [
+    8,
+    9
+   ]
+  ],
+  "errors": []
+ },
+ "libero_spatial_env-7": {
+  "entities": {
+   "BOWL": {
+    "kind": "bowl",
+    "marks": [
+     16,
+     18
+    ]
+   },
+   "PLATE": {
+    "kind": "plate",
+    "marks": [
+     5,
+     6
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "BOWL"
+   ],
+   [
+    "place_on",
+    "PLATE"
+   ]
+  ],
+  "seen": [
+   [
+    4
+   ],
+   [
+    16,
+    18
+   ],
+   [
+    14
+   ],
+   [
+    5,
+    6
+   ]
+  ],
+  "errors": []
+ },
+ "libero_spatial_env-8": {
+  "entities": {
+   "BOWL": {
+    "kind": "bowl",
+    "marks": [
+     8,
+     12
+    ]
+   },
+   "PLATE": {
+    "kind": "plate",
+    "marks": [
+     6,
+     7
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "BOWL"
+   ],
+   [
+    "place_on",
+    "PLATE"
+   ]
+  ],
+  "seen": [
+   [
+    1,
+    5,
+    10,
+    11
+   ],
+   [
+    8,
+    12
+   ],
+   [
+    14,
+    15,
+    21
+   ],
+   [
+    20
+   ],
+   [
+    6,
+    7
+   ]
+  ],
+  "errors": []
+ },
+ "libero_spatial_env-9": {
+  "entities": {
+   "BOWL": {
+    "kind": "bowl",
+    "marks": [
+     3,
+     10
+    ]
+   },
+   "PLATE": {
+    "kind": "plate",
+    "marks": [
+     6,
+     7
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "BOWL"
+   ],
+   [
+    "place_on",
+    "PLATE"
+   ]
+  ],
+  "seen": [
+   [
+    1,
+    8
+   ],
+   [
+    3,
+    10
+   ],
+   [
+    15
+   ],
+   [
+    6,
+    7
+   ]
+  ],
+  "errors": []
+ }
+}

@@ -1,0 +1,457 @@
+{
+ "libero_goal_swap-0": {
+  "entities": {
+   "D": {
+    "kind": "drawer",
+    "marks": [
+     23
+    ]
+   }
+  },
+  "steps": [
+   [
+    "open",
+    "D"
+   ]
+  ],
+  "seen": [
+   [
+    23
+   ],
+   [
+    12
+   ],
+   [
+    14,
+    15
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    17,
+    18
+   ]
+  ],
+  "errors": []
+ },
+ "libero_goal_swap-1": {
+  "entities": {
+   "B": {
+    "kind": "bowl",
+    "marks": [
+     12,
+     13
+    ]
+   },
+   "S": {
+    "kind": "stove_burner",
+    "marks": [
+     6
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "B"
+   ],
+   [
+    "place_on",
+    "S"
+   ]
+  ],
+  "seen": [
+   [
+    12,
+    13
+   ],
+   [
+    1
+   ],
+   [
+    7
+   ],
+   [
+    4
+   ],
+   [
+    6
+   ]
+  ],
+  "errors": []
+ },
+ "libero_goal_swap-2": {
+  "entities": {
+   "A": {
+    "kind": "bottle",
+    "marks": [
+     14,
+     15
+    ]
+   },
+   "C": {
+    "kind": "cabinet_top",
+    "marks": [
+     4
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "A"
+   ],
+   [
+    "place_on",
+    "C"
+   ]
+  ],
+  "seen": [
+   [
+    14,
+    15
+   ],
+   [
+    18,
+    19
+   ],
+   [
+    6,
+    8
+   ],
+   [
+    10
+   ],
+   [
+    4
+   ]
+  ],
+  "errors": []
+ },
+ "libero_goal_swap-3": {
+  "entities": {
+   "D": {
+    "kind": "drawer",
+    "marks": [
+     9
+    ]
+   },
+   "B": {
+    "kind": "bowl",
+    "marks": [
+     13,
+     14
+    ]
+   }
+  },
+  "steps": [
+   [
+    "open",
+    "D"
+   ],
+   [
+    "pick",
+    "B"
+   ],
+   [
+    "place_in",
+    "D"
+   ]
+  ],
+  "seen": [
+   [
+    13,
+    14
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    23
+   ],
+   [
+    16
+   ],
+   [
+    9
+   ]
+  ],
+  "errors": []
+ },
+ "libero_goal_swap-4": {
+  "entities": {
+   "B": {
+    "kind": "bowl",
+    "marks": [
+     13,
+     14
+    ]
+   },
+   "C": {
+    "kind": "cabinet_top",
+    "marks": [
+     5
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "B"
+   ],
+   [
+    "place_on",
+    "C"
+   ]
+  ],
+  "seen": [
+   [
+    13,
+    14
+   ],
+   [
+    7,
+    8
+   ],
+   [
+    20
+   ],
+   [
+    17
+   ],
+   [
+    5
+   ]
+  ],
+  "errors": []
+ },
+ "libero_goal_swap-5": {
+  "entities": {
+   "P": {
+    "kind": "plate",
+    "marks": [
+     25,
+     26,
+     27
+    ]
+   },
+   "S": {
+    "kind": "stove_burner",
+    "marks": [
+     29
+    ]
+   }
+  },
+  "steps": [
+   [
+    "push",
+    "P",
+    "S",
+    "front"
+   ]
+  ],
+  "seen": [
+   [
+    13,
+    14
+   ],
+   [
+    25,
+    26,
+    27
+   ],
+   [
+    10
+   ],
+   [
+    6
+   ],
+   [
+    29
+   ]
+  ],
+  "errors": []
+ },
+ "libero_goal_swap-6": {
+  "entities": {
+   "C": {
+    "kind": "other_object",
+    "marks": [
+     36,
+     37
+    ]
+   },
+   "B": {
+    "kind": "bowl",
+    "marks": [
+     24,
+     26
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "C"
+   ],
+   [
+    "place_on",
+    "B"
+   ]
+  ],
+  "seen": [
+   [
+    24,
+    26
+   ],
+   [
+    9,
+    14
+   ],
+   [
+    16,
+    17
+   ],
+   [
+    36,
+    37
+   ]
+  ],
+  "errors": []
+ },
+ "libero_goal_swap-7": {
+  "entities": {
+   "K": {
+    "kind": "stove_knob",
+    "marks": [
+     13
+    ]
+   }
+  },
+  "steps": [
+   [
+    "turn_on",
+    "K"
+   ]
+  ],
+  "seen": [
+   [
+    15,
+    16
+   ],
+   [
+    9
+   ],
+   [
+    20,
+    21,
+    24
+   ],
+   [
+    35,
+    36,
+    37
+   ],
+   [
+    13
+   ]
+  ],
+  "errors": []
+ },
+ "libero_goal_swap-8": {
+  "entities": {
+   "B": {
+    "kind": "bowl",
+    "marks": [
+     13,
+     14
+    ]
+   },
+   "P": {
+    "kind": "plate",
+    "marks": [
+     21,
+     22
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "B"
+   ],
+   [
+    "place_on",
+    "P"
+   ]
+  ],
+  "seen": [
+   [
+    13,
+    14
+   ],
+   [
+    21,
+    22
+   ],
+   [
+    15
+   ],
+   [
+    9
+   ]
+  ],
+  "errors": []
+ },
+ "libero_goal_swap-9": {
+  "entities": {
+   "W": {
+    "kind": "bottle",
+    "marks": [
+     12,
+     13
+    ]
+   },
+   "R": {
+    "kind": "rack",
+    "marks": [
+     14
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "W"
+   ],
+   [
+    "place_on",
+    "R"
+   ]
+  ],
+  "seen": [
+   [
+    18,
+    19
+   ],
+   [
+    5,
+    6
+   ],
+   [
+    12,
+    13
+   ],
+   [
+    10
+   ],
+   [
+    14
+   ]
+  ],
+  "errors": []
+ }
+}

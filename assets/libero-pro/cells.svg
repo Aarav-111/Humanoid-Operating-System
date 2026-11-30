@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="430" viewBox="0 0 960 430" role="img" aria-label="LIBERO-PRO results per cell">
+<rect width="100%" height="100%" rx="16" fill="#0f1426"/>
+<text x="24" y="40" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#ffffff">Success rate per cell</text>
+<text x="24" y="64" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#9aa4c7">500 episodes in every cell (10 tasks × 50 official starting setups)</text>
+<text x="245.0" y="96" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#c9d1f0">Objects</text>
+<text x="395.0" y="96" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#c9d1f0">Positions</text>
+<text x="545.0" y="96" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#c9d1f0">Language</text>
+<text x="695.0" y="96" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#c9d1f0">New task</text>
+<text x="845.0" y="96" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#c9d1f0">Scene</text>
+<text x="154" y="142.0" text-anchor="end" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="600" fill="#e8ecff">Goal</text>
+<rect x="174" y="108" width="142" height="56" rx="10" fill="#91b25f"/>
+<text x="245.0" y="144.0" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#0b1020">87%</text>
+<rect x="324" y="108" width="142" height="56" rx="10" fill="#5eb569"/>
+<text x="395.0" y="144.0" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#0b1020">94%</text>
+<rect x="474" y="108" width="142" height="56" rx="10" fill="#56b56a"/>
+<text x="545.0" y="144.0" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#0b1020">95%</text>
+<rect x="624" y="108" width="142" height="56" rx="10" fill="#ddae51"/>
+<text x="695.0" y="144.0" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#0b1020">77%</text>
+<rect x="774" y="108" width="142" height="56" rx="10" fill="#b6b058"/>
+<text x="845.0" y="144.0" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#0b1020">82%</text>
+<text x="154" y="206.0" text-anchor="end" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="600" fill="#e8ecff">Spatial</text>
+<rect x="174" y="172" width="142" height="56" rx="10" fill="#48b66d"/>
+<text x="245.0" y="208.0" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#0b1020">97%</text>
+<rect x="324" y="172" width="142" height="56" rx="10" fill="#7bb363"/>
+<text x="395.0" y="208.0" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#0b1020">90%</text>
+<rect x="474" y="172" width="142" height="56" rx="10" fill="#48b66d"/>
+<text x="545.0" y="208.0" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#0b1020">97%</text>
+<rect x="624" y="172" width="142" height="56" rx="10" fill="#40b66e"/>
+<text x="695.0" y="208.0" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#0b1020">98%</text>
+<rect x="774" y="172" width="142" height="56" rx="10" fill="#88b261"/>
+<text x="845.0" y="208.0" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#0b1020">88%</text>
+<text x="154" y="270.0" text-anchor="end" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="600" fill="#e8ecff">LIBERO-10</text>
+<rect x="174" y="236" width="142" height="56" rx="10" fill="#e98946"/>
+<text x="245.0" y="272.0" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#0b1020">67%</text>
+<rect x="324" y="236" width="142" height="56" rx="10" fill="#eb9649"/>
+<text x="395.0" y="272.0" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#0b1020">70%</text>
+<rect x="474" y="236" width="142" height="56" rx="10" fill="#56b56a"/>
+<text x="545.0" y="272.0" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#0b1020">95%</text>
+<rect x="624" y="236" width="142" height="56" rx="10" fill="#ea8d47"/>
+<text x="695.0" y="272.0" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#0b1020">68%</text>
+<rect x="774" y="236" width="142" height="56" rx="10" fill="#8fb25f"/>
+<text x="845.0" y="272.0" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#0b1020">87%</text>
+<text x="154" y="334.0" text-anchor="end" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="600" fill="#e8ecff">Object</text>
+<rect x="174" y="300" width="142" height="56" rx="10" fill="#81b362"/>
+<text x="245.0" y="336.0" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#0b1020">89%</text>
+<rect x="324" y="300" width="142" height="56" rx="10" fill="#2eb872"/>
+<text x="395.0" y="336.0" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#0b1020">100%</text>
+<rect x="474" y="300" width="142" height="56" rx="10" fill="#48b66d"/>
+<text x="545.0" y="336.0" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#0b1020">97%</text>
+<rect x="624" y="300" width="142" height="56" rx="10" fill="#2eb872"/>
+<text x="695.0" y="336.0" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#0b1020">100%</text>
+<rect x="774" y="300" width="142" height="56" rx="10" fill="#84b361"/>
+<text x="845.0" y="336.0" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#0b1020">89%</text>
+<text x="24" y="408" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#ffd76a">Total (mean of cells): 88.3%</text>
+</svg>

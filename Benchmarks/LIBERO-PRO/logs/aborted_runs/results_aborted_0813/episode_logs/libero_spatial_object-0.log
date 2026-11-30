@@ -1,0 +1,116 @@
+=== libero_spatial_object-0 episode 0 | pick the akita black bowl between the plate and the ramekin and place it on the plate
+  ground A (bowl): fit 0.75 shift (3.6,-1.6) cm rot 0 -> 1613 voxels
+  ground B (plate): fit 0.99 shift (0.0,0.4) cm rot 0 -> 1411 voxels
+  [t=0] pick(A)
+  grasp plan A: rim p=(-0.086,0.240,0.942) yaw=120 w=None obj x -0.195..0.006 y 0.141..0.252 z 0.903..0.954 n=2015
+  [t=67] place_on(B)
+  place A on B: spot (0.063,0.203) surf 0.919 hand (0.047,0.257,0.967) off (0.017,-0.054) bottom -0.037
+  held A sits (-1.4,1.0,0.3) cm off its model: correcting
+  steps used 114
+libero_spatial_object-0 ep 0: OK  (policy steps used: see above, 5.3 s)
+=== libero_spatial_object-0 episode 1 | pick the akita black bowl between the plate and the ramekin and place it on the plate
+  ground A (bowl): fit 0.74 shift (3.4,-0.4) cm rot 0 -> 1584 voxels
+  ground B (plate): fit 0.99 shift (0.0,-0.8) cm rot 0 -> 1452 voxels
+  [t=0] pick(A)
+  grasp plan A: rim p=(-0.074,0.253,0.942) yaw=105 w=None obj x -0.201..0.003 y 0.147..0.258 z 0.906..0.954 n=2103
+  [t=63] place_on(B)
+  place A on B: spot (0.061,0.192) surf 0.919 hand (0.058,0.241,0.968) off (0.003,-0.049) bottom -0.037
+  held A sits (-1.0,-0.0,-0.3) cm off its model: correcting
+  steps used 101
+libero_spatial_object-0 ep 1: OK  (policy steps used: see above, 4.9 s)
+=== libero_spatial_object-0 episode 2 | pick the akita black bowl between the plate and the ramekin and place it on the plate
+  ground A (bowl): fit 0.84 shift (0.0,-1.8) cm rot 0 -> 1709 voxels
+  ground B (plate): fit 0.99 shift (0.6,0.0) cm rot 0 -> 1425 voxels
+  [t=0] pick(A)
+  grasp plan A: rim p=(-0.110,0.135,0.942) yaw=-105 w=None obj x -0.237..-0.033 y 0.129..0.240 z 0.903..0.954 n=2350
+  [t=51] place_on(B)
+  place A on B: spot (0.069,0.197) surf 0.919 hand (0.076,0.142,0.969) off (-0.007,0.055) bottom -0.038
+  held A sits (-0.7,-0.0,0.0) cm off its model: correcting
+  steps used 102
+libero_spatial_object-0 ep 2: OK  (policy steps used: see above, 4.9 s)
+=== libero_spatial_object-0 episode 3 | pick the akita black bowl between the plate and the ramekin and place it on the plate
+  ground A (bowl): fit 0.73 shift (3.8,-0.2) cm rot 0 -> 1504 voxels
+  ground B (plate): fit 0.99 shift (0.8,-1.2) cm rot 0 -> 1423 voxels
+  [t=0] pick(A)
+  grasp plan A: rim p=(-0.072,0.258,0.942) yaw=105 w=None obj x -0.192..0.006 y 0.147..0.264 z 0.903..0.954 n=2030
+  [t=63] place_on(B)
+  place A on B: spot (0.069,0.185) surf 0.919 hand (0.063,0.237,0.968) off (0.006,-0.051) bottom -0.037
+  held A sits (-0.9,-0.0,-1.2) cm off its model: correcting
+  steps used 111
+libero_spatial_object-0 ep 3: OK  (policy steps used: see above, 5.1 s)
+=== libero_spatial_object-0 episode 4 | pick the akita black bowl between the plate and the ramekin and place it on the plate
+  ground A (bowl): fit 0.70 shift (4.2,-2.2) cm rot 0 -> 1528 voxels
+  ground B (plate): fit 0.98 shift (0.4,1.2) cm rot 0 -> 1361 voxels
+  [t=0] pick(A)
+  grasp plan A: rim p=(-0.070,0.237,0.942) yaw=105 w=None obj x -0.195..0.009 y 0.129..0.240 z 0.903..0.954 n=1913
+  [t=62] place_on(B)
+  place A on B: spot (0.069,0.211) surf 0.919 hand (0.055,0.261,0.968) off (0.014,-0.051) bottom -0.038
+  held A sits (-1.4,0.3,0.3) cm off its model: correcting
+  steps used 101
+libero_spatial_object-0 ep 4: OK  (policy steps used: see above, 4.9 s)
+=== libero_spatial_object-0 episode 5 | pick the akita black bowl between the plate and the ramekin and place it on the plate
+  ground A (bowl): fit 0.78 shift (3.0,-0.8) cm rot 0 -> 1640 voxels
+  ground B (plate): fit 0.99 shift (0.0,0.4) cm rot 0 -> 1431 voxels
+  [t=0] pick(A)
+  grasp plan A: rim p=(-0.081,0.252,0.942) yaw=105 w=None obj x -0.201..-0.003 y 0.147..0.258 z 0.903..0.954 n=2174
+  [t=63] place_on(B)
+  place A on B: spot (0.061,0.202) surf 0.919 hand (0.063,0.254,0.967) off (-0.002,-0.052) bottom -0.036
+  held A sits (-1.4,-0.0,0.0) cm off its model: correcting
+  steps used 131
+libero_spatial_object-0 ep 5: FAIL plan finished, goal not met (policy steps used: see above, 5.8 s)
+=== libero_spatial_object-0 episode 6 | pick the akita black bowl between the plate and the ramekin and place it on the plate
+  ground A (bowl): fit 0.72 shift (3.6,-0.6) cm rot 0 -> 1468 voxels
+  ground B (plate): fit 0.99 shift (0.4,1.0) cm rot 0 -> 1400 voxels
+  [t=0] pick(A)
+  grasp plan A: rim p=(-0.079,0.250,0.942) yaw=105 w=None obj x -0.201..-0.006 y 0.147..0.258 z 0.903..0.954 n=1910
+  [t=63] place_on(B)
+  place A on B: spot (0.065,0.210) surf 0.919 hand (0.057,0.260,0.968) off (0.008,-0.050) bottom -0.037
+  steps used 110
+libero_spatial_object-0 ep 6: OK  (policy steps used: see above, 4.5 s)
+=== libero_spatial_object-0 episode 7 | pick the akita black bowl between the plate and the ramekin and place it on the plate
+  ground A (bowl): fit 0.73 shift (4.2,-2.4) cm rot 0 -> 1529 voxels
+  ground B (plate): fit 0.99 shift (0.8,0.8) cm rot 0 -> 1373 voxels
+  [t=0] pick(A)
+  grasp plan A: rim p=(-0.073,0.236,0.942) yaw=105 w=None obj x -0.195..0.003 y 0.132..0.243 z 0.903..0.954 n=2091
+  [t=62] place_on(B)
+  place A on B: spot (0.069,0.210) surf 0.919 hand (0.070,0.258,0.968) off (-0.001,-0.048) bottom -0.037
+  steps used 102
+libero_spatial_object-0 ep 7: OK  (policy steps used: see above, 4.2 s)
+=== libero_spatial_object-0 episode 8 | pick the akita black bowl between the plate and the ramekin and place it on the plate
+  ground A (bowl): fit 0.75 shift (3.0,-1.8) cm rot 0 -> 1538 voxels
+  ground B (plate): fit 0.99 shift (0.0,-0.2) cm rot 0 -> 1435 voxels
+  [t=0] pick(A)
+  grasp plan A: rim p=(-0.092,0.141,0.942) yaw=-120 w=None obj x -0.207..-0.003 y 0.129..0.243 z 0.906..0.954 n=2032
+  [t=67] place_on(B)
+  place A on B: spot (0.062,0.195) surf 0.918 hand (0.048,0.148,0.970) off (0.014,0.047) bottom -0.039
+  steps used 107
+libero_spatial_object-0 ep 8: OK  (policy steps used: see above, 4.1 s)
+=== libero_spatial_object-0 episode 9 | pick the akita black bowl between the plate and the ramekin and place it on the plate
+  ground A (bowl): fit 0.74 shift (0.8,0.0) cm rot 0 -> 1533 voxels
+  ground B (plate): fit 0.99 shift (-0.8,-1.2) cm rot 0 -> 1504 voxels
+  [t=0] pick(A)
+  grasp plan A: rim p=(-0.084,0.263,0.942) yaw=90 w=None obj x -0.222..-0.024 y 0.153..0.264 z 0.903..0.954 n=2191
+  [t=64] place_on(B)
+  place A on B: spot (0.052,0.185) surf 0.919 hand (0.072,0.240,0.968) off (-0.020,-0.054) bottom -0.037
+  steps used 117
+libero_spatial_object-0 ep 9: OK  (policy steps used: see above, 4.5 s)
+=== libero_spatial_object-0 episode 10 | pick the akita black bowl between the plate and the ramekin and place it on the plate
+  ground A (bowl): fit 0.81 shift (0.2,-1.0) cm rot 0 -> 1619 voxels
+  ground B (plate): fit 0.99 shift (1.6,1.6) cm rot 0 -> 1319 voxels
+  [t=0] pick(A)
+  grasp plan A: rim p=(-0.111,0.143,0.942) yaw=-105 w=None obj x -0.231..-0.039 y 0.135..0.246 z 0.903..0.954 n=2072
+  [t=54] place_on(B)
+  place A on B: spot (0.078,0.213) surf 0.919 hand (0.081,0.161,0.968) off (-0.003,0.052) bottom -0.037
+  held A sits (-0.6,0.1,-0.8) cm off its model: correcting
+  steps used 105
+libero_spatial_object-0 ep 10: OK  (policy steps used: see above, 4.3 s)
+=== libero_spatial_object-0 episode 11 | pick the akita black bowl between the plate and the ramekin and place it on the plate
+  ground A (bowl): fit 0.72 shift (2.6,-1.0) cm rot 0 -> 1519 voxels
+  ground B (plate): fit 0.99 shift (0.8,0.4) cm rot 0 -> 1393 voxels
+  [t=0] pick(A)
+  grasp plan A: rim p=(-0.100,0.146,0.942) yaw=-120 w=None obj x -0.213..-0.009 y 0.135..0.246 z 0.903..0.954 n=1990
+  [t=67] place_on(B)
+  place A on B: spot (0.073,0.203) surf 0.919 hand (0.055,0.155,0.970) off (0.018,0.048) bottom -0.039
+  held A sits (-0.9,-0.2,-0.9) cm off its model: correcting
+  steps used 108
+libero_spatial_object-0 ep 11: OK  (policy steps used: see above, 5.1 s)

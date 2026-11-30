@@ -1,0 +1,11 @@
+libero_object_env-0 {'A': {'kind': 'can', 'marks': [11]}, 'B': {'kind': 'basket', 'marks': [9, 10]}} [['pick', 'A'], ['place_in', 'B']] 
+libero_object_env-1 {'A': {'kind': 'box', 'marks': [6]}, 'B': {'kind': 'basket', 'marks': [7, 8]}} [['pick', 'A'], ['place_in', 'B']] 
+libero_object_env-2 {'A': {'kind': 'bottle', 'marks': [5, 6]}, 'B': {'kind': 'basket', 'marks': [7, 8, 9]}} [['pick', 'A'], ['place_in', 'B']] 
+libero_object_env-3 {'A': {'kind': 'bottle', 'marks': [4, 6]}, 'B': {'kind': 'basket', 'marks': [5, 7]}} [['pick', 'A'], ['place_in', 'B']] 
+libero_object_env-4 {'A': {'kind': 'bottle', 'marks': [6, 7, 8]}, 'B': {'kind': 'basket', 'marks': [5]}} [['pick', 'A'], ['place_in', 'B']] 
+libero_object_env-5 {'A': {'kind': 'can', 'marks': [3, 4, 9]}, 'B': {'kind': 'basket', 'marks': [10, 11, 12, 13]}} [['pick', 'A'], ['place_in', 'B']] 
+libero_object_env-6 {'A': {'kind': 'box', 'marks': [8]}, 'B': {'kind': 'basket', 'marks': [7]}} [['pick', 'A'], ['place_in', 'B']] 
+libero_object_env-7 {'A': {'kind': 'carton', 'marks': [10, 11]}, 'B': {'kind': 'basket', 'marks': [6, 8, 9]}} [['pick', 'A'], ['place_in', 'B']] 
+libero_object_env-8 {'A': {'kind': 'box', 'marks': [10]}, 'B': {'kind': 'basket', 'marks': [8, 9]}} [['pick', 'A'], ['place_in', 'B']] 
+libero_object_env-9 {'A': {'kind': 'carton', 'marks': [6, 8, 9]}, 'B': {'kind': 'basket', 'marks': [7, 10]}} [['pick', 'A'], ['place_in', 'B']] 
+call 243 50.2 s 35759 in 7896 out

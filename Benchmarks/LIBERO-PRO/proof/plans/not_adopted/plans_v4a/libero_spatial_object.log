@@ -1,0 +1,11 @@
+libero_spatial_object-0 {'BOWL': {'kind': 'bowl', 'marks': [12]}, 'PLATE': {'kind': 'plate', 'marks': [5, 7]}} [['pick', 'BOWL'], ['place_on', 'PLATE']] 
+libero_spatial_object-1 {'BOWL': {'kind': 'bowl', 'marks': [13, 16]}, 'PLATE': {'kind': 'plate', 'marks': [6, 7]}} [['pick', 'BOWL'], ['place_on', 'PLATE']] 
+libero_spatial_object-2 {'BOWL': {'kind': 'bowl', 'marks': [13]}, 'PLATE': {'kind': 'plate', 'marks': [6, 7, 8]}} [['pick', 'BOWL'], ['place_on', 'PLATE']] 
+libero_spatial_object-3 {'BOWL': {'kind': 'bowl', 'marks': [8]}, 'PLATE': {'kind': 'plate', 'marks': [5, 6, 12]}} [['pick', 'BOWL'], ['place_on', 'PLATE']] 
+libero_spatial_object-4 {'BOWL': {'kind': 'bowl', 'marks': [5]}, 'PLATE': {'kind': 'plate', 'marks': [7, 8]}} [['pick', 'BOWL'], ['place_on', 'PLATE']] 
+libero_spatial_object-5 {'BOWL': {'kind': 'bowl', 'marks': [14]}, 'PLATE': {'kind': 'plate', 'marks': [8, 10]}} [['pick', 'BOWL'], ['place_on', 'PLATE']] 
+libero_spatial_object-6 {'BOWL': {'kind': 'bowl', 'marks': [3]}, 'PLATE': {'kind': 'plate', 'marks': [8, 9]}} [['pick', 'BOWL'], ['place_on', 'PLATE']] 
+libero_spatial_object-7 {'BOWL': {'kind': 'bowl', 'marks': [14]}, 'PLATE': {'kind': 'plate', 'marks': [4, 7, 9]}} [['pick', 'BOWL'], ['place_on', 'PLATE']] 
+libero_spatial_object-8 {'BOWL': {'kind': 'bowl', 'marks': [10]}, 'PLATE': {'kind': 'plate', 'marks': [6, 7]}} [['pick', 'BOWL'], ['place_on', 'PLATE']] 
+libero_spatial_object-9 {'BOWL': {'kind': 'bowl', 'marks': [8]}, 'PLATE': {'kind': 'plate', 'marks': [4, 6]}} [['pick', 'BOWL'], ['place_on', 'PLATE']] 
+call 209 49.5 s 37931 in 8040 out

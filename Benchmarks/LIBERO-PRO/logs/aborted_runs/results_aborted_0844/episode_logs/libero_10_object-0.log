@@ -1,0 +1,350 @@
+=== libero_10_object-0 episode 0 | put both the alphabet soup and the tomato sauce in the basket
+  ground A (can): fit 0.96 shift (-1.0,2.8) cm rot 0 -> 1862 voxels
+  ground B (can): fit 0.99 shift (-1.6,1.0) cm rot 0 -> 853 voxels
+  ground C (basket): fit 0.98 shift (-0.4,-0.6) cm rot 0 -> 3368 voxels
+  [t=0] pick(A)
+  sweep None want None
+  grasp plan A: pinch p=(-0.091,-0.146,0.538) yaw=0 w=None obj x -0.141..-0.042 y -0.198..-0.090 z 0.435..0.558 n=2177
+  90% of the object is still where it stood: not lifted
+  grasp of A failed (try 1): opening 0.0043
+  sweep None want None
+  grasp plan A: pinch p=(-0.091,-0.146,0.538) yaw=0 w=None obj x -0.141..-0.042 y -0.198..-0.090 z 0.435..0.558 n=1516
+  grasp of A: stopped 0.028 m short, trying another side
+  steps used 120
+libero_10_object-0 ep 0: FAIL skill: could not grasp A (policy steps used: see above, 3.8 s)
+=== libero_10_object-0 episode 1 | put both the alphabet soup and the tomato sauce in the basket
+  ground A (can): fit 0.93 shift (-1.6,3.4) cm rot 0 -> 1718 voxels
+  ground B (can): fit 0.99 shift (-2.2,-2.0) cm rot 0 -> 832 voxels
+  ground C (basket): fit 0.96 shift (-0.8,0.6) cm rot 0 -> 3102 voxels
+  [t=0] pick(A)
+  sweep None want None
+  grasp plan A: pinch p=(-0.098,-0.143,0.538) yaw=0 w=None obj x -0.147..-0.048 y -0.195..-0.087 z 0.435..0.558 n=2038
+  92% of the object is still where it stood: not lifted
+  grasp of A failed (try 1): opening 0.0043
+  sweep None want None
+  grasp plan A: pinch p=(-0.099,-0.143,0.538) yaw=0 w=None obj x -0.147..-0.051 y -0.195..-0.087 z 0.438..0.558 n=1353
+  grasp of A: stopped 0.028 m short, trying another side
+  steps used 120
+libero_10_object-0 ep 1: FAIL skill: could not grasp A (policy steps used: see above, 3.9 s)
+=== libero_10_object-0 episode 2 | put both the alphabet soup and the tomato sauce in the basket
+  ground A (can): fit 0.97 shift (-2.8,0.4) cm rot 0 -> 1849 voxels
+  ground B (can): fit 0.99 shift (-2.0,-2.0) cm rot 0 -> 841 voxels
+  ground C (basket): fit 0.98 shift (-0.2,-0.4) cm rot 0 -> 3359 voxels
+  [t=0] pick(A)
+  sweep None want None
+  grasp plan A: pinch p=(-0.108,-0.169,0.538) yaw=0 w=None obj x -0.156..-0.057 y -0.219..-0.114 z 0.435..0.558 n=2197
+  92% of the object is still where it stood: not lifted
+  grasp of A failed (try 1): opening 0.0059
+  sweep None want None
+  grasp plan A: pinch p=(-0.108,-0.169,0.538) yaw=0 w=None obj x -0.156..-0.060 y -0.219..-0.114 z 0.435..0.558 n=1483
+  grasp of A: stopped 0.028 m short, trying another side
+  steps used 126
+libero_10_object-0 ep 2: FAIL skill: could not grasp A (policy steps used: see above, 5.2 s)
+=== libero_10_object-0 episode 3 | put both the alphabet soup and the tomato sauce in the basket
+  ground A (can): fit 0.98 shift (-0.4,2.2) cm rot 0 -> 1885 voxels
+  ground B (can): fit 1.00 shift (-3.6,0.0) cm rot 0 -> 867 voxels
+  ground C (basket): fit 0.97 shift (-1.0,0.6) cm rot 0 -> 3070 voxels
+  [t=0] pick(A)
+  sweep None want None
+  grasp plan A: pinch p=(-0.085,-0.153,0.538) yaw=0 w=None obj x -0.135..-0.036 y -0.201..-0.099 z 0.435..0.558 n=2186
+  88% of the object is still where it stood: not lifted
+  grasp of A failed (try 1): opening 0.0043
+  sweep None want None
+  grasp plan A: pinch p=(-0.085,-0.153,0.538) yaw=0 w=None obj x -0.135..-0.039 y -0.201..-0.099 z 0.435..0.558 n=1483
+  grasp of A: stopped 0.028 m short, trying another side
+  steps used 120
+libero_10_object-0 ep 3: FAIL skill: could not grasp A (policy steps used: see above, 4.6 s)
+=== libero_10_object-0 episode 4 | put both the alphabet soup and the tomato sauce in the basket
+  ground A (can): fit 0.96 shift (-3.8,0.4) cm rot 0 -> 1820 voxels
+  ground B (can): fit 0.99 shift (0.0,-0.4) cm rot 0 -> 782 voxels
+  ground C (basket): fit 0.97 shift (-1.0,-0.8) cm rot 0 -> 3535 voxels
+  [t=0] pick(A)
+  sweep None want None
+  grasp plan A: pinch p=(-0.119,-0.173,0.538) yaw=0 w=None obj x -0.168..-0.069 y -0.222..-0.117 z 0.435..0.558 n=2290
+  93% of the object is still where it stood: not lifted
+  grasp of A failed (try 1): opening 0.0060
+  sweep None want None
+  grasp plan A: pinch p=(-0.119,-0.173,0.538) yaw=0 w=None obj x -0.168..-0.069 y -0.222..-0.117 z 0.435..0.558 n=1577
+  grasp of A: stopped 0.028 m short, trying another side
+  steps used 125
+libero_10_object-0 ep 4: FAIL skill: could not grasp A (policy steps used: see above, 4.3 s)
+=== libero_10_object-0 episode 5 | put both the alphabet soup and the tomato sauce in the basket
+  ground A (can): fit 0.97 shift (-1.2,2.8) cm rot 0 -> 1802 voxels
+  ground B (can): fit 1.00 shift (-3.8,-0.8) cm rot 0 -> 857 voxels
+  ground C (basket): fit 0.96 shift (-0.8,0.6) cm rot 0 -> 3069 voxels
+  [t=0] pick(A)
+  sweep None want None
+  grasp plan A: pinch p=(-0.090,-0.145,0.538) yaw=0 w=None obj x -0.138..-0.039 y -0.195..-0.090 z 0.435..0.558 n=2113
+  87% of the object is still where it stood: not lifted
+  grasp of A failed (try 1): opening 0.0043
+  sweep None want None
+  grasp plan A: pinch p=(-0.090,-0.145,0.538) yaw=0 w=None obj x -0.141..-0.042 y -0.195..-0.090 z 0.435..0.558 n=1399
+  grasp of A: stopped 0.028 m short, trying another side
+  steps used 120
+libero_10_object-0 ep 5: FAIL skill: could not grasp A (policy steps used: see above, 4.6 s)
+=== libero_10_object-0 episode 6 | put both the alphabet soup and the tomato sauce in the basket
+  ground A (can): fit 0.91 shift (-3.2,4.4) cm rot 0 -> 1714 voxels
+  ground B (can): fit 1.00 shift (-4.4,1.6) cm rot 0 -> 871 voxels
+  ground C (basket): fit 0.98 shift (-1.0,-1.0) cm rot 0 -> 3519 voxels
+  [t=0] pick(A)
+  sweep None want None
+  grasp plan A: pinch p=(-0.114,-0.132,0.538) yaw=0 w=None obj x -0.165..-0.063 y -0.183..-0.075 z 0.435..0.558 n=2043
+  95% of the object is still where it stood: not lifted
+  grasp of A failed (try 1): opening 0.0028
+  sweep None want None
+  grasp plan A: pinch p=(-0.114,-0.132,0.538) yaw=0 w=None obj x -0.165..-0.066 y -0.183..-0.075 z 0.435..0.558 n=1405
+  grasp of A: stopped 0.028 m short, trying another side
+  steps used 121
+libero_10_object-0 ep 6: FAIL skill: could not grasp A (policy steps used: see above, 4.7 s)
+=== libero_10_object-0 episode 7 | put both the alphabet soup and the tomato sauce in the basket
+  ground A (can): fit 0.98 shift (-2.0,3.8) cm rot 0 -> 1902 voxels
+  ground B (can): fit 0.99 shift (-0.6,0.4) cm rot 0 -> 819 voxels
+  ground C (basket): fit 0.97 shift (0.0,0.4) cm rot 0 -> 3121 voxels
+  [t=0] pick(A)
+  sweep None want None
+  grasp plan A: pinch p=(-0.100,-0.136,0.538) yaw=0 w=None obj x -0.150..-0.051 y -0.186..-0.081 z 0.435..0.558 n=2203
+  91% of the object is still where it stood: not lifted
+  grasp of A failed (try 1): opening 0.0043
+  sweep None want None
+  grasp plan A: pinch p=(-0.100,-0.136,0.538) yaw=0 w=None obj x -0.150..-0.051 y -0.186..-0.078 z 0.435..0.558 n=1536
+  grasp of A: stopped 0.028 m short, trying another side
+  steps used 119
+libero_10_object-0 ep 7: FAIL skill: could not grasp A (policy steps used: see above, 4.7 s)
+=== libero_10_object-0 episode 8 | put both the alphabet soup and the tomato sauce in the basket
+  ground A (can): fit 0.97 shift (-3.4,3.0) cm rot 0 -> 1783 voxels
+  ground B (can): fit 1.00 shift (-4.4,-0.8) cm rot 0 -> 873 voxels
+  ground C (basket): fit 0.97 shift (-0.8,0.0) cm rot 0 -> 3225 voxels
+  [t=0] pick(A)
+  sweep None want None
+  grasp plan A: pinch p=(-0.117,-0.145,0.538) yaw=0 w=None obj x -0.165..-0.066 y -0.195..-0.090 z 0.435..0.558 n=2155
+  92% of the object is still where it stood: not lifted
+  grasp of A failed (try 1): opening 0.0057
+  sweep None want None
+  grasp plan A: pinch p=(-0.118,-0.145,0.538) yaw=0 w=None obj x -0.168..-0.069 y -0.195..-0.090 z 0.435..0.558 n=1499
+  grasp of A: stopped 0.028 m short, trying another side
+  steps used 123
+libero_10_object-0 ep 8: FAIL skill: could not grasp A (policy steps used: see above, 4.7 s)
+=== libero_10_object-0 episode 9 | put both the alphabet soup and the tomato sauce in the basket
+  ground A (can): fit 1.00 shift (-1.2,0.0) cm rot 0 -> 2057 voxels
+  ground B (can): fit 1.00 shift (-3.0,-1.2) cm rot 0 -> 846 voxels
+  ground C (basket): fit 0.98 shift (-0.4,-0.2) cm rot 0 -> 3256 voxels
+  [t=0] pick(A)
+  sweep None want None
+  grasp plan A: pinch p=(-0.089,-0.174,0.538) yaw=0 w=None obj x -0.138..-0.039 y -0.225..-0.117 z 0.435..0.558 n=2396
+  90% of the object is still where it stood: not lifted
+  grasp of A failed (try 1): opening 0.0043
+  sweep None want None
+  grasp plan A: pinch p=(-0.090,-0.175,0.538) yaw=0 w=None obj x -0.138..-0.042 y -0.225..-0.120 z 0.435..0.558 n=1704
+  grasp of A: stopped 0.028 m short, trying another side
+  steps used 122
+libero_10_object-0 ep 9: FAIL skill: could not grasp A (policy steps used: see above, 4.6 s)
+=== libero_10_object-0 episode 10 | put both the alphabet soup and the tomato sauce in the basket
+  ground A (can): fit 0.96 shift (-1.8,2.4) cm rot 0 -> 1793 voxels
+  ground B (can): fit 0.99 shift (-2.2,1.2) cm rot 0 -> 859 voxels
+  ground C (basket): fit 0.97 shift (-0.4,0.0) cm rot 0 -> 3304 voxels
+  [t=0] pick(A)
+  sweep None want None
+  grasp plan A: pinch p=(-0.100,-0.151,0.538) yaw=0 w=None obj x -0.150..-0.051 y -0.201..-0.096 z 0.435..0.558 n=2112
+  90% of the object is still where it stood: not lifted
+  grasp of A failed (try 1): opening 0.0043
+  sweep None want None
+  grasp plan A: pinch p=(-0.100,-0.151,0.538) yaw=0 w=None obj x -0.150..-0.051 y -0.201..-0.096 z 0.438..0.558 n=1439
+  grasp of A: stopped 0.028 m short, trying another side
+  steps used 120
+libero_10_object-0 ep 10: FAIL skill: could not grasp A (policy steps used: see above, 4.0 s)
+=== libero_10_object-0 episode 11 | put both the alphabet soup and the tomato sauce in the basket
+  ground A (can): fit 0.99 shift (0.4,2.8) cm rot 0 -> 1988 voxels
+  ground B (can): fit 0.99 shift (-3.8,-2.4) cm rot 0 -> 848 voxels
+  ground C (basket): fit 0.98 shift (-0.6,0.0) cm rot 0 -> 3348 voxels
+  [t=0] pick(A)
+  sweep None want None
+  grasp plan A: pinch p=(-0.075,-0.143,0.538) yaw=0 w=None obj x -0.126..-0.027 y -0.195..-0.087 z 0.435..0.558 n=2208
+  89% of the object is still where it stood: not lifted
+  grasp of A failed (try 1): opening 0.0042
+  sweep None want None
+  grasp plan A: pinch p=(-0.076,-0.143,0.538) yaw=0 w=None obj x -0.126..-0.027 y -0.195..-0.087 z 0.435..0.558 n=1527
+  grasp of A: stopped 0.028 m short, trying another side
+  steps used 119
+libero_10_object-0 ep 11: FAIL skill: could not grasp A (policy steps used: see above, 3.8 s)
+=== libero_10_object-0 episode 12 | put both the alphabet soup and the tomato sauce in the basket
+  ground A (can): fit 0.91 shift (-0.8,3.6) cm rot 0 -> 1827 voxels
+  ground B (can): fit 0.99 shift (0.0,-2.6) cm rot 0 -> 783 voxels
+  ground C (basket): fit 0.98 shift (0.0,0.2) cm rot 0 -> 3151 voxels
+  [t=0] pick(A)
+  sweep None want None
+  grasp plan A: pinch p=(-0.088,-0.139,0.538) yaw=0 w=None obj x -0.138..-0.039 y -0.189..-0.084 z 0.435..0.558 n=2078
+  93% of the object is still where it stood: not lifted
+  grasp of A failed (try 1): opening 0.0043
+  sweep None want None
+  grasp plan A: pinch p=(-0.088,-0.139,0.538) yaw=0 w=None obj x -0.138..-0.039 y -0.189..-0.084 z 0.435..0.558 n=1465
+  grasp of A: stopped 0.028 m short, trying another side
+  steps used 119
+libero_10_object-0 ep 12: FAIL skill: could not grasp A (policy steps used: see above, 4.5 s)
+=== libero_10_object-0 episode 13 | put both the alphabet soup and the tomato sauce in the basket
+  ground A (can): fit 0.98 shift (-0.8,2.6) cm rot 0 -> 1908 voxels
+  ground B (can): fit 1.00 shift (-3.4,0.2) cm rot 0 -> 846 voxels
+  ground C (basket): fit 0.98 shift (-1.0,-0.4) cm rot 0 -> 3399 voxels
+  [t=0] pick(A)
+  sweep None want None
+  grasp plan A: pinch p=(-0.088,-0.147,0.538) yaw=0 w=None obj x -0.138..-0.039 y -0.198..-0.090 z 0.435..0.558 n=2208
+  88% of the object is still where it stood: not lifted
+  grasp of A failed (try 1): opening 0.0043
+  sweep None want None
+  grasp plan A: pinch p=(-0.089,-0.147,0.538) yaw=0 w=None obj x -0.138..-0.039 y -0.198..-0.090 z 0.435..0.558 n=1445
+  grasp of A: stopped 0.028 m short, trying another side
+  steps used 120
+libero_10_object-0 ep 13: FAIL skill: could not grasp A (policy steps used: see above, 4.7 s)
+=== libero_10_object-0 episode 14 | put both the alphabet soup and the tomato sauce in the basket
+  ground A (can): fit 0.99 shift (-2.0,-0.2) cm rot 0 -> 2013 voxels
+  ground B (can): fit 0.99 shift (-1.4,-2.0) cm rot 0 -> 792 voxels
+  ground C (basket): fit 0.96 shift (-0.6,-0.8) cm rot 0 -> 3525 voxels
+  [t=0] pick(A)
+  sweep None want None
+  grasp plan A: pinch p=(-0.100,-0.175,0.538) yaw=0 w=None obj x -0.150..-0.051 y -0.225..-0.120 z 0.435..0.558 n=2376
+  94% of the object is still where it stood: not lifted
+  grasp of A failed (try 1): opening 0.0059
+  sweep None want None
+  grasp plan A: pinch p=(-0.100,-0.176,0.538) yaw=0 w=None obj x -0.150..-0.051 y -0.225..-0.120 z 0.435..0.558 n=1689
+  grasp of A: stopped 0.028 m short, trying another side
+  steps used 126
+libero_10_object-0 ep 14: FAIL skill: could not grasp A (policy steps used: see above, 4.3 s)
+=== libero_10_object-0 episode 15 | put both the alphabet soup and the tomato sauce in the basket
+  ground A (can): fit 0.98 shift (-2.6,1.2) cm rot 0 -> 1985 voxels
+  ground B (can): fit 1.00 shift (-3.8,-0.2) cm rot 0 -> 884 voxels
+  ground C (basket): fit 0.98 shift (-0.8,-0.6) cm rot 0 -> 3419 voxels
+  [t=0] pick(A)
+  sweep None want None
+  grasp plan A: pinch p=(-0.106,-0.160,0.538) yaw=0 w=None obj x -0.156..-0.057 y -0.210..-0.102 z 0.435..0.558 n=2330
+  94% of the object is still where it stood: not lifted
+  grasp of A failed (try 1): opening 0.0059
+  sweep None want None
+  grasp plan A: pinch p=(-0.106,-0.160,0.538) yaw=0 w=None obj x -0.156..-0.060 y -0.210..-0.105 z 0.435..0.558 n=1708
+  grasp of A: stopped 0.028 m short, trying another side
+  steps used 125
+libero_10_object-0 ep 15: FAIL skill: could not grasp A (policy steps used: see above, 3.9 s)
+=== libero_10_object-0 episode 16 | put both the alphabet soup and the tomato sauce in the basket
+  ground A (can): fit 0.91 shift (-0.6,4.0) cm rot 0 -> 1818 voxels
+  ground B (can): fit 0.99 shift (-0.4,-1.0) cm rot 0 -> 796 voxels
+  ground C (basket): fit 0.97 shift (-0.6,0.6) cm rot 0 -> 3127 voxels
+  [t=0] pick(A)
+  sweep None want None
+  grasp plan A: pinch p=(-0.087,-0.134,0.538) yaw=0 w=None obj x -0.135..-0.036 y -0.186..-0.078 z 0.435..0.558 n=2078
+  96% of the object is still where it stood: not lifted
+  grasp of A failed (try 1): opening 0.0043
+  sweep None want None
+  grasp plan A: pinch p=(-0.087,-0.134,0.538) yaw=0 w=None obj x -0.138..-0.039 y -0.186..-0.078 z 0.435..0.558 n=1473
+  grasp of A: stopped 0.028 m short, trying another side
+  steps used 119
+libero_10_object-0 ep 16: FAIL skill: could not grasp A (policy steps used: see above, 4.0 s)
+=== libero_10_object-0 episode 17 | put both the alphabet soup and the tomato sauce in the basket
+  ground A (can): fit 0.99 shift (0.0,3.4) cm rot 0 -> 1957 voxels
+  ground B (can): fit 1.00 shift (-4.2,0.8) cm rot 0 -> 854 voxels
+  ground C (basket): fit 0.97 shift (-1.2,0.4) cm rot 0 -> 3184 voxels
+  [t=0] pick(A)
+  sweep None want None
+  grasp plan A: pinch p=(-0.080,-0.140,0.538) yaw=0 w=None obj x -0.129..-0.030 y -0.189..-0.084 z 0.435..0.558 n=2207
+  90% of the object is still where it stood: not lifted
+  grasp of A failed (try 1): opening 0.0043
+  sweep None want None
+  grasp plan A: pinch p=(-0.080,-0.140,0.538) yaw=0 w=None obj x -0.129..-0.030 y -0.189..-0.084 z 0.435..0.558 n=1599
+  grasp of A: stopped 0.028 m short, trying another side
+  steps used 119
+libero_10_object-0 ep 17: FAIL skill: could not grasp A (policy steps used: see above, 8.6 s)
+=== libero_10_object-0 episode 18 | put both the alphabet soup and the tomato sauce in the basket
+  ground A (can): fit 0.98 shift (-2.6,1.2) cm rot 0 -> 1856 voxels
+  ground B (can): fit 0.99 shift (-3.4,2.0) cm rot 0 -> 836 voxels
+  ground C (basket): fit 0.97 shift (-0.2,0.2) cm rot 0 -> 3126 voxels
+  [t=0] pick(A)
+  sweep None want None
+  grasp plan A: pinch p=(-0.103,-0.159,0.538) yaw=0 w=None obj x -0.153..-0.054 y -0.210..-0.102 z 0.435..0.558 n=2232
+  88% of the object is still where it stood: not lifted
+  grasp of A failed (try 1): opening 0.0043
+  sweep None want None
+  grasp plan A: pinch p=(-0.103,-0.160,0.538) yaw=0 w=None obj x -0.153..-0.054 y -0.210..-0.105 z 0.435..0.558 n=1520
+  grasp of A: stopped 0.028 m short, trying another side
+  steps used 121
+libero_10_object-0 ep 18: FAIL skill: could not grasp A (policy steps used: see above, 9.6 s)
+=== libero_10_object-0 episode 19 | put both the alphabet soup and the tomato sauce in the basket
+  ground A (can): fit 0.95 shift (-3.6,2.4) cm rot 0 -> 1729 voxels
+  ground B (can): fit 0.99 shift (-1.4,0.4) cm rot 0 -> 840 voxels
+  ground C (basket): fit 0.96 shift (0.2,0.6) cm rot 0 -> 2990 voxels
+  [t=0] pick(A)
+  sweep None want None
+  grasp plan A: pinch p=(-0.121,-0.152,0.538) yaw=0 w=None obj x -0.171..-0.072 y -0.201..-0.096 z 0.435..0.558 n=2121
+  93% of the object is still where it stood: not lifted
+  grasp of A failed (try 1): opening 0.0061
+  sweep None want None
+  grasp plan A: pinch p=(-0.122,-0.152,0.538) yaw=0 w=None obj x -0.171..-0.072 y -0.201..-0.096 z 0.435..0.558 n=1494
+  grasp of A: stopped 0.028 m short, trying another side
+  steps used 124
+libero_10_object-0 ep 19: FAIL skill: could not grasp A (policy steps used: see above, 6.2 s)
+=== libero_10_object-0 episode 20 | put both the alphabet soup and the tomato sauce in the basket
+  ground A (can): fit 0.93 shift (-1.4,5.0) cm rot 0 -> 1853 voxels
+  ground B (can): fit 0.99 shift (-2.6,-2.4) cm rot 0 -> 846 voxels
+  ground C (basket): fit 0.98 shift (-0.6,-1.2) cm rot 0 -> 3656 voxels
+  [t=0] pick(A)
+  sweep None want None
+  grasp plan A: pinch p=(-0.096,-0.127,0.538) yaw=0 w=None obj x -0.147..-0.045 y -0.177..-0.072 z 0.435..0.558 n=2109
+  96% of the object is still where it stood: not lifted
+  grasp of A failed (try 1): opening 0.0043
+  sweep None want None
+  grasp plan A: pinch p=(-0.097,-0.128,0.538) yaw=0 w=None obj x -0.147..-0.048 y -0.177..-0.072 z 0.435..0.558 n=1537
+  grasp of A: stopped 0.028 m short, trying another side
+  steps used 118
+libero_10_object-0 ep 20: FAIL skill: could not grasp A (policy steps used: see above, 3.9 s)
+=== libero_10_object-0 episode 21 | put both the alphabet soup and the tomato sauce in the basket
+  ground A (can): fit 0.95 shift (-3.8,3.2) cm rot 0 -> 1861 voxels
+  ground B (can): fit 0.99 shift (-2.2,-1.6) cm rot 0 -> 828 voxels
+  ground C (basket): fit 0.97 shift (-0.4,-1.2) cm rot 0 -> 3580 voxels
+  [t=0] pick(A)
+  sweep None want None
+  grasp plan A: pinch p=(-0.118,-0.143,0.538) yaw=0 w=None obj x -0.168..-0.069 y -0.195..-0.087 z 0.435..0.558 n=2242
+  96% of the object is still where it stood: not lifted
+  grasp of A failed (try 1): opening 0.0060
+  sweep None want None
+  grasp plan A: pinch p=(-0.119,-0.143,0.538) yaw=0 w=None obj x -0.168..-0.069 y -0.195..-0.087 z 0.438..0.558 n=1564
+  grasp of A: stopped 0.028 m short, trying another side
+  steps used 123
+libero_10_object-0 ep 21: FAIL skill: could not grasp A (policy steps used: see above, 4.6 s)
+=== libero_10_object-0 episode 22 | put both the alphabet soup and the tomato sauce in the basket
+  ground A (can): fit 0.97 shift (-3.2,0.4) cm rot 0 -> 1818 voxels
+  ground B (can): fit 1.00 shift (-3.2,-0.4) cm rot 0 -> 846 voxels
+  ground C (basket): fit 0.98 shift (-0.8,-0.2) cm rot 0 -> 3290 voxels
+  [t=0] pick(A)
+  sweep None want None
+  grasp plan A: pinch p=(-0.113,-0.171,0.538) yaw=0 w=None obj x -0.162..-0.063 y -0.222..-0.114 z 0.435..0.558 n=2210
+  92% of the object is still where it stood: not lifted
+  grasp of A failed (try 1): opening 0.0060
+  sweep None want None
+  grasp plan A: pinch p=(-0.113,-0.171,0.538) yaw=0 w=None obj x -0.162..-0.066 y -0.222..-0.114 z 0.435..0.558 n=1527
+  grasp of A: stopped 0.028 m short, trying another side
+  steps used 133
+libero_10_object-0 ep 22: FAIL skill: could not grasp A (policy steps used: see above, 5.0 s)
+=== libero_10_object-0 episode 23 | put both the alphabet soup and the tomato sauce in the basket
+  ground A (can): fit 0.93 shift (-1.6,4.4) cm rot 0 -> 1840 voxels
+  ground B (can): fit 0.99 shift (-0.4,0.4) cm rot 0 -> 839 voxels
+  ground C (basket): fit 0.96 shift (-0.8,0.6) cm rot 0 -> 3161 voxels
+  [t=0] pick(A)
+  sweep None want None
+  grasp plan A: pinch p=(-0.097,-0.133,0.538) yaw=0 w=None obj x -0.147..-0.048 y -0.183..-0.078 z 0.435..0.558 n=2081
+  96% of the object is still where it stood: not lifted
+  grasp of A failed (try 1): opening 0.0043
+  sweep None want None
+  grasp plan A: pinch p=(-0.098,-0.133,0.538) yaw=0 w=None obj x -0.147..-0.051 y -0.183..-0.078 z 0.435..0.558 n=1512
+  grasp of A: stopped 0.028 m short, trying another side
+  steps used 119
+libero_10_object-0 ep 23: FAIL skill: could not grasp A (policy steps used: see above, 3.7 s)
+=== libero_10_object-0 episode 24 | put both the alphabet soup and the tomato sauce in the basket
+  ground A (can): fit 0.97 shift (0.2,3.4) cm rot 0 -> 1834 voxels
+  ground B (can): fit 0.99 shift (-2.6,0.8) cm rot 0 -> 851 voxels
+  ground C (basket): fit 0.98 shift (0.0,0.0) cm rot 0 -> 3266 voxels
+  [t=0] pick(A)
+  sweep None want None
+  grasp plan A: pinch p=(-0.078,-0.144,0.538) yaw=0 w=None obj x -0.126..-0.027 y -0.195..-0.087 z 0.435..0.558 n=2111
+  88% of the object is still where it stood: not lifted
+  grasp of A failed (try 1): opening 0.0042
+  sweep None want None
+  grasp plan A: pinch p=(-0.078,-0.144,0.538) yaw=0 w=None obj x -0.129..-0.030 y -0.195..-0.087 z 0.438..0.558 n=1410
+  grasp of A: stopped 0.028 m short, trying another side
+  steps used 119
+libero_10_object-0 ep 24: FAIL skill: could not grasp A (policy steps used: see above, 4.3 s)

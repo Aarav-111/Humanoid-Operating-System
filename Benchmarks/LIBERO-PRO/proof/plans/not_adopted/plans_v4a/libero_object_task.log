@@ -1,0 +1,11 @@
+libero_object_task-0 {'A': {'kind': 'box', 'marks': [17]}, 'B': {'kind': 'basket', 'marks': [8, 11, 13, 14, 15]}} [['pick', 'A'], ['place_in', 'B']] 
+libero_object_task-1 {'A': {'kind': 'can', 'marks': [12, 13]}, 'B': {'kind': 'basket', 'marks': [7, 8, 9, 10, 11]}} [['pick', 'A'], ['place_in', 'B']] 
+libero_object_task-2 {'A': {'kind': 'can', 'marks': [15, 16, 17]}, 'B': {'kind': 'basket', 'marks': [6, 8, 9]}} [['pick', 'A'], ['place_in', 'B']] 
+libero_object_task-3 {'A': {'kind': 'bottle', 'marks': [14]}, 'B': {'kind': 'basket', 'marks': [7, 8, 9, 10, 11, 12]}} [['pick', 'A'], ['place_in', 'B']] 
+libero_object_task-4 {'A': {'kind': 'carton', 'marks': [16, 17, 18]}, 'B': {'kind': 'basket', 'marks': [4, 8, 9, 10, 11, 12]}} [['pick', 'A'], ['place_in', 'B']] 
+libero_object_task-5 {'A': {'kind': 'bottle', 'marks': [23]}, 'B': {'kind': 'basket', 'marks': [9, 13, 14, 15, 16, 17, 18, 19]}} [['pick', 'A'], ['place_in', 'B']] 
+libero_object_task-6 {'A': {'kind': 'carton', 'marks': [14, 15, 17]}, 'B': {'kind': 'basket', 'marks': [7, 8, 9, 10, 11, 12]}} [['pick', 'A'], ['place_in', 'B']] 
+libero_object_task-7 {'A': {'kind': 'box', 'marks': [4]}, 'B': {'kind': 'basket', 'marks': [6, 7, 8, 9]}} [['pick', 'A'], ['place_in', 'B']] 
+libero_object_task-8 {'A': {'kind': 'bottle', 'marks': [1, 2]}, 'B': {'kind': 'basket', 'marks': [10, 11, 12]}} [['pick', 'A'], ['place_in', 'B']] 
+libero_object_task-9 {'A': {'kind': 'box', 'marks': [18]}, 'B': {'kind': 'basket', 'marks': [10, 11, 12, 13, 14]}} [['pick', 'A'], ['place_in', 'B']] 
+call 222 55.7 s 37766 in 9086 out

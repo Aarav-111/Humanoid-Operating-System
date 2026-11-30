@@ -1,0 +1,526 @@
+{
+ "libero_goal_swap-0": {
+  "entities": {
+   "MIDDLE_DRAWER": {
+    "kind": "drawer",
+    "marks": [
+     23
+    ]
+   }
+  },
+  "steps": [
+   [
+    "open",
+    "MIDDLE_DRAWER"
+   ]
+  ],
+  "seen": [
+   [
+    15
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    17,
+    18
+   ],
+   [
+    12
+   ],
+   [
+    19
+   ],
+   [
+    23
+   ],
+   [
+    22,
+    26
+   ],
+   [
+    31,
+    37
+   ]
+  ],
+  "errors": []
+ },
+ "libero_goal_swap-1": {
+  "entities": {
+   "BOWL": {
+    "kind": "bowl",
+    "marks": [
+     12,
+     13
+    ]
+   },
+   "STOVE": {
+    "kind": "stove_burner",
+    "marks": [
+     6
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "BOWL"
+   ],
+   [
+    "place_on",
+    "STOVE"
+   ]
+  ],
+  "seen": [
+   [
+    12,
+    13
+   ],
+   [
+    1
+   ],
+   [
+    7
+   ],
+   [
+    4
+   ],
+   [
+    5,
+    6
+   ],
+   [
+    2
+   ]
+  ],
+  "errors": []
+ },
+ "libero_goal_swap-2": {
+  "entities": {
+   "WINE_BOTTLE": {
+    "kind": "bottle",
+    "marks": [
+     14,
+     15
+    ]
+   },
+   "CABINET_TOP": {
+    "kind": "cabinet_top",
+    "marks": [
+     21
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "WINE_BOTTLE"
+   ],
+   [
+    "place_on",
+    "CABINET_TOP"
+   ]
+  ],
+  "seen": [
+   [
+    18,
+    19
+   ],
+   [
+    6,
+    8
+   ],
+   [
+    14,
+    15
+   ],
+   [
+    10
+   ],
+   [
+    21
+   ],
+   [
+    22
+   ],
+   [
+    23
+   ],
+   [
+    36
+   ]
+  ],
+  "errors": []
+ },
+ "libero_goal_swap-3": {
+  "entities": {
+   "TOP_DRAWER": {
+    "kind": "drawer",
+    "marks": [
+     9
+    ]
+   },
+   "BOWL": {
+    "kind": "bowl",
+    "marks": [
+     13,
+     14
+    ]
+   }
+  },
+  "steps": [
+   [
+    "open",
+    "TOP_DRAWER"
+   ],
+   [
+    "pick",
+    "BOWL"
+   ],
+   [
+    "place_in",
+    "TOP_DRAWER"
+   ]
+  ],
+  "seen": [
+   [
+    13,
+    14
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    23
+   ],
+   [
+    16
+   ],
+   [
+    11
+   ],
+   [
+    9
+   ],
+   [
+    27
+   ],
+   [
+    39
+   ]
+  ],
+  "errors": []
+ },
+ "libero_goal_swap-4": {
+  "entities": {
+   "BOWL": {
+    "kind": "bowl",
+    "marks": [
+     13,
+     14
+    ]
+   },
+   "CABINET_TOP": {
+    "kind": "cabinet_top",
+    "marks": [
+     21
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "BOWL"
+   ],
+   [
+    "place_on",
+    "CABINET_TOP"
+   ]
+  ],
+  "seen": [
+   [
+    13,
+    14
+   ],
+   [
+    7,
+    8,
+    10
+   ],
+   [
+    20
+   ],
+   [
+    17
+   ],
+   [
+    21
+   ],
+   [
+    22,
+    23
+   ],
+   [
+    24
+   ],
+   [
+    36
+   ]
+  ],
+  "errors": []
+ },
+ "libero_goal_swap-5": {
+  "entities": {
+   "PLATE": {
+    "kind": "plate",
+    "marks": [
+     25,
+     26,
+     27
+    ]
+   },
+   "STOVE": {
+    "kind": "stove_burner",
+    "marks": [
+     29
+    ]
+   }
+  },
+  "steps": [
+   [
+    "push",
+    "PLATE",
+    "STOVE",
+    "front"
+   ]
+  ],
+  "seen": [
+   [
+    25,
+    26,
+    27
+   ],
+   [
+    13,
+    14
+   ],
+   [
+    6
+   ],
+   [
+    10
+   ],
+   [
+    29
+   ],
+   [
+    41
+   ]
+  ],
+  "errors": []
+ },
+ "libero_goal_swap-6": {
+  "entities": {
+   "CREAM_CHEESE": {
+    "kind": "box",
+    "marks": [
+     36,
+     37
+    ]
+   },
+   "BOWL": {
+    "kind": "bowl",
+    "marks": [
+     24,
+     26
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "CREAM_CHEESE"
+   ],
+   [
+    "place_on",
+    "BOWL"
+   ]
+  ],
+  "seen": [
+   [
+    24,
+    26
+   ],
+   [
+    36,
+    37
+   ],
+   [
+    9
+   ],
+   [
+    16,
+    17
+   ],
+   [
+    4
+   ],
+   [
+    13
+   ]
+  ],
+  "errors": []
+ },
+ "libero_goal_swap-7": {
+  "entities": {
+   "STOVE": {
+    "kind": "stove_knob",
+    "marks": [
+     13
+    ]
+   }
+  },
+  "steps": [
+   [
+    "turn_on",
+    "STOVE"
+   ]
+  ],
+  "seen": [
+   [
+    15,
+    16
+   ],
+   [
+    9
+   ],
+   [
+    20,
+    21,
+    24
+   ],
+   [
+    35,
+    36,
+    37
+   ],
+   [
+    3
+   ],
+   [
+    13
+   ]
+  ],
+  "errors": []
+ },
+ "libero_goal_swap-8": {
+  "entities": {
+   "BOWL": {
+    "kind": "bowl",
+    "marks": [
+     13,
+     14
+    ]
+   },
+   "PLATE": {
+    "kind": "plate",
+    "marks": [
+     21,
+     22
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "BOWL"
+   ],
+   [
+    "place_on",
+    "PLATE"
+   ]
+  ],
+  "seen": [
+   [
+    13,
+    14
+   ],
+   [
+    21,
+    22
+   ],
+   [
+    15
+   ],
+   [
+    9
+   ],
+   [
+    27
+   ],
+   [
+    39
+   ]
+  ],
+  "errors": []
+ },
+ "libero_goal_swap-9": {
+  "entities": {
+   "WINE_BOTTLE": {
+    "kind": "bottle",
+    "marks": [
+     12,
+     13
+    ]
+   },
+   "RACK": {
+    "kind": "rack",
+    "marks": [
+     20
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "WINE_BOTTLE"
+   ],
+   [
+    "place_on",
+    "RACK"
+   ]
+  ],
+  "seen": [
+   [
+    18,
+    19
+   ],
+   [
+    5,
+    6
+   ],
+   [
+    12,
+    13
+   ],
+   [
+    10
+   ],
+   [
+    20,
+    23,
+    26
+   ],
+   [
+    15,
+    22
+   ],
+   [
+    35
+   ]
+  ],
+  "errors": []
+ }
+}

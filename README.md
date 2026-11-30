@@ -6,6 +6,7 @@
   <a href="https://github.com/Aarav-111/Humanoid-Operating-System#recent-updates"><img src="https://img.shields.io/badge/Latest-HOS%201.5-0ea5e9?style=flat-square" alt="Latest: HOS 1.5"></a>
 <a href="#release-timeline"><img src="https://img.shields.io/badge/Next-HOS%20X%20in%20Dec%202026-f97316?style=flat-square" alt="Next: HOS X in December 2026"></a>
   <a href="https://github.com/Aarav-111/Humanoid-Operating-System#benchmarking"><img src="assets/badges/hos-mmro.svg" alt="MMRO (K5D): 99%"></a>
+  <a href="https://github.com/Aarav-111/Humanoid-Operating-System/tree/main/Benchmarks/LIBERO-PRO"><img src="assets/badges/libero-pro-total.svg" alt="LIBERO-PRO (K9D-V): 88.3%"></a><!-- libero-pro:badge -->
   <a href="https://github.com/Aarav-111/Humanoid-Operating-System#camera-ready-gripper"><img src="assets/badges/hos-gripper.svg" alt="New: Camera-Ready Gripper"></a>
   <a href="https://github.com/Aarav-111/Humanoid-Operating-System/tree/main/Software"><img src="https://img.shields.io/badge/Python-3-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python: 3"></a>
   <a href="https://github.com/Aarav-111/Humanoid-Operating-System/tree/main/Hardware/Firmware"><img src="https://img.shields.io/badge/Firmware-Shell--x%20v0.20-00979D?style=flat-square&logo=arduino&logoColor=white" alt="Firmware: Shell-x"></a>
@@ -139,6 +140,20 @@ Today's robots are brilliant in factories and helpless in a messy kitchen. Robot
   <img src="assets/hos-timeline.svg" alt="Release timeline from HOS 0.9 (Sep 2026) to HOS 2.0 (Jan 2027)" width="80%">
 </p>
 
+
+### 30 November 2026: K9D-V scores 88.3% on LIBERO-PRO
+<!-- libero-pro:update -->
+
+**K9D-V on LIBERO-PRO: 88.3%.** We ran K9D-V, the camera-only version of our K9D planner and skills, on the full
+LIBERO-PRO benchmark with the official protocol: 20 cells, 10 tasks each, 50 official starting setups per task,
+10,000 episodes in all. The robot used only its cameras and its own joints (no simulator object positions).
+gpt-6-luna planned every task through the API from the robot's own camera views (129 calls, all before the run);
+each plan was used for all 50 trials of its task, and in every trial the robot found each object again with its
+cameras and did the steps itself. Every log, the exact code and a
+long write-up of how it was kept fair are in [Benchmarks/LIBERO-PRO](https://github.com/Aarav-111/Humanoid-Operating-System/tree/main/Benchmarks/LIBERO-PRO). The code, K9D V1 exactly as it ran,
+is in [Simulation/Virtual/K9D/V1](https://github.com/Aarav-111/Humanoid-Operating-System/tree/main/Simulation/Virtual/K9D/V1),
+and [Simulation/Virtual/K9D.py](https://github.com/Aarav-111/Humanoid-Operating-System/blob/main/Simulation/Virtual/K9D.py)
+lets you type your own task for it: it looks with its cameras, plans and does it in the simulator.
 
 ### 24 November 2026: HOS X moves to December, HOS-BT benchmark, HOS 2.0 date
 
@@ -286,9 +301,9 @@ Full commit history is on the [commits page](https://github.com/Aarav-111/Humano
 | README.md | Purpose, architecture, roadmap, history, benchmarks, team | [View](https://github.com/Aarav-111/Humanoid-Operating-System/blob/main/README.md) |
 | Software | S1.5-SRC and the S(x) preview (HOS X, Preview-4) | [Open folder](https://github.com/Aarav-111/Humanoid-Operating-System/tree/main/Software) |
 | Hardware | Firmware, hardware docs and 3D models | [Open folder](https://github.com/Aarav-111/Humanoid-Operating-System/tree/main/Hardware) |
-| Simulation/Virtual | K5D and K9D virtual simulators | [Open folder](https://github.com/Aarav-111/Humanoid-Operating-System/tree/main/Simulation/Virtual) |
+| Simulation/Virtual | K5D and K9D virtual simulators (K9D V1: the LIBERO-PRO version; type your own task in K9D.py) | [Open folder](https://github.com/Aarav-111/Humanoid-Operating-System/tree/main/Simulation/Virtual) |
 | Simulation/Physical | A3-Terra | [Open folder](https://github.com/Aarav-111/Humanoid-Operating-System/tree/main/Simulation/Physical) |
-| Benchmarks | MMRO dataset, HOS-BT benchmark, tasks and score files | [Open folder](https://github.com/Aarav-111/Humanoid-Operating-System/tree/main/Benchmarks) |
+| Benchmarks | MMRO dataset, HOS-BT benchmark, LIBERO-PRO results and logs, tasks and score files | [Open folder](https://github.com/Aarav-111/Humanoid-Operating-System/tree/main/Benchmarks) |
 
 
 ### File index
@@ -301,7 +316,7 @@ Click any file to open it on GitHub.
 | Hardware/Firmware | [Shell_1.5.ino](https://github.com/Aarav-111/Humanoid-Operating-System/blob/main/Hardware/Firmware/Shell_1.5.ino) [Shell_x.ino](https://github.com/Aarav-111/Humanoid-Operating-System/blob/main/Hardware/Firmware/Shell_x.ino) |
 | Hardware (docs) | [HOS Documentation v3.0, Shell-x (PDF)](https://github.com/Aarav-111/Humanoid-Operating-System/blob/main/Hardware/HOS-Documentation-v3.0.pdf) |
 | Hardware/3D Models | [apriltag-connector](https://github.com/Aarav-111/Humanoid-Operating-System/blob/main/Hardware/3D%20Models/apriltag-connector.stl) [basic-robot](https://github.com/Aarav-111/Humanoid-Operating-System/blob/main/Hardware/3D%20Models/basic-robot.stl) [gripper-part-1](https://github.com/Aarav-111/Humanoid-Operating-System/blob/main/Hardware/3D%20Models/gripper-part-1.stl) [gripper-part-2-sponge](https://github.com/Aarav-111/Humanoid-Operating-System/blob/main/Hardware/3D%20Models/gripper-part-2-sponge.stl) [hub](https://github.com/Aarav-111/Humanoid-Operating-System/blob/main/Hardware/3D%20Models/hub.stl) [l-bracket](https://github.com/Aarav-111/Humanoid-Operating-System/blob/main/Hardware/3D%20Models/l-bracket.stl) [legs](https://github.com/Aarav-111/Humanoid-Operating-System/blob/main/Hardware/3D%20Models/legs.stl) [pulley-mount](https://github.com/Aarav-111/Humanoid-Operating-System/blob/main/Hardware/3D%20Models/pulley-mount.stl) [xy-interaxis-connector](https://github.com/Aarav-111/Humanoid-Operating-System/blob/main/Hardware/3D%20Models/xy-interaxis-connector.stl) [y-axis-holder](https://github.com/Aarav-111/Humanoid-Operating-System/blob/main/Hardware/3D%20Models/y-axis-holder.stl) [z-axis-mounter](https://github.com/Aarav-111/Humanoid-Operating-System/blob/main/Hardware/3D%20Models/z-axis-mounter.stl) |
-| Simulation/Virtual | [K5D](https://github.com/Aarav-111/Humanoid-Operating-System/blob/main/Simulation/Virtual/K5D.py) [K9D](https://github.com/Aarav-111/Humanoid-Operating-System/blob/main/Simulation/Virtual/K9D.py) [HOS_3D_preview.html](https://github.com/Aarav-111/Humanoid-Operating-System/blob/main/Simulation/Virtual/HOS_3D_preview.html) |
+| Simulation/Virtual | [K5D](https://github.com/Aarav-111/Humanoid-Operating-System/blob/main/Simulation/Virtual/K5D.py) [K9D](https://github.com/Aarav-111/Humanoid-Operating-System/blob/main/Simulation/Virtual/K9D.py) [K9D V1 code](https://github.com/Aarav-111/Humanoid-Operating-System/tree/main/Simulation/Virtual/K9D/V1) [HOS_3D_preview.html](https://github.com/Aarav-111/Humanoid-Operating-System/blob/main/Simulation/Virtual/HOS_3D_preview.html) |
 | Simulation/Physical | [A3-Terra.py](https://github.com/Aarav-111/Humanoid-Operating-System/blob/main/Simulation/Physical/A3-Terra.py) |
 | Benchmarks | [MMRO_Questions.json](https://github.com/Aarav-111/Humanoid-Operating-System/blob/main/Benchmarks/MMRO/Dataset/MMRO_Questions.json) [K5D_Answers.json](https://github.com/Aarav-111/Humanoid-Operating-System/blob/main/Benchmarks/MMRO/Dataset/K5D_Answers.json) [Why Choose the MMRO Benchmark](https://github.com/Aarav-111/Humanoid-Operating-System/blob/main/Benchmarks/MMRO/Why%20Choose%20the%20MMRO%20Benchmark.md) [HOS-BT](https://github.com/Aarav-111/Humanoid-Operating-System/tree/main/Benchmarks/HOS-BT) [Benchmarking-tasks.md](https://github.com/Aarav-111/Humanoid-Operating-System/blob/main/Benchmarks/HOS-BT/Benchmarking-tasks.md) [Score files](https://github.com/Aarav-111/Humanoid-Operating-System/tree/main/Benchmarks/HOS-BT/Score-Justification-and-Calculation) |
 | Root | [LICENSE](https://github.com/Aarav-111/Humanoid-Operating-System/blob/main/LICENSE) [README.md](https://github.com/Aarav-111/Humanoid-Operating-System/blob/main/README.md) |
@@ -412,6 +427,22 @@ Next up: HOS X launch (December 2026), HOS 1.0 sunset (30 Nov 2026), the second 
   <img src="assets/hos-benchmark.svg" alt="K5D scored 99 percent on the MMRO benchmark" width="80%">
 </p>
 
+### LIBERO-PRO (K9D-V)
+<!-- libero-pro:bench -->
+
+<p align="center">
+  <a href="https://github.com/Aarav-111/Humanoid-Operating-System/blob/main/Benchmarks/LIBERO-PRO/Readme.md"><img src="assets/libero-pro/banner.svg" alt="K9D-V on LIBERO-PRO: 88.3%" width="100%"></a>
+</p>
+
+LIBERO-PRO is a hard public robot-manipulation benchmark: the four LIBERO suites, each changed five ways (new objects,
+new positions, reworded instructions, new tasks, new scenes). K9D-V scored **88.3%** over all 10,000 episodes of the
+official protocol, using cameras only. The page [How the benchmark was run, fairly](https://github.com/Aarav-111/Humanoid-Operating-System/blob/main/Benchmarks/LIBERO-PRO/Readme.md) explains every rule, shows
+the full results and links every log.
+
+<p align="center">
+  <img src="assets/libero-pro/cells.svg" alt="LIBERO-PRO success rate per cell" width="80%">
+</p>
+
 ### HOS-BT benchmark
 
 <p align="center">
@@ -443,7 +474,7 @@ Each task is scored out of 100: Plan 20, Perception 15, Execution 40, Safety 15,
 
 Full spec: [HOS-BT README](https://github.com/Aarav-111/Humanoid-Operating-System/blob/main/Benchmarks/HOS-BT/README.md) | Tasks: [Benchmarking-tasks.md](https://github.com/Aarav-111/Humanoid-Operating-System/blob/main/Benchmarks/HOS-BT/Benchmarking-tasks.md) | Score working: [Score-Justification-and-Calculation](https://github.com/Aarav-111/Humanoid-Operating-System/tree/main/Benchmarks/HOS-BT/Score-Justification-and-Calculation)
 
-**LIBERO-PRO benchmark:** the LIBERO-PRO benchmark test will happen after the K9D-Simulator launch.
+**LIBERO-PRO benchmark:** K9D V1 (K9D-V) scored **88.3%** on the official LIBERO-PRO protocol (10,000 episodes, 30 November 2026). Full write-up, logs and code: [Benchmarks/LIBERO-PRO](https://github.com/Aarav-111/Humanoid-Operating-System/blob/main/Benchmarks/LIBERO-PRO/Readme.md).
 
 
 ---

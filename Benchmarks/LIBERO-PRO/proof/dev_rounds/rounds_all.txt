@@ -1,0 +1,10 @@
+ROUND 1: 10/10  fails: 
+ROUND 2: 8/10  fails: libero_goal_swap-5 | skill: could not grasp A;libero_10_object-0 | skill: could not grasp A;
+ROUND 3: 7/10  fails: libero_goal_lan-3 | out of steps;libero_10_swap-2 | skill: could not grasp MOKA_POT;libero_10_object-8 | skill: could not grasp B;
+ROUND 4: 9/10  fails: libero_goal_task-0 | out of steps;
+ROUND 5: 6/10  fails: libero_goal_object-8 | skill: could not grasp B;libero_goal_env-5 | skill: could not grasp A;libero_spatial_lan-6 | skill: could not grasp A;libero_object_env-2 | skill: could not grasp A;
+ROUND 6: 10/10  fails: 
+ROUND 7: 9/10  fails: libero_object_object-3 | plan finished, goal not met;
+ROUND 8: 5/10  fails: libero_spatial_swap-3 | skill: could not grasp A;libero_10_object-7 | skill: could not grasp A;libero_goal_swap-0 | out of steps;libero_10_lan-8 | plan finished, goal not met;libero_goal_lan-9 | plan finished, goal not met;
+ROUND 9: 6/10  fails: libero_goal_object-9 | plan finished, goal not met;libero_spatial_task-3 | out of steps;libero_goal_object-3 | out of steps;libero_10_swap-9 | skill: microwave doors are not supported yet;
+ROUND 10: 5/10  fails: libero_spatial_task-7 | out of steps;libero_10_env-9 | skill: microwave doors are not supported yet;libero_10_lan-7 | skill: could not grasp B;libero_spatial_lan-1 | skill: could not grasp A;libero_goal_task-4 | plan finished, goal not met;

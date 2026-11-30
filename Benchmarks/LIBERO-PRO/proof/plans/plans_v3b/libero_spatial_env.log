@@ -1,0 +1,11 @@
+libero_spatial_env-0 {'A': {'kind': 'bowl', 'marks': [11, 12]}, 'B': {'kind': 'plate', 'marks': [3, 4]}} [['pick', 'A'], ['place_on', 'B']] 
+libero_spatial_env-1 {'A': {'kind': 'bowl', 'marks': [14, 15, 20]}, 'B': {'kind': 'plate', 'marks': [9, 10]}} [['pick', 'A'], ['place_on', 'B']] 
+libero_spatial_env-2 {'A': {'kind': 'bowl', 'marks': [13, 14]}, 'B': {'kind': 'plate', 'marks': [5, 6]}} [['pick', 'A'], ['place_on', 'B']] 
+libero_spatial_env-3 {'A': {'kind': 'bowl', 'marks': [5, 6]}, 'B': {'kind': 'plate', 'marks': [7, 8]}} [['pick', 'A'], ['place_on', 'B']] 
+libero_spatial_env-4 {'A': {'kind': 'bowl', 'marks': [2, 6]}, 'B': {'kind': 'plate', 'marks': [8]}} [['pick', 'A'], ['place_on', 'B']] 
+libero_spatial_env-5 {'A': {'kind': 'bowl', 'marks': [12, 14, 16]}, 'B': {'kind': 'plate', 'marks': [5]}} [['pick', 'A'], ['place_on', 'B']] 
+libero_spatial_env-6 {'A': {'kind': 'bowl', 'marks': [1, 2]}, 'B': {'kind': 'plate', 'marks': [8, 9]}} [['pick', 'A'], ['place_on', 'B']] 
+libero_spatial_env-7 {'A': {'kind': 'bowl', 'marks': [16, 18]}, 'B': {'kind': 'plate', 'marks': [5, 6]}} [['pick', 'A'], ['place_on', 'B']] 
+libero_spatial_env-8 {'A': {'kind': 'bowl', 'marks': [8, 12]}, 'B': {'kind': 'plate', 'marks': [6, 7]}} [['pick', 'A'], ['place_on', 'B']] 
+libero_spatial_env-9 {'A': {'kind': 'bowl', 'marks': [3, 10]}, 'B': {'kind': 'plate', 'marks': [6, 7]}} [['pick', 'A'], ['place_on', 'B']] 
+call 196 102.4 s 38810 in 12674 out

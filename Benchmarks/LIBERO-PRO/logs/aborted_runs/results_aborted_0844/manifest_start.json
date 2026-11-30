@@ -1,0 +1,62 @@
+{
+ "created": "2026-11-29 08:44:16 IST",
+ "command": "results_official/manifest_start.json",
+ "code": {
+  "devround.py": "c1b4b220493798d9fe5685bfb73a10bf60534c74e693f89e301aa04aca0eb869",
+  "evaluate.py": "08ea98935227f16823fb179ea89f155c9cdb5753973c9c1770914eef2774d11c",
+  "lpplan.py": "b7fb04c9d0146cb0a02e964b94f06e7558f6332531c8f7e6c52396a523b49da9",
+  "lpscene.py": "bbd085dbb87e864cdcb582e13c24cb702f568cc7e6707e8a1fbd15ce36f60e82",
+  "make_manifest.py": "a09aba867ce6aea910ca6f432c56934867c7e6c339984d3e9f2aa6e4d69363d8",
+  "official_eval.py": "f4af8c534294c02826433afeefda183a9288318c0ac69c1e72293508e7c2b092",
+  "perceive.py": "4d366bc7dacfbaa4ac85e60537ef9a8ca9fd70cc22d38ec857f0839dd6379e2e",
+  "runner.py": "307213821c4849a1d9f219f2e241737d666a4c4554f5f65e45da65aae84bbbe6",
+  "score.py": "060e7281193df4f91c1f3594d669df0172a36ca68f2b8f83c6e5a34accfdb4e5",
+  "skills.py": "fe3e1c764f457b25b1b45c1da2def21c81c9ca8aa005a8b0f722dfb2a4babc31",
+  "t_scene.py": "c63661606e87fd9678598b71d830649cbf3ad4c33b3461c0974ba3e0d9cf6ed6",
+  "vcatalog.py": "ea78961210fde622743a15109fdc76c26f41addf8f4207025fb804e211744639",
+  "vcheck.py": "af8946376f368d519e4d77f4a3fa1a36f211a280ac36883db9a85f9e9cbaddc8",
+  "vdev.py": "a150fed41520f5c1d087c5213aa34ab304636bab616e722ba0db4d21addae714",
+  "vfixtures.py": "d89b4e0d666ae854b58ace30d4b90ec3954757d88f255b9b2612b1e4d3511814",
+  "vground.py": "44e79075ee905597328ed2dfb78f5f98dd808515b5baa06a4d27045021ad12aa",
+  "vinspect.py": "f5996cfc15f33482ac7d7ffa61d40b0d9577cc84bd316d989da5f0ee677ac109",
+  "vplan.py": "562a1f95ad9228e563db13be3626b2643220b5792e18d76917c2e85b3d9bc139",
+  "vpractice.py": "f100536273d7ae24187697557eb29e0b02c09e1a878e6d5bf6bdae8ff7fe2494",
+  "vscene.py": "feb6cafe46bf3d8f09da0be5a25dab12b6e76e85ee8314c9a22fffdb0901381f",
+  "vskills.py": "e7b2c36429bf11c9b87217ee76c5dc87377e2428e5426d9340634cef22716240"
+ },
+ "plans_file": "plans_final_all.json",
+ "plans_sha256": "de6e8ad4db18db8ffb2570f48c333d71ed4c011e55f83d364718a9372710e128",
+ "practice_files": 1200,
+ "practice_sha256": "57e5f9e0e2a3443b58945d6f536c32be45594f40cd0e8e84728c8697832a900d",
+ "catalog_sha256": "6096086f8600e4997bbb775504be0ec4e478d9d562bda4d11c3f425261d4fc05",
+ "python": "3.10.20",
+ "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+ "cpus": 2,
+ "numpy": "1.24.4",
+ "mujoco": "2.3.7",
+ "robosuite": "1.4.0",
+ "libero_pro_commit": "eafdb809426b13153aa1e4c42d6601844217dfec",
+ "protocol": {
+  "trials_per_task": 50,
+  "init_states": "official task init files, episode k uses init state k, in order",
+  "env": "OffScreenRenderEnv, camera_heights=camera_widths=256, camera_depths=True, env.seed(0) once per task",
+  "wait_steps": 10,
+  "dummy_action": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   -1
+  ],
+  "max_steps": {
+   "libero_goal": 300,
+   "libero_spatial": 220,
+   "libero_10": 520,
+   "libero_object": 280
+  },
+  "success": "env done flag",
+  "total": "mean of the 20 suite x perturbation cells"
+ }
+}

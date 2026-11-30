@@ -1,0 +1,11 @@
+libero_goal_object-0 {'M': {'kind': 'drawer', 'marks': [13, 4]}} [['open', 'M']] 
+libero_goal_object-1 {'B': {'kind': 'bowl', 'marks': [14, 15]}, 'K': {'kind': 'stove_burner', 'marks': [29]}} [['pick', 'B'], ['place_on', 'K']] 
+libero_goal_object-2 {'W': {'kind': 'bottle', 'marks': [26, 27, 28]}, 'T': {'kind': 'cabinet_top', 'marks': [15]}} [['pick', 'W'], ['place_on', 'T']] 
+libero_goal_object-3 {'B': {'kind': 'bowl', 'marks': [15, 16]}, 'D': {'kind': 'drawer', 'marks': [9, 3]}} [['open', 'D'], ['pick', 'B'], ['place_in', 'D']] 
+libero_goal_object-4 {'B': {'kind': 'bowl', 'marks': [19, 20]}, 'T': {'kind': 'cabinet_top', 'marks': [14]}} [['pick', 'B'], ['place_on', 'T']] 
+libero_goal_object-5 {'P': {'kind': 'plate', 'marks': [5, 7]}, 'S': {'kind': 'stove_burner', 'marks': [28]}} [['push', 'P', 'S', 'front']] 
+libero_goal_object-6 {'C': {'kind': 'box', 'marks': [12]}, 'B': {'kind': 'bowl', 'marks': [14, 15]}} [['pick', 'C'], ['place_on', 'B']] 
+libero_goal_object-7 {'K': {'kind': 'stove_knob', 'marks': [39]}} [['turn_on', 'K']] 
+libero_goal_object-8 {'B': {'kind': 'bowl', 'marks': [17, 18]}, 'P': {'kind': 'plate', 'marks': [6, 7]}} [['pick', 'B'], ['place_on', 'P']] 
+libero_goal_object-9 {'W': {'kind': 'bottle', 'marks': [25]}, 'R': {'kind': 'rack', 'marks': [41]}} [['pick', 'W'], ['place_on', 'R']] 
+call 206 89.0 s 50657 in 13807 out

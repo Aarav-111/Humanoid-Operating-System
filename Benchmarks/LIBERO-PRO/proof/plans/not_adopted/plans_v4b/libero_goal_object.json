@@ -1,0 +1,428 @@
+{
+ "libero_goal_object-0": {
+  "entities": {
+   "D": {
+    "kind": "drawer",
+    "marks": [
+     9,
+     13
+    ]
+   }
+  },
+  "steps": [
+   [
+    "open",
+    "D"
+   ]
+  ],
+  "seen": [
+   [
+    16,
+    17
+   ],
+   [
+    7,
+    8
+   ],
+   [
+    15
+   ],
+   [
+    24,
+    25
+   ]
+  ],
+  "errors": []
+ },
+ "libero_goal_object-1": {
+  "entities": {
+   "A": {
+    "kind": "bowl",
+    "marks": [
+     14,
+     15
+    ]
+   },
+   "B": {
+    "kind": "stove_burner",
+    "marks": [
+     29
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "A"
+   ],
+   [
+    "place_on",
+    "B"
+   ]
+  ],
+  "seen": [
+   [
+    14,
+    15
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    13
+   ],
+   [
+    23,
+    24
+   ]
+  ],
+  "errors": []
+ },
+ "libero_goal_object-2": {
+  "entities": {
+   "A": {
+    "kind": "bottle",
+    "marks": [
+     26,
+     27,
+     28
+    ]
+   },
+   "B": {
+    "kind": "cabinet_top",
+    "marks": [
+     15
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "A"
+   ],
+   [
+    "place_on",
+    "B"
+   ]
+  ],
+  "seen": [
+   [
+    19,
+    20
+   ],
+   [
+    12,
+    13
+   ],
+   [
+    18
+   ],
+   [
+    26,
+    27,
+    28
+   ]
+  ],
+  "errors": []
+ },
+ "libero_goal_object-3": {
+  "entities": {
+   "A": {
+    "kind": "drawer",
+    "marks": [
+     9
+    ]
+   },
+   "B": {
+    "kind": "bowl",
+    "marks": [
+     15,
+     16
+    ]
+   }
+  },
+  "steps": [
+   [
+    "open",
+    "A"
+   ],
+   [
+    "pick",
+    "B"
+   ],
+   [
+    "place_in",
+    "A"
+   ]
+  ],
+  "seen": [
+   [
+    15,
+    16
+   ],
+   [
+    7
+   ],
+   [
+    14
+   ],
+   [
+    25
+   ]
+  ],
+  "errors": []
+ },
+ "libero_goal_object-4": {
+  "entities": {
+   "A": {
+    "kind": "bowl",
+    "marks": [
+     19,
+     20
+    ]
+   },
+   "B": {
+    "kind": "cabinet_top",
+    "marks": [
+     14
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "A"
+   ],
+   [
+    "place_on",
+    "B"
+   ]
+  ],
+  "seen": [
+   [
+    19,
+    20
+   ],
+   [
+    8,
+    10
+   ],
+   [
+    16
+   ],
+   [
+    26
+   ]
+  ],
+  "errors": []
+ },
+ "libero_goal_object-5": {
+  "entities": {
+   "A": {
+    "kind": "plate",
+    "marks": [
+     5,
+     7
+    ]
+   },
+   "B": {
+    "kind": "stove_burner",
+    "marks": [
+     28
+    ]
+   }
+  },
+  "steps": [
+   [
+    "push",
+    "A",
+    "B",
+    "front"
+   ]
+  ],
+  "seen": [
+   [
+    14,
+    15
+   ],
+   [
+    5,
+    7
+   ],
+   [
+    11
+   ],
+   [
+    26
+   ]
+  ],
+  "errors": []
+ },
+ "libero_goal_object-6": {
+  "entities": {
+   "A": {
+    "kind": "cream cheese",
+    "marks": [
+     12
+    ]
+   },
+   "B": {
+    "kind": "bowl",
+    "marks": [
+     14,
+     15
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "A"
+   ],
+   [
+    "place_on",
+    "B"
+   ]
+  ],
+  "seen": [
+   [
+    14,
+    15
+   ],
+   [
+    5
+   ],
+   [
+    12
+   ],
+   [
+    21
+   ]
+  ],
+  "errors": []
+ },
+ "libero_goal_object-7": {
+  "entities": {
+   "A": {
+    "kind": "stove_knob",
+    "marks": [
+     39
+    ]
+   }
+  },
+  "steps": [
+   [
+    "turn_on",
+    "A"
+   ]
+  ],
+  "seen": [
+   [
+    14,
+    15
+   ],
+   [
+    6,
+    9
+   ],
+   [
+    12
+   ],
+   [
+    20,
+    21,
+    24
+   ]
+  ],
+  "errors": []
+ },
+ "libero_goal_object-8": {
+  "entities": {
+   "A": {
+    "kind": "bowl",
+    "marks": [
+     17,
+     18
+    ]
+   },
+   "B": {
+    "kind": "plate",
+    "marks": [
+     6,
+     7
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "A"
+   ],
+   [
+    "place_on",
+    "B"
+   ]
+  ],
+  "seen": [
+   [
+    17,
+    18
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    14
+   ],
+   [
+    23
+   ]
+  ],
+  "errors": []
+ },
+ "libero_goal_object-9": {
+  "entities": {
+   "A": {
+    "kind": "bottle",
+    "marks": [
+     25
+    ]
+   },
+   "B": {
+    "kind": "rack",
+    "marks": [
+     31
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "A"
+   ],
+   [
+    "place_on",
+    "B"
+   ]
+  ],
+  "seen": [
+   [
+    19,
+    20
+   ],
+   [
+    8,
+    11
+   ],
+   [
+    15
+   ],
+   [
+    25
+   ]
+  ],
+  "errors": []
+ }
+}

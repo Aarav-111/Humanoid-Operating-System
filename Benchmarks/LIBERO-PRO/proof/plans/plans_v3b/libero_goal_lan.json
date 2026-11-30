@@ -1,0 +1,455 @@
+{
+ "libero_goal_lan-0": {
+  "entities": {
+   "A": {
+    "kind": "drawer",
+    "marks": [
+     8
+    ]
+   }
+  },
+  "steps": [
+   [
+    "open",
+    "A"
+   ]
+  ],
+  "seen": [
+   [
+    12,
+    13
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    11
+   ],
+   [
+    19,
+    20
+   ],
+   [
+    8
+   ]
+  ],
+  "errors": []
+ },
+ "libero_goal_lan-1": {
+  "entities": {
+   "A": {
+    "kind": "bowl",
+    "marks": [
+     13,
+     14
+    ]
+   },
+   "B": {
+    "kind": "stove_burner",
+    "marks": [
+     27
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "A"
+   ],
+   [
+    "place_on",
+    "B"
+   ]
+  ],
+  "seen": [
+   [
+    13,
+    14
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    12
+   ],
+   [
+    22
+   ],
+   [
+    27
+   ]
+  ],
+  "errors": []
+ },
+ "libero_goal_lan-2": {
+  "entities": {
+   "A": {
+    "kind": "bottle",
+    "marks": [
+     20
+    ]
+   },
+   "B": {
+    "kind": "cabinet_top",
+    "marks": [
+     10
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "A"
+   ],
+   [
+    "place_on",
+    "B"
+   ]
+  ],
+  "seen": [
+   [
+    7,
+    15
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    12
+   ],
+   [
+    20
+   ],
+   [
+    10
+   ]
+  ],
+  "errors": []
+ },
+ "libero_goal_lan-3": {
+  "entities": {
+   "A": {
+    "kind": "drawer",
+    "marks": [
+     9
+    ]
+   },
+   "B": {
+    "kind": "bowl",
+    "marks": [
+     14,
+     16
+    ]
+   }
+  },
+  "steps": [
+   [
+    "open",
+    "A"
+   ],
+   [
+    "pick",
+    "B"
+   ],
+   [
+    "place_in",
+    "A"
+   ]
+  ],
+  "seen": [
+   [
+    14,
+    16
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    13
+   ],
+   [
+    23
+   ],
+   [
+    9
+   ]
+  ],
+  "errors": []
+ },
+ "libero_goal_lan-4": {
+  "entities": {
+   "A": {
+    "kind": "bowl",
+    "marks": [
+     19,
+     20
+    ]
+   },
+   "B": {
+    "kind": "cabinet_top",
+    "marks": [
+     15
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "A"
+   ],
+   [
+    "place_on",
+    "B"
+   ]
+  ],
+  "seen": [
+   [
+    19,
+    20
+   ],
+   [
+    9,
+    11,
+    13
+   ],
+   [
+    17
+   ],
+   [
+    25
+   ],
+   [
+    15
+   ]
+  ],
+  "errors": []
+ },
+ "libero_goal_lan-5": {
+  "entities": {
+   "A": {
+    "kind": "plate",
+    "marks": [
+     6,
+     7
+    ]
+   },
+   "B": {
+    "kind": "stove_burner",
+    "marks": [
+     28
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "A"
+   ],
+   [
+    "place_next_to",
+    "B",
+    "front"
+   ]
+  ],
+  "seen": [
+   [
+    14,
+    15
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    11
+   ],
+   [
+    26
+   ],
+   [
+    28
+   ]
+  ],
+  "errors": []
+ },
+ "libero_goal_lan-6": {
+  "entities": {
+   "A": {
+    "kind": "bowl",
+    "marks": [
+     14,
+     15
+    ]
+   },
+   "B": {
+    "kind": "box",
+    "marks": [
+     13
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "B"
+   ],
+   [
+    "place_in",
+    "A"
+   ]
+  ],
+  "seen": [
+   [
+    14,
+    15
+   ],
+   [
+    5,
+    7
+   ],
+   [
+    13
+   ],
+   [
+    22
+   ]
+  ],
+  "errors": []
+ },
+ "libero_goal_lan-7": {
+  "entities": {
+   "A": {
+    "kind": "stove_knob",
+    "marks": [
+     38
+    ]
+   }
+  },
+  "steps": [
+   [
+    "turn_on",
+    "A"
+   ]
+  ],
+  "seen": [
+   [
+    14,
+    15
+   ],
+   [
+    6,
+    7,
+    9
+   ],
+   [
+    12
+   ],
+   [
+    20,
+    21,
+    24
+   ],
+   [
+    38
+   ]
+  ],
+  "errors": []
+ },
+ "libero_goal_lan-8": {
+  "entities": {
+   "A": {
+    "kind": "bowl",
+    "marks": [
+     17,
+     18
+    ]
+   },
+   "B": {
+    "kind": "plate",
+    "marks": [
+     6,
+     7
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "A"
+   ],
+   [
+    "place_on",
+    "B"
+   ]
+  ],
+  "seen": [
+   [
+    17,
+    18
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    14
+   ],
+   [
+    22
+   ]
+  ],
+  "errors": []
+ },
+ "libero_goal_lan-9": {
+  "entities": {
+   "A": {
+    "kind": "bottle",
+    "marks": [
+     25
+    ]
+   },
+   "B": {
+    "kind": "rack",
+    "marks": [
+     38,
+     40
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "A"
+   ],
+   [
+    "place_on",
+    "B"
+   ]
+  ],
+  "seen": [
+   [
+    19,
+    20
+   ],
+   [
+    8,
+    11
+   ],
+   [
+    15
+   ],
+   [
+    25
+   ],
+   [
+    38,
+    40
+   ]
+  ],
+  "errors": []
+ }
+}

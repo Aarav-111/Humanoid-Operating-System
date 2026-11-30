@@ -1,0 +1,107 @@
+[
+ {
+  "round": 1,
+  "result": "4/10",
+  "changes": "Known hard cases. Fixed: cabinet top found from the cabinet's own lid; planner marks checked against the object kind; round objects limited to their rim circle; plate centre from the whole rim"
+ },
+ {
+  "round": 2,
+  "result": "9/10",
+  "changes": "Only miss: the enlarged soup can of the Obj set, wider than the gripper can open"
+ },
+ {
+  "round": 3,
+  "result": "6/10",
+  "changes": "Objects under a drawer's path are slid aside first; the held object is located from its own height only"
+ },
+ {
+  "round": 4,
+  "result": "7/10",
+  "changes": "Remaining: lowest drawer out of reach, a bowl seen edge-on on the cabinet top"
+ },
+ {
+  "round": 5,
+  "result": "6/10",
+  "changes": "Release height ignores the held object even when it hangs tilted; basket rim found without the held object"
+ },
+ {
+  "round": 6,
+  "result": "9/10",
+  "changes": "None (miss: a 6.3 cm can in the 8 cm gripper)"
+ },
+ {
+  "round": 7,
+  "result": "8/10",
+  "changes": "None; the official run was started, then stopped after 100 episodes (2 tasks, 98/100) when the user asked for more test rounds first (kept in the proof pack as results_aborted_0844; a start at 08:13 stopped at 0 episodes)"
+ },
+ {
+  "round": "A: rounds 1-10",
+  "result": "75/100",
+  "changes": "Gate set by the user: every round of 10 at 9/10 or better. Wine rack and microwave skills started"
+ },
+ {
+  "round": "B: rounds 1-10",
+  "result": "84/100",
+  "changes": "Wine rack (bottle laid along the tilted board), microwave geometry, cabinet top from its wide lid"
+ },
+ {
+  "round": "C: rounds 1-7",
+  "result": "58/70",
+  "changes": "Microwave door close by sweeping; plate handling (stopped early)"
+ },
+ {
+  "round": "D: rounds 1-10",
+  "result": "86/100",
+  "changes": "Door, hinge and opening read from the points; deeper mug insertion"
+ },
+ {
+  "round": "E: rounds 1-10",
+  "result": "87/100",
+  "changes": "Grasp-centre sanity check (a carton roof is not a lid); check-and-redo after a placement"
+ },
+ {
+  "round": "F: rounds 1-10",
+  "result": "89/100",
+  "changes": "Slide and drag around obstacles; drawer path check"
+ },
+ {
+  "round": "G: rounds 1-20",
+  "result": "170/200",
+  "changes": "10 new rounds added (100 never-tested cells), 20 rounds from here on"
+ },
+ {
+  "round": "H: rounds 1-20",
+  "result": "164/200",
+  "changes": "Regression from two arm-control changes; both reverted"
+ },
+ {
+  "round": "I: rounds 1-20",
+  "result": "173/200",
+  "changes": "Back above G"
+ },
+ {
+  "round": "J: rounds 1-20",
+  "result": "172/200",
+  "changes": "Microwave close finish, rack and cabinet fixes tested on new seeds"
+ },
+ {
+  "round": "K: rounds 1-20",
+  "result": "175/200",
+  "changes": "Microwave: fresh look at the door, push height from the door's own top edge, roof front edge when the front is not seen (env-9 7/10 to 10/10); carton lid test (milk 12/20 to 18/20)"
+ },
+ {
+  "round": "L: rounds 1-20",
+  "result": "176/200",
+  "changes": "Slip watch with one re-pick; flat plate no longer forces a slanted drawer approach; mug turn for a handle facing in"
+ },
+ {
+  "round": "M: rounds 1-20",
+  "result": "176/200",
+  "changes": "Mug set-down spot kept out of the door's swing; same box geometry on a close retry"
+ },
+ {
+  "round": "N: rounds 1-20",
+  "result": "180/200",
+  "changes": "gpt-6.2-sol plans for 4 cells where luna named the wrong object; code and plans frozen; official run started at 23:00"
+ }
+]

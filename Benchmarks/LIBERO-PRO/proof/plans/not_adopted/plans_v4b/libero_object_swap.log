@@ -1,0 +1,11 @@
+libero_object_swap-0 {'A': {'kind': 'can', 'marks': [18, 19]}, 'B': {'kind': 'basket', 'marks': [8, 11, 13, 14, 15]}} [['pick', 'A'], ['place_in', 'B']] 
+libero_object_swap-1 {'A': {'kind': 'box', 'marks': [14]}, 'B': {'kind': 'basket', 'marks': [9, 10, 11, 12, 13]}} [['pick', 'A'], ['place_in', 'B']] 
+libero_object_swap-2 {'A': {'kind': 'bottle', 'marks': [15]}, 'B': {'kind': 'basket', 'marks': [6, 8, 9]}} [['pick', 'A'], ['place_in', 'B']] 
+libero_object_swap-3 {'A': {'kind': 'bottle', 'marks': [13]}, 'B': {'kind': 'basket', 'marks': [7, 8, 9, 10, 11, 12]}} [['pick', 'A'], ['place_in', 'B']] 
+libero_object_swap-4 {'A': {'kind': 'bottle', 'marks': [1, 2, 3]}, 'B': {'kind': 'basket', 'marks': [6, 10, 11, 12, 13, 14]}} [['pick', 'A'], ['place_in', 'B']] 
+libero_object_swap-5 {'A': {'kind': 'can', 'marks': [19]}, 'B': {'kind': 'basket', 'marks': [7, 12, 13, 14, 15, 16, 17, 18]}} [['pick', 'A'], ['place_in', 'B']] 
+libero_object_swap-6 {'A': {'kind': 'box', 'marks': [4]}, 'B': {'kind': 'basket', 'marks': [5, 6, 7, 8, 9, 10]}} [['pick', 'A'], ['place_in', 'B']] 
+libero_object_swap-7 {'A': {'kind': 'carton', 'marks': [6, 7, 8]}, 'B': {'kind': 'basket', 'marks': [9, 10, 11, 12]}} [['pick', 'A'], ['place_in', 'B']] 
+libero_object_swap-8 {'A': {'kind': 'box', 'marks': [4]}, 'B': {'kind': 'basket', 'marks': [9, 10]}} [['pick', 'A'], ['place_in', 'B']] 
+libero_object_swap-9 {'A': {'kind': 'carton', 'marks': [13, 14, 16]}, 'B': {'kind': 'basket', 'marks': [6, 7, 8, 9, 10]}} [['pick', 'A'], ['place_in', 'B']] 
+call 240 65.0 s 37588 in 10371 out

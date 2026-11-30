@@ -1,0 +1,82 @@
+{
+ "1": [
+  101,
+  "libero_goal_env-4,libero_10_env-4,libero_object_task-4,libero_object_swap-4,libero_goal_lan-1,libero_spatial_object-7,libero_10_swap-3,libero_goal_object-7,libero_10_task-2,libero_goal_swap-9"
+ ],
+ "2": [
+  202,
+  "libero_goal_object-0,libero_goal_swap-5,libero_goal_task-6,libero_spatial_env-2,libero_spatial_lan-9,libero_10_object-0,libero_10_env-7,libero_10_lan-1,libero_object_lan-3,libero_object_env-8"
+ ],
+ "3": [
+  303,
+  "libero_goal_lan-3,libero_goal_env-8,libero_goal_object-6,libero_spatial_swap-5,libero_spatial_task-8,libero_10_swap-2,libero_10_task-5,libero_10_object-8,libero_object_object-1,libero_object_task-9"
+ ],
+ "4": [
+  404,
+  "libero_goal_swap-1,libero_goal_lan-6,libero_goal_task-0,libero_spatial_object-3,libero_spatial_env-9,libero_10_lan-0,libero_10_swap-4,libero_10_env-3,libero_object_swap-0,libero_object_object-7"
+ ],
+ "5": [
+  505,
+  "libero_goal_object-8,libero_goal_env-5,libero_goal_lan-2,libero_spatial_swap-1,libero_spatial_lan-6,libero_10_object-1,libero_10_env-6,libero_10_task-7,libero_object_lan-6,libero_object_env-2"
+ ],
+ "6": [
+  606,
+  "libero_goal_env-1,libero_goal_object-4,libero_goal_lan-7,libero_spatial_env-5,libero_spatial_object-8,libero_10_swap-0,libero_10_lan-6,libero_10_object-3,libero_object_swap-9,libero_object_task-5"
+ ],
+ "7": [
+  707,
+  "libero_goal_swap-8,libero_goal_task-5,libero_goal_object-2,libero_spatial_lan-0,libero_spatial_task-6,libero_10_env-1,libero_10_object-6,libero_10_task-0,libero_object_object-3,libero_object_swap-6"
+ ],
+ "8": [
+  818,
+  "libero_goal_env-7,libero_spatial_swap-3,libero_10_object-7,libero_object_object-8,libero_goal_swap-0,libero_10_lan-8,libero_spatial_swap-0,libero_object_object-9,libero_goal_lan-9,libero_10_object-4"
+ ],
+ "9": [
+  828,
+  "libero_goal_object-9,libero_spatial_task-3,libero_10_lan-2,libero_object_lan-0,libero_goal_object-3,libero_10_lan-4,libero_spatial_env-6,libero_object_lan-9,libero_goal_swap-2,libero_10_swap-9"
+ ],
+ "10": [
+  838,
+  "libero_goal_lan-8,libero_spatial_task-7,libero_10_env-9,libero_object_swap-8,libero_goal_object-1,libero_10_lan-7,libero_spatial_lan-1,libero_object_swap-7,libero_goal_task-4,libero_10_object-2"
+ ],
+ "11": [
+  908,
+  "libero_spatial_task-0,libero_goal_lan-4,libero_object_object-5,libero_10_env-8,libero_goal_swap-6,libero_spatial_task-5,libero_object_env-0,libero_spatial_swap-6,libero_goal_task-1,libero_10_task-6"
+ ],
+ "12": [
+  918,
+  "libero_object_env-1,libero_object_lan-2,libero_spatial_swap-7,libero_spatial_swap-4,libero_object_task-8,libero_goal_env-6,libero_spatial_env-4,libero_object_env-9,libero_object_env-3,libero_10_swap-5"
+ ],
+ "13": [
+  928,
+  "libero_goal_swap-7,libero_spatial_env-3,libero_object_task-7,libero_goal_object-5,libero_spatial_swap-9,libero_spatial_task-1,libero_10_lan-9,libero_object_env-4,libero_10_object-5,libero_10_swap-6"
+ ],
+ "14": [
+  948,
+  "libero_10_task-8,libero_object_swap-1,libero_object_object-2,libero_spatial_lan-3,libero_object_swap-5,libero_object_lan-1,libero_object_lan-4,libero_object_env-5,libero_object_env-6,libero_10_env-0"
+ ],
+ "15": [
+  958,
+  "libero_object_swap-2,libero_goal_task-9,libero_object_lan-5,libero_spatial_env-7,libero_10_object-9,libero_spatial_object-4,libero_spatial_lan-7,libero_10_task-4,libero_10_task-9,libero_goal_env-2"
+ ],
+ "16": [
+  968,
+  "libero_spatial_task-4,libero_goal_lan-5,libero_goal_lan-0,libero_10_swap-7,libero_spatial_task-2,libero_spatial_object-5,libero_object_task-1,libero_object_swap-3,libero_spatial_lan-2,libero_goal_task-7"
+ ],
+ "17": [
+  978,
+  "libero_spatial_lan-8,libero_object_object-4,libero_goal_task-2,libero_10_env-2,libero_object_task-2,libero_spatial_swap-2,libero_object_task-0,libero_spatial_env-8,libero_spatial_object-1,libero_object_object-6"
+ ],
+ "18": [
+  988,
+  "libero_goal_task-3,libero_goal_task-8,libero_spatial_object-6,libero_spatial_object-9,libero_10_env-5,libero_object_task-3,libero_object_object-0,libero_goal_env-9,libero_goal_env-3,libero_spatial_env-0"
+ ],
+ "19": [
+  998,
+  "libero_goal_swap-4,libero_spatial_object-2,libero_goal_swap-3,libero_object_env-7,libero_10_task-3,libero_10_lan-5,libero_object_lan-8,libero_goal_env-0,libero_spatial_object-0,libero_10_lan-3"
+ ],
+ "20": [
+  1008,
+  "libero_10_swap-1,libero_object_lan-7,libero_object_task-6,libero_10_swap-8,libero_spatial_swap-8,libero_spatial_lan-4,libero_spatial_task-9,libero_spatial_lan-5,libero_10_task-1,libero_spatial_env-1"
+ ]
+}

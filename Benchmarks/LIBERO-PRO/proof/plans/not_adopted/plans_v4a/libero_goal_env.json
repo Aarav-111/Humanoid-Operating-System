@@ -1,0 +1,444 @@
+{
+ "libero_goal_env-0": {
+  "entities": {
+   "DRAWER": {
+    "kind": "drawer",
+    "marks": [
+     5
+    ]
+   }
+  },
+  "steps": [
+   [
+    "open",
+    "DRAWER"
+   ]
+  ],
+  "seen": [
+   [
+    9,
+    10
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    8
+   ],
+   [
+    17
+   ],
+   [
+    5
+   ]
+  ],
+  "errors": []
+ },
+ "libero_goal_env-1": {
+  "entities": {
+   "BOWL": {
+    "kind": "bowl",
+    "marks": [
+     10,
+     11
+    ]
+   },
+   "BURNER": {
+    "kind": "stove_burner",
+    "marks": [
+     21
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "BOWL"
+   ],
+   [
+    "place_on",
+    "BURNER"
+   ]
+  ],
+  "seen": [
+   [
+    10,
+    11
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    9
+   ],
+   [
+    18
+   ],
+   [
+    21
+   ]
+  ],
+  "errors": []
+ },
+ "libero_goal_env-2": {
+  "entities": {
+   "WINE": {
+    "kind": "bottle",
+    "marks": [
+     19
+    ]
+   },
+   "TOP": {
+    "kind": "cabinet_top",
+    "marks": [
+     25
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "WINE"
+   ],
+   [
+    "place_on",
+    "TOP"
+   ]
+  ],
+  "seen": [
+   [
+    12,
+    13
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    10
+   ],
+   [
+    19
+   ],
+   [
+    25
+   ]
+  ],
+  "errors": []
+ },
+ "libero_goal_env-3": {
+  "entities": {
+   "DRAWER": {
+    "kind": "drawer",
+    "marks": [
+     5
+    ]
+   },
+   "BOWL": {
+    "kind": "bowl",
+    "marks": [
+     9,
+     10
+    ]
+   }
+  },
+  "steps": [
+   [
+    "open",
+    "DRAWER"
+   ],
+   [
+    "pick",
+    "BOWL"
+   ],
+   [
+    "place_in",
+    "DRAWER"
+   ]
+  ],
+  "seen": [
+   [
+    9,
+    10
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    7
+   ],
+   [
+    18
+   ],
+   [
+    5
+   ]
+  ],
+  "errors": []
+ },
+ "libero_goal_env-4": {
+  "entities": {
+   "BOWL": {
+    "kind": "bowl",
+    "marks": [
+     11,
+     12
+    ]
+   },
+   "TOP": {
+    "kind": "cabinet_top",
+    "marks": [
+     27
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "BOWL"
+   ],
+   [
+    "place_on",
+    "TOP"
+   ]
+  ],
+  "seen": [
+   [
+    11,
+    12
+   ],
+   [
+    2
+   ],
+   [
+    9
+   ],
+   [
+    19
+   ],
+   [
+    27
+   ]
+  ],
+  "errors": []
+ },
+ "libero_goal_env-5": {
+  "entities": {
+   "PLATE": {
+    "kind": "plate",
+    "marks": [
+     2,
+     3
+    ]
+   },
+   "BURNER": {
+    "kind": "stove_burner",
+    "marks": [
+     22
+    ]
+   }
+  },
+  "steps": [
+   [
+    "push",
+    "PLATE",
+    "BURNER",
+    "front"
+   ]
+  ],
+  "seen": [
+   [
+    10,
+    11
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    8
+   ],
+   [
+    18
+   ],
+   [
+    22
+   ]
+  ],
+  "errors": []
+ },
+ "libero_goal_env-6": {
+  "entities": {
+   "CHEESE": {
+    "kind": "box",
+    "marks": [
+     9
+    ]
+   },
+   "BOWL": {
+    "kind": "bowl",
+    "marks": [
+     11,
+     12
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "CHEESE"
+   ],
+   [
+    "place_on",
+    "BOWL"
+   ]
+  ],
+  "seen": [
+   [
+    11,
+    12
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    9
+   ],
+   [
+    18
+   ]
+  ],
+  "errors": []
+ },
+ "libero_goal_env-7": {
+  "entities": {
+   "KNOB": {
+    "kind": "stove_knob",
+    "marks": [
+     34
+    ]
+   }
+  },
+  "steps": [
+   [
+    "turn_on",
+    "KNOB"
+   ]
+  ],
+  "seen": [
+   [
+    10,
+    11
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    8
+   ],
+   [
+    16
+   ],
+   [
+    34
+   ]
+  ],
+  "errors": []
+ },
+ "libero_goal_env-8": {
+  "entities": {
+   "BOWL": {
+    "kind": "bowl",
+    "marks": [
+     10,
+     11
+    ]
+   },
+   "PLATE": {
+    "kind": "plate",
+    "marks": [
+     2,
+     3
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "BOWL"
+   ],
+   [
+    "place_on",
+    "PLATE"
+   ]
+  ],
+  "seen": [
+   [
+    10,
+    11
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    8
+   ],
+   [
+    19
+   ]
+  ],
+  "errors": []
+ },
+ "libero_goal_env-9": {
+  "entities": {
+   "WINE": {
+    "kind": "bottle",
+    "marks": [
+     20
+    ]
+   },
+   "RACK": {
+    "kind": "rack",
+    "marks": [
+     28
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "WINE"
+   ],
+   [
+    "place_on",
+    "RACK"
+   ]
+  ],
+  "seen": [
+   [
+    11,
+    12
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    9
+   ],
+   [
+    20
+   ],
+   [
+    28
+   ]
+  ],
+  "errors": []
+ }
+}

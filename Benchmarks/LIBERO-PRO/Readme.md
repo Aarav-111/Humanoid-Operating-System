@@ -450,8 +450,8 @@ K9D-V follows the same protocol, but it is a different kind of system, so read t
 ## 14. How to check or reproduce it
 
 1. Recompute the score: `python score.py results/official_eval.jsonl` (in the code zip).
-2. Check that the code is the code that ran: compare `sha256sum` of the files in `code/K9D-V_v1_code.zip` (or in
-   `Simulation/Virtual/K9D/V1/`) with `results/manifest_start.json`; all are equal. `results/manifest_end.json` differs
+2. Check that the code is the code that ran: compare `sha256sum` of the files in `code/K9D-V_v1_code.zip` (or the module texts
+   inside `Simulation/Virtual/K9D.py`, which checks them itself) with `results/manifest_start.json`; all are equal. `results/manifest_end.json` differs
    only in `make_report_v.py`, the report drawer.
 3. Check the plans: `sha256sum proof/plans/plans_final.json` must equal the hash in section 6.
 4. Read any episode: `logs/episode_logs.tar.gz` has one log per task with every step K9D took and why.
@@ -478,7 +478,7 @@ K9D-V follows the same protocol, but it is a different kind of system, so read t
 | `proof/practice_sha256.txt` | hashes of every practice file |
 | `proof/practice_views_sample/` | examples of the numbered practice images the planner saw |
 | `proof/dev_rounds/` | the development rounds |
-| `code/K9D-V_v1_code.zip` | the exact code that ran (also readable in `Simulation/Virtual/K9D/V1/` of this repository; `Simulation/Virtual/K9D.py` runs it on tasks you type) |
+| `code/K9D-V_v1_code.zip` | the exact code that ran (also inside `Simulation/Virtual/K9D.py`, K9D V1 in one file, which runs it on tasks you type) |
 
 ## 16. Credits
 

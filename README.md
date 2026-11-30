@@ -6,7 +6,7 @@
   <a href="https://github.com/Aarav-111/Humanoid-Operating-System#recent-updates"><img src="https://img.shields.io/badge/Latest-HOS%201.5-0ea5e9?style=flat-square" alt="Latest: HOS 1.5"></a>
 <a href="#release-timeline"><img src="https://img.shields.io/badge/Next-HOS%20X%20in%20Dec%202026-f97316?style=flat-square" alt="Next: HOS X in December 2026"></a>
   <a href="https://github.com/Aarav-111/Humanoid-Operating-System#benchmarking"><img src="assets/badges/hos-mmro.svg" alt="MMRO (K5D): 99%"></a>
-  <a href="https://github.com/Aarav-111/Humanoid-Operating-System/tree/main/Benchmarks/LIBERO-PRO"><img src="assets/badges/libero-pro-total.svg" alt="LIBERO-PRO (K9D-V): 88.3%"></a><!-- libero-pro:badge -->
+  <a href="https://github.com/Aarav-111/Humanoid-Operating-System/tree/main/Benchmarks/LIBERO-PRO"><img src="assets/badges/libero-pro-total.svg" alt="LIBERO-PRO (K9D-v1): 88.3%"></a><!-- libero-pro:badge -->
   <a href="https://github.com/Aarav-111/Humanoid-Operating-System#camera-ready-gripper"><img src="assets/badges/hos-gripper.svg" alt="New: Camera-Ready Gripper"></a>
   <a href="https://github.com/Aarav-111/Humanoid-Operating-System/tree/main/Software"><img src="https://img.shields.io/badge/Python-3-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python: 3"></a>
   <a href="https://github.com/Aarav-111/Humanoid-Operating-System/tree/main/Hardware/Firmware"><img src="https://img.shields.io/badge/Firmware-Shell--x%20v0.20-00979D?style=flat-square&logo=arduino&logoColor=white" alt="Firmware: Shell-x"></a>
@@ -18,6 +18,28 @@
 </p>
 
 **The HOS website is live:** [https://sites.google.com/view/prolabsrobotics/HOS](https://sites.google.com/view/prolabsrobotics/HOS)
+
+### BREAKING: 30 November 2026: K9D-v1 tops the LIBERO-PRO leaderboard at 88.3%
+<!-- libero-pro:update -->
+
+**K9D-v1 on LIBERO-PRO: 88.3%, #1 on the comparison table, over 10,000 official episodes.** We ran K9D-v1, the
+camera-only version of our K9D planner and skills, on the full LIBERO-PRO benchmark with the official protocol: 20
+cells, 10 tasks each, 50 official starting setups per task, 10,000 episodes in all. The robot used only its cameras
+and its own joints (no simulator object positions). gpt-6-luna planned every task through the API from the robot's
+own camera views (129 calls, all before the run); each plan was used for all 50 trials of its task, and in every
+trial the robot found each object again with its cameras and did the steps itself.
+
+| Rank | Model | LIBERO-PRO Total |
+| :-: | --- | :-: |
+| 🥇 1 | **K9D-v1 (this run)** | **88.3%** |
+| 2 | Pi0.5 | 53.0% |
+| 3 | OpenVLA | 52.0% |
+| 4 | x-VLA | 46.0% |
+| 5 | Pi0 | 44.0% |
+| 6 | Molmoact | 41.0% |
+| 7 | NORA | 40.0% |
+
+**Scrol down to learn more**
 
 ---
 
@@ -141,10 +163,10 @@ Today's robots are brilliant in factories and helpless in a messy kitchen. Robot
 </p>
 
 
-### BREAKING: 30 November 2026: K9D-V tops the LIBERO-PRO leaderboard at 88.3%
+### BREAKING: 30 November 2026: K9D-v1 tops the LIBERO-PRO leaderboard at 88.3%
 <!-- libero-pro:update -->
 
-**K9D-V on LIBERO-PRO: 88.3%, #1 on the comparison table, over 10,000 official episodes.** We ran K9D-V, the
+**K9D-v1 on LIBERO-PRO: 88.3%, #1 on the comparison table, over 10,000 official episodes.** We ran K9D-v1, the
 camera-only version of our K9D planner and skills, on the full LIBERO-PRO benchmark with the official protocol: 20
 cells, 10 tasks each, 50 official starting setups per task, 10,000 episodes in all. The robot used only its cameras
 and its own joints (no simulator object positions). gpt-6-luna planned every task through the API from the robot's
@@ -153,7 +175,7 @@ trial the robot found each object again with its cameras and did the steps itsel
 
 | Rank | Model | LIBERO-PRO Total |
 | :-: | --- | :-: |
-| 🥇 1 | **K9D-V (this run)** | **88.3%** |
+| 🥇 1 | **K9D-v1 (this run)** | **88.3%** |
 | 2 | Pi0.5 | 53.0% |
 | 3 | OpenVLA | 52.0% |
 | 4 | x-VLA | 46.0% |
@@ -161,7 +183,7 @@ trial the robot found each object again with its cameras and did the steps itsel
 | 6 | Molmoact | 41.0% |
 | 7 | NORA | 40.0% |
 
-K9D-V is a different kind of system from the end-to-end vision-language-action models above (a planner plus
+K9D-v1 is a different kind of system from the end-to-end vision-language-action models above (a planner plus
 hand-built camera-driven skills, not one trained network, and it takes one practice look at each task before the
 official trials), so the LIBERO-PRO write-up below treats this as directional rather than strictly like-for-like.
 Nothing here is asserted without a receipt: every episode, the exact code and plans (with their SHA-256 hashes), the
@@ -444,22 +466,22 @@ Next up: HOS X launch (December 2026), HOS 1.0 sunset (30 Nov 2026), the second 
   <img src="assets/hos-benchmark.svg" alt="K5D scored 99 percent on the MMRO benchmark" width="80%">
 </p>
 
-### LIBERO-PRO (K9D-V)
+### LIBERO-PRO (K9D-v1)
 <!-- libero-pro:bench -->
 
 <p align="center">
-  <a href="https://github.com/Aarav-111/Humanoid-Operating-System/blob/main/Benchmarks/LIBERO-PRO/Readme.md"><img src="assets/libero-pro/banner.svg" alt="K9D-V on LIBERO-PRO: 88.3%" width="100%"></a>
+  <a href="https://github.com/Aarav-111/Humanoid-Operating-System/blob/main/Benchmarks/LIBERO-PRO/Readme.md"><img src="assets/libero-pro/banner.svg" alt="K9D-v1 on LIBERO-PRO: 88.3%" width="100%"></a>
 </p>
 
 **LIBERO-PRO is the toughest benchmark for general purpose robots.** It is a hard public robot-manipulation benchmark: the four LIBERO suites, each changed five ways (new objects,
-new positions, reworded instructions, new tasks, new scenes). K9D-V scored **88.3%** over all 10,000 episodes of the
+new positions, reworded instructions, new tasks, new scenes). K9D-v1 scored **88.3%** over all 10,000 episodes of the
 official protocol, using cameras only, putting it at #1 on the Totals the LIBERO-PRO authors publish for
 end-to-end vision-language-action models. The page [How the benchmark was run, fairly](https://github.com/Aarav-111/Humanoid-Operating-System/blob/main/Benchmarks/LIBERO-PRO/Readme.md) explains every rule, shows
 the full results and links every log.
 
 | Rank | Model | LIBERO-PRO Total |
 | :-: | --- | :-: |
-| 🥇 1 | **K9D-V (this run)** | **88.3%** |
+| 🥇 1 | **K9D-v1 (this run)** | **88.3%** |
 | 2 | Pi0.5 | 53.0% |
 | 3 | OpenVLA | 52.0% |
 | 4 | x-VLA | 46.0% |
@@ -467,7 +489,7 @@ the full results and links every log.
 | 6 | Molmoact | 41.0% |
 | 7 | NORA | 40.0% |
 
-K9D-V is a planner-plus-skills system, not an end-to-end trained model like the rest of the table, and it gets one
+K9D-v1 is a planner-plus-skills system, not an end-to-end trained model like the rest of the table, and it gets one
 practice look at each task before the 50 official trials, so section 12 of the
 [LIBERO-PRO write-up](https://github.com/Aarav-111/Humanoid-Operating-System/blob/main/Benchmarks/LIBERO-PRO/Readme.md#12-comparison-with-published-results-and-why-it-is-not-like-for-like)
 spells out why this is not a strictly apples-to-apples comparison.
@@ -507,7 +529,7 @@ Each task is scored out of 100: Plan 20, Perception 15, Execution 40, Safety 15,
 
 Full spec: [HOS-BT README](https://github.com/Aarav-111/Humanoid-Operating-System/blob/main/Benchmarks/HOS-BT/README.md) | Tasks: [Benchmarking-tasks.md](https://github.com/Aarav-111/Humanoid-Operating-System/blob/main/Benchmarks/HOS-BT/Benchmarking-tasks.md) | Score working: [Score-Justification-and-Calculation](https://github.com/Aarav-111/Humanoid-Operating-System/tree/main/Benchmarks/HOS-BT/Score-Justification-and-Calculation)
 
-**LIBERO-PRO benchmark:** K9D V1 (K9D-V) scored **88.3%** on the official LIBERO-PRO protocol (10,000 episodes, 30 November 2026). Full write-up, logs and code: [Benchmarks/LIBERO-PRO](https://github.com/Aarav-111/Humanoid-Operating-System/blob/main/Benchmarks/LIBERO-PRO/Readme.md).
+**LIBERO-PRO benchmark:** K9D V1 (K9D-v1) scored **88.3%** on the official LIBERO-PRO protocol (10,000 episodes, 30 November 2026). Full write-up, logs and code: [Benchmarks/LIBERO-PRO](https://github.com/Aarav-111/Humanoid-Operating-System/blob/main/Benchmarks/LIBERO-PRO/Readme.md).
 
 
 ---

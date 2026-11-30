@@ -1,6 +1,18 @@
 // -----------------------------------------------------------------------------
-// SHELL-X v0.47 - XYZ + A-AXIS GRIPPER + Z LIMIT SWITCH + JOYSTICK
+// SHELL-X v0.48 - XYZ + A-AXIS GRIPPER + Z LIMIT SWITCH + JOYSTICK
 // Arduino Uno + CNC Shield V3
+//
+// CHANGES FROM v0.47 (gripper only)
+//   - A G+ or G- jog that is stopped with S (or the joystick SW) makes the
+//     stopping point the new G0. The counted position is set to 0 there, so the
+//     next Gn is measured from that point (G90 = 90 deg from it). The jog's
+//     distance is no longer carried forward. Reply: STOPPED, then
+//     A_ZERO:POS_DEG:0.0 (SW stop is silent, as before).
+//     A jog that is replaced by a Gn, G+ or G- (no stop) does not re-zero.
+//   - New command GZ: make the current gripper position G0 (count = 0).
+//     Only while the gripper is stopped, otherwise ERR:GZ_ONLY_WHEN_STOPPED.
+//     Reply: A_ZERO:POS_DEG:0.0.
+//   - Everything else unchanged from v0.47.
 //
 // CHANGES FROM v0.46 (gripper only)
 //   - New commands G+ and G-: relative gripper jog from wherever it is.
@@ -547,6 +559,7 @@ unsigned long aDecelLeft = 0;  // Steps left in that deceleration
 unsigned long aHalfUs = 0;     // Current HIGH/LOW half duration
 unsigned long aLastStepMicros = 0;
 bool aSerialJog = false;           // v0.47: G+ / G- jog in progress
+bool aZeroedByStop = false;        // v0.48: the last stop re-zeroed the gripper
 bool aSerialTargetValid = false;   // A G move is in progress (resumes after a jog)
 long aSerialTargetSteps = 0;
 
@@ -1267,13 +1280,26 @@ void serviceZ() {
 // STOP EVERYTHING (S command and joystick SW)
 // -----------------------------------------------------------------------------
 
+// v0.48: make the current gripper position G0 (count = 0). Motor must be stopped.
+void aZeroHere() {
+  aPositionSteps = 0;
+  aTargetSteps = 0;
+  aLimitSteps = 0;
+}
+
 void stopEverything() {
+  bool jogStopped = aSerialJog && aRunning;   // v0.48: stopping a G+ / G- jog
   joyZCmd = 0;
   serialZCmd = 0;
   zStopNow();
   stopXY();
   xyWaitValid = false;
   stopGripper();
+  aZeroedByStop = false;
+  if (jogStopped) {
+    aZeroHere();                // The stopping point becomes G0
+    aZeroedByStop = true;
+  }
   joyGripDir = 0;
   joyRequireNeutral = true;   // Stick must be centred (and SW released) first
   joyNeutralReported = false;
@@ -1441,7 +1467,7 @@ void printStatus() {
 }
 
 void printHelp() {
-  Serial.println(F("--- SHELL-X v0.47 COMMANDS ---"));
+  Serial.println(F("--- SHELL-X v0.48 COMMANDS ---"));
   Serial.println(F("U/D, R/L       : XY continuous movement"));
   Serial.println(F("UQ/DQ/RQ/LQ    : XY at 3x slower speed"));
   Serial.println(F("HU             : Z up (15 mm/s, with acceleration)"));
@@ -1450,6 +1476,8 @@ void printHelp() {
   Serial.println(F("G1..G89        : gripper to that angle (deg)"));
   Serial.println(F("G90            : gripper to 90 deg (closed)"));
   Serial.println(F("G+ / G-        : gripper keeps moving toward / away from G90, no limit"));
+  Serial.println(F("                 S after G+/G- makes that point the new G0"));
+  Serial.println(F("GZ             : make the current gripper position G0 (when stopped)"));
   Serial.println(F("S              : stop all motion incl. gripper + joystick (immediate)"));
   Serial.println(F("READ           : limit switch state"));
   Serial.println(F("JREAD          : joystick raw values + button"));
@@ -1493,6 +1521,21 @@ void processCommand(char *line) {
   if (strcmp(line, "S") == 0 || strcmp(line, "STOP") == 0) {
     stopEverything();
     Serial.println(F("STOPPED"));
+    if (aZeroedByStop) {
+      aZeroedByStop = false;
+      Serial.println(F("A_ZERO:POS_DEG:0.0"));
+    }
+    return;
+  }
+
+  // v0.48: GZ makes the current gripper position G0.
+  if (strcmp(line, "GZ") == 0) {
+    if (aRunning) {
+      Serial.println(F("ERR:GZ_ONLY_WHEN_STOPPED"));
+    } else {
+      aZeroHere();
+      Serial.println(F("A_ZERO:POS_DEG:0.0"));
+    }
     return;
   }
 
@@ -1601,7 +1644,7 @@ void setup() {
   zBelow = limitRawPressed;
   lastLimitSampleMs = millis();
 
-  Serial.println(F("SHELL-X v0.47 READY"));
+  Serial.println(F("SHELL-X v0.48 READY"));
   Serial.println(F("A AXIS=GRIPPER (STEP D12, DIR D13) | LIMIT SWITCH=Y+ (D10)"));
   Serial.println(F("JOYSTICK: URX=A0 (Z) URY=A1 (gripper) SW=D9 (STOP)"));
   Serial.println(F("SMOOTH ACCEL/DECEL | SEAMLESS COMMAND SWITCHING"));

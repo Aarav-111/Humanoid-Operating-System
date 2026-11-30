@@ -587,6 +587,16 @@ HOS 1.0 and earlier retire on 30 November 2026 and are not part of HOS-BT.
 
 Results will be added here as each run is finished. Only real, logged runs are added. The full working for every score, model by model, is in the [Score-Justification-and-Calculation](Score-Justification-and-Calculation) folder.
 
+### 9.4 External VLA baselines (reference only)
+
+These are not HOS models and were not run under the HOS-BT trial protocol in section 8. They are included as outside reference points against the difficulty tiers in section 4. Full breakdown and notes: [Baseline-Comparison.md](Baseline-Comparison.md).
+
+| Model | Composite score | Near-impossible | Hard (avg) | Super hard |
+| --- | --- | --- | --- | --- |
+| pi0.6 | 3-5% | ~0-1% | ~10-20% | ~7-12% |
+| GR00T VLA | 2-3% | ~0-1% | ~5-10% | ~2-3% |
+| OpenVLA | 0.5-1% | ~0-0.1% | ~3-4% | ~1-2% |
+
 ---
 
 ## 10. Rules for a fair comparison

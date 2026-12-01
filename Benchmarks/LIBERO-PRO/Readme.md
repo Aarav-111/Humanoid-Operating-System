@@ -112,7 +112,8 @@ knows behind the scenes. These rules were set before the run and checked in the 
 
 Two more rules: the code and the plans were frozen before the run started (their SHA-256 hashes are in
 `results/manifest_start.json`), and none of the robot's code or plans changed while it ran (the end manifest differs
-in one file only, `make_report_v.py`, which draws the report PDF after the run and never runs during an episode);
+in two files only, both tools used after the run that never run during an episode: `make_report_v.py`, which draws
+the report PDF, was changed, and `make_audit.py`, which writes `proof/audit.txt`, was added);
 and failed episodes were never retried or replaced. Every episode of the 10,000 counts once.
 
 ## 5. How K9D-v1 works
@@ -143,7 +144,9 @@ through the cameras:
 - Models: `gpt-6-luna` for all task cells, and `gpt-6.2-sol` for 4 task cells whose luna plan had failed in development
   runs (`libero_object_object-2`, `libero_object_object-3`, `libero_10_object-5`, `libero_goal_object-3`). The plan file
   records the source of every plan.
-- 129 planner calls are recorded in proof/api/usage.jsonl (128 gpt-6-luna, 1 gpt-6.2-sol). All were made before the official run started.
+- 129 planner calls are recorded in proof/api/usage.jsonl (128 gpt-6-luna, 1 gpt-6.2-sol). All were made before the official run started. The call log itself has no timestamps; what proves the plans
+  came first is their SHA-256 in `results/manifest_start.json`, written at 23:00:20 IST before the first episode, and
+  that hash is unchanged in `results/manifest_end.json`.
 - Tokens over those calls: 5,121,008 in and 1,423,477 out (`proof/api/usage.jsonl`; the replies are in `proof/api/replies.txt`).
 - The plans used by the run: `plans_final.json`, SHA-256 `4c109fe39dd68d42e0d78ec333a5584f8b080458fd986138009d749fe8d6dd88`.
 - During the run the API key was removed from the environment (`unset OPENAI_API_KEY` in `run_official.sh`), so no
@@ -452,7 +455,7 @@ K9D-v1 follows the same protocol, but it is a different kind of system, so read 
 1. Recompute the score: `python score.py results/official_eval.jsonl` (in the code zip).
 2. Check that the code is the code that ran: compare `sha256sum` of the files in `code/K9D-V_v1_code.zip` (or the module texts
    inside `Simulation/Virtual/K9D-v1.py`, which checks them itself) with `results/manifest_start.json`; all are equal. `results/manifest_end.json` differs
-   only in `make_report_v.py`, the report drawer.
+   only in `make_report_v.py` (the report drawer, changed) and `make_audit.py` (the audit writer, added), both run after the run.
 3. Check the plans: `sha256sum proof/plans/plans_final.json` must equal the hash in section 6.
 4. Read any episode: `logs/episode_logs.tar.gz` has one log per task with every step K9D took and why.
 5. Rerun: install LIBERO-PRO at the commit above with its Hugging Face data, unzip the code, put `practice/` (made by

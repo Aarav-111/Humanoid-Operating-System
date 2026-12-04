@@ -1,0 +1,648 @@
+{
+ "libero_10_object-9": [
+  {
+   "entities": {
+    "MUG": {
+     "kind": "mug",
+     "marks": [
+      4,
+      5,
+      7
+     ]
+    },
+    "MICROWAVE": {
+     "kind": "microwave",
+     "marks": [
+      12,
+      13,
+      16
+     ]
+    },
+    "DOOR": {
+     "kind": "microwave_door",
+     "marks": [
+      14,
+      15
+     ]
+    }
+   },
+   "steps": [
+    [
+     "pick",
+     "MUG"
+    ],
+    [
+     "place_in",
+     "MICROWAVE"
+    ],
+    [
+     "close",
+     "DOOR"
+    ]
+   ],
+   "seen": [
+    [
+     4,
+     5,
+     7
+    ],
+    [
+     8,
+     10,
+     11
+    ],
+    [
+     12,
+     13,
+     14,
+     15,
+     16
+    ]
+   ],
+   "errors": [],
+   "planner": {
+    "model": "gpt-6-luna",
+    "call": 67,
+    "frame": "914559bb0a67e58cf5167e9b4a2958d0aae21291feb1ae9cb6dbf9dabce854d3"
+   }
+  },
+  {
+   "entities": {
+    "MUG": {
+     "kind": "mug",
+     "marks": [
+      4,
+      5,
+      7
+     ]
+    },
+    "MICROWAVE": {
+     "kind": "microwave",
+     "marks": [
+      1,
+      2,
+      3,
+      9,
+      12,
+      13
+     ]
+    },
+    "DOOR": {
+     "kind": "microwave_door",
+     "marks": [
+      14,
+      15,
+      16
+     ]
+    }
+   },
+   "steps": [
+    [
+     "pick",
+     "MUG"
+    ],
+    [
+     "place_in",
+     "MICROWAVE"
+    ],
+    [
+     "close",
+     "DOOR"
+    ]
+   ],
+   "seen": [
+    [
+     4,
+     5,
+     7
+    ],
+    [
+     8,
+     10,
+     11
+    ],
+    [
+     1,
+     2,
+     3,
+     9,
+     12,
+     13
+    ],
+    [
+     14,
+     15,
+     16
+    ]
+   ],
+   "errors": [],
+   "planner": {
+    "model": "gpt-6-luna",
+    "call": 68,
+    "frame": "914559bb0a67e58cf5167e9b4a2958d0aae21291feb1ae9cb6dbf9dabce854d3"
+   }
+  },
+  {
+   "entities": {
+    "MUG": {
+     "kind": "mug",
+     "marks": [
+      4,
+      5,
+      7
+     ]
+    },
+    "MICROWAVE": {
+     "kind": "microwave",
+     "marks": [
+      1,
+      2,
+      3,
+      6,
+      9,
+      12
+     ]
+    },
+    "DOOR": {
+     "kind": "microwave_door",
+     "marks": [
+      13,
+      14,
+      15,
+      16
+     ]
+    }
+   },
+   "steps": [
+    [
+     "pick",
+     "MUG"
+    ],
+    [
+     "place_in",
+     "MICROWAVE"
+    ],
+    [
+     "close",
+     "DOOR"
+    ]
+   ],
+   "seen": [
+    [
+     8,
+     10,
+     11
+    ],
+    [
+     4,
+     5,
+     7
+    ],
+    [
+     1,
+     2,
+     3,
+     6,
+     9,
+     12
+    ],
+    [
+     13,
+     14,
+     15,
+     16
+    ]
+   ],
+   "errors": [],
+   "planner": {
+    "model": "gpt-6-luna",
+    "call": 69,
+    "frame": "914559bb0a67e58cf5167e9b4a2958d0aae21291feb1ae9cb6dbf9dabce854d3"
+   }
+  }
+ ],
+ "libero_10_task-8": [
+  {
+   "entities": {
+    "POT": {
+     "kind": "moka_pot",
+     "marks": [
+      2,
+      3
+     ]
+    },
+    "BURNER": {
+     "kind": "stove_burner",
+     "marks": [
+      4,
+      5,
+      8,
+      9,
+      10,
+      11,
+      12
+     ]
+    }
+   },
+   "steps": [
+    [
+     "pick",
+     "POT"
+    ],
+    [
+     "place_on",
+     "BURNER"
+    ]
+   ],
+   "seen": [
+    [
+     2,
+     3
+    ],
+    [
+     7
+    ],
+    [
+     1,
+     6,
+     13,
+     14
+    ],
+    [
+     4,
+     5,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    [
+     15
+    ]
+   ],
+   "errors": [],
+   "planner": {
+    "model": "gpt-6-luna",
+    "call": 67,
+    "frame": "b25e789a5a814306e65bbe09f8733fabb3a550770c839a065576293f44ee9369"
+   }
+  },
+  {
+   "entities": {
+    "POT": {
+     "kind": "moka_pot",
+     "marks": [
+      2,
+      3
+     ]
+    },
+    "BURNER": {
+     "kind": "stove_burner",
+     "marks": [
+      4,
+      5,
+      8,
+      9,
+      10,
+      11,
+      12
+     ]
+    }
+   },
+   "steps": [
+    [
+     "pick",
+     "POT"
+    ],
+    [
+     "place_on",
+     "BURNER"
+    ]
+   ],
+   "seen": [
+    [
+     2,
+     3
+    ],
+    [
+     7
+    ],
+    [
+     1,
+     6,
+     14
+    ],
+    [
+     4,
+     5,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    [
+     15
+    ]
+   ],
+   "errors": [],
+   "planner": {
+    "model": "gpt-6-luna",
+    "call": 68,
+    "frame": "b25e789a5a814306e65bbe09f8733fabb3a550770c839a065576293f44ee9369"
+   }
+  },
+  {
+   "entities": {
+    "POT": {
+     "kind": "moka_pot",
+     "marks": [
+      2,
+      3
+     ]
+    },
+    "BURNER": {
+     "kind": "stove_burner",
+     "marks": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ]
+    }
+   },
+   "steps": [
+    [
+     "pick",
+     "POT"
+    ],
+    [
+     "place_on",
+     "BURNER"
+    ]
+   ],
+   "seen": [
+    [
+     2,
+     3
+    ],
+    [
+     7
+    ],
+    [
+     1,
+     6,
+     13,
+     14
+    ],
+    [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    [
+     15
+    ]
+   ],
+   "errors": [
+    "BURNER's mark 6 is given to more than one thing in SEEN",
+    "BURNER's mark 7 is given to more than one thing in SEEN"
+   ],
+   "planner": {
+    "model": "gpt-6-luna",
+    "call": 69,
+    "frame": "b25e789a5a814306e65bbe09f8733fabb3a550770c839a065576293f44ee9369"
+   }
+  }
+ ],
+ "libero_object_env-2": [
+  {
+   "entities": {
+    "DRESSING": {
+     "kind": "bottle",
+     "marks": [
+      6,
+      7
+     ]
+    },
+    "BASKET": {
+     "kind": "basket",
+     "marks": [
+      5,
+      8,
+      9,
+      10,
+      11
+     ]
+    }
+   },
+   "steps": [
+    [
+     "pick",
+     "DRESSING"
+    ],
+    [
+     "place_in",
+     "BASKET"
+    ]
+   ],
+   "seen": [
+    [
+     1,
+     2,
+     3
+    ],
+    [
+     4
+    ],
+    [
+     5,
+     8,
+     9,
+     10,
+     11
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     12,
+     15
+    ],
+    [
+     13
+    ],
+    [
+     14,
+     16,
+     17,
+     18,
+     19
+    ]
+   ],
+   "errors": [],
+   "planner": {
+    "model": "gpt-6-luna",
+    "call": 67,
+    "frame": "6efcacdca9c8e4439e4dabc5fbe8aa9014286a7d4e2e6edd5be9b54c3027e695"
+   }
+  },
+  {
+   "entities": {
+    "DRESSING": {
+     "kind": "bottle",
+     "marks": [
+      6,
+      7
+     ]
+    },
+    "BASKET": {
+     "kind": "basket",
+     "marks": [
+      5,
+      8,
+      9,
+      10,
+      11
+     ]
+    }
+   },
+   "steps": [
+    [
+     "pick",
+     "DRESSING"
+    ],
+    [
+     "place_in",
+     "BASKET"
+    ]
+   ],
+   "seen": [
+    [
+     1,
+     2,
+     3
+    ],
+    [
+     4
+    ],
+    [
+     5,
+     8,
+     9,
+     10,
+     11
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     12,
+     15
+    ],
+    [
+     13,
+     14
+    ],
+    [
+     16,
+     17,
+     18,
+     19
+    ]
+   ],
+   "errors": [],
+   "planner": {
+    "model": "gpt-6-luna",
+    "call": 68,
+    "frame": "6efcacdca9c8e4439e4dabc5fbe8aa9014286a7d4e2e6edd5be9b54c3027e695"
+   }
+  },
+  {
+   "entities": {
+    "DRESSING": {
+     "kind": "bottle",
+     "marks": [
+      6,
+      7
+     ]
+    },
+    "BASKET": {
+     "kind": "basket",
+     "marks": [
+      5,
+      8,
+      9,
+      10,
+      11
+     ]
+    }
+   },
+   "steps": [
+    [
+     "pick",
+     "DRESSING"
+    ],
+    [
+     "place_in",
+     "BASKET"
+    ]
+   ],
+   "seen": [
+    [
+     13,
+     14
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     16,
+     17,
+     18,
+     19
+    ],
+    [
+     12,
+     15
+    ],
+    [
+     4
+    ],
+    [
+     1,
+     2,
+     3
+    ],
+    [
+     5,
+     8,
+     9,
+     10,
+     11
+    ]
+   ],
+   "errors": [],
+   "planner": {
+    "model": "gpt-6-luna",
+    "call": 69,
+    "frame": "6efcacdca9c8e4439e4dabc5fbe8aa9014286a7d4e2e6edd5be9b54c3027e695"
+   }
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+Official luna plans and frames, made 2 Dec 2026 18:27-18:47 IST from the official first frames (init state 0), gpt-6-luna only, 70 calls in all incl. 1 key test on dev frames, $0.6134. Sealed: not opened during dev work. To be used unchanged by the one official run (Thu 3 Dec, 9 PM IST).
+256b9763e3e5a73794782985866164484162cf662bb9972535400e8152f552a4  plans_official.json
+d9f616afd7f07b1213c3f11a0e02e5f6e93a13d97e5e3961ec76bfa2b0ac7e9a  plans_official.samples.json
+daa9d7f1be2d71822349401daefb9803c3f74a73ad06c730e6c8aca12f5ad140  plans_official_repaired.json
+012ac7f51da7de4b9d075b53ec967d84d5cb1b68dadb38b9ad7b2066c843bc2c  plans_official_repaired.samples.json
+frames:
+0032fe172f81568f76f951739e0f72ac329df42c8ddd78832663c071727fdfac  -
+52288ff711087601deb353b0b92e2e9d05453bd4fc6c7e1ba8768f073c8cbea8  -
+files: 1000 official, 15 repaired

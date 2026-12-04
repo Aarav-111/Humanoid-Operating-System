@@ -1,0 +1,163 @@
+[
+ {
+  "round": "x13m",
+  "seed": 9813,
+  "ok": 195,
+  "n": 200,
+  "note": "all fixes of 1 Dec"
+ },
+ {
+  "round": "x22n",
+  "seed": 9822,
+  "ok": 189,
+  "n": 200,
+  "note": ""
+ },
+ {
+  "round": "x24",
+  "seed": 9824,
+  "ok": 190,
+  "n": 200,
+  "note": ""
+ },
+ {
+  "round": "x25",
+  "seed": 9825,
+  "ok": 190,
+  "n": 200,
+  "note": ""
+ },
+ {
+  "round": "v26",
+  "seed": 9826,
+  "ok": 192,
+  "n": 200,
+  "note": "all fixes of 2-3 Dec evening"
+ },
+ {
+  "round": "v27",
+  "seed": 9827,
+  "ok": 190,
+  "n": 200,
+  "note": ""
+ },
+ {
+  "round": "v28",
+  "seed": 9828,
+  "ok": 189,
+  "n": 200,
+  "note": ""
+ },
+ {
+  "round": "v29",
+  "seed": 9829,
+  "ok": 191,
+  "n": 200,
+  "note": "+ fixes 14, 16"
+ },
+ {
+  "round": "v30",
+  "seed": 9830,
+  "ok": 189,
+  "n": 200,
+  "note": ""
+ },
+ {
+  "round": "v31",
+  "seed": 9831,
+  "ok": 190,
+  "n": 200,
+  "note": ""
+ },
+ {
+  "round": "v32",
+  "seed": 9832,
+  "ok": 194,
+  "n": 200,
+  "note": ""
+ },
+ {
+  "round": "v33",
+  "seed": 9833,
+  "ok": 194,
+  "n": 200,
+  "note": ""
+ },
+ {
+  "round": "v34",
+  "seed": 9834,
+  "ok": 185,
+  "n": 200,
+  "note": "with fixes 20 and 22 (both later reverted)"
+ },
+ {
+  "round": "v35",
+  "seed": 9835,
+  "ok": 193,
+  "n": 200,
+  "note": "with fixes 20 and 22 (both later reverted)"
+ },
+ {
+  "round": "v36",
+  "seed": 9836,
+  "ok": 191,
+  "n": 200,
+  "note": "with fixes 20 and 22 (both later reverted)"
+ },
+ {
+  "round": "v37",
+  "seed": 9837,
+  "ok": 191,
+  "n": 200,
+  "note": "final code before fixes 25-26"
+ },
+ {
+  "round": "v38",
+  "seed": 9838,
+  "ok": 189,
+  "n": 200,
+  "note": "final code before fixes 25-26"
+ },
+ {
+  "round": "v39",
+  "seed": 9839,
+  "ok": 192,
+  "n": 200,
+  "note": "final code before fixes 25-26"
+ },
+ {
+  "round": "o50",
+  "seed": 9850,
+  "ok": 185,
+  "n": 199,
+  "note": "after the stopped run; sealed official plans on a development seed; code of the stopped run"
+ },
+ {
+  "round": "o51",
+  "seed": 9851,
+  "ok": 188,
+  "n": 200,
+  "note": "sealed official plans; + fixes 28, 29"
+ },
+ {
+  "round": "o60",
+  "seed": 9860,
+  "ok": 192,
+  "n": 200,
+  "note": "sealed official plans; fixes up to 38"
+ },
+ {
+  "round": "o61",
+  "seed": 9861,
+  "ok": 187,
+  "n": 200,
+  "note": "sealed official plans; + fix 41"
+ },
+ {
+  "round": "o62",
+  "seed": 9862,
+  "ok": 191,
+  "n": 200,
+  "note": "sealed official plans; + fixes 42, 43 (the official run adds fix 44)"
+ }
+]

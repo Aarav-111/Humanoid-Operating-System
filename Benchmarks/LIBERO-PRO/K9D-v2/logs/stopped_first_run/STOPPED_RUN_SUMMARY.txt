@@ -1,0 +1,24 @@
+episodes done 877 of 10000 (8.8%), successes 759 = 86.55%
+  libero_10_env             4/   4 = 100.0%
+  libero_10_lan            47/  50 =  94.0%
+  libero_10_object          0/  50 =   0.0%
+  libero_10_swap           42/  50 =  84.0%
+  libero_10_task           47/  48 =  97.9%
+  libero_goal_env          50/  50 = 100.0%
+  libero_goal_lan          36/  50 =  72.0%
+  libero_goal_object       47/  50 =  94.0%
+  libero_goal_swap         49/  50 =  98.0%
+  libero_goal_task         50/  50 = 100.0%
+  libero_object_lan        50/  50 = 100.0%
+  libero_object_object     44/  50 =  88.0%
+  libero_object_swap       50/  50 = 100.0%
+  libero_object_task       50/  50 = 100.0%
+  libero_spatial_env       22/  25 =  88.0%
+  libero_spatial_lan       48/  50 =  96.0%
+  libero_spatial_object    47/  50 =  94.0%
+  libero_spatial_swap      50/  50 = 100.0%
+  libero_spatial_task      26/  50 =  52.0%
+tasks complete 16 of 200
+lowest so far: 10_object-0 0/50, spatial_task-0 26/50, goal_lan-0 36/50, 10_swap-0 42/50, object_object-0 44/50, spatial_env-0 22/25, 10_lan-0 47/50, goal_object-0 47/50
+elapsed 3.7 h, 3.9 episodes/min so far; work left about 26.3 h (ends about Fri 04 Dec 12:40), then the 3 repaired tasks (~1 h)
+expected final score 90.1% (official so far 759/877; development-round rates scaled by 0.976, the official/development ratio on the finished tasks)

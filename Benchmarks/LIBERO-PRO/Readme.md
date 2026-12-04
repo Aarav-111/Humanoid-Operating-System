@@ -7,6 +7,9 @@
   <img src="../../assets/badges/libero-pro-inputs.svg" alt="inputs">
 </p>
 
+<!-- k9d-v2:latest -->
+> **Latest, 5 December 2026: K9D-v2 scores 93.80% on LIBERO-PRO** (official protocol, all 10,000 episodes, every task counted). Its write-up, code, sealed plans and logs are in [K9D-v2](K9D-v2/README.md). The page below is the earlier K9D-v1 run (88.3%).
+
 # K9D-v1 on LIBERO-PRO: how the benchmark was run, fairly
 
 **Total (official metric, mean of the 20 cells): 88.3%** over 10,000 episodes.

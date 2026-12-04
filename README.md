@@ -6,7 +6,7 @@
   <a href="https://github.com/Aarav-111/Humanoid-Operating-System#recent-updates"><img src="https://img.shields.io/badge/Latest-HOS%201.5-0ea5e9?style=flat-square" alt="Latest: HOS 1.5"></a>
 <a href="#release-timeline"><img src="https://img.shields.io/badge/Next-HOS%20X%20in%20Dec%202026-f97316?style=flat-square" alt="Next: HOS X in December 2026"></a>
   <a href="https://github.com/Aarav-111/Humanoid-Operating-System#benchmarking"><img src="assets/badges/hos-mmro.svg" alt="MMRO (K5D): 99%"></a>
-  <a href="https://github.com/Aarav-111/Humanoid-Operating-System/tree/main/Benchmarks/LIBERO-PRO"><img src="assets/badges/libero-pro-total.svg" alt="LIBERO-PRO (K9D-v1): 88.3%"></a><!-- libero-pro:badge -->
+  <a href="https://github.com/Aarav-111/Humanoid-Operating-System/tree/main/Benchmarks/LIBERO-PRO/K9D-v2"><img src="assets/badges/libero-pro-v2-total.svg" alt="LIBERO-PRO (K9D-v2): 93.8%"></a><!-- libero-pro:badge -->
   <a href="https://github.com/Aarav-111/Humanoid-Operating-System#camera-ready-gripper"><img src="assets/badges/hos-gripper.svg" alt="New: Camera-Ready Gripper"></a>
   <a href="https://github.com/Aarav-111/Humanoid-Operating-System/tree/main/Software"><img src="https://img.shields.io/badge/Python-3-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python: 3"></a>
   <a href="https://github.com/Aarav-111/Humanoid-Operating-System/tree/main/Hardware/Firmware"><img src="https://img.shields.io/badge/Firmware-Shell--x%20v0.20-00979D?style=flat-square&logo=arduino&logoColor=white" alt="Firmware: Shell-x"></a>
@@ -153,6 +153,28 @@ Today's robots are brilliant in factories and helpless in a messy kitchen. Robot
   <img src="assets/hos-timeline.svg" alt="Release timeline from HOS 0.9 (Sep 2026) to HOS 2.0 (Jan 2027)" width="80%">
 </p>
 
+
+### BREAKING: 5 December 2026: K9D-v2 reaches 93.8% on LIBERO-PRO
+<!-- libero-pro-v2:update -->
+
+**K9D-v2 on LIBERO-PRO: 93.80% over all 10,000 official episodes, with every task counted.** K9D-v2 plans each task
+once, before the run, from its first camera frame (gpt-6-luna, 69 calls, $0.61 for all tasks), then in
+every episode finds the named objects again in 3D with the robot's own cameras, acts with general skills and checks
+every result, with no model call during an episode. It stays above 90% on all five LIBERO-PRO perturbation types.
+The run's write-up, code, sealed plans and every log: [Benchmarks/LIBERO-PRO/K9D-v2](https://github.com/Aarav-111/Humanoid-Operating-System/tree/main/Benchmarks/LIBERO-PRO/K9D-v2).
+
+| Rank | System | LIBERO-PRO Total |
+| :-: | --- | :-: |
+| 1 | **K9D-v2 (this run)** | **93.8%** |
+| 2 | K9D-v1 (our earlier run) | 88.3% |
+| 3 | RageVLA n1 | 73.0% |
+| 4 | Pi0.5 | 53.0% |
+| 5 | OpenVLA | 52.0% |
+
+Five tasks scored 0 (three have defective task files; repaired, they scored 146 of 150 in a separate run that
+is not part of the score), and a first official run of K9D-v2 was stopped after 877 episodes; both are explained in
+the write-up. K9D-v2 is a planner-plus-skills system with depth, not an end-to-end trained model like the VLAs in the
+table, so the comparison is not like-for-like.
 
 ### BREAKING: 30 November 2026: K9D-v1 tops the LIBERO-PRO leaderboard at 88.3%
 <!-- libero-pro:update -->
@@ -455,6 +477,21 @@ Next up: HOS X launch (December 2026), HOS 1.0 sunset (30 Nov 2026), the second 
 
 <p align="center">
   <img src="assets/hos-benchmark.svg" alt="K5D scored 99 percent on the MMRO benchmark" width="80%">
+</p>
+
+### LIBERO-PRO (K9D-v2)
+<!-- libero-pro-v2:bench -->
+
+<p align="center">
+  <a href="https://github.com/Aarav-111/Humanoid-Operating-System/blob/main/Benchmarks/LIBERO-PRO/K9D-v2/README.md"><img src="assets/libero-pro-v2/banner.svg" alt="K9D-v2 on LIBERO-PRO: 93.8%" width="100%"></a>
+</p>
+
+K9D-v2 scored **93.80%** over all 10,000 episodes of the official LIBERO-PRO protocol, every task counted, and stays
+above 90% on all five perturbation types. The page [K9D-v2 on LIBERO-PRO](https://github.com/Aarav-111/Humanoid-Operating-System/blob/main/Benchmarks/LIBERO-PRO/K9D-v2/README.md)
+explains every rule, shows the full results, the five zero-score tasks and the stopped first run, and links every log.
+
+<p align="center">
+  <img src="assets/libero-pro-v2/compare.svg" alt="LIBERO-PRO Totals" width="80%">
 </p>
 
 ### LIBERO-PRO (K9D-v1)

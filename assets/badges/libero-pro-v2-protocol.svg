@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="152" height="22" role="img" aria-label="protocol: official">
+  <rect width="152" height="22" rx="4" fill="#555"/><rect x="76" width="76" height="22" rx="4" fill="#2eb872"/>
+  <rect x="76" width="6" height="22" fill="#2eb872"/>
+  <g fill="#fff" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="11">
+    <text x="38.0" y="15">protocol</text><text x="114.0" y="15" font-weight="bold">official</text>
+  </g>
+</svg>

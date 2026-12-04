@@ -1,0 +1,16 @@
+K9D-v2 on LIBERO-PRO: repaired-task run (reported separately, NEVER part of the headline score)
+
+Run: 5 Dec 2026, 02:52 to 03:20 IST, same frozen code and same sealed plans as the official run.
+Only change: the defect in each of the three task files below was corrected (repaired files hashed in the manifest).
+
+Result: 146 of 150 episodes = 97.33%
+
+  libero_object_env-2   50/50  (published file: the bottle starts sunk inside the table)
+  libero_10_task-8      50/50  (published file: the goal check does not match the instruction)
+  libero_10_object-9    46/50  (published file: a broken object; the 4 failures, episodes 5, 26, 38, 47, ran out of steps)
+
+Headline score (unchanged, official task files as published, these three tasks counted as 0/50 each):
+  9,380 / 10,000 = 93.80%
+
+For reference only (not a LIBERO-PRO score): if the three repaired results replaced the three defective tasks,
+the total would be (9,380 + 146) / 10,000 = 95.26%.

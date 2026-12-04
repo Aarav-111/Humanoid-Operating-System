@@ -1,0 +1,1020 @@
+[2026-12-03 06:38:19] official run: 200 tasks x 50 episodes, 200 tasks not complete; workers 3, record True, dev_seed None
+[2026-12-03 06:38:19] start libero_goal_object-0 at episode 0 (50 left)
+[2026-12-03 06:38:19] start libero_spatial_object-0 at episode 0 (50 left)
+[2026-12-03 06:38:19] start libero_10_object-0 at episode 0 (50 left)
+[2026-12-03 06:38:49] OK   libero_goal_object-0 ep 0
+[2026-12-03 06:38:59] OK   libero_spatial_object-0 ep 0
+[2026-12-03 06:39:09] OK   libero_goal_object-0 ep 1
+[2026-12-03 06:39:29] OK   libero_goal_object-0 ep 2
+[2026-12-03 06:39:29] OK   libero_spatial_object-0 ep 1
+[2026-12-03 06:39:29] FAIL libero_10_object-0 ep 0 | plan finished, goal not met
+[2026-12-03 06:39:39] OK   libero_goal_object-0 ep 3
+[2026-12-03 06:39:59] OK   libero_goal_object-0 ep 4
+[2026-12-03 06:39:59] OK   libero_spatial_object-0 ep 2
+[2026-12-03 06:40:19] OK   libero_goal_object-0 ep 5
+[2026-12-03 06:40:29] FAIL libero_10_object-0 ep 1 | plan finished, goal not met
+[2026-12-03 06:40:39] OK   libero_goal_object-0 ep 6
+[2026-12-03 06:40:39] OK   libero_spatial_object-0 ep 3
+[2026-12-03 06:41:09] OK   libero_spatial_object-0 ep 4
+[2026-12-03 06:41:39] FAIL libero_goal_object-0 ep 7 | out of steps
+[2026-12-03 06:41:39] OK   libero_spatial_object-0 ep 5
+[2026-12-03 06:41:39] FAIL libero_10_object-0 ep 2 | plan finished, goal not met
+[2026-12-03 06:41:49] OK   libero_goal_object-0 ep 8
+[2026-12-03 06:42:10] OK   libero_goal_object-0 ep 9
+[2026-12-03 06:42:20] OK   libero_spatial_object-0 ep 6
+[2026-12-03 06:42:30] OK   libero_goal_object-0 ep 10
+[2026-12-03 06:42:50] OK   libero_goal_object-0 ep 11
+[2026-12-03 06:42:50] FAIL libero_10_object-0 ep 3 | out of steps
+[2026-12-03 06:43:00] OK   libero_spatial_object-0 ep 7
+[2026-12-03 06:43:10] OK   libero_goal_object-0 ep 12
+[2026-12-03 06:43:20] OK   libero_goal_object-0 ep 13
+[2026-12-03 06:43:30] OK   libero_spatial_object-0 ep 8
+[2026-12-03 06:43:40] OK   libero_goal_object-0 ep 14
+[2026-12-03 06:44:00] OK   libero_goal_object-0 ep 15
+[2026-12-03 06:44:00] OK   libero_spatial_object-0 ep 9
+[2026-12-03 06:44:00] FAIL libero_10_object-0 ep 4 | plan finished, goal not met
+[2026-12-03 06:44:20] OK   libero_goal_object-0 ep 16
+[2026-12-03 06:44:40] OK   libero_spatial_object-0 ep 10
+[2026-12-03 06:45:00] FAIL libero_10_object-0 ep 5 | plan finished, goal not met
+[2026-12-03 06:45:10] OK   libero_spatial_object-0 ep 11
+[2026-12-03 06:45:20] FAIL libero_goal_object-0 ep 17 | out of steps
+[2026-12-03 06:45:30] OK   libero_goal_object-0 ep 18
+[2026-12-03 06:45:40] OK   libero_spatial_object-0 ep 12
+[2026-12-03 06:45:50] OK   libero_goal_object-0 ep 19
+[2026-12-03 06:45:50] FAIL libero_10_object-0 ep 6 | plan finished, goal not met
+[2026-12-03 06:46:10] OK   libero_goal_object-0 ep 20
+[2026-12-03 06:46:10] OK   libero_spatial_object-0 ep 13
+[2026-12-03 06:46:40] OK   libero_spatial_object-0 ep 14
+[2026-12-03 06:46:50] FAIL libero_10_object-0 ep 7 | plan finished, goal not met
+[2026-12-03 06:47:00] FAIL libero_goal_object-0 ep 21 | out of steps
+[2026-12-03 06:47:10] OK   libero_spatial_object-0 ep 15
+[2026-12-03 06:47:20] OK   libero_goal_object-0 ep 22
+[2026-12-03 06:47:40] OK   libero_goal_object-0 ep 23
+[2026-12-03 06:47:40] OK   libero_spatial_object-0 ep 16
+[2026-12-03 06:47:50] FAIL libero_10_object-0 ep 8 | plan finished, goal not met
+[2026-12-03 06:48:00] OK   libero_goal_object-0 ep 24
+[2026-12-03 06:48:20] OK   libero_goal_object-0 ep 25
+[2026-12-03 06:48:20] OK   libero_spatial_object-0 ep 17
+[2026-12-03 06:48:20] progress: 53/10000 episodes, success 41 (77.36%), tasks complete 0/200
+[2026-12-03 06:48:30] OK   libero_goal_object-0 ep 26
+[2026-12-03 06:48:50] OK   libero_goal_object-0 ep 27
+[2026-12-03 06:48:50] OK   libero_spatial_object-0 ep 18
+[2026-12-03 06:48:50] FAIL libero_10_object-0 ep 9 | plan finished, goal not met
+[2026-12-03 06:49:10] OK   libero_goal_object-0 ep 28
+[2026-12-03 06:49:20] OK   libero_spatial_object-0 ep 19
+[2026-12-03 06:49:30] OK   libero_goal_object-0 ep 29
+[2026-12-03 06:49:50] OK   libero_goal_object-0 ep 30
+[2026-12-03 06:50:00] OK   libero_spatial_object-0 ep 20
+[2026-12-03 06:50:10] OK   libero_goal_object-0 ep 31
+[2026-12-03 06:50:10] FAIL libero_10_object-0 ep 10 | out of steps
+[2026-12-03 06:50:30] OK   libero_goal_object-0 ep 32
+[2026-12-03 06:50:30] OK   libero_spatial_object-0 ep 21
+[2026-12-03 06:50:40] OK   libero_goal_object-0 ep 33
+[2026-12-03 06:51:00] OK   libero_goal_object-0 ep 34
+[2026-12-03 06:51:00] OK   libero_spatial_object-0 ep 22
+[2026-12-03 06:51:20] OK   libero_goal_object-0 ep 35
+[2026-12-03 06:51:30] OK   libero_goal_object-0 ep 36
+[2026-12-03 06:51:30] FAIL libero_10_object-0 ep 11 | out of steps
+[2026-12-03 06:51:51] OK   libero_goal_object-0 ep 37
+[2026-12-03 06:51:51] FAIL libero_spatial_object-0 ep 23 | plan finished, goal not met
+[2026-12-03 06:52:11] OK   libero_goal_object-0 ep 38
+[2026-12-03 06:52:31] OK   libero_goal_object-0 ep 39
+[2026-12-03 06:52:31] OK   libero_spatial_object-0 ep 24
+[2026-12-03 06:52:41] FAIL libero_10_object-0 ep 12 | plan finished, goal not met
+[2026-12-03 06:52:51] OK   libero_goal_object-0 ep 40
+[2026-12-03 06:53:01] OK   libero_goal_object-0 ep 41
+[2026-12-03 06:53:01] OK   libero_spatial_object-0 ep 25
+[2026-12-03 07:41:15] official run: 200 tasks x 50 episodes, 200 tasks not complete; workers 3, record True, dev_seed None
+[2026-12-03 07:41:15] start libero_goal_object-0 at episode 43 (7 left)
+[2026-12-03 07:41:15] start libero_spatial_object-0 at episode 26 (24 left)
+[2026-12-03 07:41:15] start libero_10_object-0 at episode 13 (37 left)
+[2026-12-03 07:41:25] OK   libero_goal_object-0 ep 0
+[2026-12-03 07:41:25] OK   libero_goal_object-0 ep 1
+[2026-12-03 07:41:25] OK   libero_goal_object-0 ep 2
+[2026-12-03 07:41:25] OK   libero_goal_object-0 ep 3
+[2026-12-03 07:41:25] OK   libero_goal_object-0 ep 4
+[2026-12-03 07:41:25] OK   libero_goal_object-0 ep 5
+[2026-12-03 07:41:25] OK   libero_goal_object-0 ep 6
+[2026-12-03 07:41:25] FAIL libero_goal_object-0 ep 7 | out of steps
+[2026-12-03 07:41:25] OK   libero_goal_object-0 ep 8
+[2026-12-03 07:41:25] OK   libero_goal_object-0 ep 9
+[2026-12-03 07:41:25] OK   libero_goal_object-0 ep 10
+[2026-12-03 07:41:25] OK   libero_goal_object-0 ep 11
+[2026-12-03 07:41:25] OK   libero_goal_object-0 ep 12
+[2026-12-03 07:41:25] OK   libero_goal_object-0 ep 13
+[2026-12-03 07:41:25] OK   libero_goal_object-0 ep 14
+[2026-12-03 07:41:25] OK   libero_goal_object-0 ep 15
+[2026-12-03 07:41:25] OK   libero_goal_object-0 ep 16
+[2026-12-03 07:41:25] FAIL libero_goal_object-0 ep 17 | out of steps
+[2026-12-03 07:41:25] OK   libero_goal_object-0 ep 18
+[2026-12-03 07:41:25] OK   libero_goal_object-0 ep 19
+[2026-12-03 07:41:25] OK   libero_goal_object-0 ep 20
+[2026-12-03 07:41:25] FAIL libero_goal_object-0 ep 21 | out of steps
+[2026-12-03 07:41:25] OK   libero_goal_object-0 ep 22
+[2026-12-03 07:41:25] OK   libero_goal_object-0 ep 23
+[2026-12-03 07:41:25] OK   libero_goal_object-0 ep 24
+[2026-12-03 07:41:25] OK   libero_goal_object-0 ep 25
+[2026-12-03 07:41:25] OK   libero_goal_object-0 ep 26
+[2026-12-03 07:41:25] OK   libero_goal_object-0 ep 27
+[2026-12-03 07:41:25] OK   libero_goal_object-0 ep 28
+[2026-12-03 07:41:25] OK   libero_goal_object-0 ep 29
+[2026-12-03 07:41:25] OK   libero_goal_object-0 ep 30
+[2026-12-03 07:41:25] OK   libero_goal_object-0 ep 31
+[2026-12-03 07:41:25] OK   libero_goal_object-0 ep 32
+[2026-12-03 07:41:25] OK   libero_goal_object-0 ep 33
+[2026-12-03 07:41:25] OK   libero_goal_object-0 ep 34
+[2026-12-03 07:41:25] OK   libero_goal_object-0 ep 35
+[2026-12-03 07:41:25] OK   libero_goal_object-0 ep 36
+[2026-12-03 07:41:25] OK   libero_goal_object-0 ep 37
+[2026-12-03 07:41:25] OK   libero_goal_object-0 ep 38
+[2026-12-03 07:41:25] OK   libero_goal_object-0 ep 39
+[2026-12-03 07:41:25] OK   libero_goal_object-0 ep 40
+[2026-12-03 07:41:25] OK   libero_goal_object-0 ep 41
+[2026-12-03 07:41:25] OK   libero_goal_object-0 ep 42
+[2026-12-03 07:41:25] OK   libero_spatial_object-0 ep 0
+[2026-12-03 07:41:25] OK   libero_spatial_object-0 ep 1
+[2026-12-03 07:41:25] OK   libero_spatial_object-0 ep 2
+[2026-12-03 07:41:25] OK   libero_spatial_object-0 ep 3
+[2026-12-03 07:41:25] OK   libero_spatial_object-0 ep 4
+[2026-12-03 07:41:25] OK   libero_spatial_object-0 ep 5
+[2026-12-03 07:41:25] OK   libero_spatial_object-0 ep 6
+[2026-12-03 07:41:25] OK   libero_spatial_object-0 ep 7
+[2026-12-03 07:41:25] OK   libero_spatial_object-0 ep 8
+[2026-12-03 07:41:25] OK   libero_spatial_object-0 ep 9
+[2026-12-03 07:41:25] OK   libero_spatial_object-0 ep 10
+[2026-12-03 07:41:25] OK   libero_spatial_object-0 ep 11
+[2026-12-03 07:41:25] OK   libero_spatial_object-0 ep 12
+[2026-12-03 07:41:25] OK   libero_spatial_object-0 ep 13
+[2026-12-03 07:41:25] OK   libero_spatial_object-0 ep 14
+[2026-12-03 07:41:25] OK   libero_spatial_object-0 ep 15
+[2026-12-03 07:41:25] OK   libero_spatial_object-0 ep 16
+[2026-12-03 07:41:25] OK   libero_spatial_object-0 ep 17
+[2026-12-03 07:41:25] OK   libero_spatial_object-0 ep 18
+[2026-12-03 07:41:25] OK   libero_spatial_object-0 ep 19
+[2026-12-03 07:41:25] OK   libero_spatial_object-0 ep 20
+[2026-12-03 07:41:25] OK   libero_spatial_object-0 ep 21
+[2026-12-03 07:41:25] OK   libero_spatial_object-0 ep 22
+[2026-12-03 07:41:25] FAIL libero_spatial_object-0 ep 23 | plan finished, goal not met
+[2026-12-03 07:41:25] OK   libero_spatial_object-0 ep 24
+[2026-12-03 07:41:25] OK   libero_spatial_object-0 ep 25
+[2026-12-03 07:41:25] FAIL libero_10_object-0 ep 0 | plan finished, goal not met
+[2026-12-03 07:41:25] FAIL libero_10_object-0 ep 1 | plan finished, goal not met
+[2026-12-03 07:41:25] FAIL libero_10_object-0 ep 2 | plan finished, goal not met
+[2026-12-03 07:41:25] FAIL libero_10_object-0 ep 3 | out of steps
+[2026-12-03 07:41:25] FAIL libero_10_object-0 ep 4 | plan finished, goal not met
+[2026-12-03 07:41:25] FAIL libero_10_object-0 ep 5 | plan finished, goal not met
+[2026-12-03 07:41:25] FAIL libero_10_object-0 ep 6 | plan finished, goal not met
+[2026-12-03 07:41:25] FAIL libero_10_object-0 ep 7 | plan finished, goal not met
+[2026-12-03 07:41:25] FAIL libero_10_object-0 ep 8 | plan finished, goal not met
+[2026-12-03 07:41:25] FAIL libero_10_object-0 ep 9 | plan finished, goal not met
+[2026-12-03 07:41:25] FAIL libero_10_object-0 ep 10 | out of steps
+[2026-12-03 07:41:25] FAIL libero_10_object-0 ep 11 | out of steps
+[2026-12-03 07:41:25] FAIL libero_10_object-0 ep 12 | plan finished, goal not met
+[2026-12-03 07:41:45] OK   libero_goal_object-0 ep 43
+[2026-12-03 07:41:55] OK   libero_spatial_object-0 ep 26
+[2026-12-03 07:42:05] OK   libero_goal_object-0 ep 44
+[2026-12-03 07:42:25] OK   libero_goal_object-0 ep 45
+[2026-12-03 07:42:35] OK   libero_spatial_object-0 ep 27
+[2026-12-03 07:42:45] OK   libero_goal_object-0 ep 46
+[2026-12-03 07:42:45] FAIL libero_10_object-0 ep 13 | skill: could not grasp SOUP
+[2026-12-03 07:43:05] OK   libero_goal_object-0 ep 47
+[2026-12-03 07:43:05] OK   libero_spatial_object-0 ep 28
+[2026-12-03 07:43:15] OK   libero_goal_object-0 ep 48
+[2026-12-03 07:43:35] OK   libero_goal_object-0 ep 49
+[2026-12-03 07:43:35] OK   libero_spatial_object-0 ep 29
+[2026-12-03 07:43:35] start libero_object_object-0 at episode 0 (50 left)
+[2026-12-03 07:43:45] FAIL libero_10_object-0 ep 14 | plan finished, goal not met
+[2026-12-03 07:44:15] OK   libero_spatial_object-0 ep 30
+[2026-12-03 07:44:15] OK   libero_object_object-0 ep 0
+[2026-12-03 07:44:35] OK   libero_object_object-0 ep 1
+[2026-12-03 07:44:45] OK   libero_spatial_object-0 ep 31
+[2026-12-03 07:44:55] FAIL libero_10_object-0 ep 15 | plan finished, goal not met
+[2026-12-03 07:45:05] OK   libero_object_object-0 ep 2
+[2026-12-03 07:45:15] OK   libero_spatial_object-0 ep 32
+[2026-12-03 07:45:35] OK   libero_object_object-0 ep 3
+[2026-12-03 07:45:45] OK   libero_spatial_object-0 ep 33
+[2026-12-03 07:45:55] FAIL libero_10_object-0 ep 16 | plan finished, goal not met
+[2026-12-03 07:46:05] OK   libero_object_object-0 ep 4
+[2026-12-03 07:46:15] OK   libero_spatial_object-0 ep 34
+[2026-12-03 07:46:35] OK   libero_object_object-0 ep 5
+[2026-12-03 07:46:56] OK   libero_spatial_object-0 ep 35
+[2026-12-03 07:46:56] FAIL libero_10_object-0 ep 17 | plan finished, goal not met
+[2026-12-03 07:47:06] FAIL libero_object_object-0 ep 6 | out of steps
+[2026-12-03 07:47:26] OK   libero_spatial_object-0 ep 36
+[2026-12-03 07:47:46] FAIL libero_object_object-0 ep 7 | out of steps
+[2026-12-03 07:47:56] OK   libero_spatial_object-0 ep 37
+[2026-12-03 07:47:56] FAIL libero_10_object-0 ep 18 | plan finished, goal not met
+[2026-12-03 07:48:06] OK   libero_object_object-0 ep 8
+[2026-12-03 07:48:36] OK   libero_spatial_object-0 ep 38
+[2026-12-03 07:48:46] OK   libero_object_object-0 ep 9
+[2026-12-03 07:48:56] FAIL libero_10_object-0 ep 19 | plan finished, goal not met
+[2026-12-03 07:49:26] FAIL libero_spatial_object-0 ep 39 | out of steps
+[2026-12-03 07:49:26] FAIL libero_object_object-0 ep 10 | out of steps
+[2026-12-03 07:49:56] OK   libero_object_object-0 ep 11
+[2026-12-03 07:50:06] OK   libero_spatial_object-0 ep 40
+[2026-12-03 07:50:06] FAIL libero_10_object-0 ep 20 | skill: it slipped out of the hand
+[2026-12-03 07:50:26] FAIL libero_object_object-0 ep 12 | plan finished, goal not met
+[2026-12-03 07:50:36] OK   libero_spatial_object-0 ep 41
+[2026-12-03 07:51:06] OK   libero_spatial_object-0 ep 42
+[2026-12-03 07:51:06] OK   libero_object_object-0 ep 13
+[2026-12-03 07:51:16] progress: 128/10000 episodes, success 98 (76.56%), tasks complete 1/200
+[2026-12-03 07:51:26] FAIL libero_10_object-0 ep 21 | out of steps
+[2026-12-03 07:51:26] OK   libero_object_object-0 ep 14
+[2026-12-03 07:51:56] FAIL libero_spatial_object-0 ep 43 | plan finished, goal not met
+[2026-12-03 07:51:56] OK   libero_object_object-0 ep 15
+[2026-12-03 07:52:26] OK   libero_spatial_object-0 ep 44
+[2026-12-03 07:52:26] OK   libero_object_object-0 ep 16
+[2026-12-03 07:52:46] FAIL libero_10_object-0 ep 22 | skill: could not grasp SOUP
+[2026-12-03 07:52:56] OK   libero_object_object-0 ep 17
+[2026-12-03 07:53:06] OK   libero_spatial_object-0 ep 45
+[2026-12-03 07:53:16] OK   libero_object_object-0 ep 18
+[2026-12-03 07:53:36] OK   libero_spatial_object-0 ep 46
+[2026-12-03 07:53:46] FAIL libero_10_object-0 ep 23 | plan finished, goal not met
+[2026-12-03 07:53:56] OK   libero_object_object-0 ep 19
+[2026-12-03 07:54:06] OK   libero_spatial_object-0 ep 47
+[2026-12-03 07:54:26] OK   libero_object_object-0 ep 20
+[2026-12-03 07:54:36] OK   libero_spatial_object-0 ep 48
+[2026-12-03 07:54:46] FAIL libero_10_object-0 ep 24 | skill: it slipped out of the hand
+[2026-12-03 07:54:46] OK   libero_object_object-0 ep 21
+[2026-12-03 07:55:17] OK   libero_spatial_object-0 ep 49
+[2026-12-03 07:55:17] OK   libero_object_object-0 ep 22
+[2026-12-03 07:55:17] start libero_goal_swap-0 at episode 0 (50 left)
+[2026-12-03 07:55:37] FAIL libero_10_object-0 ep 25 | plan finished, goal not met
+[2026-12-03 07:55:47] FAIL libero_object_object-0 ep 23 | out of steps
+[2026-12-03 07:55:47] OK   libero_goal_swap-0 ep 0
+[2026-12-03 07:55:57] OK   libero_goal_swap-0 ep 1
+[2026-12-03 07:56:07] OK   libero_object_object-0 ep 24
+[2026-12-03 07:56:17] OK   libero_goal_swap-0 ep 2
+[2026-12-03 07:56:37] OK   libero_object_object-0 ep 25
+[2026-12-03 07:56:37] OK   libero_goal_swap-0 ep 3
+[2026-12-03 07:56:47] FAIL libero_10_object-0 ep 26 | skill: could not grasp SOUP
+[2026-12-03 07:56:47] OK   libero_goal_swap-0 ep 4
+[2026-12-03 07:57:07] OK   libero_object_object-0 ep 26
+[2026-12-03 07:57:07] OK   libero_goal_swap-0 ep 5
+[2026-12-03 07:57:27] OK   libero_goal_swap-0 ep 6
+[2026-12-03 07:57:37] OK   libero_object_object-0 ep 27
+[2026-12-03 07:57:47] OK   libero_goal_swap-0 ep 7
+[2026-12-03 07:57:57] FAIL libero_10_object-0 ep 27 | plan finished, goal not met
+[2026-12-03 07:58:07] OK   libero_object_object-0 ep 28
+[2026-12-03 07:58:07] OK   libero_goal_swap-0 ep 8
+[2026-12-03 07:58:17] OK   libero_goal_swap-0 ep 9
+[2026-12-03 07:58:37] OK   libero_object_object-0 ep 29
+[2026-12-03 07:58:37] OK   libero_goal_swap-0 ep 10
+[2026-12-03 07:58:57] OK   libero_object_object-0 ep 30
+[2026-12-03 07:58:57] OK   libero_goal_swap-0 ep 11
+[2026-12-03 07:59:17] FAIL libero_10_object-0 ep 28 | out of steps
+[2026-12-03 07:59:17] OK   libero_goal_swap-0 ep 12
+[2026-12-03 07:59:37] OK   libero_object_object-0 ep 31
+[2026-12-03 08:00:07] FAIL libero_object_object-0 ep 32 | out of steps
+[2026-12-03 08:00:07] FAIL libero_goal_swap-0 ep 13 | out of steps
+[2026-12-03 08:00:17] FAIL libero_10_object-0 ep 29 | plan finished, goal not met
+[2026-12-03 08:00:27] OK   libero_goal_swap-0 ep 14
+[2026-12-03 08:00:37] OK   libero_object_object-0 ep 33
+[2026-12-03 08:00:47] OK   libero_goal_swap-0 ep 15
+[2026-12-03 08:00:57] OK   libero_object_object-0 ep 34
+[2026-12-03 08:01:07] OK   libero_goal_swap-0 ep 16
+[2026-12-03 08:01:17] progress: 182/10000 episodes, success 139 (76.37%), tasks complete 2/200
+[2026-12-03 08:01:27] OK   libero_object_object-0 ep 35
+[2026-12-03 08:01:27] OK   libero_goal_swap-0 ep 17
+[2026-12-03 08:01:37] FAIL libero_10_object-0 ep 30 | out of steps
+[2026-12-03 08:01:47] OK   libero_goal_swap-0 ep 18
+[2026-12-03 08:01:57] OK   libero_object_object-0 ep 36
+[2026-12-03 08:02:07] OK   libero_goal_swap-0 ep 19
+[2026-12-03 08:02:17] OK   libero_goal_swap-0 ep 20
+[2026-12-03 08:02:27] OK   libero_object_object-0 ep 37
+[2026-12-03 08:02:37] OK   libero_goal_swap-0 ep 21
+[2026-12-03 08:02:47] FAIL libero_10_object-0 ep 31 | plan finished, goal not met
+[2026-12-03 08:02:57] OK   libero_object_object-0 ep 38
+[2026-12-03 08:02:57] OK   libero_goal_swap-0 ep 22
+[2026-12-03 08:03:17] OK   libero_goal_swap-0 ep 23
+[2026-12-03 08:03:27] OK   libero_object_object-0 ep 39
+[2026-12-03 08:03:27] OK   libero_goal_swap-0 ep 24
+[2026-12-03 08:03:47] OK   libero_object_object-0 ep 40
+[2026-12-03 08:03:47] OK   libero_goal_swap-0 ep 25
+[2026-12-03 08:03:57] FAIL libero_10_object-0 ep 32 | skill: could not grasp SOUP
+[2026-12-03 08:04:07] OK   libero_goal_swap-0 ep 26
+[2026-12-03 08:04:18] OK   libero_object_object-0 ep 41
+[2026-12-03 08:04:28] OK   libero_goal_swap-0 ep 27
+[2026-12-03 08:04:38] OK   libero_goal_swap-0 ep 28
+[2026-12-03 08:04:48] OK   libero_object_object-0 ep 42
+[2026-12-03 08:04:58] FAIL libero_10_object-0 ep 33 | plan finished, goal not met
+[2026-12-03 08:04:58] OK   libero_goal_swap-0 ep 29
+[2026-12-03 08:05:18] OK   libero_object_object-0 ep 43
+[2026-12-03 08:05:18] OK   libero_goal_swap-0 ep 30
+[2026-12-03 08:05:38] OK   libero_goal_swap-0 ep 31
+[2026-12-03 08:05:48] OK   libero_object_object-0 ep 44
+[2026-12-03 08:05:58] OK   libero_goal_swap-0 ep 32
+[2026-12-03 08:06:08] FAIL libero_10_object-0 ep 34 | plan finished, goal not met
+[2026-12-03 08:06:08] OK   libero_object_object-0 ep 45
+[2026-12-03 08:06:08] OK   libero_goal_swap-0 ep 33
+[2026-12-03 08:06:28] OK   libero_goal_swap-0 ep 34
+[2026-12-03 08:06:38] OK   libero_object_object-0 ep 46
+[2026-12-03 08:06:48] OK   libero_goal_swap-0 ep 35
+[2026-12-03 08:06:58] OK   libero_goal_swap-0 ep 36
+[2026-12-03 08:07:08] OK   libero_object_object-0 ep 47
+[2026-12-03 08:07:18] FAIL libero_10_object-0 ep 35 | plan finished, goal not met
+[2026-12-03 08:07:18] OK   libero_goal_swap-0 ep 37
+[2026-12-03 08:07:38] OK   libero_object_object-0 ep 48
+[2026-12-03 08:07:38] OK   libero_goal_swap-0 ep 38
+[2026-12-03 08:07:58] OK   libero_goal_swap-0 ep 39
+[2026-12-03 08:08:18] FAIL libero_10_object-0 ep 36 | plan finished, goal not met
+[2026-12-03 08:08:18] OK   libero_object_object-0 ep 49
+[2026-12-03 08:08:18] OK   libero_goal_swap-0 ep 40
+[2026-12-03 08:08:18] start libero_spatial_swap-0 at episode 0 (50 left)
+[2026-12-03 08:08:28] OK   libero_goal_swap-0 ep 41
+[2026-12-03 08:08:48] OK   libero_goal_swap-0 ep 42
+[2026-12-03 08:08:58] OK   libero_spatial_swap-0 ep 0
+[2026-12-03 08:09:08] OK   libero_goal_swap-0 ep 43
+[2026-12-03 08:09:28] FAIL libero_10_object-0 ep 37 | out of steps
+[2026-12-03 08:09:28] OK   libero_goal_swap-0 ep 44
+[2026-12-03 08:09:38] OK   libero_goal_swap-0 ep 45
+[2026-12-03 08:09:38] OK   libero_spatial_swap-0 ep 1
+[2026-12-03 08:09:58] OK   libero_goal_swap-0 ep 46
+[2026-12-03 08:10:08] OK   libero_spatial_swap-0 ep 2
+[2026-12-03 08:10:18] OK   libero_goal_swap-0 ep 47
+[2026-12-03 08:10:28] OK   libero_goal_swap-0 ep 48
+[2026-12-03 08:10:38] FAIL libero_10_object-0 ep 38 | plan finished, goal not met
+[2026-12-03 08:10:48] OK   libero_goal_swap-0 ep 49
+[2026-12-03 08:10:48] OK   libero_spatial_swap-0 ep 3
+[2026-12-03 08:10:48] start libero_10_swap-0 at episode 0 (50 left)
+[2026-12-03 08:11:18] OK   libero_spatial_swap-0 ep 4
+[2026-12-03 08:11:18] progress: 244/10000 episodes, success 192 (78.69%), tasks complete 4/200
+[2026-12-03 08:11:28] FAIL libero_10_object-0 ep 39 | skill: it slipped out of the hand
+[2026-12-03 08:11:58] OK   libero_spatial_swap-0 ep 5
+[2026-12-03 08:11:58] OK   libero_10_swap-0 ep 0
+[2026-12-03 08:12:28] OK   libero_spatial_swap-0 ep 6
+[2026-12-03 08:12:49] FAIL libero_10_object-0 ep 40 | plan finished, goal not met
+[2026-12-03 08:12:59] OK   libero_10_swap-0 ep 1
+[2026-12-03 08:13:09] OK   libero_spatial_swap-0 ep 7
+[2026-12-03 08:13:39] OK   libero_spatial_swap-0 ep 8
+[2026-12-03 08:13:49] FAIL libero_10_object-0 ep 41 | plan finished, goal not met
+[2026-12-03 08:13:59] FAIL libero_10_swap-0 ep 2 | plan finished, goal not met
+[2026-12-03 08:14:09] OK   libero_spatial_swap-0 ep 9
+[2026-12-03 08:14:39] OK   libero_spatial_swap-0 ep 10
+[2026-12-03 08:14:49] FAIL libero_10_object-0 ep 42 | plan finished, goal not met
+[2026-12-03 08:15:09] OK   libero_10_swap-0 ep 3
+[2026-12-03 08:15:19] OK   libero_spatial_swap-0 ep 11
+[2026-12-03 08:15:49] FAIL libero_10_object-0 ep 43 | plan finished, goal not met
+[2026-12-03 08:15:49] OK   libero_spatial_swap-0 ep 12
+[2026-12-03 08:16:09] OK   libero_10_swap-0 ep 4
+[2026-12-03 08:16:19] OK   libero_spatial_swap-0 ep 13
+[2026-12-03 08:16:49] FAIL libero_10_object-0 ep 44 | plan finished, goal not met
+[2026-12-03 08:16:59] OK   libero_spatial_swap-0 ep 14
+[2026-12-03 08:17:19] OK   libero_10_swap-0 ep 5
+[2026-12-03 08:17:29] OK   libero_spatial_swap-0 ep 15
+[2026-12-03 08:18:09] FAIL libero_10_object-0 ep 45 | out of steps
+[2026-12-03 08:18:09] OK   libero_spatial_swap-0 ep 16
+[2026-12-03 08:18:19] OK   libero_10_swap-0 ep 6
+[2026-12-03 08:18:39] OK   libero_spatial_swap-0 ep 17
+[2026-12-03 08:19:09] FAIL libero_10_object-0 ep 46 | plan finished, goal not met
+[2026-12-03 08:19:09] OK   libero_spatial_swap-0 ep 18
+[2026-12-03 08:19:29] FAIL libero_10_swap-0 ep 7 | plan finished, goal not met
+[2026-12-03 08:19:49] OK   libero_spatial_swap-0 ep 19
+[2026-12-03 08:19:59] FAIL libero_10_object-0 ep 47 | plan finished, goal not met
+[2026-12-03 08:20:19] OK   libero_spatial_swap-0 ep 20
+[2026-12-03 08:20:39] OK   libero_10_swap-0 ep 8
+[2026-12-03 08:20:49] OK   libero_spatial_swap-0 ep 21
+[2026-12-03 08:20:59] FAIL libero_10_object-0 ep 48 | plan finished, goal not met
+[2026-12-03 08:21:20] progress: 280/10000 episodes, success 216 (77.14%), tasks complete 4/200
+[2026-12-03 08:21:30] OK   libero_spatial_swap-0 ep 22
+[2026-12-03 08:21:40] OK   libero_10_swap-0 ep 9
+[2026-12-03 08:22:00] FAIL libero_10_object-0 ep 49 | plan finished, goal not met
+[2026-12-03 08:22:00] OK   libero_spatial_swap-0 ep 23
+[2026-12-03 08:22:00] start libero_object_swap-0 at episode 0 (50 left)
+[2026-12-03 08:22:30] OK   libero_spatial_swap-0 ep 24
+[2026-12-03 08:22:40] OK   libero_10_swap-0 ep 10
+[2026-12-03 08:22:40] OK   libero_object_swap-0 ep 0
+[2026-12-03 08:23:00] OK   libero_spatial_swap-0 ep 25
+[2026-12-03 08:23:00] OK   libero_object_swap-0 ep 1
+[2026-12-03 08:23:30] OK   libero_object_swap-0 ep 2
+[2026-12-03 08:23:40] OK   libero_spatial_swap-0 ep 26
+[2026-12-03 08:23:40] OK   libero_10_swap-0 ep 11
+[2026-12-03 08:23:50] OK   libero_object_swap-0 ep 3
+[2026-12-03 08:24:10] OK   libero_object_swap-0 ep 4
+[2026-12-03 08:24:20] OK   libero_spatial_swap-0 ep 27
+[2026-12-03 08:24:40] OK   libero_object_swap-0 ep 5
+[2026-12-03 08:24:50] OK   libero_spatial_swap-0 ep 28
+[2026-12-03 08:24:50] OK   libero_10_swap-0 ep 12
+[2026-12-03 08:25:00] OK   libero_object_swap-0 ep 6
+[2026-12-03 08:25:20] OK   libero_object_swap-0 ep 7
+[2026-12-03 08:25:30] OK   libero_spatial_swap-0 ep 29
+[2026-12-03 08:25:50] OK   libero_10_swap-0 ep 13
+[2026-12-03 08:25:50] OK   libero_object_swap-0 ep 8
+[2026-12-03 08:26:00] OK   libero_spatial_swap-0 ep 30
+[2026-12-03 08:26:10] OK   libero_object_swap-0 ep 9
+[2026-12-03 08:26:30] OK   libero_spatial_swap-0 ep 31
+[2026-12-03 08:26:30] OK   libero_object_swap-0 ep 10
+[2026-12-03 08:27:00] OK   libero_spatial_swap-0 ep 32
+[2026-12-03 08:27:00] OK   libero_10_swap-0 ep 14
+[2026-12-03 08:27:00] OK   libero_object_swap-0 ep 11
+[2026-12-03 08:27:20] OK   libero_object_swap-0 ep 12
+[2026-12-03 08:27:40] OK   libero_spatial_swap-0 ep 33
+[2026-12-03 08:27:50] OK   libero_object_swap-0 ep 13
+[2026-12-03 08:28:00] OK   libero_10_swap-0 ep 15
+[2026-12-03 08:28:10] OK   libero_object_swap-0 ep 14
+[2026-12-03 08:28:20] OK   libero_spatial_swap-0 ep 34
+[2026-12-03 08:28:30] OK   libero_object_swap-0 ep 15
+[2026-12-03 08:28:50] OK   libero_spatial_swap-0 ep 35
+[2026-12-03 08:29:00] OK   libero_10_swap-0 ep 16
+[2026-12-03 08:29:00] OK   libero_object_swap-0 ep 16
+[2026-12-03 08:29:20] OK   libero_object_swap-0 ep 17
+[2026-12-03 08:29:30] OK   libero_spatial_swap-0 ep 36
+[2026-12-03 08:29:40] OK   libero_object_swap-0 ep 18
+[2026-12-03 08:30:01] OK   libero_spatial_swap-0 ep 37
+[2026-12-03 08:30:01] OK   libero_10_swap-0 ep 17
+[2026-12-03 08:30:11] OK   libero_object_swap-0 ep 19
+[2026-12-03 08:30:31] OK   libero_object_swap-0 ep 20
+[2026-12-03 08:30:41] OK   libero_spatial_swap-0 ep 38
+[2026-12-03 08:31:01] OK   libero_object_swap-0 ep 21
+[2026-12-03 08:31:11] OK   libero_spatial_swap-0 ep 39
+[2026-12-03 08:31:11] FAIL libero_10_swap-0 ep 18 | plan finished, goal not met
+[2026-12-03 08:31:21] OK   libero_object_swap-0 ep 22
+[2026-12-03 08:31:21] progress: 332/10000 episodes, success 266 (80.12%), tasks complete 5/200
+[2026-12-03 08:31:41] OK   libero_object_swap-0 ep 23
+[2026-12-03 08:31:51] OK   libero_spatial_swap-0 ep 40
+[2026-12-03 08:32:11] OK   libero_object_swap-0 ep 24
+[2026-12-03 08:32:21] OK   libero_10_swap-0 ep 19
+[2026-12-03 08:32:31] OK   libero_spatial_swap-0 ep 41
+[2026-12-03 08:32:31] OK   libero_object_swap-0 ep 25
+[2026-12-03 08:32:51] OK   libero_object_swap-0 ep 26
+[2026-12-03 08:33:11] OK   libero_spatial_swap-0 ep 42
+[2026-12-03 08:33:11] OK   libero_object_swap-0 ep 27
+[2026-12-03 08:33:21] OK   libero_10_swap-0 ep 20
+[2026-12-03 08:33:41] OK   libero_spatial_swap-0 ep 43
+[2026-12-03 08:33:41] OK   libero_object_swap-0 ep 28
+[2026-12-03 08:34:01] OK   libero_object_swap-0 ep 29
+[2026-12-03 08:34:11] OK   libero_spatial_swap-0 ep 44
+[2026-12-03 08:34:21] OK   libero_10_swap-0 ep 21
+[2026-12-03 08:34:21] OK   libero_object_swap-0 ep 30
+[2026-12-03 08:34:41] OK   libero_spatial_swap-0 ep 45
+[2026-12-03 08:34:51] OK   libero_object_swap-0 ep 31
+[2026-12-03 08:35:11] OK   libero_object_swap-0 ep 32
+[2026-12-03 08:35:21] OK   libero_spatial_swap-0 ep 46
+[2026-12-03 08:35:21] OK   libero_10_swap-0 ep 22
+[2026-12-03 08:35:41] OK   libero_object_swap-0 ep 33
+[2026-12-03 08:35:51] OK   libero_spatial_swap-0 ep 47
+[2026-12-03 08:36:01] OK   libero_object_swap-0 ep 34
+[2026-12-03 08:36:21] OK   libero_object_swap-0 ep 35
+[2026-12-03 08:36:31] OK   libero_spatial_swap-0 ep 48
+[2026-12-03 08:36:31] OK   libero_10_swap-0 ep 23
+[2026-12-03 08:36:51] OK   libero_object_swap-0 ep 36
+[2026-12-03 08:37:01] OK   libero_spatial_swap-0 ep 49
+[2026-12-03 08:37:01] start libero_goal_lan-0 at episode 0 (50 left)
+[2026-12-03 08:37:11] OK   libero_object_swap-0 ep 37
+[2026-12-03 08:37:31] OK   libero_object_swap-0 ep 38
+[2026-12-03 08:37:41] FAIL libero_10_swap-0 ep 24 | out of steps
+[2026-12-03 08:37:51] OK   libero_object_swap-0 ep 39
+[2026-12-03 08:38:11] OK   libero_object_swap-0 ep 40
+[2026-12-03 08:38:11] FAIL libero_goal_lan-0 ep 0 | out of steps
+[2026-12-03 08:38:32] OK   libero_goal_lan-0 ep 1
+[2026-12-03 08:38:42] OK   libero_10_swap-0 ep 25
+[2026-12-03 08:38:42] OK   libero_object_swap-0 ep 41
+[2026-12-03 08:39:02] OK   libero_object_swap-0 ep 42
+[2026-12-03 08:39:22] FAIL libero_goal_lan-0 ep 2 | out of steps
+[2026-12-03 08:39:32] OK   libero_object_swap-0 ep 43
+[2026-12-03 08:39:52] OK   libero_10_swap-0 ep 26
+[2026-12-03 08:39:52] OK   libero_object_swap-0 ep 44
+[2026-12-03 08:40:12] OK   libero_object_swap-0 ep 45
+[2026-12-03 08:40:12] FAIL libero_goal_lan-0 ep 3 | out of steps
+[2026-12-03 08:40:32] OK   libero_goal_lan-0 ep 4
+[2026-12-03 08:40:42] OK   libero_object_swap-0 ep 46
+[2026-12-03 08:40:52] OK   libero_goal_lan-0 ep 5
+[2026-12-03 08:41:02] OK   libero_object_swap-0 ep 47
+[2026-12-03 08:41:12] FAIL libero_10_swap-0 ep 27 | out of steps
+[2026-12-03 08:41:22] OK   libero_object_swap-0 ep 48
+[2026-12-03 08:41:22] progress: 383/10000 episodes, success 312 (81.46%), tasks complete 6/200
+[2026-12-03 08:41:52] OK   libero_object_swap-0 ep 49
+[2026-12-03 08:41:52] FAIL libero_goal_lan-0 ep 6 | out of steps
+[2026-12-03 08:41:52] start libero_spatial_lan-0 at episode 0 (50 left)
+[2026-12-03 08:42:02] OK   libero_10_swap-0 ep 28
+[2026-12-03 08:42:02] OK   libero_goal_lan-0 ep 7
+[2026-12-03 08:42:32] OK   libero_spatial_lan-0 ep 0
+[2026-12-03 08:43:02] OK   libero_10_swap-0 ep 29
+[2026-12-03 08:43:02] FAIL libero_goal_lan-0 ep 8 | out of steps
+[2026-12-03 08:43:02] OK   libero_spatial_lan-0 ep 1
+[2026-12-03 08:43:12] OK   libero_goal_lan-0 ep 9
+[2026-12-03 08:43:32] OK   libero_goal_lan-0 ep 10
+[2026-12-03 08:43:42] OK   libero_spatial_lan-0 ep 2
+[2026-12-03 08:43:52] OK   libero_goal_lan-0 ep 11
+[2026-12-03 08:44:12] OK   libero_10_swap-0 ep 30
+[2026-12-03 08:44:12] OK   libero_goal_lan-0 ep 12
+[2026-12-03 08:44:12] OK   libero_spatial_lan-0 ep 3
+[2026-12-03 08:44:22] OK   libero_goal_lan-0 ep 13
+[2026-12-03 08:44:42] OK   libero_goal_lan-0 ep 14
+[2026-12-03 08:44:42] OK   libero_spatial_lan-0 ep 4
+[2026-12-03 08:45:02] OK   libero_10_swap-0 ep 31
+[2026-12-03 08:45:22] OK   libero_spatial_lan-0 ep 5
+[2026-12-03 08:45:42] FAIL libero_goal_lan-0 ep 15 | out of steps
+[2026-12-03 08:45:52] OK   libero_spatial_lan-0 ep 6
+[2026-12-03 08:46:02] OK   libero_goal_lan-0 ep 16
+[2026-12-03 08:46:12] OK   libero_10_swap-0 ep 32
+[2026-12-03 08:46:22] OK   libero_goal_lan-0 ep 17
+[2026-12-03 08:46:22] FAIL libero_spatial_lan-0 ep 7 | skill: could not grasp A
+[2026-12-03 08:46:32] OK   libero_goal_lan-0 ep 18
+[2026-12-03 08:46:52] OK   libero_goal_lan-0 ep 19
+[2026-12-03 08:47:03] OK   libero_spatial_lan-0 ep 8
+[2026-12-03 08:47:13] OK   libero_goal_lan-0 ep 20
+[2026-12-03 08:47:23] OK   libero_10_swap-0 ep 33
+[2026-12-03 08:47:53] FAIL libero_spatial_lan-0 ep 9 | out of steps
+[2026-12-03 08:48:03] FAIL libero_goal_lan-0 ep 21 | out of steps
+[2026-12-03 08:48:13] OK   libero_10_swap-0 ep 34
+[2026-12-03 08:48:23] OK   libero_spatial_lan-0 ep 10
+[2026-12-03 08:48:53] FAIL libero_goal_lan-0 ep 22 | out of steps
+[2026-12-03 08:49:03] OK   libero_spatial_lan-0 ep 11
+[2026-12-03 08:49:23] FAIL libero_10_swap-0 ep 35 | plan finished, goal not met
+[2026-12-03 08:49:43] OK   libero_spatial_lan-0 ep 12
+[2026-12-03 08:49:53] FAIL libero_goal_lan-0 ep 23 | out of steps
+[2026-12-03 08:50:13] OK   libero_spatial_lan-0 ep 13
+[2026-12-03 08:50:23] OK   libero_10_swap-0 ep 36
+[2026-12-03 08:50:43] FAIL libero_goal_lan-0 ep 24 | out of steps
+[2026-12-03 08:50:43] OK   libero_spatial_lan-0 ep 14
+[2026-12-03 08:50:53] OK   libero_goal_lan-0 ep 25
+[2026-12-03 08:51:13] OK   libero_goal_lan-0 ep 26
+[2026-12-03 08:51:13] OK   libero_spatial_lan-0 ep 15
+[2026-12-03 08:51:23] progress: 430/10000 episodes, success 349 (81.16%), tasks complete 7/200
+[2026-12-03 08:51:33] OK   libero_10_swap-0 ep 37
+[2026-12-03 08:51:53] OK   libero_spatial_lan-0 ep 16
+[2026-12-03 08:52:03] FAIL libero_goal_lan-0 ep 27 | out of steps
+[2026-12-03 08:52:23] OK   libero_goal_lan-0 ep 28
+[2026-12-03 08:52:23] OK   libero_spatial_lan-0 ep 17
+[2026-12-03 08:52:33] OK   libero_10_swap-0 ep 38
+[2026-12-03 08:52:43] OK   libero_goal_lan-0 ep 29
+[2026-12-03 08:52:53] OK   libero_spatial_lan-0 ep 18
+[2026-12-03 08:53:03] OK   libero_goal_lan-0 ep 30
+[2026-12-03 08:53:13] OK   libero_goal_lan-0 ep 31
+[2026-12-03 08:53:23] OK   libero_spatial_lan-0 ep 19
+[2026-12-03 08:53:33] OK   libero_10_swap-0 ep 39
+[2026-12-03 08:53:33] OK   libero_goal_lan-0 ep 32
+[2026-12-03 08:53:53] OK   libero_goal_lan-0 ep 33
+[2026-12-03 08:54:03] OK   libero_spatial_lan-0 ep 20
+[2026-12-03 08:54:13] OK   libero_goal_lan-0 ep 34
+[2026-12-03 08:54:33] OK   libero_spatial_lan-0 ep 21
+[2026-12-03 08:54:43] OK   libero_10_swap-0 ep 40
+[2026-12-03 08:55:03] FAIL libero_goal_lan-0 ep 35 | out of steps
+[2026-12-03 08:55:13] OK   libero_spatial_lan-0 ep 22
+[2026-12-03 08:55:44] OK   libero_10_swap-0 ep 41
+[2026-12-03 08:55:44] OK   libero_spatial_lan-0 ep 23
+[2026-12-03 08:55:54] FAIL libero_goal_lan-0 ep 36 | out of steps
+[2026-12-03 08:56:04] FAIL libero_10_swap-0 ep 42 | skill: it slipped out of the hand
+[2026-12-03 08:56:14] OK   libero_goal_lan-0 ep 37
+[2026-12-03 08:56:24] OK   libero_goal_lan-0 ep 38
+[2026-12-03 08:56:24] OK   libero_spatial_lan-0 ep 24
+[2026-12-03 08:56:44] OK   libero_goal_lan-0 ep 39
+[2026-12-03 08:57:04] OK   libero_10_swap-0 ep 43
+[2026-12-03 08:57:04] OK   libero_goal_lan-0 ep 40
+[2026-12-03 08:57:04] OK   libero_spatial_lan-0 ep 25
+[2026-12-03 08:57:14] OK   libero_goal_lan-0 ep 41
+[2026-12-03 08:57:34] OK   libero_goal_lan-0 ep 42
+[2026-12-03 08:57:34] OK   libero_spatial_lan-0 ep 26
+[2026-12-03 08:57:54] OK   libero_goal_lan-0 ep 43
+[2026-12-03 08:58:04] OK   libero_10_swap-0 ep 44
+[2026-12-03 08:58:14] OK   libero_goal_lan-0 ep 44
+[2026-12-03 08:58:24] OK   libero_spatial_lan-0 ep 27
+[2026-12-03 08:58:34] OK   libero_goal_lan-0 ep 45
+[2026-12-03 08:58:44] OK   libero_goal_lan-0 ep 46
+[2026-12-03 08:58:54] OK   libero_spatial_lan-0 ep 28
+[2026-12-03 08:59:04] OK   libero_goal_lan-0 ep 47
+[2026-12-03 08:59:14] OK   libero_10_swap-0 ep 45
+[2026-12-03 08:59:24] OK   libero_spatial_lan-0 ep 29
+[2026-12-03 09:00:04] FAIL libero_goal_lan-0 ep 48 | out of steps
+[2026-12-03 09:00:04] OK   libero_spatial_lan-0 ep 30
+[2026-12-03 09:00:14] OK   libero_10_swap-0 ep 46
+[2026-12-03 09:00:24] OK   libero_goal_lan-0 ep 49
+[2026-12-03 09:00:24] start libero_10_lan-0 at episode 0 (50 left)
+[2026-12-03 09:00:34] OK   libero_spatial_lan-0 ep 31
+[2026-12-03 09:01:04] OK   libero_spatial_lan-0 ep 32
+[2026-12-03 09:01:14] OK   libero_10_swap-0 ep 47
+[2026-12-03 09:01:24] OK   libero_10_lan-0 ep 0
+[2026-12-03 09:01:24] progress: 482/10000 episodes, success 396 (82.16%), tasks complete 8/200
+[2026-12-03 09:01:44] OK   libero_spatial_lan-0 ep 33
+[2026-12-03 09:02:14] OK   libero_10_swap-0 ep 48
+[2026-12-03 09:02:14] OK   libero_spatial_lan-0 ep 34
+[2026-12-03 09:02:24] OK   libero_10_lan-0 ep 1
+[2026-12-03 09:02:44] OK   libero_spatial_lan-0 ep 35
+[2026-12-03 09:03:14] OK   libero_10_lan-0 ep 2
+[2026-12-03 09:03:24] OK   libero_spatial_lan-0 ep 36
+[2026-12-03 09:03:34] FAIL libero_10_swap-0 ep 49 | out of steps
+[2026-12-03 09:03:34] start libero_object_lan-0 at episode 0 (50 left)
+[2026-12-03 09:03:55] OK   libero_spatial_lan-0 ep 37
+[2026-12-03 09:04:05] OK   libero_object_lan-0 ep 0
+[2026-12-03 09:04:15] FAIL libero_10_lan-0 ep 3 | plan finished, goal not met
+[2026-12-03 09:04:25] OK   libero_spatial_lan-0 ep 38
+[2026-12-03 09:04:35] OK   libero_object_lan-0 ep 1
+[2026-12-03 09:04:55] OK   libero_spatial_lan-0 ep 39
+[2026-12-03 09:04:55] OK   libero_object_lan-0 ep 2
+[2026-12-03 09:05:05] OK   libero_10_lan-0 ep 4
+[2026-12-03 09:05:25] OK   libero_object_lan-0 ep 3
+[2026-12-03 09:05:35] OK   libero_spatial_lan-0 ep 40
+[2026-12-03 09:05:45] OK   libero_object_lan-0 ep 4
+[2026-12-03 09:06:05] OK   libero_spatial_lan-0 ep 41
+[2026-12-03 09:06:05] FAIL libero_10_lan-0 ep 5 | plan finished, goal not met
+[2026-12-03 09:06:15] OK   libero_object_lan-0 ep 5
+[2026-12-03 09:06:35] OK   libero_spatial_lan-0 ep 42
+[2026-12-03 09:06:35] OK   libero_object_lan-0 ep 6
+[2026-12-03 09:07:05] OK   libero_10_lan-0 ep 6
+[2026-12-03 09:07:05] OK   libero_object_lan-0 ep 7
+[2026-12-03 09:07:15] OK   libero_spatial_lan-0 ep 43
+[2026-12-03 09:07:25] OK   libero_object_lan-0 ep 8
+[2026-12-03 09:07:45] OK   libero_spatial_lan-0 ep 44
+[2026-12-03 09:07:45] OK   libero_object_lan-0 ep 9
+[2026-12-03 09:07:55] OK   libero_10_lan-0 ep 7
+[2026-12-03 09:08:15] OK   libero_spatial_lan-0 ep 45
+[2026-12-03 09:08:15] OK   libero_object_lan-0 ep 10
+[2026-12-03 09:08:35] OK   libero_object_lan-0 ep 11
+[2026-12-03 09:08:55] OK   libero_spatial_lan-0 ep 46
+[2026-12-03 09:08:55] OK   libero_10_lan-0 ep 8
+[2026-12-03 09:08:55] OK   libero_object_lan-0 ep 12
+[2026-12-03 09:09:25] OK   libero_spatial_lan-0 ep 47
+[2026-12-03 09:09:25] OK   libero_object_lan-0 ep 13
+[2026-12-03 09:09:45] OK   libero_object_lan-0 ep 14
+[2026-12-03 09:09:55] OK   libero_spatial_lan-0 ep 48
+[2026-12-03 09:09:55] OK   libero_10_lan-0 ep 9
+[2026-12-03 09:10:15] OK   libero_object_lan-0 ep 15
+[2026-12-03 09:10:35] OK   libero_spatial_lan-0 ep 49
+[2026-12-03 09:10:35] OK   libero_object_lan-0 ep 16
+[2026-12-03 09:10:35] start libero_goal_task-0 at episode 0 (50 left)
+[2026-12-03 09:10:55] OK   libero_10_lan-0 ep 10
+[2026-12-03 09:10:55] OK   libero_object_lan-0 ep 17
+[2026-12-03 09:11:15] OK   libero_goal_task-0 ep 0
+[2026-12-03 09:11:15] progress: 530/10000 episodes, success 441 (83.21%), tasks complete 10/200
+[2026-12-03 09:11:25] OK   libero_object_lan-0 ep 18
+[2026-12-03 09:11:46] OK   libero_10_lan-0 ep 11
+[2026-12-03 09:11:46] OK   libero_object_lan-0 ep 19
+[2026-12-03 09:11:46] OK   libero_goal_task-0 ep 1
+[2026-12-03 09:12:06] OK   libero_object_lan-0 ep 20
+[2026-12-03 09:12:26] OK   libero_object_lan-0 ep 21
+[2026-12-03 09:12:26] OK   libero_goal_task-0 ep 2
+[2026-12-03 09:12:36] OK   libero_10_lan-0 ep 12
+[2026-12-03 09:12:56] OK   libero_object_lan-0 ep 22
+[2026-12-03 09:12:56] OK   libero_goal_task-0 ep 3
+[2026-12-03 09:13:16] OK   libero_object_lan-0 ep 23
+[2026-12-03 09:13:26] OK   libero_10_lan-0 ep 13
+[2026-12-03 09:13:36] OK   libero_goal_task-0 ep 4
+[2026-12-03 09:13:46] OK   libero_object_lan-0 ep 24
+[2026-12-03 09:14:06] OK   libero_object_lan-0 ep 25
+[2026-12-03 09:14:06] OK   libero_goal_task-0 ep 5
+[2026-12-03 09:14:16] OK   libero_10_lan-0 ep 14
+[2026-12-03 09:14:26] OK   libero_object_lan-0 ep 26
+[2026-12-03 09:14:46] OK   libero_goal_task-0 ep 6
+[2026-12-03 09:14:56] OK   libero_object_lan-0 ep 27
+[2026-12-03 09:15:06] OK   libero_10_lan-0 ep 15
+[2026-12-03 09:15:16] OK   libero_object_lan-0 ep 28
+[2026-12-03 09:15:16] OK   libero_goal_task-0 ep 7
+[2026-12-03 09:15:36] OK   libero_object_lan-0 ep 29
+[2026-12-03 09:15:46] OK   libero_goal_task-0 ep 8
+[2026-12-03 09:16:06] OK   libero_10_lan-0 ep 16
+[2026-12-03 09:16:06] OK   libero_object_lan-0 ep 30
+[2026-12-03 09:16:16] OK   libero_goal_task-0 ep 9
+[2026-12-03 09:16:26] OK   libero_object_lan-0 ep 31
+[2026-12-03 09:16:46] OK   libero_goal_task-0 ep 10
+[2026-12-03 09:16:56] OK   libero_10_lan-0 ep 17
+[2026-12-03 09:16:56] OK   libero_object_lan-0 ep 32
+[2026-12-03 09:17:16] OK   libero_object_lan-0 ep 33
+[2026-12-03 09:17:16] OK   libero_goal_task-0 ep 11
+[2026-12-03 09:17:36] OK   libero_object_lan-0 ep 34
+[2026-12-03 09:17:46] OK   libero_goal_task-0 ep 12
+[2026-12-03 09:17:56] OK   libero_10_lan-0 ep 18
+[2026-12-03 09:18:06] OK   libero_object_lan-0 ep 35
+[2026-12-03 09:18:16] OK   libero_goal_task-0 ep 13
+[2026-12-03 09:18:26] OK   libero_object_lan-0 ep 36
+[2026-12-03 09:18:46] OK   libero_10_lan-0 ep 19
+[2026-12-03 09:18:46] OK   libero_object_lan-0 ep 37
+[2026-12-03 09:18:46] OK   libero_goal_task-0 ep 14
+[2026-12-03 09:19:17] OK   libero_object_lan-0 ep 38
+[2026-12-03 09:19:17] OK   libero_goal_task-0 ep 15
+[2026-12-03 09:19:37] OK   libero_object_lan-0 ep 39
+[2026-12-03 09:19:47] OK   libero_10_lan-0 ep 20
+[2026-12-03 09:19:47] OK   libero_goal_task-0 ep 16
+[2026-12-03 09:19:57] OK   libero_object_lan-0 ep 40
+[2026-12-03 09:20:17] OK   libero_goal_task-0 ep 17
+[2026-12-03 09:20:27] OK   libero_object_lan-0 ep 41
+[2026-12-03 09:20:37] OK   libero_10_lan-0 ep 21
+[2026-12-03 09:20:47] OK   libero_object_lan-0 ep 42
+[2026-12-03 09:20:47] OK   libero_goal_task-0 ep 18
+[2026-12-03 09:21:17] OK   libero_object_lan-0 ep 43
+[2026-12-03 09:21:17] OK   libero_goal_task-0 ep 19
+[2026-12-03 09:21:17] progress: 586/10000 episodes, success 497 (84.81%), tasks complete 10/200
+[2026-12-03 09:21:37] OK   libero_10_lan-0 ep 22
+[2026-12-03 09:21:37] OK   libero_object_lan-0 ep 44
+[2026-12-03 09:21:47] OK   libero_goal_task-0 ep 20
+[2026-12-03 09:21:57] OK   libero_object_lan-0 ep 45
+[2026-12-03 09:22:17] OK   libero_goal_task-0 ep 21
+[2026-12-03 09:22:27] OK   libero_10_lan-0 ep 23
+[2026-12-03 09:22:27] OK   libero_object_lan-0 ep 46
+[2026-12-03 09:22:47] OK   libero_object_lan-0 ep 47
+[2026-12-03 09:22:47] OK   libero_goal_task-0 ep 22
+[2026-12-03 09:23:17] OK   libero_object_lan-0 ep 48
+[2026-12-03 09:23:27] OK   libero_10_lan-0 ep 24
+[2026-12-03 09:23:27] OK   libero_goal_task-0 ep 23
+[2026-12-03 09:23:37] OK   libero_object_lan-0 ep 49
+[2026-12-03 09:23:37] start libero_spatial_task-0 at episode 0 (50 left)
+[2026-12-03 09:23:57] OK   libero_goal_task-0 ep 24
+[2026-12-03 09:24:17] OK   libero_10_lan-0 ep 25
+[2026-12-03 09:24:27] OK   libero_goal_task-0 ep 25
+[2026-12-03 09:24:37] FAIL libero_spatial_task-0 ep 0 | plan finished, goal not met
+[2026-12-03 09:24:57] OK   libero_goal_task-0 ep 26
+[2026-12-03 09:25:07] OK   libero_10_lan-0 ep 26
+[2026-12-03 09:25:27] OK   libero_goal_task-0 ep 27
+[2026-12-03 09:25:27] FAIL libero_spatial_task-0 ep 1 | plan finished, goal not met
+[2026-12-03 09:25:57] OK   libero_10_lan-0 ep 27
+[2026-12-03 09:25:57] OK   libero_goal_task-0 ep 28
+[2026-12-03 09:26:17] FAIL libero_spatial_task-0 ep 2 | plan finished, goal not met
+[2026-12-03 09:26:27] OK   libero_goal_task-0 ep 29
+[2026-12-03 09:26:47] OK   libero_10_lan-0 ep 28
+[2026-12-03 09:26:58] OK   libero_goal_task-0 ep 30
+[2026-12-03 09:26:58] OK   libero_spatial_task-0 ep 3
+[2026-12-03 09:27:28] OK   libero_goal_task-0 ep 31
+[2026-12-03 09:27:38] OK   libero_10_lan-0 ep 29
+[2026-12-03 09:27:48] FAIL libero_spatial_task-0 ep 4 | plan finished, goal not met
+[2026-12-03 09:28:08] OK   libero_goal_task-0 ep 32
+[2026-12-03 09:28:28] OK   libero_10_lan-0 ep 30
+[2026-12-03 09:28:28] OK   libero_goal_task-0 ep 33
+[2026-12-03 09:28:38] FAIL libero_spatial_task-0 ep 5 | skill: could not grasp A
+[2026-12-03 09:29:08] OK   libero_goal_task-0 ep 34
+[2026-12-03 09:29:18] OK   libero_spatial_task-0 ep 6
+[2026-12-03 09:29:28] OK   libero_10_lan-0 ep 31
+[2026-12-03 09:29:38] OK   libero_goal_task-0 ep 35
+[2026-12-03 09:29:58] OK   libero_spatial_task-0 ep 7
+[2026-12-03 09:30:08] OK   libero_goal_task-0 ep 36
+[2026-12-03 09:30:18] OK   libero_10_lan-0 ep 32
+[2026-12-03 09:30:38] OK   libero_goal_task-0 ep 37
+[2026-12-03 09:30:38] OK   libero_spatial_task-0 ep 8
+[2026-12-03 09:31:08] OK   libero_goal_task-0 ep 38
+[2026-12-03 09:31:08] OK   libero_spatial_task-0 ep 9
+[2026-12-03 09:31:18] OK   libero_10_lan-0 ep 33
+[2026-12-03 09:31:18] progress: 633/10000 episodes, success 539 (85.15%), tasks complete 11/200
+[2026-12-03 09:31:38] OK   libero_goal_task-0 ep 39
+[2026-12-03 09:31:58] FAIL libero_spatial_task-0 ep 10 | plan finished, goal not met
+[2026-12-03 09:32:08] OK   libero_10_lan-0 ep 34
+[2026-12-03 09:32:08] OK   libero_goal_task-0 ep 40
+[2026-12-03 09:32:38] OK   libero_goal_task-0 ep 41
+[2026-12-03 09:32:38] FAIL libero_spatial_task-0 ep 11 | plan finished, goal not met
+[2026-12-03 09:33:08] OK   libero_10_lan-0 ep 35
+[2026-12-03 09:33:08] OK   libero_goal_task-0 ep 42
+[2026-12-03 09:33:28] FAIL libero_spatial_task-0 ep 12 | plan finished, goal not met
+[2026-12-03 09:33:48] OK   libero_goal_task-0 ep 43
+[2026-12-03 09:33:58] OK   libero_10_lan-0 ep 36
+[2026-12-03 09:34:18] OK   libero_goal_task-0 ep 44
+[2026-12-03 09:34:18] FAIL libero_spatial_task-0 ep 13 | plan finished, goal not met
+[2026-12-03 09:34:49] OK   libero_10_lan-0 ep 37
+[2026-12-03 09:34:49] OK   libero_goal_task-0 ep 45
+[2026-12-03 09:34:59] OK   libero_spatial_task-0 ep 14
+[2026-12-03 09:35:19] OK   libero_goal_task-0 ep 46
+[2026-12-03 09:35:39] OK   libero_spatial_task-0 ep 15
+[2026-12-03 09:35:49] OK   libero_10_lan-0 ep 38
+[2026-12-03 09:35:49] OK   libero_goal_task-0 ep 47
+[2026-12-03 09:36:19] OK   libero_goal_task-0 ep 48
+[2026-12-03 09:36:29] OK   libero_spatial_task-0 ep 16
+[2026-12-03 09:36:39] OK   libero_10_lan-0 ep 39
+[2026-12-03 09:36:49] OK   libero_goal_task-0 ep 49
+[2026-12-03 09:36:49] start libero_10_task-0 at episode 0 (50 left)
+[2026-12-03 09:36:59] OK   libero_spatial_task-0 ep 17
+[2026-12-03 09:37:19] OK   libero_10_lan-0 ep 40
+[2026-12-03 09:37:39] OK   libero_spatial_task-0 ep 18
+[2026-12-03 09:37:59] OK   libero_10_task-0 ep 0
+[2026-12-03 09:38:09] OK   libero_10_lan-0 ep 41
+[2026-12-03 09:38:19] OK   libero_spatial_task-0 ep 19
+[2026-12-03 09:38:49] OK   libero_10_task-0 ep 1
+[2026-12-03 09:38:59] OK   libero_10_lan-0 ep 42
+[2026-12-03 09:39:09] OK   libero_spatial_task-0 ep 20
+[2026-12-03 09:39:39] OK   libero_spatial_task-0 ep 21
+[2026-12-03 09:39:39] OK   libero_10_task-0 ep 2
+[2026-12-03 09:40:09] OK   libero_10_lan-0 ep 43
+[2026-12-03 09:40:29] OK   libero_spatial_task-0 ep 22
+[2026-12-03 09:40:59] OK   libero_10_lan-0 ep 44
+[2026-12-03 09:40:59] FAIL libero_10_task-0 ep 3 | out of steps
+[2026-12-03 09:41:19] FAIL libero_spatial_task-0 ep 23 | plan finished, goal not met
+[2026-12-03 09:41:19] progress: 673/10000 episodes, success 573 (85.14%), tasks complete 12/200
+[2026-12-03 09:41:39] OK   libero_10_task-0 ep 4
+[2026-12-03 09:41:59] OK   libero_10_lan-0 ep 45
+[2026-12-03 09:41:59] FAIL libero_spatial_task-0 ep 24 | plan finished, goal not met
+[2026-12-03 09:42:40] OK   libero_spatial_task-0 ep 25
+[2026-12-03 09:42:40] OK   libero_10_task-0 ep 5
+[2026-12-03 09:42:50] OK   libero_10_lan-0 ep 46
+[2026-12-03 09:43:30] OK   libero_10_task-0 ep 6
+[2026-12-03 09:43:40] FAIL libero_10_lan-0 ep 47 | plan finished, goal not met
+[2026-12-03 09:43:40] FAIL libero_spatial_task-0 ep 26 | out of steps
+[2026-12-03 09:44:20] OK   libero_10_task-0 ep 7
+[2026-12-03 09:44:30] FAIL libero_spatial_task-0 ep 27 | plan finished, goal not met
+[2026-12-03 09:44:40] OK   libero_10_lan-0 ep 48
+[2026-12-03 09:45:10] FAIL libero_spatial_task-0 ep 28 | plan finished, goal not met
+[2026-12-03 09:45:10] OK   libero_10_task-0 ep 8
+[2026-12-03 09:45:20] libero_10_task-0: process ended (exit code -9) with episodes left: starting it again
+[2026-12-03 09:45:20] start libero_10_task-0 at episode 9 (41 left)
+[2026-12-03 09:45:30] OK   libero_10_lan-0 ep 49
+[2026-12-03 09:45:30] start libero_object_task-0 at episode 0 (50 left)
+[2026-12-03 09:45:50] FAIL libero_spatial_task-0 ep 29 | plan finished, goal not met
+[2026-12-03 09:46:00] OK   libero_object_task-0 ep 0
+[2026-12-03 09:46:20] OK   libero_10_task-0 ep 9
+[2026-12-03 09:46:20] OK   libero_object_task-0 ep 1
+[2026-12-03 09:46:40] FAIL libero_spatial_task-0 ep 30 | out of steps
+[2026-12-03 09:46:40] OK   libero_object_task-0 ep 2
+[2026-12-03 09:46:50] OK   libero_object_task-0 ep 3
+[2026-12-03 09:47:10] OK   libero_10_task-0 ep 10
+[2026-12-03 09:47:10] OK   libero_object_task-0 ep 4
+[2026-12-03 09:47:20] OK   libero_spatial_task-0 ep 31
+[2026-12-03 09:47:30] OK   libero_object_task-0 ep 5
+[2026-12-03 09:47:50] OK   libero_object_task-0 ep 6
+[2026-12-03 09:48:00] OK   libero_10_task-0 ep 11
+[2026-12-03 09:48:00] OK   libero_object_task-0 ep 7
+[2026-12-03 09:48:10] FAIL libero_spatial_task-0 ep 32 | plan finished, goal not met
+[2026-12-03 09:48:20] OK   libero_object_task-0 ep 8
+[2026-12-03 09:48:40] OK   libero_object_task-0 ep 9
+[2026-12-03 09:49:00] OK   libero_spatial_task-0 ep 33
+[2026-12-03 09:49:00] OK   libero_10_task-0 ep 12
+[2026-12-03 09:49:00] OK   libero_object_task-0 ep 10
+[2026-12-03 09:49:21] OK   libero_object_task-0 ep 11
+[2026-12-03 09:49:41] OK   libero_object_task-0 ep 12
+[2026-12-03 09:49:51] FAIL libero_spatial_task-0 ep 34 | out of steps
+[2026-12-03 09:49:51] OK   libero_10_task-0 ep 13
+[2026-12-03 09:49:51] OK   libero_object_task-0 ep 13
+[2026-12-03 09:50:11] OK   libero_object_task-0 ep 14
+[2026-12-03 09:50:31] OK   libero_object_task-0 ep 15
+[2026-12-03 09:50:41] FAIL libero_spatial_task-0 ep 35 | plan finished, goal not met
+[2026-12-03 09:50:41] OK   libero_10_task-0 ep 14
+[2026-12-03 09:50:51] OK   libero_object_task-0 ep 16
+[2026-12-03 09:51:11] OK   libero_object_task-0 ep 17
+[2026-12-03 09:51:21] progress: 719/10000 episodes, success 609 (84.7%), tasks complete 13/200
+[2026-12-03 09:51:31] FAIL libero_spatial_task-0 ep 36 | plan finished, goal not met
+[2026-12-03 09:51:31] OK   libero_10_task-0 ep 15
+[2026-12-03 09:51:31] OK   libero_object_task-0 ep 18
+[2026-12-03 09:51:51] OK   libero_object_task-0 ep 19
+[2026-12-03 09:52:01] OK   libero_object_task-0 ep 20
+[2026-12-03 09:52:21] FAIL libero_spatial_task-0 ep 37 | plan finished, goal not met
+[2026-12-03 09:52:21] OK   libero_10_task-0 ep 16
+[2026-12-03 09:52:21] OK   libero_object_task-0 ep 21
+[2026-12-03 09:52:41] OK   libero_object_task-0 ep 22
+[2026-12-03 09:53:01] OK   libero_spatial_task-0 ep 38
+[2026-12-03 09:53:01] OK   libero_object_task-0 ep 23
+[2026-12-03 09:53:11] OK   libero_10_task-0 ep 17
+[2026-12-03 09:53:21] OK   libero_object_task-0 ep 24
+[2026-12-03 09:53:41] OK   libero_object_task-0 ep 25
+[2026-12-03 09:53:51] OK   libero_spatial_task-0 ep 39
+[2026-12-03 09:54:01] OK   libero_10_task-0 ep 18
+[2026-12-03 09:54:01] OK   libero_object_task-0 ep 26
+[2026-12-03 09:54:11] OK   libero_object_task-0 ep 27
+[2026-12-03 09:54:31] OK   libero_spatial_task-0 ep 40
+[2026-12-03 09:54:31] OK   libero_object_task-0 ep 28
+[2026-12-03 09:54:51] OK   libero_10_task-0 ep 19
+[2026-12-03 09:54:51] OK   libero_object_task-0 ep 29
+[2026-12-03 09:55:11] OK   libero_object_task-0 ep 30
+[2026-12-03 09:55:21] OK   libero_spatial_task-0 ep 41
+[2026-12-03 09:55:31] OK   libero_object_task-0 ep 31
+[2026-12-03 09:55:41] OK   libero_10_task-0 ep 20
+[2026-12-03 09:55:41] OK   libero_object_task-0 ep 32
+[2026-12-03 09:56:01] OK   libero_spatial_task-0 ep 42
+[2026-12-03 09:56:01] OK   libero_object_task-0 ep 33
+[2026-12-03 09:56:21] OK   libero_object_task-0 ep 34
+[2026-12-03 09:56:42] OK   libero_spatial_task-0 ep 43
+[2026-12-03 09:56:42] OK   libero_10_task-0 ep 21
+[2026-12-03 09:56:42] OK   libero_object_task-0 ep 35
+[2026-12-03 09:57:02] OK   libero_object_task-0 ep 36
+[2026-12-03 09:57:12] OK   libero_object_task-0 ep 37
+[2026-12-03 09:57:22] OK   libero_spatial_task-0 ep 44
+[2026-12-03 09:57:32] OK   libero_object_task-0 ep 38
+[2026-12-03 09:57:42] OK   libero_10_task-0 ep 22
+[2026-12-03 09:57:52] OK   libero_object_task-0 ep 39
+[2026-12-03 09:58:02] OK   libero_spatial_task-0 ep 45
+[2026-12-03 09:58:12] OK   libero_object_task-0 ep 40
+[2026-12-03 09:58:22] OK   libero_10_task-0 ep 23
+[2026-12-03 09:58:32] OK   libero_object_task-0 ep 41
+[2026-12-03 09:58:52] OK   libero_object_task-0 ep 42
+[2026-12-03 09:59:02] FAIL libero_spatial_task-0 ep 46 | out of steps
+[2026-12-03 09:59:02] OK   libero_object_task-0 ep 43
+[2026-12-03 09:59:12] OK   libero_10_task-0 ep 24
+[2026-12-03 09:59:22] OK   libero_object_task-0 ep 44
+[2026-12-03 09:59:42] OK   libero_spatial_task-0 ep 47
+[2026-12-03 09:59:42] OK   libero_object_task-0 ep 45
+[2026-12-03 10:00:02] OK   libero_object_task-0 ep 46
+[2026-12-03 10:00:12] OK   libero_10_task-0 ep 25
+[2026-12-03 10:00:22] OK   libero_object_task-0 ep 47
+[2026-12-03 10:00:32] FAIL libero_spatial_task-0 ep 48 | plan finished, goal not met
+[2026-12-03 10:00:32] OK   libero_object_task-0 ep 48
+[2026-12-03 10:00:52] OK   libero_object_task-0 ep 49
+[2026-12-03 10:00:52] start libero_goal_env-0 at episode 0 (50 left)
+[2026-12-03 10:01:02] OK   libero_10_task-0 ep 26
+[2026-12-03 10:01:12] FAIL libero_spatial_task-0 ep 49 | plan finished, goal not met
+[2026-12-03 10:01:12] start libero_spatial_env-0 at episode 0 (50 left)
+[2026-12-03 10:01:22] OK   libero_goal_env-0 ep 0
+[2026-12-03 10:01:22] progress: 778/10000 episodes, success 663 (85.22%), tasks complete 15/200
+[2026-12-03 10:01:42] OK   libero_goal_env-0 ep 1
+[2026-12-03 10:01:52] OK   libero_goal_env-0 ep 2
+[2026-12-03 10:02:02] OK   libero_10_task-0 ep 27
+[2026-12-03 10:02:02] OK   libero_spatial_env-0 ep 0
+[2026-12-03 10:02:12] OK   libero_goal_env-0 ep 3
+[2026-12-03 10:02:32] OK   libero_goal_env-0 ep 4
+[2026-12-03 10:02:32] OK   libero_spatial_env-0 ep 1
+[2026-12-03 10:02:42] OK   libero_10_task-0 ep 28
+[2026-12-03 10:02:42] OK   libero_goal_env-0 ep 5
+[2026-12-03 10:03:02] OK   libero_goal_env-0 ep 6
+[2026-12-03 10:03:02] OK   libero_spatial_env-0 ep 2
+[2026-12-03 10:03:22] OK   libero_goal_env-0 ep 7
+[2026-12-03 10:03:32] OK   libero_10_task-0 ep 29
+[2026-12-03 10:03:42] OK   libero_goal_env-0 ep 8
+[2026-12-03 10:03:42] OK   libero_spatial_env-0 ep 3
+[2026-12-03 10:03:42] libero_spatial_env-0: process ended (exit code -9) with episodes left: starting it again
+[2026-12-03 10:03:42] start libero_spatial_env-0 at episode 4 (46 left)
+[2026-12-03 10:03:53] OK   libero_goal_env-0 ep 9
+[2026-12-03 10:04:13] OK   libero_goal_env-0 ep 10
+[2026-12-03 10:04:23] OK   libero_10_task-0 ep 30
+[2026-12-03 10:04:33] OK   libero_goal_env-0 ep 11
+[2026-12-03 10:04:33] OK   libero_spatial_env-0 ep 4
+[2026-12-03 10:04:43] OK   libero_goal_env-0 ep 12
+[2026-12-03 10:05:03] OK   libero_goal_env-0 ep 13
+[2026-12-03 10:05:03] OK   libero_spatial_env-0 ep 5
+[2026-12-03 10:05:13] OK   libero_10_task-0 ep 31
+[2026-12-03 10:05:23] OK   libero_goal_env-0 ep 14
+[2026-12-03 10:05:33] OK   libero_goal_env-0 ep 15
+[2026-12-03 10:05:33] OK   libero_spatial_env-0 ep 6
+[2026-12-03 10:05:43] libero_spatial_env-0: process ended (exit code -9) with episodes left: starting it again
+[2026-12-03 10:05:43] start libero_spatial_env-0 at episode 7 (43 left)
+[2026-12-03 10:05:53] OK   libero_goal_env-0 ep 16
+[2026-12-03 10:06:03] OK   libero_10_task-0 ep 32
+[2026-12-03 10:06:13] OK   libero_goal_env-0 ep 17
+[2026-12-03 10:06:23] OK   libero_goal_env-0 ep 18
+[2026-12-03 10:06:33] OK   libero_spatial_env-0 ep 7
+[2026-12-03 10:06:43] OK   libero_goal_env-0 ep 19
+[2026-12-03 10:06:53] OK   libero_10_task-0 ep 33
+[2026-12-03 10:06:53] OK   libero_goal_env-0 ep 20
+[2026-12-03 10:07:03] libero_10_task-0: process ended (exit code -9) with episodes left: starting it again
+[2026-12-03 10:07:03] libero_spatial_env-0: process ended (exit code -9) with episodes left: starting it again
+[2026-12-03 10:07:03] start libero_spatial_env-0 at episode 8 (42 left)
+[2026-12-03 10:07:03] start libero_10_task-0 at episode 34 (16 left)
+[2026-12-03 10:07:13] OK   libero_goal_env-0 ep 21
+[2026-12-03 10:07:23] OK   libero_goal_env-0 ep 22
+[2026-12-03 10:07:43] OK   libero_goal_env-0 ep 23
+[2026-12-03 10:07:53] OK   libero_spatial_env-0 ep 8
+[2026-12-03 10:08:03] OK   libero_goal_env-0 ep 24
+[2026-12-03 10:08:13] OK   libero_goal_env-0 ep 25
+[2026-12-03 10:08:13] OK   libero_10_task-0 ep 34
+[2026-12-03 10:08:23] OK   libero_spatial_env-0 ep 9
+[2026-12-03 10:08:33] OK   libero_goal_env-0 ep 26
+[2026-12-03 10:08:53] OK   libero_goal_env-0 ep 27
+[2026-12-03 10:08:53] OK   libero_spatial_env-0 ep 10
+[2026-12-03 10:09:03] OK   libero_10_task-0 ep 35
+[2026-12-03 10:09:13] OK   libero_goal_env-0 ep 28
+[2026-12-03 10:09:33] OK   libero_goal_env-0 ep 29
+[2026-12-03 10:09:43] OK   libero_goal_env-0 ep 30
+[2026-12-03 10:09:43] OK   libero_spatial_env-0 ep 11
+[2026-12-03 10:09:53] OK   libero_10_task-0 ep 36
+[2026-12-03 10:10:03] OK   libero_goal_env-0 ep 31
+[2026-12-03 10:10:13] OK   libero_spatial_env-0 ep 12
+[2026-12-03 10:10:23] OK   libero_goal_env-0 ep 32
+[2026-12-03 10:10:43] OK   libero_goal_env-0 ep 33
+[2026-12-03 10:10:43] OK   libero_10_task-0 ep 37
+[2026-12-03 10:10:53] OK   libero_spatial_env-0 ep 13
+[2026-12-03 10:11:03] OK   libero_goal_env-0 ep 34
+[2026-12-03 10:11:14] OK   libero_goal_env-0 ep 35
+[2026-12-03 10:11:24] OK   libero_spatial_env-0 ep 14
+[2026-12-03 10:11:24] progress: 839/10000 episodes, success 724 (86.29%), tasks complete 15/200
+[2026-12-03 10:11:34] OK   libero_goal_env-0 ep 36
+[2026-12-03 10:11:34] OK   libero_10_task-0 ep 38
+[2026-12-03 10:11:54] OK   libero_goal_env-0 ep 37
+[2026-12-03 10:11:54] OK   libero_spatial_env-0 ep 15
+[2026-12-03 10:12:14] OK   libero_goal_env-0 ep 38
+[2026-12-03 10:12:24] OK   libero_spatial_env-0 ep 16
+[2026-12-03 10:12:24] OK   libero_10_task-0 ep 39
+[2026-12-03 10:12:34] OK   libero_goal_env-0 ep 39
+[2026-12-03 10:12:54] OK   libero_goal_env-0 ep 40
+[2026-12-03 10:13:04] OK   libero_goal_env-0 ep 41
+[2026-12-03 10:13:04] OK   libero_spatial_env-0 ep 17
+[2026-12-03 10:13:14] libero_spatial_env-0: process ended (exit code -9) with episodes left: starting it again
+[2026-12-03 10:13:14] OK   libero_10_task-0 ep 40
+[2026-12-03 10:13:14] start libero_spatial_env-0 at episode 18 (32 left)
+[2026-12-03 10:13:24] OK   libero_goal_env-0 ep 42
+[2026-12-03 10:13:44] OK   libero_goal_env-0 ep 43
+[2026-12-03 10:13:54] OK   libero_goal_env-0 ep 44
+[2026-12-03 10:14:04] OK   libero_10_task-0 ep 41
+[2026-12-03 10:14:04] OK   libero_spatial_env-0 ep 18
+[2026-12-03 10:14:14] OK   libero_goal_env-0 ep 45
+[2026-12-03 10:14:14] libero_spatial_env-0: process ended (exit code -9) with episodes left: starting it again
+[2026-12-03 10:14:14] start libero_spatial_env-0 at episode 19 (31 left)
+[2026-12-03 10:14:34] OK   libero_goal_env-0 ep 46
+[2026-12-03 10:14:44] OK   libero_goal_env-0 ep 47
+[2026-12-03 10:14:54] OK   libero_10_task-0 ep 42
+[2026-12-03 10:14:54] OK   libero_spatial_env-0 ep 19
+[2026-12-03 10:15:04] OK   libero_goal_env-0 ep 48
+[2026-12-03 10:15:24] OK   libero_goal_env-0 ep 49
+[2026-12-03 10:15:24] start libero_10_env-0 at episode 0 (50 left)
+[2026-12-03 10:15:44] OK   libero_10_task-0 ep 43
+[2026-12-03 10:15:44] FAIL libero_spatial_env-0 ep 20 | plan finished, goal not met
+[2026-12-03 10:15:54] libero_spatial_env-0: process ended (exit code -9) with episodes left: starting it again
+[2026-12-03 10:15:54] start libero_spatial_env-0 at episode 21 (29 left)
+[2026-12-03 10:16:24] OK   libero_10_env-0 ep 0
+[2026-12-03 10:16:34] OK   libero_10_task-0 ep 44
+[2026-12-03 10:16:44] OK   libero_spatial_env-0 ep 21
+[2026-12-03 10:16:44] libero_spatial_env-0: process ended (exit code -9) with episodes left: starting it again
+[2026-12-03 10:16:44] start libero_spatial_env-0 at episode 22 (28 left)
+[2026-12-03 10:17:24] OK   libero_10_task-0 ep 45
+[2026-12-03 10:17:24] OK   libero_10_env-0 ep 1
+[2026-12-03 10:17:24] libero_10_env-0: process ended (exit code -9) with episodes left: starting it again
+[2026-12-03 10:17:24] start libero_10_env-0 at episode 2 (48 left)
+[2026-12-03 10:17:45] FAIL libero_spatial_env-0 ep 22 | plan finished, goal not met
+[2026-12-03 10:18:15] OK   libero_10_task-0 ep 46
+[2026-12-03 10:18:15] OK   libero_spatial_env-0 ep 23
+[2026-12-03 10:18:35] OK   libero_10_env-0 ep 2
+[2026-12-03 10:18:55] FAIL libero_spatial_env-0 ep 24 | plan finished, goal not met
+[2026-12-03 10:19:05] OK   libero_10_task-0 ep 47
+[2026-12-03 10:19:18] stopped a leftover task process 11581
+[2026-12-03 10:19:18] stopped a leftover task process 12517
+[2026-12-03 10:19:18] stopped a leftover task process 12549

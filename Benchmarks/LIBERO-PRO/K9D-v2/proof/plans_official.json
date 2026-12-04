@@ -1,0 +1,15519 @@
+{
+ "libero_10_env-0": {
+  "entities": {
+   "A": {
+    "kind": "can",
+    "marks": [
+     14
+    ]
+   },
+   "B": {
+    "kind": "can",
+    "marks": [
+     15
+    ]
+   },
+   "C": {
+    "kind": "basket",
+    "marks": [
+     7,
+     13
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "A"
+   ],
+   [
+    "place_in",
+    "C"
+   ],
+   [
+    "pick",
+    "B"
+   ],
+   [
+    "place_in",
+    "C"
+   ]
+  ],
+  "seen": [
+   [
+    14
+   ],
+   [
+    15
+   ],
+   [
+    7,
+    13
+   ],
+   [
+    1,
+    2,
+    4,
+    5
+   ],
+   [
+    3
+   ],
+   [
+    6
+   ],
+   [
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   [
+    16,
+    17
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 3,
+   "frame": "e3c584e0961e9f492faed3b7479d63c4f55763aa3a826ad04d8b37c3bfe26a2a"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    3,
+    23,
+    43
+   ]
+  }
+ },
+ "libero_10_env-1": {
+  "entities": {
+   "A": {
+    "kind": "box",
+    "marks": [
+     1
+    ]
+   },
+   "B": {
+    "kind": "other_object",
+    "marks": [
+     3
+    ]
+   },
+   "C": {
+    "kind": "basket",
+    "marks": [
+     7,
+     12
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "A"
+   ],
+   [
+    "place_in",
+    "C"
+   ],
+   [
+    "pick",
+    "B"
+   ],
+   [
+    "place_in",
+    "C"
+   ]
+  ],
+  "seen": [
+   [
+    1
+   ],
+   [
+    3
+   ],
+   [
+    7,
+    12
+   ],
+   [
+    15
+   ],
+   [
+    14,
+    16
+   ],
+   [
+    17,
+    18
+   ],
+   [
+    8,
+    9,
+    10,
+    11
+   ],
+   [
+    2,
+    4,
+    5,
+    6
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 3,
+   "frame": "88f2c6bd0826211f7ed85364e275ff88a4cbccfd648995c8c5fdd7fdcca093ce"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    3,
+    23,
+    43
+   ]
+  }
+ },
+ "libero_10_env-2": {
+  "entities": {
+   "A": {
+    "kind": "moka_pot",
+    "marks": [
+     1,
+     2,
+     5
+    ]
+   },
+   "B": {
+    "kind": "stove_burner",
+    "marks": [
+     8
+    ]
+   },
+   "C": {
+    "kind": "stove_knob",
+    "marks": [
+     11
+    ]
+   }
+  },
+  "steps": [
+   [
+    "turn_on",
+    "C"
+   ],
+   [
+    "pick",
+    "A"
+   ],
+   [
+    "place_on",
+    "B"
+   ]
+  ],
+  "seen": [
+   [
+    1,
+    2,
+    5
+   ],
+   [
+    6,
+    7,
+    8
+   ],
+   [
+    11
+   ],
+   [
+    9
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 3,
+   "frame": "656311539af959b866cfbe3ec3d2d75e95ad1dfecfb34e4614eddfda64447c17"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    3,
+    23,
+    43
+   ]
+  }
+ },
+ "libero_10_env-3": {
+  "entities": {
+   "A": {
+    "kind": "bowl",
+    "marks": [
+     8,
+     9
+    ]
+   },
+   "D": {
+    "kind": "drawer",
+    "marks": [
+     2,
+     3
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "A"
+   ],
+   [
+    "place_in",
+    "D"
+   ],
+   [
+    "close",
+    "D"
+   ]
+  ],
+  "seen": [
+   [
+    8,
+    9
+   ],
+   [
+    1,
+    6
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    13
+   ],
+   [
+    24,
+    25
+   ],
+   [
+    32
+   ],
+   [
+    10,
+    11,
+    22,
+    26,
+    27,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 3,
+   "frame": "956a245ca2338571db958c0c80cb0d3f10cb8312fd731ae76337c5b8bfd8b3df"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    3,
+    23,
+    43
+   ]
+  }
+ },
+ "libero_10_env-4": {
+  "entities": {
+   "A": {
+    "kind": "mug",
+    "marks": [
+     6,
+     7,
+     9
+    ]
+   },
+   "B": {
+    "kind": "plate",
+    "marks": [
+     2
+    ]
+   },
+   "C": {
+    "kind": "mug",
+    "marks": [
+     3,
+     4,
+     5
+    ]
+   },
+   "D": {
+    "kind": "plate",
+    "marks": [
+     1
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "A"
+   ],
+   [
+    "place_on",
+    "B"
+   ],
+   [
+    "pick",
+    "C"
+   ],
+   [
+    "place_on",
+    "D"
+   ]
+  ],
+  "seen": [
+   [
+    6,
+    7,
+    9
+   ],
+   [
+    3,
+    4,
+    5
+   ],
+   [
+    8,
+    10,
+    11
+   ],
+   [
+    2
+   ],
+   [
+    1
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 3,
+   "frame": "c5e9611886fbd69ad18f168a6ab4c6569ec47484318c75ea3a17e96f0ee6d84b"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    3,
+    23,
+    43
+   ]
+  }
+ },
+ "libero_10_env-5": {
+  "entities": {
+   "BOOK": {
+    "kind": "book",
+    "marks": [
+     5,
+     6
+    ]
+   },
+   "BACK_COMPARTMENT": {
+    "kind": "caddy_compartment",
+    "marks": [
+     13
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "BOOK"
+   ],
+   [
+    "place_in",
+    "BACK_COMPARTMENT"
+   ]
+  ],
+  "seen": [
+   [
+    5,
+    6
+   ],
+   [
+    1,
+    2,
+    3,
+    4
+   ],
+   [
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 23,
+   "frame": "fabcaffb4daa794c1880a58a37fd80dc11ca065820689caaec661f30bb1508d0"
+  },
+  "vote": {
+   "samples": 5,
+   "top": 2,
+   "groups": [
+    2,
+    1,
+    1
+   ],
+   "clear": true,
+   "calls": [
+    3,
+    23,
+    43,
+    61,
+    66
+   ]
+  }
+ },
+ "libero_10_env-6": {
+  "entities": {
+   "A": {
+    "kind": "mug",
+    "marks": [
+     4,
+     5
+    ]
+   },
+   "B": {
+    "kind": "plate",
+    "marks": [
+     1,
+     2
+    ]
+   },
+   "C": {
+    "kind": "box",
+    "marks": [
+     3
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "A"
+   ],
+   [
+    "place_on",
+    "B"
+   ],
+   [
+    "pick",
+    "C"
+   ],
+   [
+    "place_next_to",
+    "B",
+    "right"
+   ]
+  ],
+  "seen": [
+   [
+    4,
+    5
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    3
+   ],
+   [
+    6,
+    7,
+    8
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 3,
+   "frame": "88b7db68bb11cf6bc2d9b69f7547e992254585b95de8132b1a83f6e7abc6745f"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    3,
+    23,
+    43
+   ]
+  }
+ },
+ "libero_10_env-7": {
+  "entities": {
+   "A": {
+    "kind": "can",
+    "marks": [
+     2,
+     3,
+     4
+    ]
+   },
+   "B": {
+    "kind": "box",
+    "marks": [
+     8
+    ]
+   },
+   "C": {
+    "kind": "basket",
+    "marks": [
+     5,
+     6,
+     7
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "A"
+   ],
+   [
+    "place_in",
+    "C"
+   ],
+   [
+    "pick",
+    "B"
+   ],
+   [
+    "place_in",
+    "C"
+   ]
+  ],
+  "seen": [
+   [
+    2,
+    3,
+    4
+   ],
+   [
+    8
+   ],
+   [
+    5,
+    6,
+    7
+   ],
+   [
+    1
+   ],
+   [
+    9,
+    10
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 3,
+   "frame": "93e817713906723f567335b973dd796b7c048761e39f79014c002d7fe75caead"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    3,
+    23,
+    43
+   ]
+  }
+ },
+ "libero_10_env-8": {
+  "entities": {
+   "A": {
+    "kind": "moka_pot",
+    "marks": [
+     1,
+     4,
+     5,
+     6
+    ]
+   },
+   "B": {
+    "kind": "moka_pot",
+    "marks": [
+     12,
+     16
+    ]
+   },
+   "C": {
+    "kind": "stove_burner",
+    "marks": [
+     8,
+     9,
+     10,
+     11,
+     13,
+     14
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "A"
+   ],
+   [
+    "place_on",
+    "C"
+   ],
+   [
+    "pick",
+    "B"
+   ],
+   [
+    "place_on",
+    "C"
+   ]
+  ],
+  "seen": [
+   [
+    1,
+    4,
+    5,
+    6
+   ],
+   [
+    12,
+    16
+   ],
+   [
+    7,
+    8,
+    9,
+    10,
+    11,
+    13,
+    14,
+    15
+   ],
+   [
+    17
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 3,
+   "frame": "9e09073bcb75cfab2eabfd90ae965b6bc876a0eb1a776d381729207c5dc443d9"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    3,
+    23,
+    43
+   ]
+  }
+ },
+ "libero_10_env-9": {
+  "entities": {
+   "A": {
+    "kind": "mug",
+    "marks": [
+     3,
+     4,
+     5
+    ]
+   },
+   "M": {
+    "kind": "microwave",
+    "marks": [
+     1,
+     9,
+     11,
+     12
+    ]
+   },
+   "D": {
+    "kind": "microwave_door",
+    "marks": [
+     2,
+     6
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "A"
+   ],
+   [
+    "place_in",
+    "M"
+   ],
+   [
+    "close",
+    "D"
+   ]
+  ],
+  "seen": [
+   [
+    3,
+    4,
+    5
+   ],
+   [
+    7,
+    8,
+    10
+   ],
+   [
+    1,
+    9,
+    11,
+    12
+   ],
+   [
+    2,
+    6
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 3,
+   "frame": "93f53ebcdb78411ed7d7c4f515cf055cb33eb7c290962e8b1a525186b2ed484c"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    3,
+    23,
+    43
+   ]
+  }
+ },
+ "libero_10_lan-0": {
+  "entities": {
+   "SOUP": {
+    "kind": "can",
+    "marks": [
+     10,
+     11
+    ]
+   },
+   "SAUCE": {
+    "kind": "can",
+    "marks": [
+     12
+    ]
+   },
+   "BASKET": {
+    "kind": "basket",
+    "marks": [
+     4,
+     9
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "SOUP"
+   ],
+   [
+    "place_in",
+    "BASKET"
+   ],
+   [
+    "pick",
+    "SAUCE"
+   ],
+   [
+    "place_in",
+    "BASKET"
+   ]
+  ],
+  "seen": [
+   [
+    10,
+    11
+   ],
+   [
+    12
+   ],
+   [
+    13,
+    14
+   ],
+   [
+    4,
+    9
+   ],
+   [
+    5,
+    6,
+    8
+   ],
+   [
+    2
+   ],
+   [
+    1
+   ],
+   [
+    3
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 1,
+   "frame": "7fce1c65832d831cbb3338bd5af002aa7de7d0991fc006cb9d1953c10be9a34d"
+  },
+  "vote": {
+   "samples": 4,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    1,
+    21,
+    41,
+    61
+   ]
+  }
+ },
+ "libero_10_lan-1": {
+  "entities": {
+   "CHEESE": {
+    "kind": "box",
+    "marks": [
+     1
+    ]
+   },
+   "BUTTER": {
+    "kind": "box",
+    "marks": [
+     4
+    ]
+   },
+   "BASKET": {
+    "kind": "basket",
+    "marks": [
+     7,
+     10,
+     12
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "CHEESE"
+   ],
+   [
+    "place_in",
+    "BASKET"
+   ],
+   [
+    "pick",
+    "BUTTER"
+   ],
+   [
+    "place_in",
+    "BASKET"
+   ]
+  ],
+  "seen": [
+   [
+    1
+   ],
+   [
+    4
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    5,
+    6,
+    8
+   ],
+   [
+    14
+   ],
+   [
+    13
+   ],
+   [
+    15,
+    16
+   ],
+   [
+    7,
+    10,
+    12
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 1,
+   "frame": "fb4b5a454c1a98008f0b7e49964c79628d54eba740021cdb0764b801ec6942b3"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    1,
+    21,
+    41
+   ]
+  }
+ },
+ "libero_10_lan-2": {
+  "entities": {
+   "POT": {
+    "kind": "moka_pot",
+    "marks": [
+     1,
+     3,
+     4,
+     5,
+     6
+    ]
+   },
+   "BURNER": {
+    "kind": "stove_burner",
+    "marks": [
+     7
+    ]
+   },
+   "KNOB": {
+    "kind": "stove_knob",
+    "marks": [
+     10
+    ]
+   }
+  },
+  "steps": [
+   [
+    "turn_on",
+    "KNOB"
+   ],
+   [
+    "pick",
+    "POT"
+   ],
+   [
+    "place_on",
+    "BURNER"
+   ]
+  ],
+  "seen": [
+   [
+    1,
+    3,
+    4,
+    5,
+    6
+   ],
+   [
+    9
+   ],
+   [
+    2,
+    7,
+    8
+   ],
+   [
+    10
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 1,
+   "frame": "434e7322b6a1eee25d0fece3d50a1039ad709d9aa435217882bfe43d29b37c80"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    1,
+    21,
+    41
+   ]
+  }
+ },
+ "libero_10_lan-3": {
+  "entities": {
+   "BOWL": {
+    "kind": "bowl",
+    "marks": [
+     8,
+     11
+    ]
+   },
+   "DRAWER": {
+    "kind": "drawer",
+    "marks": [
+     2,
+     20
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "BOWL"
+   ],
+   [
+    "place_in",
+    "DRAWER"
+   ],
+   [
+    "close",
+    "DRAWER"
+   ]
+  ],
+  "seen": [
+   [
+    8,
+    11
+   ],
+   [
+    32
+   ],
+   [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    9,
+    10,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 1,
+   "frame": "c37a514d5ce606d962b63a8dc1c5e17ca86bd19861e471310b124a771e4bbace"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    1,
+    21,
+    41
+   ]
+  }
+ },
+ "libero_10_lan-4": {
+  "entities": {
+   "WHITE_MUG": {
+    "kind": "mug",
+    "marks": [
+     9,
+     10
+    ]
+   },
+   "YELLOW_WHITE_MUG": {
+    "kind": "mug",
+    "marks": [
+     4,
+     5,
+     6,
+     7,
+     8
+    ]
+   },
+   "LEFT_PLATE": {
+    "kind": "plate",
+    "marks": [
+     1
+    ]
+   },
+   "RIGHT_PLATE": {
+    "kind": "plate",
+    "marks": [
+     2,
+     3
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "WHITE_MUG"
+   ],
+   [
+    "place_on",
+    "LEFT_PLATE"
+   ],
+   [
+    "pick",
+    "YELLOW_WHITE_MUG"
+   ],
+   [
+    "place_on",
+    "RIGHT_PLATE"
+   ]
+  ],
+  "seen": [
+   [
+    9,
+    10
+   ],
+   [
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   [
+    11,
+    12,
+    13,
+    14
+   ],
+   [
+    1
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 1,
+   "frame": "f31f14df77aefbcf1b629ab6790b6686d87fdc9b87cbde21f9c86149944f6628"
+  },
+  "vote": {
+   "samples": 4,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    1,
+    21,
+    41,
+    61
+   ]
+  }
+ },
+ "libero_10_lan-5": {
+  "entities": {
+   "BOOK": {
+    "kind": "book",
+    "marks": [
+     6
+    ]
+   },
+   "BACK_COMPARTMENT": {
+    "kind": "caddy_compartment",
+    "marks": [
+     33
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "BOOK"
+   ],
+   [
+    "place_in",
+    "BACK_COMPARTMENT"
+   ]
+  ],
+  "seen": [
+   [
+    6
+   ],
+   [
+    2,
+    3,
+    4,
+    5
+   ],
+   [
+    11,
+    12,
+    15,
+    17,
+    30,
+    32,
+    33,
+    34
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 1,
+   "frame": "c19a00dbab4a2f6c6e32e53d56ab18ce039c5a0836f8213722794c789edf05cc"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    1,
+    21,
+    41
+   ]
+  }
+ },
+ "libero_10_lan-6": {
+  "entities": {
+   "WHITE_MUG": {
+    "kind": "mug",
+    "marks": [
+     3,
+     4,
+     5
+    ]
+   },
+   "PUDDING": {
+    "kind": "box",
+    "marks": [
+     2
+    ]
+   },
+   "PLATE": {
+    "kind": "plate",
+    "marks": [
+     1
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "WHITE_MUG"
+   ],
+   [
+    "place_on",
+    "PLATE"
+   ],
+   [
+    "pick",
+    "PUDDING"
+   ],
+   [
+    "place_next_to",
+    "PLATE",
+    "right"
+   ]
+  ],
+  "seen": [
+   [
+    3,
+    4,
+    5
+   ],
+   [
+    6,
+    7,
+    8
+   ],
+   [
+    2
+   ],
+   [
+    1
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 1,
+   "frame": "b25ca7cb5df11e62f82c3e43271c5fdf2e37e6ff462e6fade4a6aa87b95dfb19"
+  },
+  "vote": {
+   "samples": 4,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    1,
+    21,
+    41,
+    61
+   ]
+  }
+ },
+ "libero_10_lan-7": {
+  "entities": {
+   "SOUP": {
+    "kind": "can",
+    "marks": [
+     3,
+     4,
+     6
+    ]
+   },
+   "CHEESE": {
+    "kind": "box",
+    "marks": [
+     8
+    ]
+   },
+   "BASKET": {
+    "kind": "basket",
+    "marks": [
+     7
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "SOUP"
+   ],
+   [
+    "place_in",
+    "BASKET"
+   ],
+   [
+    "pick",
+    "CHEESE"
+   ],
+   [
+    "place_in",
+    "BASKET"
+   ]
+  ],
+  "seen": [
+   [
+    3,
+    4,
+    6
+   ],
+   [
+    1,
+    2,
+    5
+   ],
+   [
+    8
+   ],
+   [
+    9,
+    10
+   ],
+   [
+    7
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 1,
+   "frame": "fc97fa4b81ff782af0ec29336105f9189f069369d945cd43d769a9634acd61e5"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    1,
+    21,
+    41
+   ]
+  }
+ },
+ "libero_10_lan-8": {
+  "entities": {
+   "POT_A": {
+    "kind": "moka_pot",
+    "marks": [
+     1,
+     2,
+     4,
+     5,
+     6
+    ]
+   },
+   "POT_B": {
+    "kind": "moka_pot",
+    "marks": [
+     7,
+     8
+    ]
+   },
+   "BURNER": {
+    "kind": "stove_burner",
+    "marks": [
+     9,
+     10,
+     12,
+     13,
+     14,
+     15,
+     16
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "POT_A"
+   ],
+   [
+    "place_on",
+    "BURNER"
+   ],
+   [
+    "pick",
+    "POT_B"
+   ],
+   [
+    "place_on",
+    "BURNER"
+   ]
+  ],
+  "seen": [
+   [
+    1,
+    2,
+    4,
+    5,
+    6
+   ],
+   [
+    7,
+    8
+   ],
+   [
+    3,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18
+   ],
+   [
+    19
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 1,
+   "frame": "8101edd9ada500a5b2b7f0a990cea5125b9e0bc2dda0c955fc97926e3d695435"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    1,
+    21,
+    41
+   ]
+  }
+ },
+ "libero_10_lan-9": {
+  "entities": {
+   "MUG": {
+    "kind": "mug",
+    "marks": [
+     4,
+     5,
+     6,
+     8
+    ]
+   },
+   "MICROWAVE": {
+    "kind": "microwave",
+    "marks": [
+     1,
+     7,
+     11
+    ]
+   },
+   "DOOR": {
+    "kind": "microwave_door",
+    "marks": [
+     2,
+     3,
+     14,
+     15
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "MUG"
+   ],
+   [
+    "place_in",
+    "MICROWAVE"
+   ],
+   [
+    "close",
+    "DOOR"
+   ]
+  ],
+  "seen": [
+   [
+    4,
+    5,
+    6,
+    8
+   ],
+   [
+    9,
+    10,
+    12,
+    13
+   ],
+   [
+    1,
+    7,
+    11
+   ],
+   [
+    2,
+    3,
+    14,
+    15
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 1,
+   "frame": "f1f39b7c0881672ce218f981a2256ed940164ae39587c9b206986a221fa02328"
+  },
+  "vote": {
+   "samples": 5,
+   "top": 2,
+   "groups": [
+    2,
+    1,
+    1,
+    1
+   ],
+   "clear": true,
+   "calls": [
+    1,
+    21,
+    41,
+    61,
+    66
+   ]
+  }
+ },
+ "libero_10_object-0": {
+  "entities": {
+   "SOUP": {
+    "kind": "can",
+    "marks": [
+     14,
+     18,
+     20
+    ]
+   },
+   "SAUCE": {
+    "kind": "can",
+    "marks": [
+     15,
+     17
+    ]
+   },
+   "BASKET": {
+    "kind": "basket",
+    "marks": [
+     6,
+     9,
+     13,
+     16
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "SOUP"
+   ],
+   [
+    "place_in",
+    "BASKET"
+   ],
+   [
+    "pick",
+    "SAUCE"
+   ],
+   [
+    "place_in",
+    "BASKET"
+   ]
+  ],
+  "seen": [
+   [
+    14,
+    18,
+    20
+   ],
+   [
+    15,
+    17
+   ],
+   [
+    6,
+    9,
+    13,
+    16
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 2,
+   "frame": "2767d6eb5df69bd35e33132d614a171571a63099482dae1a8b0a6f69276c0a11"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    2,
+    22,
+    42
+   ]
+  }
+ },
+ "libero_10_object-1": {
+  "entities": {
+   "CREAM": {
+    "kind": "box",
+    "marks": [
+     1,
+     2
+    ]
+   },
+   "BUTTER": {
+    "kind": "box",
+    "marks": [
+     3,
+     8
+    ]
+   },
+   "BASKET": {
+    "kind": "basket",
+    "marks": [
+     4,
+     6,
+     11,
+     12,
+     15
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "CREAM"
+   ],
+   [
+    "place_in",
+    "BASKET"
+   ],
+   [
+    "pick",
+    "BUTTER"
+   ],
+   [
+    "place_in",
+    "BASKET"
+   ]
+  ],
+  "seen": [
+   [
+    1,
+    2
+   ],
+   [
+    3,
+    8
+   ],
+   [
+    4,
+    6,
+    11,
+    12,
+    15
+   ],
+   [
+    10,
+    14
+   ],
+   [
+    5,
+    7,
+    9
+   ],
+   [
+    16,
+    19
+   ],
+   [
+    17,
+    18
+   ],
+   [
+    20,
+    21,
+    22
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 2,
+   "frame": "e2e0914086b189f58a5c2aed87c1b71234f942cc0fe0d7dc71e2e017cdd489da"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    2,
+    22,
+    42
+   ]
+  }
+ },
+ "libero_10_object-2": {
+  "entities": {
+   "POT": {
+    "kind": "moka_pot",
+    "marks": [
+     1,
+     2,
+     3,
+     4,
+     6,
+     8,
+     10,
+     11
+    ]
+   },
+   "BURNER": {
+    "kind": "stove_burner",
+    "marks": [
+     12,
+     13,
+     14,
+     15,
+     16
+    ]
+   },
+   "KNOB": {
+    "kind": "stove_knob",
+    "marks": [
+     19
+    ]
+   }
+  },
+  "steps": [
+   [
+    "turn_on",
+    "KNOB"
+   ],
+   [
+    "pick",
+    "POT"
+   ],
+   [
+    "place_on",
+    "BURNER"
+   ]
+  ],
+  "seen": [
+   [
+    1,
+    2,
+    3,
+    4,
+    6,
+    8,
+    10,
+    11
+   ],
+   [
+    12,
+    13,
+    14,
+    15,
+    16
+   ],
+   [
+    19
+   ],
+   [
+    17,
+    18
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 2,
+   "frame": "bbc79b7ce8bc0ccb28e60a66a37f255cab2cbe920f517f566061f4508a4b775d"
+  },
+  "vote": {
+   "samples": 4,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    2,
+    22,
+    42,
+    61
+   ]
+  }
+ },
+ "libero_10_object-3": {
+  "entities": {
+   "BOWL": {
+    "kind": "bowl",
+    "marks": [
+     6
+    ]
+   },
+   "D": {
+    "kind": "drawer",
+    "marks": [
+     15,
+     18
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "BOWL"
+   ],
+   [
+    "place_in",
+    "D"
+   ],
+   [
+    "close",
+    "D"
+   ]
+  ],
+  "seen": [
+   [
+    6
+   ],
+   [
+    15,
+    18
+   ],
+   [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    8,
+    10,
+    11,
+    12,
+    13,
+    14,
+    16
+   ],
+   [
+    17
+   ],
+   [
+    20,
+    21,
+    22,
+    23,
+    24,
+    27,
+    29,
+    30,
+    31
+   ],
+   [
+    28
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 2,
+   "frame": "d93a1b202895091c5bb743b74b9fe4164df7c7377ce914948d2a7db98b09cc4f"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    2,
+    22,
+    42
+   ]
+  }
+ },
+ "libero_10_object-4": {
+  "entities": {
+   "WHITE": {
+    "kind": "mug",
+    "marks": [
+     8,
+     9
+    ]
+   },
+   "YELLOWWHITE": {
+    "kind": "mug",
+    "marks": [
+     5,
+     6,
+     7
+    ]
+   },
+   "LEFT": {
+    "kind": "plate",
+    "marks": [
+     3,
+     4
+    ]
+   },
+   "RIGHT": {
+    "kind": "plate",
+    "marks": [
+     1,
+     2
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "WHITE"
+   ],
+   [
+    "place_on",
+    "LEFT"
+   ],
+   [
+    "pick",
+    "YELLOWWHITE"
+   ],
+   [
+    "place_on",
+    "RIGHT"
+   ]
+  ],
+  "seen": [
+   [
+    8,
+    9
+   ],
+   [
+    5,
+    6,
+    7
+   ],
+   [
+    10,
+    11,
+    12
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    1,
+    2
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 2,
+   "frame": "5f0c03d8e6f1e866aba287f5f3345e41d6214c8a4d392f60db151999d7c03b73"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    2,
+    22,
+    42
+   ]
+  }
+ },
+ "libero_10_object-5": {
+  "entities": {
+   "B": {
+    "kind": "bowl",
+    "marks": [
+     5
+    ]
+   },
+   "BACK": {
+    "kind": "caddy_compartment",
+    "marks": [
+     32
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "B"
+   ],
+   [
+    "place_in",
+    "BACK"
+   ]
+  ],
+  "seen": [
+   [
+    5
+   ],
+   [
+    1,
+    2,
+    3,
+    4
+   ],
+   [
+    11,
+    29,
+    31,
+    32
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 2,
+   "frame": "b7780d8de514f25552a01cd69f95c0a71e33887980c09a3de42b8846ddd977bd"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    2,
+    22,
+    42
+   ]
+  }
+ },
+ "libero_10_object-6": {
+  "entities": {
+   "MUG": {
+    "kind": "mug",
+    "marks": [
+     4,
+     5,
+     6,
+     7
+    ]
+   },
+   "PUDDING": {
+    "kind": "box",
+    "marks": [
+     3
+    ]
+   },
+   "PLATE": {
+    "kind": "plate",
+    "marks": [
+     1,
+     2
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "MUG"
+   ],
+   [
+    "place_on",
+    "PLATE"
+   ],
+   [
+    "pick",
+    "PUDDING"
+   ],
+   [
+    "place_next_to",
+    "PLATE",
+    "right"
+   ]
+  ],
+  "seen": [
+   [
+    4,
+    5,
+    6,
+    7
+   ],
+   [
+    8,
+    9,
+    10,
+    11
+   ],
+   [
+    3
+   ],
+   [
+    1,
+    2
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 2,
+   "frame": "d1151fcdca95dbf84eeb9ff7f7bf013ace414047d3e5d4c2161e13db049ebbaa"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    2,
+    22,
+    42
+   ]
+  }
+ },
+ "libero_10_object-7": {
+  "entities": {
+   "SOUP": {
+    "kind": "can",
+    "marks": [
+     4,
+     5,
+     8
+    ]
+   },
+   "CHEESE": {
+    "kind": "box",
+    "marks": [
+     13
+    ]
+   },
+   "BASKET": {
+    "kind": "basket",
+    "marks": [
+     6,
+     7,
+     9,
+     10,
+     12
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "SOUP"
+   ],
+   [
+    "place_in",
+    "BASKET"
+   ],
+   [
+    "pick",
+    "CHEESE"
+   ],
+   [
+    "place_in",
+    "BASKET"
+   ]
+  ],
+  "seen": [
+   [
+    4,
+    5,
+    8
+   ],
+   [
+    1,
+    2,
+    3
+   ],
+   [
+    13
+   ],
+   [
+    6,
+    7,
+    9,
+    10,
+    12
+   ],
+   [
+    14
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 2,
+   "frame": "e2bb87420f624d5390a1534879753d7908267702ac6c1d57bbcfa88e1d2a95c9"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    2,
+    22,
+    42
+   ]
+  }
+ },
+ "libero_10_object-8": {
+  "entities": {
+   "POT_A": {
+    "kind": "moka_pot",
+    "marks": [
+     1,
+     2,
+     3,
+     5,
+     6
+    ]
+   },
+   "POT_B": {
+    "kind": "moka_pot",
+    "marks": [
+     13,
+     15,
+     18,
+     19,
+     21,
+     22
+    ]
+   },
+   "BURNER": {
+    "kind": "stove_burner",
+    "marks": [
+     7,
+     8,
+     10,
+     11,
+     12,
+     14,
+     16
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "POT_A"
+   ],
+   [
+    "place_on",
+    "BURNER"
+   ],
+   [
+    "pick",
+    "POT_B"
+   ],
+   [
+    "place_on",
+    "BURNER"
+   ]
+  ],
+  "seen": [
+   [
+    1,
+    2,
+    3,
+    5,
+    6
+   ],
+   [
+    13,
+    15,
+    18,
+    19,
+    21,
+    22
+   ],
+   [
+    7,
+    8,
+    10,
+    11,
+    12,
+    14,
+    16
+   ],
+   [
+    4,
+    9,
+    17,
+    20
+   ],
+   [
+    23
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 2,
+   "frame": "ce9ba8d6b0fcc12345592ad0523827f47bb5720213dfaa56242700e9c448f358"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    2,
+    22,
+    42
+   ]
+  }
+ },
+ "libero_10_object-9": {
+  "entities": {
+   "MUG": {
+    "kind": "mug",
+    "marks": [
+     8,
+     10,
+     11
+    ]
+   },
+   "MICROWAVE": {
+    "kind": "microwave",
+    "marks": [
+     1,
+     2,
+     3,
+     6,
+     9,
+     12
+    ]
+   },
+   "DOOR": {
+    "kind": "microwave_door",
+    "marks": [
+     14,
+     15,
+     16
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "MUG"
+   ],
+   [
+    "place_in",
+    "MICROWAVE"
+   ],
+   [
+    "close",
+    "DOOR"
+   ]
+  ],
+  "seen": [
+   [
+    8,
+    10,
+    11
+   ],
+   [
+    4,
+    5,
+    7,
+    9
+   ],
+   [
+    1,
+    2,
+    3,
+    6,
+    9,
+    12
+   ],
+   [
+    14,
+    15,
+    16
+   ]
+  ],
+  "errors": [
+   "MICROWAVE's mark 9 is given to more than one thing in SEEN"
+  ],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 2,
+   "frame": "43cce1d5f9badd0258527400890e32859bc62039e9d876d695cfe349d6dcac80"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    2,
+    22,
+    42
+   ]
+  }
+ },
+ "libero_10_swap-0": {
+  "entities": {
+   "SOUP": {
+    "kind": "can",
+    "marks": [
+     17,
+     18
+    ]
+   },
+   "SAUCE": {
+    "kind": "can",
+    "marks": [
+     8,
+     9,
+     10
+    ]
+   },
+   "BASKET": {
+    "kind": "basket",
+    "marks": [
+     6,
+     11
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "SOUP"
+   ],
+   [
+    "place_in",
+    "BASKET"
+   ],
+   [
+    "pick",
+    "SAUCE"
+   ],
+   [
+    "place_in",
+    "BASKET"
+   ]
+  ],
+  "seen": [
+   [
+    1
+   ],
+   [
+    2,
+    4,
+    5
+   ],
+   [
+    3,
+    7
+   ],
+   [
+    6,
+    11
+   ],
+   [
+    8,
+    9,
+    10
+   ],
+   [
+    12,
+    13
+   ],
+   [
+    14,
+    15
+   ],
+   [
+    17,
+    18
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 4,
+   "frame": "18728a9f6fe77561ea6b72299838ad960fa19c1a81fbc5d0311ef64c26c09ecd"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    4,
+    24,
+    44
+   ]
+  }
+ },
+ "libero_10_swap-1": {
+  "entities": {
+   "CHEESE": {
+    "kind": "box",
+    "marks": [
+     10
+    ]
+   },
+   "BUTTER": {
+    "kind": "box",
+    "marks": [
+     11
+    ]
+   },
+   "BASKET": {
+    "kind": "basket",
+    "marks": [
+     9
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "CHEESE"
+   ],
+   [
+    "place_in",
+    "BASKET"
+   ],
+   [
+    "pick",
+    "BUTTER"
+   ],
+   [
+    "place_in",
+    "BASKET"
+   ]
+  ],
+  "seen": [
+   [
+    1,
+    2,
+    3
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    8
+   ],
+   [
+    9
+   ],
+   [
+    10
+   ],
+   [
+    11
+   ],
+   [
+    12,
+    13
+   ],
+   [
+    14,
+    15
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 4,
+   "frame": "e30453f0a1aaf2c0481bccce472a03b258d48b60821c0e1116502615ba6745fe"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    4,
+    24,
+    44
+   ]
+  }
+ },
+ "libero_10_swap-2": {
+  "entities": {
+   "POT": {
+    "kind": "moka_pot",
+    "marks": [
+     5,
+     6,
+     7
+    ]
+   },
+   "BURNER": {
+    "kind": "stove_burner",
+    "marks": [
+     8
+    ]
+   },
+   "KNOB": {
+    "kind": "stove_knob",
+    "marks": [
+     10
+    ]
+   }
+  },
+  "steps": [
+   [
+    "turn_on",
+    "KNOB"
+   ],
+   [
+    "pick",
+    "POT"
+   ],
+   [
+    "place_on",
+    "BURNER"
+   ]
+  ],
+  "seen": [
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ],
+   [
+    4
+   ],
+   [
+    5,
+    6,
+    7
+   ],
+   [
+    8
+   ],
+   [
+    9
+   ],
+   [
+    10
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 4,
+   "frame": "64939b830a474972c2104268e07f7bd6e279dcb2497224b63f10cdd5067e7591"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    4,
+    24,
+    44
+   ]
+  }
+ },
+ "libero_10_swap-3": {
+  "entities": {
+   "BOWL": {
+    "kind": "bowl",
+    "marks": [
+     28,
+     29
+    ]
+   },
+   "DRAWER": {
+    "kind": "drawer",
+    "marks": [
+     19,
+     34
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "BOWL"
+   ],
+   [
+    "place_in",
+    "DRAWER"
+   ],
+   [
+    "close",
+    "DRAWER"
+   ]
+  ],
+  "seen": [
+   [
+    28,
+    29
+   ],
+   [
+    3
+   ],
+   [
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35
+   ],
+   [
+    1,
+    2,
+    4,
+    5,
+    6
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 44,
+   "frame": "20f3c5d9fe7a48c95af3e0ac4d1968077afdaa3578c5e835e847467699e7cb81"
+  },
+  "vote": {
+   "samples": 5,
+   "top": 2,
+   "groups": [
+    2,
+    1
+   ],
+   "clear": true,
+   "calls": [
+    4,
+    24,
+    44,
+    61,
+    66
+   ]
+  }
+ },
+ "libero_10_swap-4": {
+  "entities": {
+   "WHITE_MUG": {
+    "kind": "mug",
+    "marks": [
+     6,
+     7
+    ]
+   },
+   "YELLOW_WHITE_MUG": {
+    "kind": "mug",
+    "marks": [
+     8,
+     9,
+     10,
+     11
+    ]
+   },
+   "LEFT_PLATE": {
+    "kind": "plate",
+    "marks": [
+     3
+    ]
+   },
+   "RIGHT_PLATE": {
+    "kind": "plate",
+    "marks": [
+     1,
+     2
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "WHITE_MUG"
+   ],
+   [
+    "place_on",
+    "LEFT_PLATE"
+   ],
+   [
+    "pick",
+    "YELLOW_WHITE_MUG"
+   ],
+   [
+    "place_on",
+    "RIGHT_PLATE"
+   ]
+  ],
+  "seen": [
+   [
+    1,
+    2
+   ],
+   [
+    3
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    8,
+    9,
+    10,
+    11
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 4,
+   "frame": "34ce41b74da1c23f5841a6248188a92fe9bf8396a2d31b1d9f53bad5df45af32"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    4,
+    24,
+    44
+   ]
+  }
+ },
+ "libero_10_swap-5": {
+  "entities": {
+   "BOOK": {
+    "kind": "book",
+    "marks": [
+     1,
+     2,
+     3
+    ]
+   },
+   "BACK_COMPARTMENT": {
+    "kind": "caddy_compartment",
+    "marks": [
+     35
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "BOOK"
+   ],
+   [
+    "place_in",
+    "BACK_COMPARTMENT"
+   ]
+  ],
+  "seen": [
+   [
+    1,
+    2,
+    3
+   ],
+   [
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   [
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 44,
+   "frame": "a21bdcf8ce0d2571174958612a24221a36fc0d160677bfce6e11b69531ab71c0"
+  },
+  "vote": {
+   "samples": 5,
+   "top": 3,
+   "groups": [
+    3,
+    1
+   ],
+   "clear": true,
+   "calls": [
+    4,
+    24,
+    44,
+    61,
+    66
+   ]
+  }
+ },
+ "libero_10_swap-6": {
+  "entities": {
+   "MUG": {
+    "kind": "mug",
+    "marks": [
+     6,
+     7,
+     8
+    ]
+   },
+   "PLATE": {
+    "kind": "plate",
+    "marks": [
+     1,
+     2
+    ]
+   },
+   "PUDDING": {
+    "kind": "box",
+    "marks": [
+     9
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "MUG"
+   ],
+   [
+    "place_on",
+    "PLATE"
+   ],
+   [
+    "pick",
+    "PUDDING"
+   ],
+   [
+    "place_next_to",
+    "PLATE",
+    "right"
+   ]
+  ],
+  "seen": [
+   [
+    1,
+    2
+   ],
+   [
+    3,
+    4,
+    5
+   ],
+   [
+    6,
+    7,
+    8
+   ],
+   [
+    9
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 4,
+   "frame": "0b8aad98e5764537e3d2a9a0a00bacae7e7485d455ddc69d454aed86244e299e"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    4,
+    24,
+    44
+   ]
+  }
+ },
+ "libero_10_swap-7": {
+  "entities": {
+   "SOUP": {
+    "kind": "can",
+    "marks": [
+     11
+    ]
+   },
+   "CHEESE": {
+    "kind": "box",
+    "marks": [
+     2
+    ]
+   },
+   "BASKET": {
+    "kind": "basket",
+    "marks": [
+     5,
+     6,
+     7,
+     8
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "SOUP"
+   ],
+   [
+    "place_in",
+    "BASKET"
+   ],
+   [
+    "pick",
+    "CHEESE"
+   ],
+   [
+    "place_in",
+    "BASKET"
+   ]
+  ],
+  "seen": [
+   [
+    1,
+    3,
+    4
+   ],
+   [
+    2
+   ],
+   [
+    5,
+    6,
+    7,
+    8
+   ],
+   [
+    9,
+    10
+   ],
+   [
+    11
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 4,
+   "frame": "ed7b37ed7d08f336af5352b67862fad3e17babd46c698fd1be589bd58aea2e98"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    4,
+    24,
+    44
+   ]
+  }
+ },
+ "libero_10_swap-8": {
+  "entities": {
+   "POT_A": {
+    "kind": "moka_pot",
+    "marks": [
+     10,
+     11
+    ]
+   },
+   "POT_B": {
+    "kind": "moka_pot",
+    "marks": [
+     12,
+     13,
+     14,
+     15
+    ]
+   },
+   "BURNER": {
+    "kind": "stove_burner",
+    "marks": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "POT_A"
+   ],
+   [
+    "place_on",
+    "BURNER"
+   ],
+   [
+    "pick",
+    "POT_B"
+   ],
+   [
+    "place_on",
+    "BURNER"
+   ]
+  ],
+  "seen": [
+   [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   [
+    7
+   ],
+   [
+    8
+   ],
+   [
+    9
+   ],
+   [
+    10,
+    11
+   ],
+   [
+    12,
+    13,
+    14,
+    15
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 4,
+   "frame": "21758a1294efa94b96c404e446e7e444b6106ffb824a6c2c2f3280bfd1660af1"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    4,
+    24,
+    44
+   ]
+  }
+ },
+ "libero_10_swap-9": {
+  "entities": {
+   "MUG": {
+    "kind": "mug",
+    "marks": [
+     5,
+     6,
+     7
+    ]
+   },
+   "MICROWAVE": {
+    "kind": "microwave",
+    "marks": [
+     1,
+     2,
+     4,
+     10,
+     11,
+     12,
+     13
+    ]
+   },
+   "DOOR": {
+    "kind": "microwave_door",
+    "marks": [
+     14,
+     15
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "MUG"
+   ],
+   [
+    "place_in",
+    "MICROWAVE"
+   ],
+   [
+    "close",
+    "DOOR"
+   ]
+  ],
+  "seen": [
+   [
+    5,
+    6,
+    7
+   ],
+   [
+    3,
+    8
+   ],
+   [
+    1,
+    2,
+    4,
+    10,
+    11,
+    12,
+    13
+   ],
+   [
+    14,
+    15
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 44,
+   "frame": "4f5f4ea35aba313b1215b3c746b98b37ac4c9cbc36de66143ed50a90f838de2d"
+  },
+  "vote": {
+   "samples": 5,
+   "top": 1,
+   "groups": [
+    1,
+    1,
+    1
+   ],
+   "clear": false,
+   "calls": [
+    4,
+    24,
+    44,
+    61,
+    66
+   ]
+  }
+ },
+ "libero_10_task-0": {
+  "entities": {
+   "CREAM_CHEESE": {
+    "kind": "box",
+    "marks": [
+     1
+    ]
+   },
+   "TOMATO_SAUCE": {
+    "kind": "can",
+    "marks": [
+     13
+    ]
+   },
+   "BASKET": {
+    "kind": "basket",
+    "marks": [
+     7,
+     11
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "CREAM_CHEESE"
+   ],
+   [
+    "place_in",
+    "BASKET"
+   ],
+   [
+    "pick",
+    "TOMATO_SAUCE"
+   ],
+   [
+    "place_in",
+    "BASKET"
+   ]
+  ],
+  "seen": [
+   [
+    1
+   ],
+   [
+    2,
+    3,
+    4
+   ],
+   [
+    5,
+    8,
+    9,
+    10
+   ],
+   [
+    6
+   ],
+   [
+    7,
+    11
+   ],
+   [
+    12,
+    14
+   ],
+   [
+    13
+   ],
+   [
+    15,
+    16
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 5,
+   "frame": "b56752fb532a70f585aca7270f353a7258599b3b68244ef8810bdcd217489301"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    5,
+    25,
+    45
+   ]
+  }
+ },
+ "libero_10_task-1": {
+  "entities": {
+   "ALPHABET_SOUP": {
+    "kind": "can",
+    "marks": [
+     15
+    ]
+   },
+   "BUTTER": {
+    "kind": "box",
+    "marks": [
+     4
+    ]
+   },
+   "BASKET": {
+    "kind": "basket",
+    "marks": [
+     5,
+     11,
+     12,
+     14
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "ALPHABET_SOUP"
+   ],
+   [
+    "place_in",
+    "BASKET"
+   ],
+   [
+    "pick",
+    "BUTTER"
+   ],
+   [
+    "place_in",
+    "BASKET"
+   ]
+  ],
+  "seen": [
+   [
+    1
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    4
+   ],
+   [
+    5,
+    11,
+    12,
+    14
+   ],
+   [
+    6,
+    7,
+    8,
+    9
+   ],
+   [
+    10,
+    13
+   ],
+   [
+    15
+   ],
+   [
+    16,
+    17
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 5,
+   "frame": "de764d431d71ec4448d39833825a0652798a236b98e2d4b9304d7bfdb145a806"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    5,
+    25,
+    45
+   ]
+  }
+ },
+ "libero_10_task-2": {
+  "entities": {
+   "PAN": {
+    "kind": "pan",
+    "marks": [
+     6,
+     9
+    ]
+   },
+   "BURNER": {
+    "kind": "stove_burner",
+    "marks": [
+     7,
+     8
+    ]
+   },
+   "KNOB": {
+    "kind": "stove_knob",
+    "marks": [
+     10
+    ]
+   }
+  },
+  "steps": [
+   [
+    "turn_on",
+    "KNOB"
+   ],
+   [
+    "pick",
+    "PAN"
+   ],
+   [
+    "place_on",
+    "BURNER"
+   ]
+  ],
+  "seen": [
+   [
+    1,
+    3,
+    4,
+    5
+   ],
+   [
+    2
+   ],
+   [
+    6,
+    9
+   ],
+   [
+    7,
+    8
+   ],
+   [
+    10
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 5,
+   "frame": "d73477c61c0ed6e2f94e89ea50bfcc8a396d7653e50a7cc38800170f89cabe2b"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    5,
+    25,
+    45
+   ]
+  }
+ },
+ "libero_10_task-3": {
+  "entities": {
+   "BOTTLE": {
+    "kind": "bottle",
+    "marks": [
+     32
+    ]
+   },
+   "BOTTOM_DRAWER": {
+    "kind": "drawer",
+    "marks": [
+     16,
+     25
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "BOTTLE"
+   ],
+   [
+    "place_in",
+    "BOTTOM_DRAWER"
+   ],
+   [
+    "close",
+    "BOTTOM_DRAWER"
+   ]
+  ],
+  "seen": [
+   [
+    32
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 61,
+   "frame": "970bc1c86288f1fd8b1beb049bfb47c71bfa970cb5a0828c5cfed461d99f2a8d"
+  },
+  "vote": {
+   "samples": 5,
+   "top": 2,
+   "groups": [
+    2,
+    1
+   ],
+   "clear": true,
+   "calls": [
+    5,
+    25,
+    45,
+    61,
+    66
+   ]
+  }
+ },
+ "libero_10_task-4": {
+  "entities": {
+   "YELLOW_WHITE_MUG": {
+    "kind": "mug",
+    "marks": [
+     4,
+     5,
+     6,
+     7
+    ]
+   },
+   "LEFT_PLATE": {
+    "kind": "plate",
+    "marks": [
+     3
+    ]
+   },
+   "WHITE_MUG": {
+    "kind": "mug",
+    "marks": [
+     8,
+     9,
+     10
+    ]
+   },
+   "RIGHT_PLATE": {
+    "kind": "plate",
+    "marks": [
+     1,
+     2
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "YELLOW_WHITE_MUG"
+   ],
+   [
+    "place_on",
+    "LEFT_PLATE"
+   ],
+   [
+    "pick",
+    "WHITE_MUG"
+   ],
+   [
+    "place_on",
+    "RIGHT_PLATE"
+   ]
+  ],
+  "seen": [
+   [
+    1,
+    2
+   ],
+   [
+    3
+   ],
+   [
+    4,
+    5,
+    6,
+    7
+   ],
+   [
+    8,
+    9,
+    10
+   ],
+   [
+    11,
+    12,
+    13
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 5,
+   "frame": "eb2bb8826923e515ffdaa2900108108605306326f657d24a600d5e7435c33ced"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    5,
+    25,
+    45
+   ]
+  }
+ },
+ "libero_10_task-5": {
+  "entities": {
+   "CUP": {
+    "kind": "mug",
+    "marks": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "BACK_COMPARTMENT": {
+    "kind": "caddy_compartment",
+    "marks": [
+     33
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "CUP"
+   ],
+   [
+    "place_in",
+    "BACK_COMPARTMENT"
+   ]
+  ],
+  "seen": [
+   [
+    1,
+    2,
+    3,
+    4
+   ],
+   [
+    5,
+    6
+   ],
+   [
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    15,
+    17,
+    34
+   ],
+   [
+    12,
+    30,
+    32,
+    33
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 5,
+   "frame": "a5657bb8196c55d486927a44524425ab78fba329cac50fd1f33f9694e85bb9ef"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    5,
+    25,
+    45
+   ]
+  }
+ },
+ "libero_10_task-6": {
+  "entities": {
+   "RED_MUG": {
+    "kind": "mug",
+    "marks": [
+     6,
+     7,
+     8
+    ]
+   },
+   "PLATE": {
+    "kind": "plate",
+    "marks": [
+     1,
+     2
+    ]
+   },
+   "CHOCOLATE_PUDDING": {
+    "kind": "box",
+    "marks": [
+     3
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "RED_MUG"
+   ],
+   [
+    "place_on",
+    "PLATE"
+   ],
+   [
+    "pick",
+    "CHOCOLATE_PUDDING"
+   ],
+   [
+    "place_next_to",
+    "PLATE",
+    "right"
+   ]
+  ],
+  "seen": [
+   [
+    1,
+    2
+   ],
+   [
+    3
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    6,
+    7,
+    8
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 5,
+   "frame": "18a206bcc232c373254c60d6507dcb1b6196da838d0f0896d6d09a721806f8a3"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    5,
+    25,
+    45
+   ]
+  }
+ },
+ "libero_10_task-7": {
+  "entities": {
+   "KETCHUP": {
+    "kind": "bottle",
+    "marks": [
+     9,
+     10
+    ]
+   },
+   "CREAM_CHEESE": {
+    "kind": "box",
+    "marks": [
+     8
+    ]
+   },
+   "BASKET": {
+    "kind": "basket",
+    "marks": [
+     5,
+     6,
+     7
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "KETCHUP"
+   ],
+   [
+    "place_in",
+    "BASKET"
+   ],
+   [
+    "pick",
+    "CREAM_CHEESE"
+   ],
+   [
+    "place_in",
+    "BASKET"
+   ]
+  ],
+  "seen": [
+   [
+    1,
+    2,
+    3
+   ],
+   [
+    4
+   ],
+   [
+    5,
+    6,
+    7
+   ],
+   [
+    8
+   ],
+   [
+    9,
+    10
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 5,
+   "frame": "20fd7f2170579b27b274840986288ea5a78a26d6930332f99880bfb6e85804f9"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    5,
+    25,
+    45
+   ]
+  }
+ },
+ "libero_10_task-8": {
+  "entities": {
+   "LEFT_MOKA_POT": {
+    "kind": "moka_pot",
+    "marks": [
+     2,
+     3
+    ]
+   },
+   "BURNER": {
+    "kind": "stove_burner",
+    "marks": [
+     4,
+     5,
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "LEFT_MOKA_POT"
+   ],
+   [
+    "place_on",
+    "BURNER"
+   ]
+  ],
+  "seen": [
+   [
+    1
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    4,
+    5,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   [
+    6
+   ],
+   [
+    7
+   ],
+   [
+    14
+   ],
+   [
+    15
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 5,
+   "frame": "b25e789a5a814306e65bbe09f8733fabb3a550770c839a065576293f44ee9369"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    5,
+    25,
+    45
+   ]
+  }
+ },
+ "libero_10_task-9": {
+  "entities": {
+   "WHITE_MUG": {
+    "kind": "mug",
+    "marks": [
+     10,
+     12,
+     13
+    ]
+   },
+   "MICROWAVE": {
+    "kind": "microwave",
+    "marks": [
+     1,
+     2,
+     3,
+     8,
+     11,
+     14,
+     16,
+     17
+    ]
+   },
+   "MICROWAVE_DOOR": {
+    "kind": "microwave_door",
+    "marks": [
+     15
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "WHITE_MUG"
+   ],
+   [
+    "place_in",
+    "MICROWAVE"
+   ],
+   [
+    "close",
+    "MICROWAVE_DOOR"
+   ]
+  ],
+  "seen": [
+   [
+    1,
+    2,
+    3,
+    8,
+    11,
+    14,
+    16,
+    17
+   ],
+   [
+    4,
+    5,
+    6,
+    7,
+    9
+   ],
+   [
+    10,
+    12,
+    13
+   ],
+   [
+    15
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 5,
+   "frame": "3a17c2e89ca2f2a9e8309d4995ed9c7aa2dd6e9f7b72847d126d30c9a7a4e06b"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    5,
+    25,
+    45
+   ]
+  }
+ },
+ "libero_goal_env-0": {
+  "entities": {
+   "D": {
+    "kind": "drawer",
+    "marks": [
+     5
+    ]
+   }
+  },
+  "steps": [
+   [
+    "open",
+    "D"
+   ]
+  ],
+  "seen": [
+   [
+    17
+   ],
+   [
+    10,
+    11
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    8
+   ],
+   [
+    1
+   ],
+   [
+    12,
+    13,
+    15,
+    16,
+    18,
+    19,
+    20,
+    22,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    31,
+    32
+   ],
+   [
+    21
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 6,
+   "frame": "974a07c6c070ff0f3963f21a3f15f198d13345eddd1ac2de27377c62f9419745"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    6,
+    26,
+    46
+   ]
+  }
+ },
+ "libero_goal_env-1": {
+  "entities": {
+   "A": {
+    "kind": "bowl",
+    "marks": [
+     10,
+     11
+    ]
+   },
+   "B": {
+    "kind": "stove_burner",
+    "marks": [
+     21
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "A"
+   ],
+   [
+    "place_on",
+    "B"
+   ]
+  ],
+  "seen": [
+   [
+    17
+   ],
+   [
+    10,
+    11
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    8
+   ],
+   [
+    1
+   ],
+   [
+    12,
+    13,
+    15,
+    16,
+    18,
+    19,
+    20,
+    22,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    31,
+    32
+   ],
+   [
+    21
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 6,
+   "frame": "aed8af5defcf21d10dcf1954ae6d120bccbfc5f715ec2653fb4fb065db16fdc0"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    6,
+    26,
+    46
+   ]
+  }
+ },
+ "libero_goal_env-2": {
+  "entities": {
+   "W": {
+    "kind": "bottle",
+    "marks": [
+     17
+    ]
+   },
+   "C": {
+    "kind": "cabinet_top",
+    "marks": [
+     7
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "W"
+   ],
+   [
+    "place_on",
+    "C"
+   ]
+  ],
+  "seen": [
+   [
+    1
+   ],
+   [
+    4,
+    5,
+    6
+   ],
+   [
+    7
+   ],
+   [
+    9
+   ],
+   [
+    12,
+    13,
+    15,
+    16,
+    18,
+    19,
+    20,
+    22,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    31,
+    32
+   ],
+   [
+    17
+   ],
+   [
+    10,
+    11
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    8
+   ],
+   [
+    21
+   ],
+   [
+    30,
+    33,
+    34
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 26,
+   "frame": "0e274a9cda0002d233938a2c0e9c4e08c19d919cd32aa11fa2c794156150f5af"
+  },
+  "vote": {
+   "samples": 5,
+   "top": 3,
+   "groups": [
+    3,
+    1
+   ],
+   "clear": true,
+   "calls": [
+    6,
+    26,
+    46,
+    63,
+    66
+   ]
+  }
+ },
+ "libero_goal_env-3": {
+  "entities": {
+   "A": {
+    "kind": "bowl",
+    "marks": [
+     10,
+     11
+    ]
+   },
+   "D": {
+    "kind": "drawer",
+    "marks": [
+     6
+    ]
+   }
+  },
+  "steps": [
+   [
+    "open",
+    "D"
+   ],
+   [
+    "pick",
+    "A"
+   ],
+   [
+    "place_in",
+    "D"
+   ]
+  ],
+  "seen": [
+   [
+    17
+   ],
+   [
+    10,
+    11
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    8
+   ],
+   [
+    1
+   ],
+   [
+    12,
+    13,
+    15,
+    16,
+    18,
+    19,
+    20,
+    22,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    31,
+    32
+   ],
+   [
+    21
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 6,
+   "frame": "b4f1dc857fe2135821aa54f6bbbe1d04958bf3b1c5ed956b9009412ca1aef099"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    6,
+    26,
+    46
+   ]
+  }
+ },
+ "libero_goal_env-4": {
+  "entities": {
+   "A": {
+    "kind": "bowl",
+    "marks": [
+     9,
+     10
+    ]
+   },
+   "B": {
+    "kind": "cabinet_top",
+    "marks": [
+     6
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "A"
+   ],
+   [
+    "place_on",
+    "B"
+   ]
+  ],
+  "seen": [
+   [
+    16
+   ],
+   [
+    9,
+    10
+   ],
+   [
+    2
+   ],
+   [
+    7
+   ],
+   [
+    1
+   ],
+   [
+    11,
+    12,
+    14,
+    15,
+    17,
+    18,
+    19,
+    21,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    30,
+    31
+   ],
+   [
+    20
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 6,
+   "frame": "93cae4dbd493305ded8a3ffb186d2016b30a215e3746ad38e636812460bac91d"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    6,
+    26,
+    46
+   ]
+  }
+ },
+ "libero_goal_env-5": {
+  "entities": {
+   "A": {
+    "kind": "plate",
+    "marks": [
+     2,
+     3
+    ]
+   },
+   "B": {
+    "kind": "stove_burner",
+    "marks": [
+     21
+    ]
+   }
+  },
+  "steps": [
+   [
+    "push",
+    "A",
+    "B",
+    "front"
+   ]
+  ],
+  "seen": [
+   [
+    17
+   ],
+   [
+    10,
+    11
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    8
+   ],
+   [
+    1
+   ],
+   [
+    12,
+    13,
+    15,
+    16,
+    18,
+    19,
+    20,
+    22,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    31,
+    32
+   ],
+   [
+    21
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 6,
+   "frame": "822e0a88c3254954e3152fea61992a4d9428e7818bc607ebe476f6696591aa29"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    6,
+    26,
+    46
+   ]
+  }
+ },
+ "libero_goal_env-6": {
+  "entities": {
+   "A": {
+    "kind": "carton",
+    "marks": [
+     8
+    ]
+   },
+   "B": {
+    "kind": "bowl",
+    "marks": [
+     10,
+     11
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "A"
+   ],
+   [
+    "place_on",
+    "B"
+   ]
+  ],
+  "seen": [
+   [
+    17
+   ],
+   [
+    10,
+    11
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    8
+   ],
+   [
+    1
+   ],
+   [
+    12,
+    13,
+    15,
+    16,
+    18,
+    19,
+    20,
+    22,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    31,
+    32
+   ],
+   [
+    21
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 6,
+   "frame": "755cca81f77d68a85b315ea3a779e931257be1142d6e5295c46d6ebf8d803b65"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    6,
+    26,
+    46
+   ]
+  }
+ },
+ "libero_goal_env-7": {
+  "entities": {
+   "K": {
+    "kind": "stove_knob",
+    "marks": [
+     30,
+     33,
+     34
+    ]
+   }
+  },
+  "steps": [
+   [
+    "turn_on",
+    "K"
+   ]
+  ],
+  "seen": [
+   [
+    17
+   ],
+   [
+    10,
+    11
+   ],
+   [
+    2,
+    4
+   ],
+   [
+    8
+   ],
+   [
+    1
+   ],
+   [
+    12,
+    13,
+    15,
+    16,
+    18,
+    19,
+    20,
+    22,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    31,
+    32
+   ],
+   [
+    21
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 6,
+   "frame": "6d0bdaa6ca9a147d81f7276032d4526e0a9f6b1a6f84997dcd0e546a78ad61b6"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    6,
+    26,
+    46
+   ]
+  }
+ },
+ "libero_goal_env-8": {
+  "entities": {
+   "A": {
+    "kind": "bowl",
+    "marks": [
+     9,
+     10
+    ]
+   },
+   "B": {
+    "kind": "plate",
+    "marks": [
+     2
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "A"
+   ],
+   [
+    "place_on",
+    "B"
+   ]
+  ],
+  "seen": [
+   [
+    16
+   ],
+   [
+    9,
+    10
+   ],
+   [
+    2
+   ],
+   [
+    7
+   ],
+   [
+    1
+   ],
+   [
+    11,
+    12,
+    14,
+    15,
+    17,
+    18,
+    19,
+    21,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    30,
+    31
+   ],
+   [
+    20
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 6,
+   "frame": "5995ea108683abf5b878bb7f73d3da16bb5cf3972ca78345217d56da581daa7f"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    6,
+    26,
+    46
+   ]
+  }
+ },
+ "libero_goal_env-9": {
+  "entities": {
+   "W": {
+    "kind": "bottle",
+    "marks": [
+     17
+    ]
+   },
+   "R": {
+    "kind": "rack",
+    "marks": [
+     12,
+     16,
+     19,
+     22,
+     27,
+     29,
+     32
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "W"
+   ],
+   [
+    "place_on",
+    "R"
+   ]
+  ],
+  "seen": [
+   [
+    1
+   ],
+   [
+    4,
+    5,
+    6
+   ],
+   [
+    7
+   ],
+   [
+    9
+   ],
+   [
+    12,
+    13,
+    15,
+    16,
+    18,
+    19,
+    20,
+    22,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    31,
+    32
+   ],
+   [
+    17
+   ],
+   [
+    10,
+    11
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    8
+   ],
+   [
+    21
+   ],
+   [
+    30,
+    33,
+    34
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 26,
+   "frame": "5313c2c5c3f890af928bd80d99826357e38e453c06a8b1b6e2f8b4c725cf58f5"
+  },
+  "vote": {
+   "samples": 5,
+   "top": 2,
+   "groups": [
+    2,
+    1,
+    1
+   ],
+   "clear": true,
+   "calls": [
+    6,
+    26,
+    46,
+    63,
+    66
+   ]
+  }
+ },
+ "libero_goal_lan-0": {
+  "entities": {
+   "D": {
+    "kind": "drawer",
+    "marks": [
+     10,
+     25
+    ]
+   }
+  },
+  "steps": [
+   [
+    "open",
+    "D"
+   ]
+  ],
+  "seen": [
+   [
+    16
+   ],
+   [
+    9,
+    11
+   ],
+   [
+    15
+   ],
+   [
+    26
+   ],
+   [
+    31
+   ],
+   [
+    1
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 7,
+   "frame": "31b82ff670d0904608ad4143df6eaa762d862afb9853c9b3a98e96166e35e1db"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    7,
+    27,
+    47
+   ]
+  }
+ },
+ "libero_goal_lan-1": {
+  "entities": {
+   "BOWL": {
+    "kind": "bowl",
+    "marks": [
+     17,
+     19
+    ]
+   },
+   "BURNER": {
+    "kind": "stove_burner",
+    "marks": [
+     31
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "BOWL"
+   ],
+   [
+    "place_on",
+    "BURNER"
+   ]
+  ],
+  "seen": [],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 27,
+   "frame": "abf74100e15b42dfa9274a8402dff817e9e27b3e13710c321b7e95d160884a24"
+  },
+  "vote": {
+   "samples": 4,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    7,
+    27,
+    47,
+    63
+   ]
+  }
+ },
+ "libero_goal_lan-2": {
+  "entities": {
+   "B": {
+    "kind": "bottle",
+    "marks": [
+     26
+    ]
+   },
+   "C": {
+    "kind": "cabinet_top",
+    "marks": [
+     12
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "B"
+   ],
+   [
+    "place_on",
+    "C"
+   ]
+  ],
+  "seen": [
+   [
+    17
+   ],
+   [
+    5,
+    7
+   ],
+   [
+    15
+   ],
+   [
+    26
+   ],
+   [
+    31
+   ],
+   [
+    1
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 7,
+   "frame": "6035ef3dd156d83f6fd410f6b64546f2dff5050b961d0d13537d6071af60b585"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    7,
+    27,
+    47
+   ]
+  }
+ },
+ "libero_goal_lan-3": {
+  "entities": {
+   "D": {
+    "kind": "drawer",
+    "marks": [
+     3,
+     5,
+     6
+    ]
+   },
+   "BOWL": {
+    "kind": "bowl",
+    "marks": [
+     16,
+     17
+    ]
+   }
+  },
+  "steps": [
+   [
+    "open",
+    "D"
+   ],
+   [
+    "pick",
+    "BOWL"
+   ],
+   [
+    "place_in",
+    "D"
+   ]
+  ],
+  "seen": [],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 27,
+   "frame": "7049e8eb71ad8e14f8da7ce02af16ef9f34afde610a123b9b83f4a095b3cba08"
+  },
+  "vote": {
+   "samples": 5,
+   "top": 2,
+   "groups": [
+    2,
+    1
+   ],
+   "clear": true,
+   "calls": [
+    7,
+    27,
+    47,
+    63,
+    66
+   ]
+  }
+ },
+ "libero_goal_lan-4": {
+  "entities": {
+   "BOWL": {
+    "kind": "bowl",
+    "marks": [
+     16,
+     17
+    ]
+   },
+   "TOP": {
+    "kind": "cabinet_top",
+    "marks": [
+     12
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "BOWL"
+   ],
+   [
+    "place_on",
+    "TOP"
+   ]
+  ],
+  "seen": [],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 27,
+   "frame": "ad3fe56ba60d9bdd376d243711e8d63d0f75a904ebcb7a73dfee59b343bcda5f"
+  },
+  "vote": {
+   "samples": 4,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    7,
+    27,
+    47,
+    63
+   ]
+  }
+ },
+ "libero_goal_lan-5": {
+  "entities": {
+   "P": {
+    "kind": "plate",
+    "marks": [
+     5,
+     7
+    ]
+   },
+   "K": {
+    "kind": "stove_burner",
+    "marks": [
+     31
+    ]
+   }
+  },
+  "steps": [
+   [
+    "push",
+    "P",
+    "K",
+    "front"
+   ]
+  ],
+  "seen": [
+   [
+    18
+   ],
+   [
+    5,
+    7
+   ],
+   [
+    15
+   ],
+   [
+    26
+   ],
+   [
+    31
+   ],
+   [
+    1
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 7,
+   "frame": "4b61556d7593d1bd2ce1215a6ec0e4286ea181a087309d4f300fa05fb3c786f7"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    7,
+    27,
+    47
+   ]
+  }
+ },
+ "libero_goal_lan-6": {
+  "entities": {
+   "C": {
+    "kind": "box",
+    "marks": [
+     15
+    ]
+   },
+   "B": {
+    "kind": "bowl",
+    "marks": [
+     18,
+     19
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "C"
+   ],
+   [
+    "place_in",
+    "B"
+   ]
+  ],
+  "seen": [
+   [
+    18
+   ],
+   [
+    10,
+    11
+   ],
+   [
+    15
+   ],
+   [
+    26
+   ],
+   [
+    31
+   ],
+   [
+    1
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 7,
+   "frame": "5746570990b8da24bf27ce116a4195845009eb6ed54d13c6a50567ff20f303ad"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    7,
+    27,
+    47
+   ]
+  }
+ },
+ "libero_goal_lan-7": {
+  "entities": {
+   "KNOB": {
+    "kind": "stove_knob",
+    "marks": [
+     44
+    ]
+   }
+  },
+  "steps": [
+   [
+    "turn_on",
+    "KNOB"
+   ]
+  ],
+  "seen": [],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 27,
+   "frame": "21236d9742ebe8f7ed012a404862c2f322b2069b4f3bcef40c9c378ae4cc7a19"
+  },
+  "vote": {
+   "samples": 5,
+   "top": 3,
+   "groups": [
+    3,
+    2
+   ],
+   "clear": true,
+   "calls": [
+    7,
+    27,
+    47,
+    63,
+    66
+   ]
+  }
+ },
+ "libero_goal_lan-8": {
+  "entities": {
+   "BOWL": {
+    "kind": "bowl",
+    "marks": [
+     18,
+     19
+    ]
+   },
+   "PLATE": {
+    "kind": "plate",
+    "marks": [
+     9,
+     11
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "BOWL"
+   ],
+   [
+    "place_on",
+    "PLATE"
+   ]
+  ],
+  "seen": [],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 27,
+   "frame": "064874729a63ad675c4929e1ddcfa545d4ef875d8eb243c1c519ce35b7bee705"
+  },
+  "vote": {
+   "samples": 4,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    7,
+    27,
+    47,
+    63
+   ]
+  }
+ },
+ "libero_goal_lan-9": {
+  "entities": {
+   "B": {
+    "kind": "bottle",
+    "marks": [
+     26,
+     27
+    ]
+   },
+   "R": {
+    "kind": "rack",
+    "marks": [
+     42
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "B"
+   ],
+   [
+    "place_on",
+    "R"
+   ]
+  ],
+  "seen": [
+   [
+    19
+   ],
+   [
+    5,
+    6
+   ],
+   [
+    15
+   ],
+   [
+    26,
+    27
+   ],
+   [
+    32
+   ],
+   [
+    1
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 7,
+   "frame": "566693538d34a2be1a1ee5263c851d3292cd196ed08f953f6445b747e57dc27a"
+  },
+  "vote": {
+   "samples": 4,
+   "top": 3,
+   "groups": [
+    3,
+    1
+   ],
+   "clear": true,
+   "calls": [
+    7,
+    27,
+    47,
+    63
+   ]
+  }
+ },
+ "libero_goal_object-0": {
+  "entities": {
+   "D": {
+    "kind": "drawer",
+    "marks": [
+     3,
+     13
+    ]
+   }
+  },
+  "steps": [
+   [
+    "open",
+    "D"
+   ]
+  ],
+  "seen": [],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 8,
+   "frame": "3b7565746c2cf23e3dd86ba728ff3a59e5f268270c3ed55e84469452b5bbe0f1"
+  },
+  "vote": {
+   "samples": 4,
+   "top": 3,
+   "groups": [
+    3,
+    1
+   ],
+   "clear": true,
+   "calls": [
+    8,
+    28,
+    48,
+    63
+   ]
+  }
+ },
+ "libero_goal_object-1": {
+  "entities": {
+   "B": {
+    "kind": "bowl",
+    "marks": [
+     16,
+     18
+    ]
+   },
+   "K": {
+    "kind": "stove_burner",
+    "marks": [
+     31
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "B"
+   ],
+   [
+    "place_on",
+    "K"
+   ]
+  ],
+  "seen": [],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 8,
+   "frame": "8785ba8052c736dca825be0a48a20bdbd9329b484d375dbabb84ad6ca1de30bf"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    8,
+    28,
+    48
+   ]
+  }
+ },
+ "libero_goal_object-2": {
+  "entities": {
+   "B": {
+    "kind": "bottle",
+    "marks": [
+     28,
+     29
+    ]
+   },
+   "T": {
+    "kind": "cabinet_top",
+    "marks": [
+     14
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "B"
+   ],
+   [
+    "place_on",
+    "T"
+   ]
+  ],
+  "seen": [],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 8,
+   "frame": "b92e2f13ef546219bdb02ef3b872731b9063d11fe549ef22bd94fa3a39c4f623"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    8,
+    28,
+    48
+   ]
+  }
+ },
+ "libero_goal_object-3": {
+  "entities": {
+   "D": {
+    "kind": "drawer",
+    "marks": [
+     3,
+     16
+    ]
+   },
+   "B": {
+    "kind": "bowl",
+    "marks": [
+     21,
+     22
+    ]
+   }
+  },
+  "steps": [
+   [
+    "open",
+    "D"
+   ],
+   [
+    "pick",
+    "B"
+   ],
+   [
+    "place_in",
+    "D"
+   ]
+  ],
+  "seen": [],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 8,
+   "frame": "461c9d8a086d51d0ad6c93e4da8a8d2e4a0ed746261339f738f18fcd60bdb8af"
+  },
+  "vote": {
+   "samples": 5,
+   "top": 2,
+   "groups": [
+    2,
+    2,
+    1
+   ],
+   "clear": false,
+   "calls": [
+    8,
+    28,
+    48,
+    63,
+    65
+   ]
+  }
+ },
+ "libero_goal_object-4": {
+  "entities": {
+   "B": {
+    "kind": "bowl",
+    "marks": [
+     18,
+     21,
+     26
+    ]
+   },
+   "T": {
+    "kind": "cabinet_top",
+    "marks": [
+     14
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "B"
+   ],
+   [
+    "place_on",
+    "T"
+   ]
+  ],
+  "seen": [],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 8,
+   "frame": "a3e2f922d4493f381c971bea6a1eae34afc31007e8e96f5a11833d0c5b70d40a"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    8,
+    28,
+    48
+   ]
+  }
+ },
+ "libero_goal_object-5": {
+  "entities": {
+   "P": {
+    "kind": "plate",
+    "marks": [
+     7,
+     9
+    ]
+   },
+   "S": {
+    "kind": "stove_burner",
+    "marks": [
+     31
+    ]
+   }
+  },
+  "steps": [
+   [
+    "push",
+    "P",
+    "S",
+    "front"
+   ]
+  ],
+  "seen": [],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 8,
+   "frame": "b4391bf07add52e82cda8e2fa14d0aa64ae39dcae42ad906ff4c14b5941ca62a"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    8,
+    28,
+    48
+   ]
+  }
+ },
+ "libero_goal_object-6": {
+  "entities": {
+   "C": {
+    "kind": "box",
+    "marks": [
+     14,
+     15
+    ]
+   },
+   "B": {
+    "kind": "bowl",
+    "marks": [
+     18,
+     19
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "C"
+   ],
+   [
+    "place_on",
+    "B"
+   ]
+  ],
+  "seen": [],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 8,
+   "frame": "b910c17b8049307dafa39cf6587beff65032b3d9eb09cf3b0ead875581ca4e3e"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    8,
+    28,
+    48
+   ]
+  }
+ },
+ "libero_goal_object-7": {
+  "entities": {
+   "K": {
+    "kind": "stove_knob",
+    "marks": [
+     44
+    ]
+   }
+  },
+  "steps": [
+   [
+    "turn_on",
+    "K"
+   ]
+  ],
+  "seen": [],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 8,
+   "frame": "2d46fa4b1a04d88da20a95e620fa6e5192ab1a1b499b785f3e164a06533705d6"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    8,
+    28,
+    48
+   ]
+  }
+ },
+ "libero_goal_object-8": {
+  "entities": {
+   "B": {
+    "kind": "bowl",
+    "marks": [
+     16,
+     18
+    ]
+   },
+   "P": {
+    "kind": "plate",
+    "marks": [
+     5,
+     7
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "B"
+   ],
+   [
+    "place_on",
+    "P"
+   ]
+  ],
+  "seen": [],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 8,
+   "frame": "e9aad62b8e2ff0137c4de5cbcc137f735777d0f36e0803b9544b3d63989b44c7"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    8,
+    28,
+    48
+   ]
+  }
+ },
+ "libero_goal_object-9": {
+  "entities": {
+   "B": {
+    "kind": "bottle",
+    "marks": [
+     26,
+     27,
+     28
+    ]
+   },
+   "R": {
+    "kind": "rack",
+    "marks": [
+     42
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "B"
+   ],
+   [
+    "place_on",
+    "R"
+   ]
+  ],
+  "seen": [],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 8,
+   "frame": "54e8a2e7330f3fcf445262b0057f105689f16fd580adfb6c100a6f31aef82dce"
+  },
+  "vote": {
+   "samples": 4,
+   "top": 3,
+   "groups": [
+    3,
+    1
+   ],
+   "clear": true,
+   "calls": [
+    8,
+    28,
+    48,
+    62
+   ]
+  }
+ },
+ "libero_goal_swap-0": {
+  "entities": {
+   "D": {
+    "kind": "drawer",
+    "marks": [
+     25
+    ]
+   }
+  },
+  "steps": [
+   [
+    "open",
+    "D"
+   ]
+  ],
+  "seen": [],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 9,
+   "frame": "c928c6fcd1757ecbc8a9535d890df5889f54eb9d1271f570e18c2c87f08e61fe"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    9,
+    29,
+    49
+   ]
+  }
+ },
+ "libero_goal_swap-1": {
+  "entities": {
+   "B": {
+    "kind": "bowl",
+    "marks": [
+     14,
+     15
+    ]
+   },
+   "S": {
+    "kind": "stove_burner",
+    "marks": [
+     9
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "B"
+   ],
+   [
+    "place_on",
+    "S"
+   ]
+  ],
+  "seen": [],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 9,
+   "frame": "772fa5d73a2725f8ddb90c73631c28602eb0d62313b777de4d8028b1796c0773"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    9,
+    29,
+    49
+   ]
+  }
+ },
+ "libero_goal_swap-2": {
+  "entities": {
+   "W": {
+    "kind": "bottle",
+    "marks": [
+     15
+    ]
+   },
+   "C": {
+    "kind": "cabinet_top",
+    "marks": [
+     28
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "W"
+   ],
+   [
+    "place_on",
+    "C"
+   ]
+  ],
+  "seen": [],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 9,
+   "frame": "3e3bc34e9d082c3e462eacdeaf027064830525d08d8a3bfcb0eda8e3ecf5ddb8"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    9,
+    29,
+    49
+   ]
+  }
+ },
+ "libero_goal_swap-3": {
+  "entities": {
+   "D": {
+    "kind": "drawer",
+    "marks": [
+     5,
+     6
+    ]
+   },
+   "B": {
+    "kind": "bowl",
+    "marks": [
+     15,
+     16
+    ]
+   }
+  },
+  "steps": [
+   [
+    "open",
+    "D"
+   ],
+   [
+    "pick",
+    "B"
+   ],
+   [
+    "place_in",
+    "D"
+   ]
+  ],
+  "seen": [],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 9,
+   "frame": "55287d811a0e8f47eebd5b6a12427eb7bf4ce95a105d20d38a41777f68d9bf0e"
+  },
+  "vote": {
+   "samples": 4,
+   "top": 3,
+   "groups": [
+    3,
+    1
+   ],
+   "clear": true,
+   "calls": [
+    9,
+    29,
+    49,
+    62
+   ]
+  }
+ },
+ "libero_goal_swap-4": {
+  "entities": {
+   "B": {
+    "kind": "bowl",
+    "marks": [
+     12,
+     14
+    ]
+   },
+   "C": {
+    "kind": "cabinet_top",
+    "marks": [
+     28
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "B"
+   ],
+   [
+    "place_on",
+    "C"
+   ]
+  ],
+  "seen": [],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 9,
+   "frame": "ab2f581d35f402dd5dc2da63c3a27d11a9c42c47ddb0647c83db038f137ebb48"
+  },
+  "vote": {
+   "samples": 4,
+   "top": 3,
+   "groups": [
+    3,
+    1
+   ],
+   "clear": true,
+   "calls": [
+    9,
+    29,
+    49,
+    62
+   ]
+  }
+ },
+ "libero_goal_swap-5": {
+  "entities": {
+   "P": {
+    "kind": "plate",
+    "marks": [
+     26,
+     27,
+     28
+    ]
+   },
+   "S": {
+    "kind": "stove_burner",
+    "marks": [
+     33
+    ]
+   }
+  },
+  "steps": [
+   [
+    "push",
+    "P",
+    "S",
+    "front"
+   ]
+  ],
+  "seen": [],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 9,
+   "frame": "8958d49c48108f3734d03491ea05059525ed0ccbc9b0cc21e3e57cf5e8c798cf"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    9,
+    29,
+    49
+   ]
+  }
+ },
+ "libero_goal_swap-6": {
+  "entities": {
+   "C": {
+    "kind": "box",
+    "marks": [
+     37
+    ]
+   },
+   "B": {
+    "kind": "bowl",
+    "marks": [
+     25,
+     26
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "C"
+   ],
+   [
+    "place_on",
+    "B"
+   ]
+  ],
+  "seen": [],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 9,
+   "frame": "4f13992b233eca2b89d9288ead9cc5c5485872fe1eb4ad70dab1430c55b97763"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    9,
+    29,
+    49
+   ]
+  }
+ },
+ "libero_goal_swap-7": {
+  "entities": {
+   "K": {
+    "kind": "stove_knob",
+    "marks": [
+     20
+    ]
+   }
+  },
+  "steps": [
+   [
+    "turn_on",
+    "K"
+   ]
+  ],
+  "seen": [],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 9,
+   "frame": "9651461b88b7dc99cf212274a137fe91848c44d0c0304ebaf9bb153189220a49"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    9,
+    29,
+    49
+   ]
+  }
+ },
+ "libero_goal_swap-8": {
+  "entities": {
+   "B": {
+    "kind": "bowl",
+    "marks": [
+     14,
+     15
+    ]
+   },
+   "P": {
+    "kind": "plate",
+    "marks": [
+     25,
+     26
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "B"
+   ],
+   [
+    "place_on",
+    "P"
+   ]
+  ],
+  "seen": [],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 9,
+   "frame": "e659f2d7018ffad0c88bcf84c0fe01173cb3c0ae3ea78c884a2c31973eab75a0"
+  },
+  "vote": {
+   "samples": 4,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    9,
+    29,
+    49,
+    62
+   ]
+  }
+ },
+ "libero_goal_swap-9": {
+  "entities": {
+   "W": {
+    "kind": "bottle",
+    "marks": [
+     15
+    ]
+   },
+   "R": {
+    "kind": "rack",
+    "marks": [
+     16
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "W"
+   ],
+   [
+    "place_on",
+    "R"
+   ]
+  ],
+  "seen": [],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 9,
+   "frame": "100615e777c4e196c2efd474f44a247731fa9fc6eb287ab278c1ba62102f67ef"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    9,
+    29,
+    49
+   ]
+  }
+ },
+ "libero_goal_task-0": {
+  "entities": {
+   "D": {
+    "kind": "drawer",
+    "marks": [
+     8
+    ]
+   }
+  },
+  "steps": [
+   [
+    "open",
+    "D"
+   ]
+  ],
+  "seen": [
+   [
+    1
+   ],
+   [
+    8
+   ],
+   [
+    15
+   ],
+   [
+    19
+   ],
+   [
+    26
+   ],
+   [
+    7
+   ],
+   [
+    31
+   ],
+   [
+    43
+   ],
+   [
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 10,
+   "frame": "c40c036985b16633bf3d5e7283e07f1d0a3d4f0b04033dcf958fe101c6aa3eed"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    10,
+    30,
+    50
+   ]
+  }
+ },
+ "libero_goal_task-1": {
+  "entities": {
+   "P": {
+    "kind": "plate",
+    "marks": [
+     7,
+     9
+    ]
+   },
+   "B": {
+    "kind": "stove_burner",
+    "marks": [
+     31
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "P"
+   ],
+   [
+    "place_on",
+    "B"
+   ]
+  ],
+  "seen": [
+   [
+    7,
+    9
+   ],
+   [
+    19
+   ],
+   [
+    16
+   ],
+   [
+    26
+   ],
+   [
+    31
+   ],
+   [
+    43
+   ],
+   [
+    1,
+    12
+   ],
+   [
+    20
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 50,
+   "frame": "b8c0118de6507253333785c6d17d457a8f666bdc5a52ef321a102332da708cb3"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    10,
+    30,
+    50
+   ]
+  }
+ },
+ "libero_goal_task-2": {
+  "entities": {
+   "BOTTLE": {
+    "kind": "bottle",
+    "marks": [
+     23,
+     25
+    ]
+   },
+   "BOWL": {
+    "kind": "bowl",
+    "marks": [
+     17,
+     18
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "BOTTLE"
+   ],
+   [
+    "place_in",
+    "BOWL"
+   ]
+  ],
+  "seen": [
+   [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+   ],
+   [
+    20,
+    22,
+    24,
+    27,
+    28,
+    29,
+    34,
+    36,
+    37,
+    39,
+    40,
+    41,
+    42
+   ],
+   [
+    17,
+    18
+   ],
+   [
+    6
+   ],
+   [
+    14
+   ],
+   [
+    23,
+    25
+   ],
+   [
+    31
+   ],
+   [
+    43
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 30,
+   "frame": "7d0deadbe58d1b2ade066e68510df6e8b070af9e88b3240e1cc870b39c019854"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    10,
+    30,
+    50
+   ]
+  }
+ },
+ "libero_goal_task-3": {
+  "entities": {
+   "TOP_DRAWER": {
+    "kind": "drawer",
+    "marks": [
+     5,
+     6,
+     13
+    ]
+   },
+   "CREAM_CHEESE": {
+    "kind": "box",
+    "marks": [
+     15
+    ]
+   }
+  },
+  "steps": [
+   [
+    "open",
+    "TOP_DRAWER"
+   ],
+   [
+    "pick",
+    "CREAM_CHEESE"
+   ],
+   [
+    "place_in",
+    "TOP_DRAWER"
+   ]
+  ],
+  "seen": [
+   [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+   ],
+   [
+    20,
+    23,
+    27,
+    28,
+    29,
+    34,
+    36,
+    37,
+    39,
+    40,
+    41,
+    42
+   ],
+   [
+    17
+   ],
+   [
+    10,
+    11
+   ],
+   [
+    15
+   ],
+   [
+    26
+   ],
+   [
+    31
+   ],
+   [
+    43
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 30,
+   "frame": "1318156416d05a0d4b706e59cb5c24896b11b75cbff8299f1801d5aed000761a"
+  },
+  "vote": {
+   "samples": 4,
+   "top": 3,
+   "groups": [
+    3,
+    1
+   ],
+   "clear": true,
+   "calls": [
+    10,
+    30,
+    50,
+    62
+   ]
+  }
+ },
+ "libero_goal_task-4": {
+  "entities": {
+   "P": {
+    "kind": "plate",
+    "marks": [
+     8,
+     11
+    ]
+   },
+   "T": {
+    "kind": "cabinet_top",
+    "marks": [
+     12
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "P"
+   ],
+   [
+    "place_on",
+    "T"
+   ]
+  ],
+  "seen": [
+   [
+    1
+   ],
+   [
+    12
+   ],
+   [
+    8,
+    11
+   ],
+   [
+    18,
+    19
+   ],
+   [
+    15
+   ],
+   [
+    26
+   ],
+   [
+    31
+   ],
+   [
+    43
+   ],
+   [
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 10,
+   "frame": "3708d9c8eb31a01a76f4c32a9ad34562827fae992148c13570ce44dc99ac1e0d"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    10,
+    30,
+    50
+   ]
+  }
+ },
+ "libero_goal_task-5": {
+  "entities": {
+   "CREAM_CHEESE": {
+    "kind": "box",
+    "marks": [
+     15
+    ]
+   },
+   "BURNER": {
+    "kind": "stove_burner",
+    "marks": [
+     31
+    ]
+   }
+  },
+  "steps": [
+   [
+    "push",
+    "CREAM_CHEESE",
+    "BURNER",
+    "front"
+   ]
+  ],
+  "seen": [
+   [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+   ],
+   [
+    20,
+    23,
+    27,
+    28,
+    29,
+    34,
+    36,
+    37,
+    39,
+    40,
+    41,
+    42
+   ],
+   [
+    19
+   ],
+   [
+    7,
+    10
+   ],
+   [
+    15
+   ],
+   [
+    26
+   ],
+   [
+    31
+   ],
+   [
+    43
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 30,
+   "frame": "109b5ce5b429227a1815ef55176c09cd53e8da68c43cbf1bbfd06f791abc6e2f"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    10,
+    30,
+    50
+   ]
+  }
+ },
+ "libero_goal_task-6": {
+  "entities": {
+   "W": {
+    "kind": "bottle",
+    "marks": [
+     24
+    ]
+   },
+   "B": {
+    "kind": "bowl",
+    "marks": [
+     17,
+     18
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "W"
+   ],
+   [
+    "place_in",
+    "B"
+   ]
+  ],
+  "seen": [
+   [
+    24
+   ],
+   [
+    17,
+    18
+   ],
+   [
+    6
+   ],
+   [
+    14
+   ],
+   [
+    30
+   ],
+   [
+    42
+   ],
+   [
+    1,
+    11
+   ],
+   [
+    19
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 50,
+   "frame": "3d7680e9aed87b598de1fa959e933b686528d1451694c954ec60a5ff5f62dcf5"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    10,
+    30,
+    50
+   ]
+  }
+ },
+ "libero_goal_task-7": {
+  "entities": {
+   "K": {
+    "kind": "stove_knob",
+    "marks": [
+     43
+    ]
+   }
+  },
+  "steps": [
+   [
+    "turn_off",
+    "K"
+   ]
+  ],
+  "seen": [
+   [
+    12
+   ],
+   [
+    15
+   ],
+   [
+    16,
+    17
+   ],
+   [
+    6,
+    8
+   ],
+   [
+    26
+   ],
+   [
+    31
+   ],
+   [
+    43
+   ],
+   [
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 10,
+   "frame": "0f89dd08e400b3209d8feca6dc270ed56aa1d0696ea3f8ebffabb8bb68f2c807"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    10,
+    30,
+    50
+   ]
+  }
+ },
+ "libero_goal_task-8": {
+  "entities": {
+   "W": {
+    "kind": "bottle",
+    "marks": [
+     25
+    ]
+   },
+   "P": {
+    "kind": "plate",
+    "marks": [
+     7
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "W"
+   ],
+   [
+    "place_on",
+    "P"
+   ]
+  ],
+  "seen": [
+   [
+    25
+   ],
+   [
+    17,
+    18
+   ],
+   [
+    7
+   ],
+   [
+    14
+   ],
+   [
+    30
+   ],
+   [
+    42
+   ],
+   [
+    1,
+    11
+   ],
+   [
+    19
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 50,
+   "frame": "5f5d9a3fdac81f9b1574f3cf1f44b6befc9d0b55c029d67d69effcdc6077edce"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    10,
+    30,
+    50
+   ]
+  }
+ },
+ "libero_goal_task-9": {
+  "entities": {
+   "C": {
+    "kind": "box",
+    "marks": [
+     16
+    ]
+   },
+   "R": {
+    "kind": "rack",
+    "marks": [
+     42
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "C"
+   ],
+   [
+    "place_on",
+    "R"
+   ]
+  ],
+  "seen": [
+   [
+    13
+   ],
+   [
+    8,
+    11
+   ],
+   [
+    17,
+    18
+   ],
+   [
+    16
+   ],
+   [
+    27
+   ],
+   [
+    32
+   ],
+   [
+    44
+   ],
+   [
+    42
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 10,
+   "frame": "e57093efe0a15d55e15bdd6fec4bf2d601570e080645358308f1580af6e32ed2"
+  },
+  "vote": {
+   "samples": 4,
+   "top": 3,
+   "groups": [
+    3,
+    1
+   ],
+   "clear": true,
+   "calls": [
+    10,
+    30,
+    50,
+    62
+   ]
+  }
+ },
+ "libero_object_env-0": {
+  "entities": {
+   "SOUP": {
+    "kind": "can",
+    "marks": [
+     10
+    ]
+   },
+   "BASKET": {
+    "kind": "basket",
+    "marks": [
+     8,
+     9
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "SOUP"
+   ],
+   [
+    "place_in",
+    "BASKET"
+   ]
+  ],
+  "seen": [
+   [
+    10
+   ],
+   [
+    1,
+    2,
+    3
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    11
+   ],
+   [
+    12
+   ],
+   [
+    8,
+    9
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 11,
+   "frame": "30dd9c6cf2b04bfd6ca0acbbe9540e8ce93bc392075a6594a00e6da1c827ceab"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    11,
+    31,
+    51
+   ]
+  }
+ },
+ "libero_object_env-1": {
+  "entities": {
+   "CHEESE": {
+    "kind": "box",
+    "marks": [
+     6
+    ]
+   },
+   "BASKET": {
+    "kind": "basket",
+    "marks": [
+     5,
+     7,
+     8,
+     9
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "CHEESE"
+   ],
+   [
+    "place_in",
+    "BASKET"
+   ]
+  ],
+  "seen": [
+   [
+    10
+   ],
+   [
+    1,
+    2,
+    3,
+    4
+   ],
+   [
+    13,
+    14
+   ],
+   [
+    11
+   ],
+   [
+    6
+   ],
+   [
+    5,
+    7,
+    8,
+    9
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 11,
+   "frame": "cb378dee492e63e4443f5b25ab536a93cdd650a2ccf197eaad168007ea08047b"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    11,
+    31,
+    51
+   ]
+  }
+ },
+ "libero_object_env-2": {
+  "entities": {
+   "DRESSING": {
+    "kind": "bottle",
+    "marks": [
+     8
+    ]
+   },
+   "BASKET": {
+    "kind": "basket",
+    "marks": [
+     7,
+     9,
+     10,
+     11,
+     12
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "DRESSING"
+   ],
+   [
+    "place_in",
+    "BASKET"
+   ]
+  ],
+  "seen": [
+   [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   [
+    6
+   ],
+   [
+    8
+   ],
+   [
+    13,
+    14
+   ],
+   [
+    15
+   ],
+   [
+    16,
+    17,
+    18,
+    19
+   ],
+   [
+    7,
+    9,
+    10,
+    11,
+    12
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 11,
+   "frame": "b9df9afd223776644f3706f503945e8b6f4ab0fb34782558cad8e7489bb22858"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    11,
+    31,
+    51
+   ]
+  }
+ },
+ "libero_object_env-3": {
+  "entities": {
+   "BBQ": {
+    "kind": "bottle",
+    "marks": [
+     4
+    ]
+   },
+   "BASKET": {
+    "kind": "basket",
+    "marks": [
+     5,
+     6,
+     7
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "BBQ"
+   ],
+   [
+    "place_in",
+    "BASKET"
+   ]
+  ],
+  "seen": [
+   [
+    1,
+    2,
+    3
+   ],
+   [
+    4
+   ],
+   [
+    8,
+    10
+   ],
+   [
+    9
+   ],
+   [
+    11,
+    12,
+    13
+   ],
+   [
+    14
+   ],
+   [
+    5,
+    6,
+    7
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 11,
+   "frame": "fda105d3a2c0bb3a2166c6b5f5250610c780cc740fef9ce1c5ab0312847081d8"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    11,
+    31,
+    51
+   ]
+  }
+ },
+ "libero_object_env-4": {
+  "entities": {
+   "KETCHUP": {
+    "kind": "bottle",
+    "marks": [
+     9,
+     10
+    ]
+   },
+   "BASKET": {
+    "kind": "basket",
+    "marks": [
+     7,
+     8
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "KETCHUP"
+   ],
+   [
+    "place_in",
+    "BASKET"
+   ]
+  ],
+  "seen": [
+   [
+    1
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    4,
+    5,
+    6
+   ],
+   [
+    9,
+    10
+   ],
+   [
+    11
+   ],
+   [
+    12
+   ],
+   [
+    7,
+    8
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 11,
+   "frame": "94163a33f50236b53855ffc9fcaeb2005d79e4a027e61cdbf2e1406b0c128b9e"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    11,
+    31,
+    51
+   ]
+  }
+ },
+ "libero_object_env-5": {
+  "entities": {
+   "SAUCE": {
+    "kind": "can",
+    "marks": [
+     7,
+     8,
+     9
+    ]
+   },
+   "BASKET": {
+    "kind": "basket",
+    "marks": [
+     10,
+     11,
+     12
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "SAUCE"
+   ],
+   [
+    "place_in",
+    "BASKET"
+   ]
+  ],
+  "seen": [
+   [
+    1
+   ],
+   [
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   [
+    7,
+    8,
+    9
+   ],
+   [
+    13
+   ],
+   [
+    14,
+    15
+   ],
+   [
+    16
+   ],
+   [
+    10,
+    11,
+    12
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 11,
+   "frame": "88d449382735dae73e90e6792f9d8fc92e58ae95b1c95f5a5e252a41a088be87"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    11,
+    31,
+    51
+   ]
+  }
+ },
+ "libero_object_env-6": {
+  "entities": {
+   "BUTTER": {
+    "kind": "box",
+    "marks": [
+     13,
+     14
+    ]
+   },
+   "BASKET": {
+    "kind": "basket",
+    "marks": [
+     5,
+     6,
+     10,
+     11,
+     12
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "BUTTER"
+   ],
+   [
+    "place_in",
+    "BASKET"
+   ]
+  ],
+  "seen": [
+   [
+    1,
+    2,
+    3
+   ],
+   [
+    4
+   ],
+   [
+    7,
+    8,
+    9
+   ],
+   [
+    13,
+    14
+   ],
+   [
+    15,
+    16,
+    17
+   ],
+   [
+    18,
+    19
+   ],
+   [
+    5,
+    6,
+    10,
+    11,
+    12
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 11,
+   "frame": "0c0afd3c2fa2466be8c21707e913f65dee17ca45481c725acce084358dcbe528"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    11,
+    31,
+    51
+   ]
+  }
+ },
+ "libero_object_env-7": {
+  "entities": {
+   "MILK": {
+    "kind": "carton",
+    "marks": [
+     11
+    ]
+   },
+   "BASKET": {
+    "kind": "basket",
+    "marks": [
+     6,
+     7,
+     9,
+     10
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "MILK"
+   ],
+   [
+    "place_in",
+    "BASKET"
+   ]
+  ],
+  "seen": [
+   [
+    1,
+    2,
+    3,
+    4
+   ],
+   [
+    5
+   ],
+   [
+    8
+   ],
+   [
+    11
+   ],
+   [
+    12,
+    13
+   ],
+   [
+    14,
+    15
+   ],
+   [
+    6,
+    7,
+    9,
+    10
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 11,
+   "frame": "cf30fa521cb64bbd4e230ff49e301fe75120eacc34667b50280ae4afd46c3ec6"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    11,
+    31,
+    51
+   ]
+  }
+ },
+ "libero_object_env-8": {
+  "entities": {
+   "PUDDING": {
+    "kind": "box",
+    "marks": [
+     12
+    ]
+   },
+   "BASKET": {
+    "kind": "basket",
+    "marks": [
+     10,
+     11
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "PUDDING"
+   ],
+   [
+    "place_in",
+    "BASKET"
+   ]
+  ],
+  "seen": [
+   [
+    1,
+    2
+   ],
+   [
+    3,
+    4,
+    5,
+    6
+   ],
+   [
+    7,
+    8,
+    9
+   ],
+   [
+    12
+   ],
+   [
+    13
+   ],
+   [
+    14,
+    15
+   ],
+   [
+    10,
+    11
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 31,
+   "frame": "16c1bd8d7b8dcba8e65c819128835a6112f824ed76b80207359fb881d0cfa310"
+  },
+  "vote": {
+   "samples": 5,
+   "top": 3,
+   "groups": [
+    3,
+    2
+   ],
+   "clear": true,
+   "calls": [
+    11,
+    31,
+    51,
+    62,
+    65
+   ]
+  }
+ },
+ "libero_object_env-9": {
+  "entities": {
+   "JUICE": {
+    "kind": "carton",
+    "marks": [
+     7,
+     8,
+     9
+    ]
+   },
+   "BASKET": {
+    "kind": "basket",
+    "marks": [
+     10,
+     11
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "JUICE"
+   ],
+   [
+    "place_in",
+    "BASKET"
+   ]
+  ],
+  "seen": [
+   [
+    1,
+    2,
+    3,
+    4
+   ],
+   [
+    5,
+    6
+   ],
+   [
+    7,
+    8,
+    9
+   ],
+   [
+    12
+   ],
+   [
+    13
+   ],
+   [
+    14
+   ],
+   [
+    10,
+    11
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 11,
+   "frame": "99173f3ad28aca922253546a2eae37faff8b8b8de96d3f7efdce722543795268"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    11,
+    31,
+    51
+   ]
+  }
+ },
+ "libero_object_lan-0": {
+  "entities": {
+   "SOUP": {
+    "kind": "can",
+    "marks": [
+     14
+    ]
+   },
+   "BASKET": {
+    "kind": "basket",
+    "marks": [
+     10,
+     11,
+     12,
+     13
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "SOUP"
+   ],
+   [
+    "place_in",
+    "BASKET"
+   ]
+  ],
+  "seen": [
+   [
+    14
+   ],
+   [
+    4,
+    5,
+    6
+   ],
+   [
+    7,
+    8,
+    9
+   ],
+   [
+    1,
+    2,
+    3
+   ],
+   [
+    15
+   ],
+   [
+    16
+   ],
+   [
+    10,
+    11,
+    12,
+    13
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 12,
+   "frame": "6b95650161485a58bea852da5b5a74e0f229ee263166d0c7c08923fa7642a448"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    12,
+    32,
+    52
+   ]
+  }
+ },
+ "libero_object_lan-1": {
+  "entities": {
+   "CHEESE": {
+    "kind": "other_object",
+    "marks": [
+     6
+    ]
+   },
+   "BASKET": {
+    "kind": "basket",
+    "marks": [
+     7,
+     8,
+     9
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "CHEESE"
+   ],
+   [
+    "place_in",
+    "BASKET"
+   ]
+  ],
+  "seen": [
+   [
+    10,
+    11
+   ],
+   [
+    12
+   ],
+   [
+    13,
+    14
+   ],
+   [
+    2,
+    3,
+    4,
+    5
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    6
+   ],
+   [
+    7,
+    8,
+    9
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 12,
+   "frame": "20bd61580bfcd846ad6f4b93fcb5c073369cccb635bcb447be1dfe94a88a7070"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    12,
+    32,
+    52
+   ]
+  }
+ },
+ "libero_object_lan-2": {
+  "entities": {
+   "DRESSING": {
+    "kind": "bottle",
+    "marks": [
+     4,
+     5,
+     6
+    ]
+   },
+   "BASKET": {
+    "kind": "basket",
+    "marks": [
+     7,
+     8,
+     9,
+     10,
+     11
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "DRESSING"
+   ],
+   [
+    "place_in",
+    "BASKET"
+   ]
+  ],
+  "seen": [
+   [
+    1
+   ],
+   [
+    3
+   ],
+   [
+    4,
+    5,
+    6
+   ],
+   [
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   [
+    12,
+    13
+   ],
+   [
+    14,
+    15,
+    16
+   ],
+   [
+    17,
+    18,
+    19
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 12,
+   "frame": "76be92576e283778863c26f38f5308b2d653f54f6c11b4cb69b0efcfd9371e72"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    12,
+    32,
+    52
+   ]
+  }
+ },
+ "libero_object_lan-3": {
+  "entities": {
+   "SAUCE": {
+    "kind": "bottle",
+    "marks": [
+     6,
+     7
+    ]
+   },
+   "BASKET": {
+    "kind": "basket",
+    "marks": [
+     8,
+     9
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "SAUCE"
+   ],
+   [
+    "place_in",
+    "BASKET"
+   ]
+  ],
+  "seen": [
+   [
+    1,
+    2,
+    3
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    8,
+    9
+   ],
+   [
+    10
+   ],
+   [
+    11
+   ],
+   [
+    12
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 12,
+   "frame": "d0b446d3134f8c6b2358558681987653ad3070c637f8927ad1f5a939122089f6"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    12,
+    32,
+    52
+   ]
+  }
+ },
+ "libero_object_lan-4": {
+  "entities": {
+   "KETCHUP": {
+    "kind": "bottle",
+    "marks": [
+     13,
+     14
+    ]
+   },
+   "BASKET": {
+    "kind": "basket",
+    "marks": [
+     4,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "KETCHUP"
+   ],
+   [
+    "place_in",
+    "BASKET"
+   ]
+  ],
+  "seen": [
+   [
+    1
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    5,
+    6
+   ],
+   [
+    13,
+    14
+   ],
+   [
+    15
+   ],
+   [
+    16,
+    17,
+    18
+   ],
+   [
+    4,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 12,
+   "frame": "3d5d4197372f2579531552fb70ded586d80db0a9cf4a811ec5da56dea04721f3"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    12,
+    32,
+    52
+   ]
+  }
+ },
+ "libero_object_lan-5": {
+  "entities": {
+   "SAUCE": {
+    "kind": "can",
+    "marks": [
+     9,
+     10,
+     12
+    ]
+   },
+   "BASKET": {
+    "kind": "basket",
+    "marks": [
+     8,
+     13,
+     14,
+     15,
+     16,
+     17
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "SAUCE"
+   ],
+   [
+    "place_in",
+    "BASKET"
+   ]
+  ],
+  "seen": [
+   [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   [
+    9,
+    10,
+    12
+   ],
+   [
+    18,
+    19
+   ],
+   [
+    20
+   ],
+   [
+    21
+   ],
+   [
+    1
+   ],
+   [
+    8,
+    13,
+    14,
+    15,
+    16,
+    17
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 12,
+   "frame": "ca09110b02e326e097219c8a66dd688f10844d4cfe4d84f2888e068420037316"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    12,
+    32,
+    52
+   ]
+  }
+ },
+ "libero_object_lan-6": {
+  "entities": {
+   "BUTTER": {
+    "kind": "other_object",
+    "marks": [
+     12
+    ]
+   },
+   "BASKET": {
+    "kind": "basket",
+    "marks": [
+     7,
+     8,
+     9,
+     10,
+     11
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "BUTTER"
+   ],
+   [
+    "place_in",
+    "BASKET"
+   ]
+  ],
+  "seen": [
+   [
+    1
+   ],
+   [
+    4,
+    5,
+    6
+   ],
+   [
+    12
+   ],
+   [
+    13,
+    14,
+    15
+   ],
+   [
+    16,
+    17
+   ],
+   [
+    3
+   ],
+   [
+    7,
+    8,
+    9,
+    10,
+    11
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 12,
+   "frame": "81a10fc7e78fa569579ba9ac43df641e575d410d71f74697d895d63570f23979"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    12,
+    32,
+    52
+   ]
+  }
+ },
+ "libero_object_lan-7": {
+  "entities": {
+   "MILK": {
+    "kind": "carton",
+    "marks": [
+     12
+    ]
+   },
+   "BASKET": {
+    "kind": "basket",
+    "marks": [
+     6,
+     8,
+     9,
+     10,
+     11
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "MILK"
+   ],
+   [
+    "place_in",
+    "BASKET"
+   ]
+  ],
+  "seen": [
+   [
+    1,
+    2
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    12
+   ],
+   [
+    13,
+    14,
+    15
+   ],
+   [
+    7
+   ],
+   [
+    16
+   ],
+   [
+    6,
+    8,
+    9,
+    10,
+    11
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 12,
+   "frame": "ede44f9f682dc7f2d799d8c66256e8e556f0e4aec353233f1ad40bd4ca68d64d"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    12,
+    32,
+    52
+   ]
+  }
+ },
+ "libero_object_lan-8": {
+  "entities": {
+   "PUDDING": {
+    "kind": "box",
+    "marks": [
+     17
+    ]
+   },
+   "BASKET": {
+    "kind": "basket",
+    "marks": [
+     6,
+     10,
+     12,
+     13,
+     14,
+     15
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "PUDDING"
+   ],
+   [
+    "place_in",
+    "BASKET"
+   ]
+  ],
+  "seen": [
+   [
+    2,
+    11
+   ],
+   [
+    3,
+    19,
+    20
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    6,
+    10,
+    12,
+    13,
+    14,
+    15
+   ],
+   [
+    7,
+    8,
+    9
+   ],
+   [
+    17
+   ],
+   [
+    18
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 32,
+   "frame": "dd4937dd95e750e3f1403c93ea17861a37b5a57bffcde3b0cc7b9081e2780977"
+  },
+  "vote": {
+   "samples": 4,
+   "top": 3,
+   "groups": [
+    3,
+    1
+   ],
+   "clear": true,
+   "calls": [
+    12,
+    32,
+    52,
+    62
+   ]
+  }
+ },
+ "libero_object_lan-9": {
+  "entities": {
+   "JUICE": {
+    "kind": "carton",
+    "marks": [
+     6,
+     7,
+     8
+    ]
+   },
+   "BASKET": {
+    "kind": "basket",
+    "marks": [
+     9,
+     11,
+     12,
+     13
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "JUICE"
+   ],
+   [
+    "place_in",
+    "BASKET"
+   ]
+  ],
+  "seen": [
+   [
+    1,
+    2
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    6,
+    7,
+    8
+   ],
+   [
+    16
+   ],
+   [
+    14
+   ],
+   [
+    15
+   ],
+   [
+    9,
+    11,
+    12,
+    13
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 12,
+   "frame": "272ce517c16bc54f700b64f17364b1eb9930b04d6c8771926c245c602672b9f2"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    12,
+    32,
+    52
+   ]
+  }
+ },
+ "libero_object_object-0": {
+  "entities": {
+   "SOUP": {
+    "kind": "can",
+    "marks": [
+     18,
+     19
+    ]
+   },
+   "BASKET": {
+    "kind": "basket",
+    "marks": [
+     7,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "SOUP"
+   ],
+   [
+    "place_in",
+    "BASKET"
+   ]
+  ],
+  "seen": [
+   [
+    18,
+    19
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    6,
+    8,
+    9
+   ],
+   [
+    1,
+    2,
+    3
+   ],
+   [
+    20
+   ],
+   [
+    21
+   ],
+   [
+    7,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 13,
+   "frame": "35da3959b04b160fac47aa3991ccf9610982579ce185148dd847c7a4c2b9eda8"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    13,
+    33,
+    53
+   ]
+  }
+ },
+ "libero_object_object-1": {
+  "entities": {
+   "CREAM_CHEESE": {
+    "kind": "box",
+    "marks": [
+     7
+    ]
+   },
+   "BASKET": {
+    "kind": "basket",
+    "marks": [
+     5,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "CREAM_CHEESE"
+   ],
+   [
+    "place_in",
+    "BASKET"
+   ]
+  ],
+  "seen": [
+   [
+    15,
+    16
+   ],
+   [
+    2,
+    4
+   ],
+   [
+    18,
+    19
+   ],
+   [
+    17
+   ],
+   [
+    7
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    5,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 13,
+   "frame": "9ce91954674dbdda923f7b68075d2db54ec6bdfa9ccf479aee6afcb189521f52"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    13,
+    33,
+    53
+   ]
+  }
+ },
+ "libero_object_object-2": {
+  "entities": {
+   "DRESSING": {
+    "kind": "bottle",
+    "marks": [
+     6,
+     7
+    ]
+   },
+   "BASKET": {
+    "kind": "basket",
+    "marks": [
+     4,
+     5,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "DRESSING"
+   ],
+   [
+    "place_in",
+    "BASKET"
+   ]
+  ],
+  "seen": [
+   [
+    16,
+    17
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    18,
+    19,
+    20
+   ],
+   [
+    21,
+    22,
+    23
+   ],
+   [
+    1
+   ],
+   [
+    3
+   ],
+   [
+    4,
+    5,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 13,
+   "frame": "df44aa8cc4198915e1695421b6946ce6fab5e93d4c731550d03eb73fb45ffce9"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    13,
+    33,
+    53
+   ]
+  }
+ },
+ "libero_object_object-3": {
+  "entities": {
+   "BBQ": {
+    "kind": "bottle",
+    "marks": [
+     9,
+     10
+    ]
+   },
+   "BASKET": {
+    "kind": "basket",
+    "marks": [
+     6,
+     7,
+     8,
+     11,
+     12,
+     13,
+     14
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "BBQ"
+   ],
+   [
+    "place_in",
+    "BASKET"
+   ]
+  ],
+  "seen": [
+   [
+    1,
+    2,
+    3
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    9,
+    10
+   ],
+   [
+    16
+   ],
+   [
+    17
+   ],
+   [
+    15
+   ],
+   [
+    6,
+    7,
+    8,
+    11,
+    12,
+    13,
+    14
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 13,
+   "frame": "75ff70bf4af4baf6b44def33d7ca916a84e25da8174a0775b948d8d313d3dd41"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    13,
+    33,
+    53
+   ]
+  }
+ },
+ "libero_object_object-4": {
+  "entities": {
+   "KETCHUP": {
+    "kind": "bottle",
+    "marks": [
+     14,
+     15
+    ]
+   },
+   "BASKET": {
+    "kind": "basket",
+    "marks": [
+     4,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "KETCHUP"
+   ],
+   [
+    "place_in",
+    "BASKET"
+   ]
+  ],
+  "seen": [
+   [
+    14,
+    15
+   ],
+   [
+    17,
+    18
+   ],
+   [
+    16
+   ],
+   [
+    5,
+    6,
+    7
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    1
+   ],
+   [
+    4,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 13,
+   "frame": "1c4f9f1bed580dde7e2df04add06392e5db99755397dbc7f238e498bab91dea4"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    13,
+    33,
+    53
+   ]
+  }
+ },
+ "libero_object_object-5": {
+  "entities": {
+   "TOMATO_SAUCE": {
+    "kind": "can",
+    "marks": [
+     8,
+     9,
+     12
+    ]
+   },
+   "BASKET": {
+    "kind": "basket",
+    "marks": [
+     11,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "TOMATO_SAUCE"
+   ],
+   [
+    "place_in",
+    "BASKET"
+   ]
+  ],
+  "seen": [
+   [
+    2,
+    3,
+    5,
+    6,
+    7,
+    10
+   ],
+   [
+    21,
+    22,
+    23
+   ],
+   [
+    8,
+    9,
+    12
+   ],
+   [
+    26,
+    27,
+    28
+   ],
+   [
+    1
+   ],
+   [
+    24,
+    25
+   ],
+   [
+    11,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 13,
+   "frame": "02aefdca71af3a9d209e8feaf6d1d4c31c21dfbe765c3affee99c70978badfa5"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    13,
+    33,
+    53
+   ]
+  }
+ },
+ "libero_object_object-6": {
+  "entities": {
+   "BUTTER": {
+    "kind": "box",
+    "marks": [
+     16
+    ]
+   },
+   "BASKET": {
+    "kind": "basket",
+    "marks": [
+     6,
+     7,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "BUTTER"
+   ],
+   [
+    "place_in",
+    "BASKET"
+   ]
+  ],
+  "seen": [
+   [
+    16
+   ],
+   [
+    4,
+    5,
+    8
+   ],
+   [
+    3
+   ],
+   [
+    1
+   ],
+   [
+    20,
+    21
+   ],
+   [
+    17,
+    18,
+    19
+   ],
+   [
+    6,
+    7,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 13,
+   "frame": "436ca69438bb1783198bfcb9252005f473d724fff85cbfea2e09375abeeba665"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    13,
+    33,
+    53
+   ]
+  }
+ },
+ "libero_object_object-7": {
+  "entities": {
+   "MILK": {
+    "kind": "carton",
+    "marks": [
+     16
+    ]
+   },
+   "BASKET": {
+    "kind": "basket",
+    "marks": [
+     5,
+     6,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "MILK"
+   ],
+   [
+    "place_in",
+    "BASKET"
+   ]
+  ],
+  "seen": [
+   [
+    16
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    5,
+    19
+   ],
+   [
+    4
+   ],
+   [
+    7
+   ],
+   [
+    20
+   ],
+   [
+    6,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 13,
+   "frame": "62ffb311831444ffbb25f4cb40ecb583ce2371f8144689fb7b93c46e835a6679"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    13,
+    33,
+    53
+   ]
+  }
+ },
+ "libero_object_object-8": {
+  "entities": {
+   "PUDDING": {
+    "kind": "box",
+    "marks": [
+     20
+    ]
+   },
+   "BASKET": {
+    "kind": "basket",
+    "marks": [
+     6,
+     7,
+     11,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "PUDDING"
+   ],
+   [
+    "place_in",
+    "BASKET"
+   ]
+  ],
+  "seen": [
+   [
+    20
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    8,
+    9,
+    10
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    21,
+    22
+   ],
+   [
+    23,
+    24
+   ],
+   [
+    6,
+    7,
+    11,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 13,
+   "frame": "f03b9b6da583415376a49f32fe836e4bd7379cd6442ad992b34f270287833320"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    13,
+    33,
+    53
+   ]
+  }
+ },
+ "libero_object_object-9": {
+  "entities": {
+   "JUICE": {
+    "kind": "carton",
+    "marks": [
+     6,
+     7,
+     8
+    ]
+   },
+   "BASKET": {
+    "kind": "basket",
+    "marks": [
+     5,
+     9,
+     11,
+     12,
+     13,
+     14,
+     15
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "JUICE"
+   ],
+   [
+    "place_in",
+    "BASKET"
+   ]
+  ],
+  "seen": [
+   [
+    6,
+    7,
+    8
+   ],
+   [
+    1,
+    2,
+    3
+   ],
+   [
+    4
+   ],
+   [
+    19
+   ],
+   [
+    18
+   ],
+   [
+    16,
+    17
+   ],
+   [
+    5,
+    9,
+    11,
+    12,
+    13,
+    14,
+    15
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 13,
+   "frame": "7e7a362c3029b27f802f5c1abca1ca8804d8c23a60da66f49e1bc6d8616bc5c5"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    13,
+    33,
+    53
+   ]
+  }
+ },
+ "libero_object_swap-0": {
+  "entities": {
+   "SOUP": {
+    "kind": "can",
+    "marks": [
+     17,
+     18
+    ]
+   },
+   "BASKET": {
+    "kind": "basket",
+    "marks": [
+     6,
+     10,
+     11,
+     12,
+     13,
+     14
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "SOUP"
+   ],
+   [
+    "place_in",
+    "BASKET"
+   ]
+  ],
+  "seen": [
+   [
+    1,
+    2,
+    3
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    7,
+    8,
+    9
+   ],
+   [
+    16
+   ],
+   [
+    15
+   ],
+   [
+    17,
+    18
+   ],
+   [
+    6,
+    10,
+    11,
+    12,
+    13,
+    14
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 14,
+   "frame": "847af86cc30d99f82ac2ae175cdd9ec6930ba41960842b13dec2af137add3609"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    14,
+    34,
+    54
+   ]
+  }
+ },
+ "libero_object_swap-1": {
+  "entities": {
+   "CHEESE": {
+    "kind": "box",
+    "marks": [
+     15
+    ]
+   },
+   "BASKET": {
+    "kind": "basket",
+    "marks": [
+     7,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "CHEESE"
+   ],
+   [
+    "place_in",
+    "BASKET"
+   ]
+  ],
+  "seen": [
+   [
+    1
+   ],
+   [
+    2,
+    3,
+    4
+   ],
+   [
+    5,
+    6,
+    8
+   ],
+   [
+    15
+   ],
+   [
+    16
+   ],
+   [
+    17,
+    18
+   ],
+   [
+    7,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 14,
+   "frame": "f3b28131ff472301df6ad99203a84455fafcdd54b22ebfb564713699d6f3171e"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    14,
+    34,
+    54
+   ]
+  }
+ },
+ "libero_object_swap-2": {
+  "entities": {
+   "DRESSING": {
+    "kind": "bottle",
+    "marks": [
+     18
+    ]
+   },
+   "BASKET": {
+    "kind": "basket",
+    "marks": [
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "DRESSING"
+   ],
+   [
+    "place_in",
+    "BASKET"
+   ]
+  ],
+  "seen": [
+   [
+    1,
+    2,
+    3
+   ],
+   [
+    4
+   ],
+   [
+    5,
+    6,
+    7
+   ],
+   [
+    13,
+    14
+   ],
+   [
+    18
+   ],
+   [
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 14,
+   "frame": "99b497198c4783422f7b60ee11cd40a301b2cee64efbe1dcf33c1052d753dc60"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    14,
+    34,
+    54
+   ]
+  }
+ },
+ "libero_object_swap-3": {
+  "entities": {
+   "SAUCE": {
+    "kind": "bottle",
+    "marks": [
+     11,
+     12
+    ]
+   },
+   "BASKET": {
+    "kind": "basket",
+    "marks": [
+     7,
+     8,
+     9,
+     10
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "SAUCE"
+   ],
+   [
+    "place_in",
+    "BASKET"
+   ]
+  ],
+  "seen": [
+   [
+    1,
+    2,
+    3
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    6
+   ],
+   [
+    11,
+    12
+   ],
+   [
+    13
+   ],
+   [
+    14
+   ],
+   [
+    7,
+    8,
+    9,
+    10
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 14,
+   "frame": "410f9366153663ccea7b1a9b0804e366e3fb99510593f1c28fba8f75c9f04ca5"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    14,
+    34,
+    54
+   ]
+  }
+ },
+ "libero_object_swap-4": {
+  "entities": {
+   "KETCHUP": {
+    "kind": "bottle",
+    "marks": [
+     1,
+     2
+    ]
+   },
+   "BASKET": {
+    "kind": "basket",
+    "marks": [
+     6,
+     9,
+     10,
+     11,
+     12,
+     13
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "KETCHUP"
+   ],
+   [
+    "place_in",
+    "BASKET"
+   ]
+  ],
+  "seen": [
+   [
+    1,
+    2
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    6,
+    9,
+    10,
+    11,
+    12,
+    13
+   ],
+   [
+    7,
+    8
+   ],
+   [
+    14
+   ],
+   [
+    15
+   ],
+   [
+    16,
+    17
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 14,
+   "frame": "a0418d57e3c919c5f953ae9d9b9593da1cfb7c1ee773433b16c6f97933bf2255"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    14,
+    34,
+    54
+   ]
+  }
+ },
+ "libero_object_swap-5": {
+  "entities": {
+   "TOMATO": {
+    "kind": "can",
+    "marks": [
+     14
+    ]
+   },
+   "BASKET": {
+    "kind": "basket",
+    "marks": [
+     10,
+     11,
+     12,
+     13
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "TOMATO"
+   ],
+   [
+    "place_in",
+    "BASKET"
+   ]
+  ],
+  "seen": [
+   [
+    1
+   ],
+   [
+    2,
+    3,
+    5,
+    6,
+    7
+   ],
+   [
+    8,
+    9
+   ],
+   [
+    10,
+    11,
+    12,
+    13
+   ],
+   [
+    14
+   ],
+   [
+    15
+   ],
+   [
+    16
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 14,
+   "frame": "b13cd06c5ebc27ce820fe682338f7a810b22b1a53cdc1e4e7588bfc6d1f0d83c"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    14,
+    34,
+    54
+   ]
+  }
+ },
+ "libero_object_swap-6": {
+  "entities": {
+   "BUTTER": {
+    "kind": "box",
+    "marks": [
+     3
+    ]
+   },
+   "BASKET": {
+    "kind": "basket",
+    "marks": [
+     4,
+     5,
+     6,
+     7,
+     8
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "BUTTER"
+   ],
+   [
+    "place_in",
+    "BASKET"
+   ]
+  ],
+  "seen": [
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ],
+   [
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   [
+    9
+   ],
+   [
+    10,
+    11,
+    12
+   ],
+   [
+    13,
+    14
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 14,
+   "frame": "53053a8c10bd69ff729dc2e7137dc38be24e54887d3ef1ad1f2151f8ede8fec0"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    14,
+    34,
+    54
+   ]
+  }
+ },
+ "libero_object_swap-7": {
+  "entities": {
+   "MILK": {
+    "kind": "carton",
+    "marks": [
+     6,
+     8,
+     9
+    ]
+   },
+   "BASKET": {
+    "kind": "basket",
+    "marks": [
+     7,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "MILK"
+   ],
+   [
+    "place_in",
+    "BASKET"
+   ]
+  ],
+  "seen": [
+   [
+    1,
+    2
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    6,
+    8,
+    9
+   ],
+   [
+    7,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   [
+    16
+   ],
+   [
+    17,
+    18,
+    19
+   ],
+   [
+    20
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 14,
+   "frame": "76d49a7809e8d87a1137621b58934845f4b6842bb59272aaa72e9c69d0323019"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    14,
+    34,
+    54
+   ]
+  }
+ },
+ "libero_object_swap-8": {
+  "entities": {
+   "PUDDING": {
+    "kind": "box",
+    "marks": [
+     4
+    ]
+   },
+   "BASKET": {
+    "kind": "basket",
+    "marks": [
+     8,
+     10,
+     11,
+     12,
+     13,
+     14
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "PUDDING"
+   ],
+   [
+    "place_in",
+    "BASKET"
+   ]
+  ],
+  "seen": [
+   [
+    1,
+    2
+   ],
+   [
+    4
+   ],
+   [
+    5,
+    6,
+    7,
+    9
+   ],
+   [
+    8,
+    10,
+    11,
+    12,
+    13,
+    14
+   ],
+   [
+    15,
+    16
+   ],
+   [
+    17
+   ],
+   [
+    18,
+    19
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 14,
+   "frame": "ff5b9b90ae4ed7143c6e616d256d80f6cc9079de3ab256148ba2e4351309924b"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    14,
+    34,
+    54
+   ]
+  }
+ },
+ "libero_object_swap-9": {
+  "entities": {
+   "JUICE": {
+    "kind": "carton",
+    "marks": [
+     12,
+     13,
+     14
+    ]
+   },
+   "BASKET": {
+    "kind": "basket",
+    "marks": [
+     6,
+     7,
+     8,
+     9,
+     10
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "JUICE"
+   ],
+   [
+    "place_in",
+    "BASKET"
+   ]
+  ],
+  "seen": [
+   [
+    1,
+    2
+   ],
+   [
+    4
+   ],
+   [
+    5
+   ],
+   [
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   [
+    11
+   ],
+   [
+    12,
+    13,
+    14
+   ],
+   [
+    15
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 14,
+   "frame": "af2a1fa85ef23fff13692c8a606d28b1f4987e755b5af819dcd6a83e8642f659"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    14,
+    34,
+    54
+   ]
+  }
+ },
+ "libero_object_task-0": {
+  "entities": {
+   "A": {
+    "kind": "box",
+    "marks": [
+     16
+    ]
+   },
+   "B": {
+    "kind": "basket",
+    "marks": [
+     10,
+     12,
+     13,
+     14
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "A"
+   ],
+   [
+    "place_in",
+    "B"
+   ]
+  ],
+  "seen": [
+   [
+    15
+   ],
+   [
+    3,
+    5,
+    6,
+    7
+   ],
+   [
+    8,
+    9,
+    11
+   ],
+   [
+    1,
+    2,
+    4
+   ],
+   [
+    16
+   ],
+   [
+    17
+   ],
+   [
+    10,
+    12,
+    13,
+    14
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 15,
+   "frame": "01073bd14799df0979facab208c0bb6d3bc52ae56ed8eb6b11c0de6d8ef41aa3"
+  },
+  "vote": {
+   "samples": 4,
+   "top": 3,
+   "groups": [
+    3,
+    1
+   ],
+   "clear": true,
+   "calls": [
+    15,
+    35,
+    55,
+    62
+   ]
+  }
+ },
+ "libero_object_task-1": {
+  "entities": {
+   "A": {
+    "kind": "can",
+    "marks": [
+     13,
+     14
+    ]
+   },
+   "B": {
+    "kind": "basket",
+    "marks": [
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "A"
+   ],
+   [
+    "place_in",
+    "B"
+   ]
+  ],
+  "seen": [
+   [
+    13,
+    14
+   ],
+   [
+    2,
+    4,
+    5
+   ],
+   [
+    15,
+    16
+   ],
+   [
+    17,
+    18
+   ],
+   [
+    1,
+    2,
+    3
+   ],
+   [
+    6
+   ],
+   [
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 15,
+   "frame": "d8fb11305fef0f6b5d2491802dc6c0472c5390c066a5f86bf4b33db8bb03fccb"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    15,
+    35,
+    55
+   ]
+  }
+ },
+ "libero_object_task-2": {
+  "entities": {
+   "A": {
+    "kind": "can",
+    "marks": [
+     16,
+     17,
+     18
+    ]
+   },
+   "B": {
+    "kind": "basket",
+    "marks": [
+     7,
+     8,
+     9,
+     10
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "A"
+   ],
+   [
+    "place_in",
+    "B"
+   ]
+  ],
+  "seen": [
+   [
+    15
+   ],
+   [
+    16,
+    17,
+    18
+   ],
+   [
+    11,
+    12
+   ],
+   [
+    4,
+    5,
+    6
+   ],
+   [
+    1
+   ],
+   [
+    3
+   ],
+   [
+    7,
+    8,
+    9,
+    10
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 15,
+   "frame": "e1f501ffa64c474d094e40e66f47666a9ffe70aa227c5d3dc6866103958a446f"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    15,
+    35,
+    55
+   ]
+  }
+ },
+ "libero_object_task-3": {
+  "entities": {
+   "A": {
+    "kind": "bottle",
+    "marks": [
+     15
+    ]
+   },
+   "B": {
+    "kind": "basket",
+    "marks": [
+     6,
+     7,
+     9,
+     10,
+     11,
+     12,
+     13
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "A"
+   ],
+   [
+    "place_in",
+    "B"
+   ]
+  ],
+  "seen": [
+   [
+    1,
+    2,
+    3
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    8
+   ],
+   [
+    15
+   ],
+   [
+    14
+   ],
+   [
+    16
+   ],
+   [
+    6,
+    7,
+    9,
+    10,
+    11,
+    12,
+    13
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 35,
+   "frame": "13714f3315a4d2d6547c05ec7deb80b6c7014fcf0c3bb100c197e5df9397951a"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    15,
+    35,
+    55
+   ]
+  }
+ },
+ "libero_object_task-4": {
+  "entities": {
+   "A": {
+    "kind": "carton",
+    "marks": [
+     15,
+     16,
+     17
+    ]
+   },
+   "B": {
+    "kind": "basket",
+    "marks": [
+     7,
+     8,
+     9,
+     10,
+     11
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "A"
+   ],
+   [
+    "place_in",
+    "B"
+   ]
+  ],
+  "seen": [
+   [
+    2,
+    3
+   ],
+   [
+    4,
+    5,
+    6
+   ],
+   [
+    12,
+    13
+   ],
+   [
+    14
+   ],
+   [
+    15,
+    16,
+    17
+   ],
+   [
+    1
+   ],
+   [
+    7,
+    8,
+    9,
+    10,
+    11
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 15,
+   "frame": "de4ba3492b9943c183a08060310726c6c2ba6727548edd409d331481bd921b54"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    15,
+    35,
+    55
+   ]
+  }
+ },
+ "libero_object_task-5": {
+  "entities": {
+   "A": {
+    "kind": "bottle",
+    "marks": [
+     24
+    ]
+   },
+   "B": {
+    "kind": "basket",
+    "marks": [
+     8,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "A"
+   ],
+   [
+    "place_in",
+    "B"
+   ]
+  ],
+  "seen": [
+   [
+    2,
+    3,
+    7,
+    11
+   ],
+   [
+    21,
+    22
+   ],
+   [
+    9,
+    10,
+    12
+   ],
+   [
+    23
+   ],
+   [
+    24
+   ],
+   [
+    8,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 15,
+   "frame": "28031300f9f7e0642119ca54ba4c2093ebd262abc5f6e07616a9049459d959e5"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    15,
+    35,
+    55
+   ]
+  }
+ },
+ "libero_object_task-6": {
+  "entities": {
+   "A": {
+    "kind": "carton",
+    "marks": [
+     14,
+     15,
+     16
+    ]
+   },
+   "B": {
+    "kind": "basket",
+    "marks": [
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "A"
+   ],
+   [
+    "place_in",
+    "B"
+   ]
+  ],
+  "seen": [
+   [
+    4,
+    5,
+    6
+   ],
+   [
+    1
+   ],
+   [
+    14,
+    15,
+    16
+   ],
+   [
+    17,
+    18
+   ],
+   [
+    3
+   ],
+   [
+    13
+   ],
+   [
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 15,
+   "frame": "d73a1b054968521cc1b9b8351315d33a2e51035d50bd446b4c6306b0938bc42d"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    15,
+    35,
+    55
+   ]
+  }
+ },
+ "libero_object_task-7": {
+  "entities": {
+   "A": {
+    "kind": "box",
+    "marks": [
+     4
+    ]
+   },
+   "B": {
+    "kind": "basket",
+    "marks": [
+     5,
+     7,
+     8,
+     9
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "A"
+   ],
+   [
+    "place_in",
+    "B"
+   ]
+  ],
+  "seen": [
+   [
+    10,
+    11
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    12,
+    13,
+    14
+   ],
+   [
+    4
+   ],
+   [
+    6
+   ],
+   [
+    15
+   ],
+   [
+    5,
+    7,
+    8,
+    9
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 15,
+   "frame": "4c0a62f2f2bc9dd166754f0fb9ab3f633eeaa0b155aff3b88aa0decda440e1b3"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    15,
+    35,
+    55
+   ]
+  }
+ },
+ "libero_object_task-8": {
+  "entities": {
+   "D": {
+    "kind": "bottle",
+    "marks": [
+     1,
+     2
+    ]
+   },
+   "B": {
+    "kind": "basket",
+    "marks": [
+     7,
+     11,
+     12,
+     13,
+     14
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "D"
+   ],
+   [
+    "place_in",
+    "B"
+   ]
+  ],
+  "seen": [
+   [
+    1,
+    2
+   ],
+   [
+    3,
+    4,
+    5
+   ],
+   [
+    6,
+    8,
+    9,
+    10
+   ],
+   [
+    7,
+    11,
+    12,
+    13,
+    14
+   ],
+   [
+    15
+   ],
+   [
+    16,
+    17,
+    18
+   ],
+   [
+    19,
+    20
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 65,
+   "frame": "715cb9f42d3978e48ea995bd0bb5eb68d0d6ee87749f90e90379195b7ad830f4"
+  },
+  "vote": {
+   "samples": 5,
+   "top": 2,
+   "groups": [
+    2,
+    2
+   ],
+   "clear": false,
+   "calls": [
+    15,
+    35,
+    55,
+    62,
+    65
+   ]
+  }
+ },
+ "libero_object_task-9": {
+  "entities": {
+   "A": {
+    "kind": "box",
+    "marks": [
+     15
+    ]
+   },
+   "B": {
+    "kind": "basket",
+    "marks": [
+     8,
+     10,
+     11,
+     12,
+     13
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "A"
+   ],
+   [
+    "place_in",
+    "B"
+   ]
+  ],
+  "seen": [
+   [
+    1,
+    2
+   ],
+   [
+    4
+   ],
+   [
+    5,
+    6,
+    7,
+    9
+   ],
+   [
+    14
+   ],
+   [
+    15
+   ],
+   [
+    16
+   ],
+   [
+    8,
+    10,
+    11,
+    12,
+    13
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 15,
+   "frame": "1cae4142b57c1cefec18b7581c8bea3055c8f3bb89835a409b7cccf54dd56f33"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    15,
+    35,
+    55
+   ]
+  }
+ },
+ "libero_spatial_env-0": {
+  "entities": {
+   "BOWL": {
+    "kind": "bowl",
+    "marks": [
+     11,
+     12
+    ]
+   },
+   "PLATE": {
+    "kind": "plate",
+    "marks": [
+     6,
+     7
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "BOWL"
+   ],
+   [
+    "place_on",
+    "PLATE"
+   ]
+  ],
+  "seen": [
+   [
+    11,
+    12
+   ],
+   [
+    13,
+    14,
+    15
+   ],
+   [
+    19,
+    20
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    1,
+    5,
+    8
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 16,
+   "frame": "135cbdee3a358e06be4c91ebedf34de69bec0d9366c4048f811ae20ad430e606"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    16,
+    36,
+    56
+   ]
+  }
+ },
+ "libero_spatial_env-1": {
+  "entities": {
+   "BOWL": {
+    "kind": "bowl",
+    "marks": [
+     12,
+     13,
+     17,
+     19
+    ]
+   },
+   "PLATE": {
+    "kind": "plate",
+    "marks": [
+     7,
+     8
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "BOWL"
+   ],
+   [
+    "place_on",
+    "PLATE"
+   ]
+  ],
+  "seen": [
+   [
+    1,
+    2
+   ],
+   [
+    12,
+    13,
+    17,
+    19
+   ],
+   [
+    18
+   ],
+   [
+    7,
+    8
+   ],
+   [
+    6,
+    10
+   ],
+   [
+    20
+   ],
+   [
+    9,
+    11
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 36,
+   "frame": "db6f868030056ff6aa8e80b3dd22e1d0c752b0dfab0eda2b7efb1c26f61b63c6"
+  },
+  "vote": {
+   "samples": 5,
+   "top": 3,
+   "groups": [
+    3,
+    2
+   ],
+   "clear": true,
+   "calls": [
+    16,
+    36,
+    56,
+    64,
+    65
+   ]
+  }
+ },
+ "libero_spatial_env-2": {
+  "entities": {
+   "BOWL": {
+    "kind": "bowl",
+    "marks": [
+     15,
+     16
+    ]
+   },
+   "PLATE": {
+    "kind": "plate",
+    "marks": [
+     6,
+     7
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "BOWL"
+   ],
+   [
+    "place_on",
+    "PLATE"
+   ]
+  ],
+  "seen": [
+   [
+    15,
+    16
+   ],
+   [
+    12,
+    13
+   ],
+   [
+    20
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    1,
+    5,
+    9
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 16,
+   "frame": "481767e03888269fe27593fed0a6422d44bfae57d910dfbd44b9ffc5db02b67d"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    16,
+    36,
+    56
+   ]
+  }
+ },
+ "libero_spatial_env-3": {
+  "entities": {
+   "BOWL": {
+    "kind": "bowl",
+    "marks": [
+     5,
+     6
+    ]
+   },
+   "PLATE": {
+    "kind": "plate",
+    "marks": [
+     7,
+     8
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "BOWL"
+   ],
+   [
+    "place_on",
+    "PLATE"
+   ]
+  ],
+  "seen": [
+   [
+    5,
+    6
+   ],
+   [
+    1
+   ],
+   [
+    10,
+    12
+   ],
+   [
+    16
+   ],
+   [
+    7,
+    8
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 16,
+   "frame": "8ed37dbe2a0755a0382026f2927db00bdc776fdb8ad1f3e513b5acd2c3066f62"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    16,
+    36,
+    56
+   ]
+  }
+ },
+ "libero_spatial_env-4": {
+  "entities": {
+   "BOWL": {
+    "kind": "bowl",
+    "marks": [
+     4,
+     6
+    ]
+   },
+   "PLATE": {
+    "kind": "plate",
+    "marks": [
+     7,
+     8
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "BOWL"
+   ],
+   [
+    "place_on",
+    "PLATE"
+   ]
+  ],
+  "seen": [
+   [
+    4,
+    6
+   ],
+   [
+    1,
+    10
+   ],
+   [
+    17
+   ],
+   [
+    5
+   ],
+   [
+    7,
+    8
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 16,
+   "frame": "f51e1b6234e6144c7963cd707dd9d2a45222e22f4a06713ecd51cd38b95807d9"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    16,
+    36,
+    56
+   ]
+  }
+ },
+ "libero_spatial_env-5": {
+  "entities": {
+   "BOWL": {
+    "kind": "bowl",
+    "marks": [
+     16,
+     17
+    ]
+   },
+   "PLATE": {
+    "kind": "plate",
+    "marks": [
+     7,
+     8
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "BOWL"
+   ],
+   [
+    "place_on",
+    "PLATE"
+   ]
+  ],
+  "seen": [
+   [
+    16,
+    17
+   ],
+   [
+    15
+   ],
+   [
+    5,
+    6
+   ],
+   [
+    1
+   ],
+   [
+    7,
+    8
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 16,
+   "frame": "4bf7eb330bb6c4828ede3d9fe9f8f473edb0efc27f8ea8414db45052d762a775"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    16,
+    36,
+    56
+   ]
+  }
+ },
+ "libero_spatial_env-6": {
+  "entities": {
+   "BOWL": {
+    "kind": "bowl",
+    "marks": [
+     1,
+     2
+    ]
+   },
+   "PLATE": {
+    "kind": "plate",
+    "marks": [
+     8,
+     9
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "BOWL"
+   ],
+   [
+    "place_on",
+    "PLATE"
+   ]
+  ],
+  "seen": [
+   [
+    1,
+    2
+   ],
+   [
+    3,
+    7
+   ],
+   [
+    17,
+    19
+   ],
+   [
+    15
+   ],
+   [
+    8,
+    9
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 16,
+   "frame": "d02c1b2e84af9c419b720efb160cdf8b2fc6d9aa8a00260ef63da8f73b04d85b"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    16,
+    36,
+    56
+   ]
+  }
+ },
+ "libero_spatial_env-7": {
+  "entities": {
+   "BOWL": {
+    "kind": "bowl",
+    "marks": [
+     16,
+     18
+    ]
+   },
+   "PLATE": {
+    "kind": "plate",
+    "marks": [
+     5
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "BOWL"
+   ],
+   [
+    "place_on",
+    "PLATE"
+   ]
+  ],
+  "seen": [
+   [
+    16,
+    18
+   ],
+   [
+    15
+   ],
+   [
+    9
+   ],
+   [
+    14
+   ],
+   [
+    1,
+    7
+   ],
+   [
+    5
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 16,
+   "frame": "8ca7bf9e27966abbb876c022dce5f4d40ea164f841f5eee30ed7903c5de036d0"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    16,
+    36,
+    56
+   ]
+  }
+ },
+ "libero_spatial_env-8": {
+  "entities": {
+   "BOWL": {
+    "kind": "bowl",
+    "marks": [
+     11,
+     12
+    ]
+   },
+   "PLATE": {
+    "kind": "plate",
+    "marks": [
+     5,
+     7
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "BOWL"
+   ],
+   [
+    "place_on",
+    "PLATE"
+   ]
+  ],
+  "seen": [
+   [
+    11,
+    12
+   ],
+   [
+    20,
+    21
+   ],
+   [
+    19
+   ],
+   [
+    5,
+    7
+   ],
+   [
+    6,
+    10
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 16,
+   "frame": "a4328b2e505c065c9aae04c1b62faab57308bdd6e73d7a8934d9fe1697dd19e5"
+  },
+  "vote": {
+   "samples": 4,
+   "top": 3,
+   "groups": [
+    3,
+    1
+   ],
+   "clear": true,
+   "calls": [
+    16,
+    36,
+    56,
+    64
+   ]
+  }
+ },
+ "libero_spatial_env-9": {
+  "entities": {
+   "BOWL": {
+    "kind": "bowl",
+    "marks": [
+     11
+    ]
+   },
+   "PLATE": {
+    "kind": "plate",
+    "marks": [
+     5,
+     6
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "BOWL"
+   ],
+   [
+    "place_on",
+    "PLATE"
+   ]
+  ],
+  "seen": [
+   [
+    11
+   ],
+   [
+    17
+   ],
+   [
+    18,
+    19
+   ],
+   [
+    16
+   ],
+   [
+    3,
+    8
+   ],
+   [
+    5,
+    6
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 16,
+   "frame": "75423eea0e9ab05764276c00086ec7dea637406989c90b4599dfcfef12a0ebbc"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    16,
+    36,
+    56
+   ]
+  }
+ },
+ "libero_spatial_lan-0": {
+  "entities": {
+   "A": {
+    "kind": "bowl",
+    "marks": [
+     9,
+     10
+    ]
+   },
+   "B": {
+    "kind": "plate",
+    "marks": [
+     3,
+     5
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "A"
+   ],
+   [
+    "place_on",
+    "B"
+   ]
+  ],
+  "seen": [
+   [
+    9,
+    10
+   ],
+   [
+    11,
+    16
+   ],
+   [
+    14,
+    15
+   ],
+   [
+    3,
+    5
+   ],
+   [
+    6
+   ],
+   [
+    7
+   ],
+   [
+    12,
+    13,
+    17,
+    18,
+    19
+   ],
+   [
+    20
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 17,
+   "frame": "2052547ba951d7e176bd1f7b8c0b02ca1ef0a606cdcbfbaadd1cbb0f92568cbb"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    17,
+    37,
+    57
+   ]
+  }
+ },
+ "libero_spatial_lan-1": {
+  "entities": {
+   "A": {
+    "kind": "bowl",
+    "marks": [
+     15,
+     19
+    ]
+   },
+   "B": {
+    "kind": "plate",
+    "marks": [
+     9,
+     11
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "A"
+   ],
+   [
+    "place_on",
+    "B"
+   ]
+  ],
+  "seen": [
+   [
+    1,
+    2,
+    3
+   ],
+   [
+    15,
+    19
+   ],
+   [
+    18
+   ],
+   [
+    9,
+    11
+   ],
+   [
+    4,
+    8
+   ],
+   [
+    10
+   ],
+   [
+    14,
+    16,
+    17,
+    20,
+    21,
+    22
+   ],
+   [
+    23
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 17,
+   "frame": "0fd2b31ce5e347e2bccc69dbcb02b878cda6147a7c75e39f961fffa19f2c827c"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    17,
+    37,
+    57
+   ]
+  }
+ },
+ "libero_spatial_lan-2": {
+  "entities": {
+   "A": {
+    "kind": "bowl",
+    "marks": [
+     15,
+     16
+    ]
+   },
+   "B": {
+    "kind": "plate",
+    "marks": [
+     5,
+     7
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "A"
+   ],
+   [
+    "place_on",
+    "B"
+   ]
+  ],
+  "seen": [
+   [
+    15,
+    16
+   ],
+   [
+    12,
+    13
+   ],
+   [
+    19
+   ],
+   [
+    5,
+    7
+   ],
+   [
+    1,
+    6
+   ],
+   [
+    8
+   ],
+   [
+    14,
+    17,
+    18
+   ],
+   [
+    20
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 17,
+   "frame": "71b5539e66b659ed8c66cdfb88b11e28a4979cb70d41226cffff3c2ac1810c84"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    17,
+    37,
+    57
+   ]
+  }
+ },
+ "libero_spatial_lan-3": {
+  "entities": {
+   "A": {
+    "kind": "bowl",
+    "marks": [
+     1,
+     8
+    ]
+   },
+   "B": {
+    "kind": "plate",
+    "marks": [
+     7
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "A"
+   ],
+   [
+    "place_on",
+    "B"
+   ]
+  ],
+  "seen": [
+   [
+    1,
+    8
+   ],
+   [
+    12,
+    13
+   ],
+   [
+    7
+   ],
+   [
+    2,
+    10,
+    11
+   ],
+   [
+    9
+   ],
+   [
+    14,
+    16,
+    17,
+    20,
+    21,
+    22
+   ],
+   [
+    23
+   ],
+   [
+    18,
+    19
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 17,
+   "frame": "f2afd52888bfe030555a528d1ed4eb950045fe97dc607d05a7f84c37e75cb125"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    17,
+    37,
+    57
+   ]
+  }
+ },
+ "libero_spatial_lan-4": {
+  "entities": {
+   "A": {
+    "kind": "bowl",
+    "marks": [
+     2,
+     7,
+     9
+    ]
+   },
+   "B": {
+    "kind": "plate",
+    "marks": [
+     12,
+     13
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "A"
+   ],
+   [
+    "place_on",
+    "B"
+   ]
+  ],
+  "seen": [
+   [
+    2,
+    7,
+    9
+   ],
+   [
+    12,
+    13
+   ],
+   [
+    10,
+    15
+   ],
+   [
+    4,
+    6,
+    17
+   ],
+   [
+    18,
+    19
+   ],
+   [
+    20
+   ],
+   [
+    22
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 17,
+   "frame": "d48101ac8908c15c764ec766d96ad22600ff426f197f7e9c5937ce37a4bd312d"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    17,
+    37,
+    57
+   ]
+  }
+ },
+ "libero_spatial_lan-5": {
+  "entities": {
+   "A": {
+    "kind": "bowl",
+    "marks": [
+     17,
+     18
+    ]
+   },
+   "B": {
+    "kind": "plate",
+    "marks": [
+     7,
+     10
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "A"
+   ],
+   [
+    "place_on",
+    "B"
+   ]
+  ],
+  "seen": [
+   [
+    17,
+    18
+   ],
+   [
+    19
+   ],
+   [
+    6,
+    8
+   ],
+   [
+    7,
+    10
+   ],
+   [
+    1,
+    2,
+    11,
+    12
+   ],
+   [
+    9
+   ],
+   [
+    14,
+    15,
+    16,
+    20,
+    21,
+    22
+   ],
+   [
+    23
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 17,
+   "frame": "d53bf34e4a47c0e6ba4c66cdd614e9b6baa14358c5502a0cad849d0dc801a0a2"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    17,
+    37,
+    57
+   ]
+  }
+ },
+ "libero_spatial_lan-6": {
+  "entities": {
+   "A": {
+    "kind": "bowl",
+    "marks": [
+     1,
+     2
+    ]
+   },
+   "B": {
+    "kind": "plate",
+    "marks": [
+     7,
+     9
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "A"
+   ],
+   [
+    "place_on",
+    "B"
+   ]
+  ],
+  "seen": [
+   [
+    1,
+    2
+   ],
+   [
+    16,
+    18
+   ],
+   [
+    14
+   ],
+   [
+    7,
+    9
+   ],
+   [
+    6,
+    10,
+    11
+   ],
+   [
+    8
+   ],
+   [
+    3,
+    4,
+    5,
+    12,
+    13,
+    15,
+    17
+   ],
+   [
+    19
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 17,
+   "frame": "0e02c8e1ca0c39c9c8fd2dfe707c930089d99398dc2436c45f18f05dc77cb364"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    17,
+    37,
+    57
+   ]
+  }
+ },
+ "libero_spatial_lan-7": {
+  "entities": {
+   "A": {
+    "kind": "bowl",
+    "marks": [
+     16,
+     18
+    ]
+   },
+   "B": {
+    "kind": "plate",
+    "marks": [
+     7
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "A"
+   ],
+   [
+    "place_on",
+    "B"
+   ]
+  ],
+  "seen": [
+   [
+    16,
+    18
+   ],
+   [
+    6,
+    10
+   ],
+   [
+    14
+   ],
+   [
+    7
+   ],
+   [
+    5,
+    9
+   ],
+   [
+    8
+   ],
+   [
+    1,
+    2,
+    3,
+    4,
+    11,
+    12,
+    15,
+    17,
+    20
+   ],
+   [
+    19
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 17,
+   "frame": "450667da948d79f53e95f49961476456a62ab78de84cd8371d1dfd116db1f399"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    17,
+    37,
+    57
+   ]
+  }
+ },
+ "libero_spatial_lan-8": {
+  "entities": {
+   "A": {
+    "kind": "bowl",
+    "marks": [
+     10,
+     11
+    ]
+   },
+   "B": {
+    "kind": "plate",
+    "marks": [
+     6,
+     7
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "A"
+   ],
+   [
+    "place_on",
+    "B"
+   ]
+  ],
+  "seen": [
+   [
+    10,
+    11
+   ],
+   [
+    13,
+    17
+   ],
+   [
+    16
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    1,
+    5
+   ],
+   [
+    8
+   ],
+   [
+    12,
+    14,
+    15,
+    18
+   ],
+   [
+    21
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 17,
+   "frame": "7207f6859c1d9360424b54f40e0b2d8917de9e978fe4485ffca6cde55e2b4661"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    17,
+    37,
+    57
+   ]
+  }
+ },
+ "libero_spatial_lan-9": {
+  "entities": {
+   "A": {
+    "kind": "bowl",
+    "marks": [
+     5,
+     13
+    ]
+   },
+   "B": {
+    "kind": "plate",
+    "marks": [
+     8,
+     9
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "A"
+   ],
+   [
+    "place_on",
+    "B"
+   ]
+  ],
+  "seen": [
+   [
+    5,
+    13
+   ],
+   [
+    18,
+    19
+   ],
+   [
+    17
+   ],
+   [
+    8,
+    9
+   ],
+   [
+    1,
+    7,
+    11,
+    12
+   ],
+   [
+    10
+   ],
+   [
+    2,
+    3,
+    4,
+    6,
+    14,
+    15,
+    16,
+    20
+   ],
+   [
+    22,
+    23,
+    24
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 17,
+   "frame": "3e01f0d9acc560d35ad6d6706b42a35c7df00d4a9c34839cf08c36d0a8b6b2e7"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    17,
+    37,
+    57
+   ]
+  }
+ },
+ "libero_spatial_object-0": {
+  "entities": {
+   "BOWL": {
+    "kind": "bowl",
+    "marks": [
+     10
+    ]
+   },
+   "PLATE": {
+    "kind": "plate",
+    "marks": [
+     5,
+     6
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "BOWL"
+   ],
+   [
+    "place_on",
+    "PLATE"
+   ]
+  ],
+  "seen": [
+   [
+    12,
+    16
+   ],
+   [
+    10
+   ],
+   [
+    15
+   ],
+   [
+    5,
+    6
+   ],
+   [
+    3,
+    8,
+    9
+   ],
+   [
+    7
+   ],
+   [
+    1,
+    2,
+    4
+   ],
+   [
+    17
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 18,
+   "frame": "8f070496af955d6553f5e5eba91827d869946920de98486b082e5614e3c918ba"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    18,
+    38,
+    58
+   ]
+  }
+ },
+ "libero_spatial_object-1": {
+  "entities": {
+   "BOWL": {
+    "kind": "bowl",
+    "marks": [
+     12,
+     15
+    ]
+   },
+   "PLATE": {
+    "kind": "plate",
+    "marks": [
+     6,
+     8
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "BOWL"
+   ],
+   [
+    "place_on",
+    "PLATE"
+   ]
+  ],
+  "seen": [
+   [
+    1
+   ],
+   [
+    12,
+    15
+   ],
+   [
+    16
+   ],
+   [
+    6,
+    8
+   ],
+   [
+    5,
+    9,
+    10
+   ],
+   [
+    7
+   ],
+   [
+    2,
+    3,
+    4
+   ],
+   [
+    17
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 18,
+   "frame": "572097f3b81c6c33b97d965926e697cb6c98183848a2d43ce4267b0ffdb67633"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    18,
+    38,
+    58
+   ]
+  }
+ },
+ "libero_spatial_object-2": {
+  "entities": {
+   "BOWL": {
+    "kind": "bowl",
+    "marks": [
+     14
+    ]
+   },
+   "PLATE": {
+    "kind": "plate",
+    "marks": [
+     5,
+     6
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "BOWL"
+   ],
+   [
+    "place_on",
+    "PLATE"
+   ]
+  ],
+  "seen": [
+   [
+    14
+   ],
+   [
+    12
+   ],
+   [
+    17
+   ],
+   [
+    5,
+    6
+   ],
+   [
+    3,
+    8,
+    9
+   ],
+   [
+    7
+   ],
+   [
+    2,
+    4
+   ],
+   [
+    18
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 18,
+   "frame": "a6a3c1ba5a8d9b5bd9d3cbb7f7a32909b8d8bde9dc5406211bb0255a3e15eea3"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    18,
+    38,
+    58
+   ]
+  }
+ },
+ "libero_spatial_object-3": {
+  "entities": {
+   "BOWL": {
+    "kind": "bowl",
+    "marks": [
+     6
+    ]
+   },
+   "PLATE": {
+    "kind": "plate",
+    "marks": [
+     8,
+     9
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "BOWL"
+   ],
+   [
+    "place_on",
+    "PLATE"
+   ]
+  ],
+  "seen": [
+   [
+    6
+   ],
+   [
+    1,
+    10,
+    11
+   ],
+   [
+    12
+   ],
+   [
+    16
+   ],
+   [
+    8,
+    9
+   ],
+   [
+    7
+   ],
+   [
+    2,
+    3,
+    4
+   ],
+   [
+    17
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 18,
+   "frame": "ce2cb18716fa6b29622b179a1a4675de7170bf65ba1a95425431bb7dc2ee06b7"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    18,
+    38,
+    58
+   ]
+  }
+ },
+ "libero_spatial_object-4": {
+  "entities": {
+   "BOWL": {
+    "kind": "bowl",
+    "marks": [
+     5
+    ]
+   },
+   "PLATE": {
+    "kind": "plate",
+    "marks": [
+     6,
+     8
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "BOWL"
+   ],
+   [
+    "place_on",
+    "PLATE"
+   ]
+  ],
+  "seen": [
+   [
+    5
+   ],
+   [
+    10
+   ],
+   [
+    13
+   ],
+   [
+    6,
+    8
+   ],
+   [
+    4,
+    9
+   ],
+   [
+    3,
+    11,
+    12
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    14
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 18,
+   "frame": "7c6229e3b939b0c82df6df7953cd7890bc970ff5cc44c7d9d413d7a9c2373677"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    18,
+    38,
+    58
+   ]
+  }
+ },
+ "libero_spatial_object-5": {
+  "entities": {
+   "BOWL": {
+    "kind": "bowl",
+    "marks": [
+     16
+    ]
+   },
+   "PLATE": {
+    "kind": "plate",
+    "marks": [
+     5,
+     7
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "BOWL"
+   ],
+   [
+    "place_on",
+    "PLATE"
+   ]
+  ],
+  "seen": [
+   [
+    16
+   ],
+   [
+    15
+   ],
+   [
+    8
+   ],
+   [
+    1,
+    9,
+    10
+   ],
+   [
+    5,
+    7
+   ],
+   [
+    6
+   ],
+   [
+    2,
+    3,
+    4
+   ],
+   [
+    17
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 18,
+   "frame": "e37acaa92fb687a26eb54b1be193f80ac533126108dbd46d053278bd1efa49ab"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    18,
+    38,
+    58
+   ]
+  }
+ },
+ "libero_spatial_object-6": {
+  "entities": {
+   "BOWL": {
+    "kind": "bowl",
+    "marks": [
+     1
+    ]
+   },
+   "PLATE": {
+    "kind": "plate",
+    "marks": [
+     7,
+     9
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "BOWL"
+   ],
+   [
+    "place_on",
+    "PLATE"
+   ]
+  ],
+  "seen": [
+   [
+    1
+   ],
+   [
+    6,
+    10,
+    11
+   ],
+   [
+    15
+   ],
+   [
+    14
+   ],
+   [
+    7,
+    9
+   ],
+   [
+    8
+   ],
+   [
+    3,
+    4,
+    5
+   ],
+   [
+    13
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 18,
+   "frame": "4009773965ecb9993d7f4c3bfba3dfb0a4442d0bc9820eec0f49796bd3568b8e"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    18,
+    38,
+    58
+   ]
+  }
+ },
+ "libero_spatial_object-7": {
+  "entities": {
+   "BOWL": {
+    "kind": "bowl",
+    "marks": [
+     13
+    ]
+   },
+   "PLATE": {
+    "kind": "plate",
+    "marks": [
+     5,
+     6
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "BOWL"
+   ],
+   [
+    "place_on",
+    "PLATE"
+   ]
+  ],
+  "seen": [
+   [
+    13
+   ],
+   [
+    9
+   ],
+   [
+    12
+   ],
+   [
+    3,
+    8
+   ],
+   [
+    5,
+    6
+   ],
+   [
+    7
+   ],
+   [
+    1,
+    2,
+    4
+   ],
+   [
+    2
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 18,
+   "frame": "03066f9bbe89fe9a760604f3ab3af9d3165c41778c47a28b0becd10f679c9d14"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    18,
+    38,
+    58
+   ]
+  }
+ },
+ "libero_spatial_object-8": {
+  "entities": {
+   "BOWL": {
+    "kind": "bowl",
+    "marks": [
+     10
+    ]
+   },
+   "PLATE": {
+    "kind": "plate",
+    "marks": [
+     4,
+     6
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "BOWL"
+   ],
+   [
+    "place_on",
+    "PLATE"
+   ]
+  ],
+  "seen": [
+   [
+    16
+   ],
+   [
+    10
+   ],
+   [
+    15
+   ],
+   [
+    4,
+    6
+   ],
+   [
+    5,
+    8,
+    9
+   ],
+   [
+    7
+   ],
+   [
+    1,
+    2,
+    3
+   ],
+   [
+    17
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 18,
+   "frame": "6c1c8cc1cecabfe1b35260a245dae136318aa9929857f9b4b3245307aa1f67ab"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    18,
+    38,
+    58
+   ]
+  }
+ },
+ "libero_spatial_object-9": {
+  "entities": {
+   "BOWL": {
+    "kind": "bowl",
+    "marks": [
+     8
+    ]
+   },
+   "PLATE": {
+    "kind": "plate",
+    "marks": [
+     6,
+     7
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "BOWL"
+   ],
+   [
+    "place_on",
+    "PLATE"
+   ]
+  ],
+  "seen": [
+   [
+    8
+   ],
+   [
+    14
+   ],
+   [
+    13
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    4,
+    9
+   ],
+   [
+    5,
+    10,
+    11
+   ],
+   [
+    1,
+    2,
+    3
+   ],
+   [
+    2
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 18,
+   "frame": "82ddee6128236cfebe9ca39bba44ef47e5ef52c9385a757dbfd972e959387d01"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    18,
+    38,
+    58
+   ]
+  }
+ },
+ "libero_spatial_swap-0": {
+  "entities": {
+   "B": {
+    "kind": "bowl",
+    "marks": [
+     10,
+     11,
+     13
+    ]
+   },
+   "P": {
+    "kind": "plate",
+    "marks": [
+     6,
+     7
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "B"
+   ],
+   [
+    "place_on",
+    "P"
+   ]
+  ],
+  "seen": [
+   [
+    10,
+    11,
+    13
+   ],
+   [
+    14,
+    17
+   ],
+   [
+    18
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    1,
+    5,
+    9
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 19,
+   "frame": "5bd5911e3850bede9279ca8f69acf64232ade4a1acb974a12ce60ca49ddf0e07"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    19,
+    39,
+    59
+   ]
+  }
+ },
+ "libero_spatial_swap-1": {
+  "entities": {
+   "B": {
+    "kind": "bowl",
+    "marks": [
+     14,
+     18
+    ]
+   },
+   "P": {
+    "kind": "plate",
+    "marks": [
+     1,
+     2,
+     3
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "B"
+   ],
+   [
+    "place_on",
+    "P"
+   ]
+  ],
+  "seen": [
+   [
+    8,
+    11
+   ],
+   [
+    14,
+    18
+   ],
+   [
+    17
+   ],
+   [
+    1,
+    2,
+    3
+   ],
+   [
+    7,
+    10,
+    12
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 19,
+   "frame": "ae6195236dd3f02bad1d54334aa5bcb1748f06427f9f87ce740e8eff6f1126c9"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    19,
+    39,
+    59
+   ]
+  }
+ },
+ "libero_spatial_swap-2": {
+  "entities": {
+   "B": {
+    "kind": "bowl",
+    "marks": [
+     13,
+     14
+    ]
+   },
+   "P": {
+    "kind": "plate",
+    "marks": [
+     5,
+     8
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "B"
+   ],
+   [
+    "place_on",
+    "P"
+   ]
+  ],
+  "seen": [
+   [
+    6,
+    10,
+    11
+   ],
+   [
+    13,
+    14
+   ],
+   [
+    17
+   ],
+   [
+    5,
+    8
+   ],
+   [
+    1,
+    7
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 19,
+   "frame": "02a03e54b3b94b60e43fbbb81802b532fb0a7b8b118d5bd8b287fbe575719414"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    19,
+    39,
+    59
+   ]
+  }
+ },
+ "libero_spatial_swap-3": {
+  "entities": {
+   "B": {
+    "kind": "bowl",
+    "marks": [
+     20,
+     23
+    ]
+   },
+   "P": {
+    "kind": "plate",
+    "marks": [
+     21,
+     22
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "B"
+   ],
+   [
+    "place_on",
+    "P"
+   ]
+  ],
+  "seen": [
+   [
+    17,
+    18
+   ],
+   [
+    20,
+    23
+   ],
+   [
+    21,
+    22
+   ],
+   [
+    11,
+    24,
+    25
+   ],
+   [
+    31,
+    32
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 19,
+   "frame": "11ae43ac8c5c92016ae212512fd6aa8457d1a77e7db0e98d1103047e43ab72ab"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    19,
+    39,
+    59
+   ]
+  }
+ },
+ "libero_spatial_swap-4": {
+  "entities": {
+   "B": {
+    "kind": "bowl",
+    "marks": [
+     5,
+     14
+    ]
+   },
+   "P": {
+    "kind": "plate",
+    "marks": [
+     6,
+     7
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "B"
+   ],
+   [
+    "place_on",
+    "P"
+   ]
+  ],
+  "seen": [
+   [
+    5,
+    14
+   ],
+   [
+    10,
+    11,
+    13
+   ],
+   [
+    16
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    8,
+    12
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 19,
+   "frame": "cf143fc9b62e02ccd1ed7e02701669efc7d850dc8608345573dec870b691ca27"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    19,
+    39,
+    59
+   ]
+  }
+ },
+ "libero_spatial_swap-5": {
+  "entities": {
+   "B": {
+    "kind": "bowl",
+    "marks": [
+     14,
+     15
+    ]
+   },
+   "P": {
+    "kind": "plate",
+    "marks": [
+     5
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "B"
+   ],
+   [
+    "place_on",
+    "P"
+   ]
+  ],
+  "seen": [
+   [
+    14,
+    15
+   ],
+   [
+    1,
+    8,
+    9
+   ],
+   [
+    6
+   ],
+   [
+    5
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 19,
+   "frame": "29a22ae9f863856874ca97986f294395191db31608e129d887c7a3a4099f98aa"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    19,
+    39,
+    59
+   ]
+  }
+ },
+ "libero_spatial_swap-6": {
+  "entities": {
+   "B": {
+    "kind": "bowl",
+    "marks": [
+     1,
+     2,
+     3
+    ]
+   },
+   "P": {
+    "kind": "plate",
+    "marks": [
+     19,
+     21
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "B"
+   ],
+   [
+    "place_on",
+    "P"
+   ]
+  ],
+  "seen": [
+   [
+    1,
+    2,
+    3
+   ],
+   [
+    9,
+    11,
+    13
+   ],
+   [
+    17
+   ],
+   [
+    19,
+    21
+   ],
+   [
+    8,
+    12,
+    14
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 19,
+   "frame": "6a466afb14c05972c1d039e752c30a8b4d50a6ca1507fe138131ead058201916"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    19,
+    39,
+    59
+   ]
+  }
+ },
+ "libero_spatial_swap-7": {
+  "entities": {
+   "B": {
+    "kind": "bowl",
+    "marks": [
+     18,
+     19
+    ]
+   },
+   "P": {
+    "kind": "plate",
+    "marks": [
+     17
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "B"
+   ],
+   [
+    "place_on",
+    "P"
+   ]
+  ],
+  "seen": [
+   [
+    18,
+    19
+   ],
+   [
+    11,
+    13
+   ],
+   [
+    17
+   ],
+   [
+    4,
+    7,
+    8
+   ],
+   [
+    1,
+    6,
+    10
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 19,
+   "frame": "693ab359d1fc85975770409d33230eef44f5708520e6f2ed5bc4f8c56fd370ee"
+  },
+  "vote": {
+   "samples": 4,
+   "top": 3,
+   "groups": [
+    3,
+    1
+   ],
+   "clear": true,
+   "calls": [
+    19,
+    39,
+    59,
+    64
+   ]
+  }
+ },
+ "libero_spatial_swap-8": {
+  "entities": {
+   "B": {
+    "kind": "bowl",
+    "marks": [
+     6,
+     9,
+     10
+    ]
+   },
+   "P": {
+    "kind": "plate",
+    "marks": [
+     4
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "B"
+   ],
+   [
+    "place_on",
+    "P"
+   ]
+  ],
+  "seen": [
+   [
+    6,
+    9,
+    10
+   ],
+   [
+    12,
+    16
+   ],
+   [
+    15
+   ],
+   [
+    4
+   ],
+   [
+    5,
+    8
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 19,
+   "frame": "78be9908d8664bf265a3d2a0581aa32feef9e8b46866ba28bc733c3cbb4e3041"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    19,
+    39,
+    59
+   ]
+  }
+ },
+ "libero_spatial_swap-9": {
+  "entities": {
+   "B": {
+    "kind": "bowl",
+    "marks": [
+     3,
+     11
+    ]
+   },
+   "P": {
+    "kind": "plate",
+    "marks": [
+     14,
+     15
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "B"
+   ],
+   [
+    "place_on",
+    "P"
+   ]
+  ],
+  "seen": [
+   [
+    3,
+    11
+   ],
+   [
+    16,
+    17
+   ],
+   [
+    7,
+    8
+   ],
+   [
+    14,
+    15
+   ],
+   [
+    5,
+    9,
+    10
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 19,
+   "frame": "976fe5ceb50995cdd5893692f9b4a79d1dc61f72cf4ef8be258b02873255a1e6"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    19,
+    39,
+    59
+   ]
+  }
+ },
+ "libero_spatial_task-0": {
+  "entities": {
+   "A": {
+    "kind": "bowl",
+    "marks": [
+     15,
+     18
+    ]
+   },
+   "B": {
+    "kind": "plate",
+    "marks": [
+     1,
+     4
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "A"
+   ],
+   [
+    "place_on",
+    "B"
+   ]
+  ],
+  "seen": [
+   [
+    15,
+    18
+   ],
+   [
+    10,
+    13
+   ],
+   [
+    14
+   ],
+   [
+    1,
+    4
+   ],
+   [
+    6
+   ],
+   [
+    7
+   ],
+   [
+    16
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 60,
+   "frame": "7e3b6b37742064bddd5be5e301a36e167c199661eea0ad30ece4169438bfe2e8"
+  },
+  "vote": {
+   "samples": 5,
+   "top": 3,
+   "groups": [
+    3,
+    2
+   ],
+   "clear": true,
+   "calls": [
+    20,
+    40,
+    60,
+    64,
+    65
+   ]
+  }
+ },
+ "libero_spatial_task-1": {
+  "entities": {
+   "A": {
+    "kind": "bowl",
+    "marks": [
+     1,
+     2
+    ]
+   },
+   "B": {
+    "kind": "plate",
+    "marks": [
+     7,
+     9
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "A"
+   ],
+   [
+    "place_on",
+    "B"
+   ]
+  ],
+  "seen": [
+   [
+    1,
+    2
+   ],
+   [
+    13,
+    17
+   ],
+   [
+    16,
+    18
+   ],
+   [
+    7,
+    9
+   ],
+   [
+    3
+   ],
+   [
+    11
+   ],
+   [
+    19
+   ],
+   [
+    22
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 20,
+   "frame": "316600bf3c522a9f5a4801a6d39f70e31a88027b845abf0df3640a7f60169d1f"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    20,
+    40,
+    60
+   ]
+  }
+ },
+ "libero_spatial_task-2": {
+  "entities": {
+   "A": {
+    "kind": "bowl",
+    "marks": [
+     8,
+     11
+    ]
+   },
+   "B": {
+    "kind": "plate",
+    "marks": [
+     5,
+     6
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "A"
+   ],
+   [
+    "place_on",
+    "B"
+   ]
+  ],
+  "seen": [
+   [
+    8,
+    11
+   ],
+   [
+    13,
+    14
+   ],
+   [
+    17
+   ],
+   [
+    5,
+    6
+   ],
+   [
+    3
+   ],
+   [
+    7
+   ],
+   [
+    18
+   ],
+   [
+    21
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 20,
+   "frame": "d62a5db31aad88e7086993110e6af73d73bcf092347271a7637ce917695be970"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    20,
+    40,
+    60
+   ]
+  }
+ },
+ "libero_spatial_task-3": {
+  "entities": {
+   "A": {
+    "kind": "bowl",
+    "marks": [
+     2,
+     11,
+     13
+    ]
+   },
+   "B": {
+    "kind": "plate",
+    "marks": [
+     7,
+     8
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "A"
+   ],
+   [
+    "place_on",
+    "B"
+   ]
+  ],
+  "seen": [
+   [
+    2,
+    11,
+    13
+   ],
+   [
+    1,
+    3,
+    10
+   ],
+   [
+    7,
+    8
+   ],
+   [
+    19
+   ],
+   [
+    9
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 40,
+   "frame": "55e2440eac52adbfca60e3988bd5495432285c561b8fdf65f35c74d884c5625a"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    20,
+    40,
+    60
+   ]
+  }
+ },
+ "libero_spatial_task-4": {
+  "entities": {
+   "A": {
+    "kind": "bowl",
+    "marks": [
+     14
+    ]
+   },
+   "B": {
+    "kind": "plate",
+    "marks": [
+     7,
+     10
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "A"
+   ],
+   [
+    "place_on",
+    "B"
+   ]
+  ],
+  "seen": [
+   [
+    14
+   ],
+   [
+    2,
+    11
+   ],
+   [
+    7,
+    10
+   ],
+   [
+    9
+   ],
+   [
+    8
+   ],
+   [
+    17
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 20,
+   "frame": "6f42228207c3e361de866ceab4df6420438a8b21c2c0e9d7093f0f34cadbf8e7"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    20,
+    40,
+    60
+   ]
+  }
+ },
+ "libero_spatial_task-5": {
+  "entities": {
+   "A": {
+    "kind": "bowl",
+    "marks": [
+     7,
+     8
+    ]
+   },
+   "B": {
+    "kind": "plate",
+    "marks": [
+     9,
+     11
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "A"
+   ],
+   [
+    "place_on",
+    "B"
+   ]
+  ],
+  "seen": [
+   [
+    7,
+    8
+   ],
+   [
+    17,
+    18
+   ],
+   [
+    13
+   ],
+   [
+    9,
+    11
+   ],
+   [
+    2
+   ],
+   [
+    13
+   ],
+   [
+    4
+   ],
+   [
+    22
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 20,
+   "frame": "02b9c79f7ae9dbdc440b42620d9e30eb6928f7bbef866e11b3a44e905adb441c"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    20,
+    40,
+    60
+   ]
+  }
+ },
+ "libero_spatial_task-6": {
+  "entities": {
+   "A": {
+    "kind": "bowl",
+    "marks": [
+     16,
+     17,
+     18,
+     19
+    ]
+   },
+   "B": {
+    "kind": "plate",
+    "marks": [
+     7,
+     8
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "A"
+   ],
+   [
+    "place_on",
+    "B"
+   ]
+  ],
+  "seen": [
+   [
+    16,
+    17,
+    18,
+    19
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    13
+   ],
+   [
+    7,
+    8
+   ],
+   [
+    6
+   ],
+   [
+    9
+   ],
+   [
+    14
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 20,
+   "frame": "bf62c86dba2ae5ea8bdfea17643d7c108e855ae95304709c1137b0651c6b5c64"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    20,
+    40,
+    60
+   ]
+  }
+ },
+ "libero_spatial_task-7": {
+  "entities": {
+   "A": {
+    "kind": "bowl",
+    "marks": [
+     5,
+     11
+    ]
+   },
+   "B": {
+    "kind": "plate",
+    "marks": [
+     7
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "A"
+   ],
+   [
+    "place_on",
+    "B"
+   ]
+  ],
+  "seen": [
+   [
+    5,
+    11
+   ],
+   [
+    17,
+    19
+   ],
+   [
+    15
+   ],
+   [
+    7
+   ],
+   [
+    4
+   ],
+   [
+    6
+   ],
+   [
+    8
+   ],
+   [
+    16
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 20,
+   "frame": "f0087bf46421efc23c931baf66cc9969f185f460f9464baed17c30ed692541dd"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    20,
+    40,
+    60
+   ]
+  }
+ },
+ "libero_spatial_task-8": {
+  "entities": {
+   "A": {
+    "kind": "bowl",
+    "marks": [
+     13,
+     17
+    ]
+   },
+   "B": {
+    "kind": "plate",
+    "marks": [
+     6,
+     7
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "A"
+   ],
+   [
+    "place_on",
+    "B"
+   ]
+  ],
+  "seen": [
+   [
+    13,
+    17
+   ],
+   [
+    10,
+    11
+   ],
+   [
+    16
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    1
+   ],
+   [
+    8
+   ],
+   [
+    18
+   ],
+   [
+    21
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 20,
+   "frame": "3baa13e962ec3c2509e56ffe94cdbe00c12e918ece83c8bdb220c19f69526428"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    20,
+    40,
+    60
+   ]
+  }
+ },
+ "libero_spatial_task-9": {
+  "entities": {
+   "A": {
+    "kind": "bowl",
+    "marks": [
+     14,
+     15
+    ]
+   },
+   "B": {
+    "kind": "plate",
+    "marks": [
+     7,
+     8
+    ]
+   }
+  },
+  "steps": [
+   [
+    "pick",
+    "A"
+   ],
+   [
+    "place_on",
+    "B"
+   ]
+  ],
+  "seen": [
+   [
+    14,
+    15
+   ],
+   [
+    5,
+    10
+   ],
+   [
+    13
+   ],
+   [
+    7,
+    8
+   ],
+   [
+    4
+   ],
+   [
+    6
+   ],
+   [
+    12
+   ]
+  ],
+  "errors": [],
+  "planner": {
+   "model": "gpt-6-luna",
+   "call": 20,
+   "frame": "c4d31693cba874738ebac49f572de0c9d918b90a887d94719fb7f273020abb6c"
+  },
+  "vote": {
+   "samples": 3,
+   "top": 3,
+   "groups": [
+    3
+   ],
+   "clear": true,
+   "calls": [
+    20,
+    40,
+    60
+   ]
+  }
+ }
+}

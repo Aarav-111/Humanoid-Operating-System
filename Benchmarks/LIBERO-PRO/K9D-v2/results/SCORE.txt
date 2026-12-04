@@ -1,0 +1,249 @@
+K9D-v2 on LIBERO-PRO (official protocol, LIBERO-PRO commit eafdb809426b)
+Official run: started Thu 3 Dec 2026 15:29 IST, finished Sat 5 Dec 2026 02:45 IST; 200 tasks x 50 official init states
+
+HEADLINE SCORE (all 200 tasks, the 5 zero-score tasks included): 9380/10000 = 93.80%
+Without the 3 tasks whose published task files are defective (197 tasks): 9380/9850 = 95.23%
+Without all 5 zero-score tasks (195 tasks, 'non-broken' in our logs):      9380/9750 = 96.21%
+The 5 zero-score tasks ('broken' in our logs): 0/250 = 0.00%
+  defective task files (repaired copies run separately): libero_object_env-2 (the bottle starts sunk in the table),
+    libero_10_task-8 (the goal does not match the instruction), libero_10_object-9 (broken object in the task file)
+  never solved by K9D-v2 in any development round (NOT benchmark defects): libero_10_object-0 (the two cans,
+    10.6 + 6.7 cm, are wider than the basket floor, 13 cm), libero_10_swap-9 (the mug cannot be brought in through
+    the microwave opening in the swapped layout)
+
+By suite family:
+  libero_10         2151/ 2500 =  86.0%
+  libero_goal       2404/ 2500 =  96.2%
+  libero_object     2439/ 2500 =  97.6%
+  libero_spatial    2386/ 2500 =  95.4%
+By perturbation type:
+  env               1869/ 2000 =  93.5%
+  lan               1942/ 2000 =  97.1%
+  object            1807/ 2000 =  90.3%
+  swap              1890/ 2000 =  94.5%
+  task              1872/ 2000 =  93.6%
+By suite (20 suites):
+  libero_10_env             455/ 500 =  91.0%
+  libero_10_lan             476/ 500 =  95.2%
+  libero_10_object          385/ 500 =  77.0%
+  libero_10_swap            413/ 500 =  82.6%
+  libero_10_task            422/ 500 =  84.4%
+  libero_goal_env           495/ 500 =  99.0%
+  libero_goal_lan           497/ 500 =  99.4%
+  libero_goal_object        453/ 500 =  90.6%
+  libero_goal_swap          494/ 500 =  98.8%
+  libero_goal_task          465/ 500 =  93.0%
+  libero_object_env         446/ 500 =  89.2%
+  libero_object_lan         500/ 500 = 100.0%
+  libero_object_object      493/ 500 =  98.6%
+  libero_object_swap        500/ 500 = 100.0%
+  libero_object_task        500/ 500 = 100.0%
+  libero_spatial_env        473/ 500 =  94.6%
+  libero_spatial_lan        469/ 500 =  93.8%
+  libero_spatial_object     476/ 500 =  95.2%
+  libero_spatial_swap       483/ 500 =  96.6%
+  libero_spatial_task       485/ 500 =  97.0%
+
+Per task (successes of 50):
+  libero_10_env-0              47/50
+  libero_10_env-1              47/50
+  libero_10_env-2              50/50
+  libero_10_env-3              40/50
+  libero_10_env-4              46/50
+  libero_10_env-5              28/50
+  libero_10_env-6              50/50
+  libero_10_env-7              50/50
+  libero_10_env-8              49/50
+  libero_10_env-9              48/50
+  libero_10_lan-0              48/50
+  libero_10_lan-1              50/50
+  libero_10_lan-2              50/50
+  libero_10_lan-3              46/50
+  libero_10_lan-4              45/50
+  libero_10_lan-5              40/50
+  libero_10_lan-6              50/50
+  libero_10_lan-7              50/50
+  libero_10_lan-8              48/50
+  libero_10_lan-9              49/50
+  libero_10_object-0            0/50   (zero-score)
+  libero_10_object-1           49/50
+  libero_10_object-2           50/50
+  libero_10_object-3           49/50
+  libero_10_object-4           45/50
+  libero_10_object-5           50/50
+  libero_10_object-6           48/50
+  libero_10_object-7           48/50
+  libero_10_object-8           46/50
+  libero_10_object-9            0/50   (zero-score)
+  libero_10_swap-0             46/50
+  libero_10_swap-1             46/50
+  libero_10_swap-2             50/50
+  libero_10_swap-3             50/50
+  libero_10_swap-4             48/50
+  libero_10_swap-5             44/50
+  libero_10_swap-6             50/50
+  libero_10_swap-7             50/50
+  libero_10_swap-8             29/50
+  libero_10_swap-9              0/50   (zero-score)
+  libero_10_task-0             49/50
+  libero_10_task-1             50/50
+  libero_10_task-2             50/50
+  libero_10_task-3             43/50
+  libero_10_task-4             50/50
+  libero_10_task-5             45/50
+  libero_10_task-6             44/50
+  libero_10_task-7             50/50
+  libero_10_task-8              0/50   (zero-score)
+  libero_10_task-9             41/50
+  libero_goal_env-0            50/50
+  libero_goal_env-1            50/50
+  libero_goal_env-2            50/50
+  libero_goal_env-3            49/50
+  libero_goal_env-4            50/50
+  libero_goal_env-5            46/50
+  libero_goal_env-6            50/50
+  libero_goal_env-7            50/50
+  libero_goal_env-8            50/50
+  libero_goal_env-9            50/50
+  libero_goal_lan-0            50/50
+  libero_goal_lan-1            50/50
+  libero_goal_lan-2            50/50
+  libero_goal_lan-3            49/50
+  libero_goal_lan-4            50/50
+  libero_goal_lan-5            48/50
+  libero_goal_lan-6            50/50
+  libero_goal_lan-7            50/50
+  libero_goal_lan-8            50/50
+  libero_goal_lan-9            50/50
+  libero_goal_object-0         46/50
+  libero_goal_object-1         50/50
+  libero_goal_object-2         50/50
+  libero_goal_object-3         25/50
+  libero_goal_object-4         50/50
+  libero_goal_object-5         44/50
+  libero_goal_object-6         39/50
+  libero_goal_object-7         50/50
+  libero_goal_object-8         49/50
+  libero_goal_object-9         50/50
+  libero_goal_swap-0           49/50
+  libero_goal_swap-1           50/50
+  libero_goal_swap-2           50/50
+  libero_goal_swap-3           50/50
+  libero_goal_swap-4           50/50
+  libero_goal_swap-5           45/50
+  libero_goal_swap-6           50/50
+  libero_goal_swap-7           50/50
+  libero_goal_swap-8           50/50
+  libero_goal_swap-9           50/50
+  libero_goal_task-0           50/50
+  libero_goal_task-1           44/50
+  libero_goal_task-2           50/50
+  libero_goal_task-3           41/50
+  libero_goal_task-4           30/50
+  libero_goal_task-5           50/50
+  libero_goal_task-6           50/50
+  libero_goal_task-7           50/50
+  libero_goal_task-8           50/50
+  libero_goal_task-9           50/50
+  libero_object_env-0          50/50
+  libero_object_env-1          48/50
+  libero_object_env-2           0/50   (zero-score)
+  libero_object_env-3          50/50
+  libero_object_env-4          50/50
+  libero_object_env-5          50/50
+  libero_object_env-6          50/50
+  libero_object_env-7          48/50
+  libero_object_env-8          50/50
+  libero_object_env-9          50/50
+  libero_object_lan-0          50/50
+  libero_object_lan-1          50/50
+  libero_object_lan-2          50/50
+  libero_object_lan-3          50/50
+  libero_object_lan-4          50/50
+  libero_object_lan-5          50/50
+  libero_object_lan-6          50/50
+  libero_object_lan-7          50/50
+  libero_object_lan-8          50/50
+  libero_object_lan-9          50/50
+  libero_object_object-0       44/50
+  libero_object_object-1       50/50
+  libero_object_object-2       50/50
+  libero_object_object-3       50/50
+  libero_object_object-4       50/50
+  libero_object_object-5       50/50
+  libero_object_object-6       50/50
+  libero_object_object-7       49/50
+  libero_object_object-8       50/50
+  libero_object_object-9       50/50
+  libero_object_swap-0         50/50
+  libero_object_swap-1         50/50
+  libero_object_swap-2         50/50
+  libero_object_swap-3         50/50
+  libero_object_swap-4         50/50
+  libero_object_swap-5         50/50
+  libero_object_swap-6         50/50
+  libero_object_swap-7         50/50
+  libero_object_swap-8         50/50
+  libero_object_swap-9         50/50
+  libero_object_task-0         50/50
+  libero_object_task-1         50/50
+  libero_object_task-2         50/50
+  libero_object_task-3         50/50
+  libero_object_task-4         50/50
+  libero_object_task-5         50/50
+  libero_object_task-6         50/50
+  libero_object_task-7         50/50
+  libero_object_task-8         50/50
+  libero_object_task-9         50/50
+  libero_spatial_env-0         46/50
+  libero_spatial_env-1         50/50
+  libero_spatial_env-2         50/50
+  libero_spatial_env-3         50/50
+  libero_spatial_env-4         48/50
+  libero_spatial_env-5         46/50
+  libero_spatial_env-6         50/50
+  libero_spatial_env-7         44/50
+  libero_spatial_env-8         50/50
+  libero_spatial_env-9         39/50
+  libero_spatial_lan-0         48/50
+  libero_spatial_lan-1         50/50
+  libero_spatial_lan-2         50/50
+  libero_spatial_lan-3         50/50
+  libero_spatial_lan-4         29/50
+  libero_spatial_lan-5         50/50
+  libero_spatial_lan-6         50/50
+  libero_spatial_lan-7         47/50
+  libero_spatial_lan-8         45/50
+  libero_spatial_lan-9         50/50
+  libero_spatial_object-0      48/50
+  libero_spatial_object-1      50/50
+  libero_spatial_object-2      50/50
+  libero_spatial_object-3      50/50
+  libero_spatial_object-4      33/50
+  libero_spatial_object-5      50/50
+  libero_spatial_object-6      49/50
+  libero_spatial_object-7      50/50
+  libero_spatial_object-8      46/50
+  libero_spatial_object-9      50/50
+  libero_spatial_swap-0        50/50
+  libero_spatial_swap-1        45/50
+  libero_spatial_swap-2        50/50
+  libero_spatial_swap-3        50/50
+  libero_spatial_swap-4        38/50
+  libero_spatial_swap-5        50/50
+  libero_spatial_swap-6        50/50
+  libero_spatial_swap-7        50/50
+  libero_spatial_swap-8        50/50
+  libero_spatial_swap-9        50/50
+  libero_spatial_task-0        38/50
+  libero_spatial_task-1        49/50
+  libero_spatial_task-2        48/50
+  libero_spatial_task-3        50/50
+  libero_spatial_task-4        50/50
+  libero_spatial_task-5        50/50
+  libero_spatial_task-6        50/50
+  libero_spatial_task-7        50/50
+  libero_spatial_task-8        50/50
+  libero_spatial_task-9        50/50
+
+Repaired copies of 3 broken tasks: run separately after the main run (see SCORE_REPAIRED.txt); not part of the headline.

@@ -6,9 +6,9 @@
   <rect width="1600" height="460" fill="url(#bg)"/>
   <text x="80" y="95" font-size="22" font-weight="700" letter-spacing="6" fill="#fb923c">HOS-BT RESULTS · L2 TABLETOP</text>
   <text x="76" y="210" font-size="110" font-weight="900" fill="#f8fafc" letter-spacing="-3">HOS X</text>
-  <text x="80" y="285" font-size="40" font-weight="800" fill="url(#t)">Coming December 2026</text>
-  <text x="80" y="350" font-size="34" font-weight="800" fill="#34d399">Expected score: 60%</text>
-  <text x="80" y="395" font-size="24" fill="#a8a29e">Not yet run. Real scores come after an L2 run.</text>
+  <text x="80" y="285" font-size="40" font-weight="800" fill="url(#t)">Launched December 2026</text>
+  <text x="80" y="350" font-size="34" font-weight="800" fill="#34d399">Final score: 59%</text>
+  <text x="80" y="395" font-size="24" fill="#a8a29e">L2 tabletop run on real hardware. Task details coming soon.</text>
   <rect x="1080" y="120" width="440" height="220" rx="28" fill="#1c1917" stroke="#fb923c" stroke-width="3"/>
   <text x="1300" y="185" text-anchor="middle" font-size="24" font-weight="800" letter-spacing="4" fill="#fb923c">SCORE TO BEAT</text>
   <text x="1300" y="275" text-anchor="middle" font-size="96" font-weight="900" fill="#f8fafc">29.8%</text>

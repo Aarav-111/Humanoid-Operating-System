@@ -1,43 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="570" viewBox="0 0 900 570" role="img" aria-label="LIBERO-PRO Totals">
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="524" viewBox="0 0 900 524" role="img" aria-label="LIBERO-PRO Totals">
 <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#7ef0c0"/><stop offset="1" stop-color="#2ec4f0"/></linearGradient></defs>
 <rect width="100%" height="100%" rx="16" fill="#0f1426"/>
 <text x="24" y="40" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#ffffff">LIBERO-PRO Total (mean of the 20 cells)</text>
-<text x="24" y="64" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#9aa4c7">Pi0.5 to NORA: the LIBERO-PRO leaderboard. RageVLA n1: arXiv:2611.23517. K9D-v1: Benchmarks/LIBERO-PRO.</text>
+<text x="24" y="64" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#9aa4c7">Pi0.5 to NORA: the LIBERO-PRO leaderboard. RageVLA n1: arXiv:2611.23517.</text>
 <text x="240" y="110" text-anchor="end" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#7ef0c0">K9D-v2 (this run)</text>
 <rect x="256" y="92" width="600" height="26" rx="13" fill="#1d2440"/>
 <rect x="256" y="92" width="563" height="26" rx="13" fill="url(#g)"/>
 <text x="809" y="111" text-anchor="end" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#0b1020">93.8%</text>
-<text x="240" y="156" text-anchor="end" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="500" fill="#a9c7ff">K9D-v1 (our earlier run)</text>
+<text x="240" y="156" text-anchor="end" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="500" fill="#c9d1f0">RageVLA n1</text>
 <rect x="256" y="138" width="600" height="26" rx="13" fill="#1d2440"/>
-<rect x="256" y="138" width="530" height="26" rx="13" fill="#4f7fd6"/>
-<text x="776" y="157" text-anchor="end" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#0b1020">88.3%</text>
-<text x="240" y="202" text-anchor="end" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="500" fill="#c9d1f0">RageVLA n1</text>
+<rect x="256" y="138" width="438" height="26" rx="13" fill="#5b6bb3"/>
+<text x="704" y="157" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#ffffff">73.0%</text>
+<text x="240" y="202" text-anchor="end" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="500" fill="#c9d1f0">Pi0.5</text>
 <rect x="256" y="184" width="600" height="26" rx="13" fill="#1d2440"/>
-<rect x="256" y="184" width="438" height="26" rx="13" fill="#5b6bb3"/>
-<text x="704" y="203" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#ffffff">73.0%</text>
-<text x="240" y="248" text-anchor="end" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="500" fill="#c9d1f0">Pi0.5</text>
+<rect x="256" y="184" width="318" height="26" rx="13" fill="#5b6bb3"/>
+<text x="584" y="203" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#ffffff">53.0%</text>
+<text x="240" y="248" text-anchor="end" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="500" fill="#c9d1f0">OpenVLA</text>
 <rect x="256" y="230" width="600" height="26" rx="13" fill="#1d2440"/>
-<rect x="256" y="230" width="318" height="26" rx="13" fill="#5b6bb3"/>
-<text x="584" y="249" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#ffffff">53.0%</text>
-<text x="240" y="294" text-anchor="end" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="500" fill="#c9d1f0">OpenVLA</text>
+<rect x="256" y="230" width="312" height="26" rx="13" fill="#5b6bb3"/>
+<text x="578" y="249" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#ffffff">52.0%</text>
+<text x="240" y="294" text-anchor="end" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="500" fill="#c9d1f0">X-VLA</text>
 <rect x="256" y="276" width="600" height="26" rx="13" fill="#1d2440"/>
-<rect x="256" y="276" width="312" height="26" rx="13" fill="#5b6bb3"/>
-<text x="578" y="295" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#ffffff">52.0%</text>
-<text x="240" y="340" text-anchor="end" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="500" fill="#c9d1f0">X-VLA</text>
+<rect x="256" y="276" width="276" height="26" rx="13" fill="#5b6bb3"/>
+<text x="542" y="295" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#ffffff">46.0%</text>
+<text x="240" y="340" text-anchor="end" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="500" fill="#c9d1f0">Pi0</text>
 <rect x="256" y="322" width="600" height="26" rx="13" fill="#1d2440"/>
-<rect x="256" y="322" width="276" height="26" rx="13" fill="#5b6bb3"/>
-<text x="542" y="341" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#ffffff">46.0%</text>
-<text x="240" y="386" text-anchor="end" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="500" fill="#c9d1f0">Pi0</text>
+<rect x="256" y="322" width="264" height="26" rx="13" fill="#5b6bb3"/>
+<text x="530" y="341" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#ffffff">44.0%</text>
+<text x="240" y="386" text-anchor="end" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="500" fill="#c9d1f0">MolmoAct</text>
 <rect x="256" y="368" width="600" height="26" rx="13" fill="#1d2440"/>
-<rect x="256" y="368" width="264" height="26" rx="13" fill="#5b6bb3"/>
-<text x="530" y="387" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#ffffff">44.0%</text>
-<text x="240" y="432" text-anchor="end" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="500" fill="#c9d1f0">MolmoAct</text>
+<rect x="256" y="368" width="246" height="26" rx="13" fill="#5b6bb3"/>
+<text x="512" y="387" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#ffffff">41.0%</text>
+<text x="240" y="432" text-anchor="end" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="500" fill="#c9d1f0">NORA</text>
 <rect x="256" y="414" width="600" height="26" rx="13" fill="#1d2440"/>
-<rect x="256" y="414" width="246" height="26" rx="13" fill="#5b6bb3"/>
-<text x="512" y="433" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#ffffff">41.0%</text>
-<text x="240" y="478" text-anchor="end" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="500" fill="#c9d1f0">NORA</text>
-<rect x="256" y="460" width="600" height="26" rx="13" fill="#1d2440"/>
-<rect x="256" y="460" width="240" height="26" rx="13" fill="#5b6bb3"/>
-<text x="506" y="479" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#ffffff">40.0%</text>
-<text x="24" y="546" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#9aa4c7">K9D uses depth, a planning model called before the run and engineered skills: a different kind of system (see section 12).</text>
+<rect x="256" y="414" width="240" height="26" rx="13" fill="#5b6bb3"/>
+<text x="506" y="433" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#ffffff">40.0%</text>
+<text x="24" y="500" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#9aa4c7">K9D uses depth, a planning model called before the run and engineered skills: a different kind of system (see section 12).</text>
 </svg>

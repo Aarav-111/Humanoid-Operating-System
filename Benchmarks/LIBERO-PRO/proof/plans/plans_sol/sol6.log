@@ -1,7 +1,0 @@
-libero_object_object-2 {'A': {'kind': 'bottle', 'marks': [5, 8]}, 'B': {'kind': 'basket', 'marks': [4, 6, 7, 9, 10, 11]}} [['pick', 'A'], ['place_in', 'B']] 
-libero_object_object-3 {'A': {'kind': 'bottle', 'marks': [9, 10, 11]}, 'B': {'kind': 'basket', 'marks': [6, 7, 8, 12, 13, 14, 15, 16, 17]}} [['pick', 'A'], ['place_in', 'B']] 
-libero_10_object-5 {'A': {'kind': 'bowl', 'marks': [6]}, 'B': {'kind': 'caddy_compartment', 'marks': [14, 15, 16, 18, 19, 20, 21, 22, 23, 24, 27, 28, 29, 30, 31, 34]}} [['pick', 'A'], ['place_in', 'B']] 
-libero_10_object-9 {'A': {'kind': 'mug', 'marks': [8, 10, 11]}, 'B': {'kind': 'microwave', 'marks': [1, 2, 3, 5, 9, 12]}, 'D': {'kind': 'microwave_door', 'marks': [13, 14, 15, 16, 17]}} [['pick', 'A'], ['place_in', 'B'], ['close', 'D']] 
-libero_10_task-8 {'A': {'kind': 'moka_pot', 'marks': [1, 2, 4, 5]}, 'B': {'kind': 'stove_burner', 'marks': [8, 9, 10, 11, 12, 13, 16, 18]}} [['pick', 'A'], ['place_on', 'B']] 
-libero_goal_object-3 {'A': {'kind': 'bowl', 'marks': [15, 16]}, 'D': {'kind': 'drawer', 'marks': [8, 9]}} [['open', 'D'], ['pick', 'A'], ['place_in', 'D']] 
-call 244 68.1 s 25402 in 5017 out

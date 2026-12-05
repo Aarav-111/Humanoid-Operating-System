@@ -37,7 +37,7 @@ every file that backs the number is. Everything here can be checked.
 - 13. Honest limits of this result
 - 14. How to check it
 - 15. Files in this folder
-- 16. The earlier version, credits and use of AI tools
+- 16. Credits and use of AI tools
 
 ## 1. Results at a glance
 
@@ -240,7 +240,6 @@ the repaired results in place of the three defective tasks, the total would be 9
 | Model | Kind | LIBERO-PRO Total |
 | --- | --- | :-: |
 | **K9D-v2 (this run)** | plan once, ground always | **0.938** |
-| K9D-v1 (our earlier run, 30 Nov 2026) | planner and skills | 0.883 |
 | RageVLA n1 ([arXiv:2611.23517](https://arxiv.org/abs/2611.23517)) | VLA | 0.73 |
 | Pi0.5 (leaderboard) | VLA | 0.53 |
 | OpenVLA (leaderboard) | VLA | 0.52 |
@@ -268,7 +267,7 @@ The models in the table are end-to-end policies trained on demonstrations; K9D-v
 - The simulator gives clean depth and simple contact physics; the physical robots of HOS do not, and the same
   protocol on hardware is our next step.
 - Two tasks were never solved and three cannot be solved as published; LIBERO-10 (86.0%) is the weakest suite.
-- This is our second official run of K9D-v2 (the first was stopped, section 8), and K9D-v1 ran the protocol before it.
+- This is our second official run of K9D-v2 (the first was stopped, section 8).
 
 ## 14. How to check it
 
@@ -303,13 +302,14 @@ The models in the table are end-to-end policies trained on demonstrations; K9D-v
 | `videos/repaired/` | the videos of the 150 repaired-task episodes |
 | `videos/highlights.mp4` | one successful episode per cell |
 | `videos/SHA256SUMS.txt` | SHA-256 of every video |
+| `videos/grid/` | all 10,000 episodes in one compilation, 20 per screen, in parts of under 50 MB |
+| `paper/` | the paper "One Look Is All You Need" (PDF, LaTeX source, Markdown) |
 
 The readable code is in [Simulation/Virtual/K9D-v2](../../../Simulation/Virtual/K9D-v2).
 
-## 16. The earlier version, credits and use of AI tools
+## 16. Credits and use of AI tools
 
-K9D-v1 ran the same protocol on 29-30 November 2026 and scored 88.3% ([its write-up](../Readme.md)). K9D-v2 is its
-successor. The planner inside K9D-v2 is gpt-6-luna (OpenAI). The code, the experiments, the analysis and this write-up
+The planner inside K9D-v2 is gpt-6-luna (OpenAI). The code, the experiments, the analysis and this write-up
 were developed with the help of Claude (Anthropic), working under the direction of Aarav Jaisingh, who set the goals,
 the rules of the evaluation and the general-fixes-only policy, and reviewed the results. We thank the LIBERO and
 LIBERO-PRO authors for their benchmarks, task files and leaderboard.

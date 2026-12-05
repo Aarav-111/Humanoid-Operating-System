@@ -280,7 +280,9 @@ The models in the table are end-to-end policies trained on demonstrations; K9D-v
 3. Check the plans: `proof/plans_official.json` (hash in `proof/SEAL.txt` and in the manifest), with the votes in
    `proof/plans_official.samples.json`.
 4. Read any episode: `logs/episode_logs.tar.gz` has every episode's log (each plan step, grasp, check and recovery).
-5. Watch: `videos/highlights.mp4` shows one successful episode per cell; videos of all 10,000 episodes were recorded.
+5. Watch any episode: `videos/episodes/<task>/<task>-epNN.mp4` is the video of every one of the 10,000 official
+   episodes (NN is the starting-setup index), `videos/repaired/` holds the 150 repaired-task episodes,
+   `videos/highlights.mp4` shows one successful episode per cell, and `videos/SHA256SUMS.txt` lists every video's hash.
 
 ## 15. Files in this folder
 
@@ -297,7 +299,10 @@ The models in the table are end-to-end policies trained on demonstrations; K9D-v
 | `proof/` | sealed plans and votes, seal file, planner usage, fix log, development log, protocol, development rounds, first-frame hashes and samples |
 | `code/K9D-v2_frozen_code.zip` | the frozen code as it was at the start of the run |
 | `report/K9D-v2_LIBERO-PRO_Report.pdf` | the run report |
+| `videos/episodes/` | the video of every one of the 10,000 official episodes, one folder per task |
+| `videos/repaired/` | the videos of the 150 repaired-task episodes |
 | `videos/highlights.mp4` | one successful episode per cell |
+| `videos/SHA256SUMS.txt` | SHA-256 of every video |
 
 The readable code is in [Simulation/Virtual/K9D-v2](../../../Simulation/Virtual/K9D-v2).
 

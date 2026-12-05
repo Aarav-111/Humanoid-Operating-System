@@ -488,7 +488,8 @@ Next up: HOS X launch (December 2026), HOS 1.0 sunset (30 Nov 2026), the second 
 
 K9D-v2 scored **93.80%** over all 10,000 episodes of the official LIBERO-PRO protocol, every task counted, and stays
 above 90% on all five perturbation types. The page [K9D-v2 on LIBERO-PRO](https://github.com/Aarav-111/Humanoid-Operating-System/blob/main/Benchmarks/LIBERO-PRO/K9D-v2/README.md)
-explains every rule, shows the full results, the five zero-score tasks and the stopped first run, and links every log.
+explains every rule, shows the full results, the five zero-score tasks and the stopped first run, and links every log
+and the video of every episode.
 
 <p align="center">
   <img src="assets/libero-pro-v2/compare.svg" alt="LIBERO-PRO Totals" width="80%">

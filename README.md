@@ -72,6 +72,7 @@
 | The sealed plans and every planner call | [plans_official.json](Benchmarks/LIBERO-PRO/K9D-v2/proof/plans_official.json) · [planner_usage.jsonl](Benchmarks/LIBERO-PRO/K9D-v2/proof/planner_usage.jsonl) |
 | The frozen code and its hashes | [code](Benchmarks/LIBERO-PRO/K9D-v2/code) · [manifests](Benchmarks/LIBERO-PRO/K9D-v2/results) |
 | Scores, logs, code, report and paper in one download | [Hugging Face: Aarav111/HOS-LIBERO-Pro-Results](https://huggingface.co/datasets/Aarav111/HOS-LIBERO-Pro-Results) |
+| Re-score it in one command | `python3 Tools/rescore_libero_pro.py` ([Tools](Tools)) |
 | A step-by-step check | [How to check it](Benchmarks/LIBERO-PRO/K9D-v2/README.md#14-how-to-check-it) |
 
 The files on Hugging Face are byte-for-byte the same as the ones here, and their SHA-256 hashes are listed in its `SHA256SUMS.txt`.
@@ -180,15 +181,15 @@ timeline
 
 K9D-v2 scored 93.80% on LIBERO-PRO under the full official protocol, over all 10,000 episodes with every task counted. The [paper](Benchmarks/LIBERO-PRO/K9D-v2/paper/K9D-v2_paper_One_Look_Is_All_You_Need.pdf), the [full write-up](Benchmarks/LIBERO-PRO/K9D-v2/README.md) and [all the data on Hugging Face](https://huggingface.co/datasets/Aarav111/HOS-LIBERO-Pro-Results) are out. Details: [LIBERO-PRO: 93.8%](#libero-pro-938).
 
+<details>
+<summary><b>Older updates (12 October to 24 November 2026)</b></summary>
+
 ### 24 November 2026: HOS-BT benchmark, HOS X and HOS 2.0 dates
 
 - **HOS X moves to December 2026.** We found integration issues during final testing and want to keep our top quality standards.
 - **HOS-BT benchmark released.** Our own benchmark compares HOS models on 10 real household tasks. See [HOS-BT](#hos-bt). Robobench has been removed.
 - **Repository clean-up.** S1-SRC.py, A2.6-Sol.py and Shell_1.ino were removed, and Shell_x.ino now sits directly in Hardware/Firmware. All of them are still in the commit history.
 - **HOS 2.0** is planned for late January or early February 2027.
-
-<details>
-<summary><b>Older updates (12 October to 23 November 2026)</b></summary>
 
 ### 23 November 2026: HOS 1.0 sunset, precision gripper, Makers Asylum
 
@@ -341,6 +342,8 @@ Full spec: [HOS-BT README](Benchmarks/HOS-BT/README.md) &nbsp;|&nbsp; Tasks: [Be
 <p align="center">
   <img src="assets/hos-hardware.svg" alt="Hardware bill of materials grouped by electronics, motion, sensing and mechanical" width="85%">
 </p>
+
+<p align="center"><img src="assets/shell-x-robot.png" alt="The Shell-x robot: a Cartesian gantry with a lead-screw Z axis, gripper and emergency stop" width="75%"></p>
 
 **What you need:** a laptop and the robot assembly, which costs under ₹3,000 (about US$31). No GPU is needed: the AI model runs through the OpenAI API, so the laptop only sends requests. Official test videos of the physical robot are on [YouTube @prolabsrobotics](https://www.youtube.com/@prolabsrobotics).
 
@@ -606,8 +609,14 @@ A typical task costs about **$0.006 (about Rs 0.59)** in API calls: about $0.60 
 | [Simulation/Virtual](Simulation/Virtual) | K5D (the MMRO version), K9D-v1.py (type your own task), K9D-v2 (the code that ran on LIBERO-PRO) and K9D-Sim (K9D-v2 in large cluttered scenes) |
 | [Simulation/Physical](Simulation/Physical) | A3-Terra |
 | [Research](Research) | Research papers (PDF), with where each one is published |
-| [Docs](Docs) | Getting started and architecture guides |
-| [Community](Community) | Contributing guide, code of conduct, internships |
+| [Docs](Docs) | Getting started, architecture, hardware build, firmware commands, benchmarks, cost, troubleshooting, FAQ, glossary |
+| [Community](Community) | Contributing, code of conduct, support, security, governance, team, internships |
+| [Examples](Examples) | Small demos to try without the robot |
+| [Tools](Tools) | Scripts to re-score LIBERO-PRO and check every video hash |
+| [Tests](Tests) | Firmware and score checks |
+| [Datasets](Datasets) | Index of our datasets and how to cite them |
+| [Media](Media) | Videos, images and a press kit |
+| [Roadmap](Roadmap) | Milestones from HOS 0.9 to HOS 2.0 |
 | [Benchmarks](Benchmarks) | LIBERO-PRO results, logs, videos and paper; the MMRO dataset; the HOS-BT benchmark and score files |
 | [assets](assets) | The images and badges used in this README |
 

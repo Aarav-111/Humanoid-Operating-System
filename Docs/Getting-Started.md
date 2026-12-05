@@ -9,7 +9,16 @@ git clone https://github.com/Aarav-111/Humanoid-Operating-System.git
 cd Humanoid-Operating-System
 ```
 
-## 2. Run the HOS software (S1.5-SRC)
+## 2. Try the simulator (no hardware)
+
+```bash
+python3 Simulation/Virtual/K9D-v1.py --scenes
+python3 Simulation/Virtual/K9D-v1.py --task "put the bowl on the plate" --scene libero_goal-0
+```
+
+More in [Examples](../Examples).
+
+## 3. Run the HOS software on the robot (S1.5-SRC)
 
 Needs an Apple Mac with macOS (Apple Silicon recommended).
 
@@ -23,16 +32,19 @@ python3 Software/S1.5-SRC.py
 
 Use your own OpenAI key and never commit it.
 
-## 3. Flash the firmware
+## 4. Flash the firmware
 
-Open `Hardware/Firmware/Shell_x.ino`, upload it to the Arduino Uno, set the Serial Monitor to 115200 baud and Newline, then type `HELP`.
+Open `Hardware/Firmware/Shell_x.ino`, upload it to the Arduino Uno, set the Serial Monitor to 115200 baud and Newline, then type `HELP`. The current firmware is v0.48. See [Firmware commands](Firmware-Commands.md).
 
-## 4. Get the 3D parts
+## 5. Get the 3D parts
 
 Download the STL files from [Hardware/3D Models](../Hardware/3D%20Models).
 
-## 5. Look at the LIBERO-PRO code
+## 6. Check the LIBERO-PRO result yourself
 
-The code that scored 93.8% is in [Simulation/Virtual/K9D-v2](../Simulation/Virtual/K9D-v2).
+```bash
+python3 Tools/rescore_libero_pro.py      # prints 93.80%
+python3 Tools/verify_video_hashes.py     # checks every episode video
+```
 
 No GPU is needed: a laptop and the robot assembly (under ₹3,000) are enough.

@@ -1,11 +1,16 @@
 # Docs
 
-Guides for HOS, Prolabs Robotics.
+Guides for HOS (Humanoid Operating System), Prolabs Robotics. Start with **Getting started**, then read what you need.
 
 | Guide | What it covers |
 | --- | --- |
-| [Getting started](Getting-Started.md) | Clone the repo, run the HOS software, flash the firmware |
+| [Getting started](Getting-Started.md) | Clone the repo, run the software, flash the firmware |
 | [Architecture](Architecture.md) | How HOS turns a task into robot motion |
-| [Hardware documentation v3.0 (PDF)](../Hardware/HOS-Documentation-v3.0.pdf) | Build guide, bill of materials, wiring, first power-on test |
-| [LIBERO-PRO write-up](../Benchmarks/LIBERO-PRO/K9D-v2/README.md) | How K9D-v2 was run and how to check every number |
-| [HOS-BT benchmark](../Benchmarks/HOS-BT/README.md) | Our own physical benchmark |
+| [Hardware build](Hardware-Build.md) | Build Shell-x step by step: parts, wiring, pin map |
+| [Firmware commands](Firmware-Commands.md) | Every Shell-x serial command, with examples |
+| [Benchmarks](Benchmarks.md) | LIBERO-PRO, MMRO and HOS-BT in one place |
+| [Running cost](Running-Cost.md) | What a task costs in API calls, and why no GPU is needed |
+| [Troubleshooting](Troubleshooting.md) | Common problems and fixes |
+| [FAQ](FAQ.md) | Short answers to common questions |
+| [Glossary](Glossary.md) | Terms used across the project |
+| [Hardware documentation v3.0 (PDF)](../Hardware/HOS-Documentation-v3.0.pdf) | The full build guide |

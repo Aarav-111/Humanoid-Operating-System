@@ -29,6 +29,8 @@ The dominant robot manipulation policies are vision-language-action (VLA) models
 >
 > - The run report and a step-by-step checking guide: [report (PDF)](https://github.com/Aarav-111/Humanoid-Operating-System/blob/main/Benchmarks/LIBERO-PRO/K9D-v2/report/K9D-v2_LIBERO-PRO_Report.pdf), [how to check it](https://github.com/Aarav-111/Humanoid-Operating-System/blob/main/Benchmarks/LIBERO-PRO/K9D-v2/README.md#14-how-to-check-it)
 >
+> - The scores, logs, frozen code, report and this paper in one download, ready to cite: [Hugging Face, `Aarav111/HOS-LIBERO-Pro-Results`](https://huggingface.co/datasets/Aarav111/HOS-LIBERO-Pro-Results)
+>
 > The full list is in Appendix C.
 
 ---
@@ -346,23 +348,24 @@ Successes out of 50 for each of the 200 tasks (task index 0–9 within each suit
 
 ## B Run Record
 
-| Item                      | Value                                                                                                                                        |
-|:--------------------------|:---------------------------------------------------------------------------------------------------------------------------------------------|
-| Benchmark                 | LIBERO-PRO, <https://github.com/Zxy-MLlab/LIBERO-PRO>, commit `eafdb809426b`, task files as published                                        |
-| Episodes                  | 200 tasks × 50 official initial states (trial *k* uses initial state *k*), 10,000 in all                                                     |
-| Success                   | the environment’s own goal check, nothing else                                                                                               |
-| Change to the environment | the two cameras also return depth                                                                                                            |
-| Planner                   | gpt-6-luna; 69 planning calls (\$0.6098) and 1 key test: 70 calls, \$0.6134; 2 December 2026                                                 |
-| Plans and frames          | SHA-256 hashes in the repository’s seal file; plans hash `256b9763e3e5`, frames hash `dd58b8e7ef82`                                          |
-| Code                      | 64 Python files, hashed in `manifest_start.json` (3 Dec 15:26 IST) and `manifest_end.json` (5 Dec 02:47 IST): identical                      |
-| Run                       | 3 Dec 2026 15:29 IST to 5 Dec 2026 02:45 IST, one cloud machine, three episodes in parallel                                                  |
-| Interruptions             | two machine restarts (4 Dec 05:06 and 14:19 IST), resumed by the watchdog; one episode lost to the machine and counted as a failure          |
-| Stopped first run         | 3 Dec 06:38–10:19 IST, 877 episodes, 759 successes (86.6%), kept unchanged                                                                   |
-| Repository folder         | [`Benchmarks/LIBERO-PRO/K9D-v2`](https://github.com/Aarav-111/Humanoid-Operating-System/tree/main/Benchmarks/LIBERO-PRO/K9D-v2) (Appendix C) |
+| Item                      | Value                                                                                                                                           |
+|:--------------------------|:------------------------------------------------------------------------------------------------------------------------------------------------|
+| Benchmark                 | LIBERO-PRO, <https://github.com/Zxy-MLlab/LIBERO-PRO>, commit `eafdb809426b`, task files as published                                           |
+| Episodes                  | 200 tasks × 50 official initial states (trial *k* uses initial state *k*), 10,000 in all                                                        |
+| Success                   | the environment’s own goal check, nothing else                                                                                                  |
+| Change to the environment | the two cameras also return depth                                                                                                               |
+| Planner                   | gpt-6-luna; 69 planning calls (\$0.6098) and 1 key test: 70 calls, \$0.6134; 2 December 2026                                                    |
+| Plans and frames          | SHA-256 hashes in the repository’s seal file; plans hash `256b9763e3e5`, frames hash `dd58b8e7ef82`                                             |
+| Code                      | 64 Python files, hashed in `manifest_start.json` (3 Dec 15:26 IST) and `manifest_end.json` (5 Dec 02:47 IST): identical                         |
+| Run                       | 3 Dec 2026 15:29 IST to 5 Dec 2026 02:45 IST, one cloud machine, three episodes in parallel                                                     |
+| Interruptions             | two machine restarts (4 Dec 05:06 and 14:19 IST), resumed by the watchdog; one episode lost to the machine and counted as a failure             |
+| Stopped first run         | 3 Dec 06:38–10:19 IST, 877 episodes, 759 successes (86.6%), kept unchanged                                                                      |
+| Repository folder         | [`Benchmarks/LIBERO-PRO/K9D-v2`](https://github.com/Aarav-111/Humanoid-Operating-System/tree/main/Benchmarks/LIBERO-PRO/K9D-v2) (Appendix C)    |
+| Data on Hugging Face      | <https://huggingface.co/datasets/Aarav111/HOS-LIBERO-Pro-Results>: the scores, logs, frozen code, report and this paper, with SHA-256 checksums |
 
 ## C Verify It Yourself
 
-Every file below is in the repository folder [`Benchmarks/LIBERO-PRO/K9D-v2`](https://github.com/Aarav-111/Humanoid-Operating-System/tree/main/Benchmarks/LIBERO-PRO/K9D-v2). Its README gives the same list with a step-by-step checking guide ([Section 14 of the README](https://github.com/Aarav-111/Humanoid-Operating-System/blob/main/Benchmarks/LIBERO-PRO/K9D-v2/README.md#14-how-to-check-it)).
+Every file below is in the repository folder [`Benchmarks/LIBERO-PRO/K9D-v2`](https://github.com/Aarav-111/Humanoid-Operating-System/tree/main/Benchmarks/LIBERO-PRO/K9D-v2). Its README gives the same list with a step-by-step checking guide ([Section 14 of the README](https://github.com/Aarav-111/Humanoid-Operating-System/blob/main/Benchmarks/LIBERO-PRO/K9D-v2/README.md#14-how-to-check-it)). The main files are also on Hugging Face (last row).
 
 | What                       | Where, and what it lets you check                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
 |:---------------------------|:-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -381,3 +384,4 @@ Every file below is in the repository folder [`Benchmarks/LIBERO-PRO/K9D-v2`](ht
 | This paper                 | [`paper`](https://github.com/Aarav-111/Humanoid-Operating-System/tree/main/Benchmarks/LIBERO-PRO/K9D-v2/paper): PDF, LaTeX source and Markdown                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 | Benchmark                  | <https://github.com/Zxy-MLlab/LIBERO-PRO>, commit `eafdb809426b`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 | Physical robot test videos | <https://www.youtube.com/@prolabsrobotics>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| Data on Hugging Face       | [`Aarav111/HOS-LIBERO-Pro-Results`](https://huggingface.co/datasets/Aarav111/HOS-LIBERO-Pro-Results): the scores, the evaluation and episode logs, the frozen code, the run report and this paper, byte-for-byte the same as in the repository, with SHA-256 checksums and a citation entry                                                                                                                                                                                                                                                                                                                      |

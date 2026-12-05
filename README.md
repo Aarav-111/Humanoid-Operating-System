@@ -76,7 +76,9 @@
 
 The files on Hugging Face are byte-for-byte the same as the ones here, and their SHA-256 hashes are listed in its `SHA256SUMS.txt`.
 
-**Paper:** *One Look Is All You Need: Robot Manipulation Without Memorization: 93.8% on LIBERO-PRO*, by Aarav Jaisingh ([PDF](Benchmarks/LIBERO-PRO/K9D-v2/paper/K9D-v2_paper_One_Look_Is_All_You_Need.pdf), [Markdown](Benchmarks/LIBERO-PRO/K9D-v2/paper/K9D-v2_paper_One_Look_Is_All_You_Need.md), [LaTeX source](Benchmarks/LIBERO-PRO/K9D-v2/paper/K9D-v2_paper_One_Look_Is_All_You_Need_LaTeX_source.zip)). The arXiv version is coming soon. To cite it, see [Cite](#cite).
+**Paper:** *One Look Is All You Need: Robot Manipulation Without Memorization: 93.8% on LIBERO-PRO*, by Aarav Jaisingh ([PDF](Benchmarks/LIBERO-PRO/K9D-v2/paper/K9D-v2_paper_One_Look_Is_All_You_Need.pdf), [Markdown](Benchmarks/LIBERO-PRO/K9D-v2/paper/K9D-v2_paper_One_Look_Is_All_You_Need.md), [LaTeX source](Benchmarks/LIBERO-PRO/K9D-v2/paper/K9D-v2_paper_One_Look_Is_All_You_Need_LaTeX_source.zip)). Also in [Research](Research).
+
+**Where it is published:** submitted to [arXiv](https://arxiv.org) (cs.RO, cross-listed in cs.AI) and [SSRN](https://www.ssrn.com) on 5 December 2026, both in review; links coming soon. Data, logs, code and paper on [Hugging Face](https://huggingface.co/datasets/Aarav111/HOS-LIBERO-Pro-Results). To cite it, see [Cite](#cite).
 
 ---
 
@@ -603,6 +605,7 @@ A typical task costs about **$0.006 (about Rs 0.59)** in API calls: about $0.60 
 | [Hardware](Hardware) | Firmware, the hardware documentation and 3D models |
 | [Simulation/Virtual](Simulation/Virtual) | K5D (the MMRO version), K9D-v1.py (type your own task), K9D-v2 (the code that ran on LIBERO-PRO) and K9D-Sim (K9D-v2 in large cluttered scenes) |
 | [Simulation/Physical](Simulation/Physical) | A3-Terra |
+| [Research](Research) | Research papers (PDF), with where each one is published |
 | [Benchmarks](Benchmarks) | LIBERO-PRO results, logs, videos and paper; the MMRO dataset; the HOS-BT benchmark and score files |
 | [assets](assets) | The images and badges used in this README |
 

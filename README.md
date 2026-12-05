@@ -30,6 +30,12 @@ K9D-v2 scored 93.8% on the official LIBERO-PRO benchmark, the toughest benchmark
 | 3 | Pi0.5 | 53.0% |
 | 4 | OpenVLA | 52.0% |
 
+**Paper:** *One Look Is All You Need: Robot Manipulation Without Memorization* ([PDF](https://github.com/Aarav-111/Humanoid-Operating-System/blob/main/Benchmarks/LIBERO-PRO/K9D-v2/paper/K9D-v2_paper_One_Look_Is_All_You_Need.pdf), [Markdown](https://github.com/Aarav-111/Humanoid-Operating-System/blob/main/Benchmarks/LIBERO-PRO/K9D-v2/paper/K9D-v2_paper_One_Look_Is_All_You_Need.md), [LaTeX source](https://github.com/Aarav-111/Humanoid-Operating-System/blob/main/Benchmarks/LIBERO-PRO/K9D-v2/paper/K9D-v2_paper_One_Look_Is_All_You_Need_LaTeX_source.zip)).
+
+**Verify every number yourself:** [official evaluation log](https://github.com/Aarav-111/Humanoid-Operating-System/blob/main/Benchmarks/LIBERO-PRO/K9D-v2/results/official_eval.jsonl) (one line per episode), [video of every episode](https://github.com/Aarav-111/Humanoid-Operating-System/tree/main/Benchmarks/LIBERO-PRO/K9D-v2/videos/episodes), [the whole run as one film](https://github.com/Aarav-111/Humanoid-Operating-System/tree/main/Benchmarks/LIBERO-PRO/K9D-v2/videos/grid), [sealed plans](https://github.com/Aarav-111/Humanoid-Operating-System/blob/main/Benchmarks/LIBERO-PRO/K9D-v2/proof/plans_official.json), [every planner call](https://github.com/Aarav-111/Humanoid-Operating-System/blob/main/Benchmarks/LIBERO-PRO/K9D-v2/proof/planner_usage.jsonl), [frozen code](https://github.com/Aarav-111/Humanoid-Operating-System/tree/main/Benchmarks/LIBERO-PRO/K9D-v2/code), [how to check it](https://github.com/Aarav-111/Humanoid-Operating-System/blob/main/Benchmarks/LIBERO-PRO/K9D-v2/README.md#14-how-to-check-it).
+
+**No GPU needed:** unlike VLA models, K9D runs on a CPU; its one model, the planner, is called through an API once per task. To run HOS on hardware you need only a laptop and the robot assembly, which costs under ₹3,000 (about US$31). Official test videos of the physical robot: [YouTube @prolabsrobotics](https://www.youtube.com/@prolabsrobotics).
+
 **Scroll down to learn more**
 
 ---
@@ -162,6 +168,12 @@ once, before the run, from its first camera frame (gpt-6-luna, 69 calls, $0.61 f
 every episode finds the named objects again in 3D with the robot's own cameras, acts with general skills and checks
 every result, with no model call during an episode. It stays above 90% on all five LIBERO-PRO perturbation types.
 The run's write-up, code, sealed plans and every log: [Benchmarks/LIBERO-PRO/K9D-v2](https://github.com/Aarav-111/Humanoid-Operating-System/tree/main/Benchmarks/LIBERO-PRO/K9D-v2).
+
+**Paper:** *One Look Is All You Need: Robot Manipulation Without Memorization* ([PDF](https://github.com/Aarav-111/Humanoid-Operating-System/blob/main/Benchmarks/LIBERO-PRO/K9D-v2/paper/K9D-v2_paper_One_Look_Is_All_You_Need.pdf), [Markdown](https://github.com/Aarav-111/Humanoid-Operating-System/blob/main/Benchmarks/LIBERO-PRO/K9D-v2/paper/K9D-v2_paper_One_Look_Is_All_You_Need.md), [LaTeX source](https://github.com/Aarav-111/Humanoid-Operating-System/blob/main/Benchmarks/LIBERO-PRO/K9D-v2/paper/K9D-v2_paper_One_Look_Is_All_You_Need_LaTeX_source.zip)).
+
+**Verify every number yourself:** [official evaluation log](https://github.com/Aarav-111/Humanoid-Operating-System/blob/main/Benchmarks/LIBERO-PRO/K9D-v2/results/official_eval.jsonl) (one line per episode), [video of every episode](https://github.com/Aarav-111/Humanoid-Operating-System/tree/main/Benchmarks/LIBERO-PRO/K9D-v2/videos/episodes), [the whole run as one film](https://github.com/Aarav-111/Humanoid-Operating-System/tree/main/Benchmarks/LIBERO-PRO/K9D-v2/videos/grid), [sealed plans](https://github.com/Aarav-111/Humanoid-Operating-System/blob/main/Benchmarks/LIBERO-PRO/K9D-v2/proof/plans_official.json), [every planner call](https://github.com/Aarav-111/Humanoid-Operating-System/blob/main/Benchmarks/LIBERO-PRO/K9D-v2/proof/planner_usage.jsonl), [frozen code](https://github.com/Aarav-111/Humanoid-Operating-System/tree/main/Benchmarks/LIBERO-PRO/K9D-v2/code), [how to check it](https://github.com/Aarav-111/Humanoid-Operating-System/blob/main/Benchmarks/LIBERO-PRO/K9D-v2/README.md#14-how-to-check-it).
+
+**No GPU needed:** unlike VLA models, K9D runs on a CPU; its one model, the planner, is called through an API once per task. To run HOS on hardware you need only a laptop and the robot assembly, which costs under ₹3,000 (about US$31). Official test videos of the physical robot: [YouTube @prolabsrobotics](https://www.youtube.com/@prolabsrobotics).
 
 | Rank | System | LIBERO-PRO Total |
 | :-: | --- | :-: |
@@ -526,7 +538,7 @@ All numbers below are **estimates**, not measured bills. They cover the AI API o
 
 **Assumptions:** about 20,000 input and 3,000 output tokens for the planner, 5,000 in and 1,500 out for vision naming, 3,500 in and 1,000 out for ERR and Vision AI Sequence, 2,000 in and 500 out for dexterity. Photo token counts are rough guesses. No prompt caching. Output includes reasoning tokens. Taxes and transcription not included. Check the `[timing]` lines S1.5-SRC prints for real token counts.
 
-**Hardware:** the [hardware docs v3.0](https://github.com/Aarav-111/Humanoid-Operating-System/blob/main/Hardware/HOS-Documentation-v3.0.pdf) list parts but no prices, so no hardware cost is given. Main parts: an Apple Mac laptop (required to run S1.5-SRC), overhead USB webcam, Arduino Uno and CNC Shield V3 with A4988 drivers, NEMA 17 steppers, 12 V 10 A power supply, 2020 V-slot frame, GT2 belts and pulleys, T8 lead screw, 8 mm rods, time-of-flight and IR sensors (Shell 1.5; Shell-x replaces both with one sliding potentiometer on Z), AprilTag 36h11 and 3D-printed parts.
+**Hardware:** the [hardware docs v3.0](https://github.com/Aarav-111/Humanoid-Operating-System/blob/main/Hardware/HOS-Documentation-v3.0.pdf) list the parts. The robot assembly costs under ₹3,000 (about US$31), and no GPU is needed. Main parts: an Apple Mac laptop (required to run S1.5-SRC), overhead USB webcam, Arduino Uno and CNC Shield V3 with A4988 drivers, NEMA 17 steppers, 12 V 10 A power supply, 2020 V-slot frame, GT2 belts and pulleys, T8 lead screw, 8 mm rods, time-of-flight and IR sensors (Shell 1.5; Shell-x replaces both with one sliding potentiometer on Z), AprilTag 36h11 and 3D-printed parts.
 
 Source: [Software/S1.5-SRC.py](https://github.com/Aarav-111/Humanoid-Operating-System/blob/main/Software/S1.5-SRC.py), first worked out at commit [7fe076e](https://github.com/Aarav-111/Humanoid-Operating-System/commit/7fe076e6622cab2954850d361ee9b7810eea0f29) and rechecked at [3a3e359](https://github.com/Aarav-111/Humanoid-Operating-System/commit/3a3e359) (no change to models or call count).
 

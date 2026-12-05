@@ -21,6 +21,10 @@ episode.
 This page explains how the run was done, what the robot was and was not allowed to know, what went wrong, and where
 every file that backs the number is. Everything here can be checked.
 
+**Paper:** *One Look Is All You Need: Robot Manipulation Without Memorization* ([PDF](paper/K9D-v2_paper_One_Look_Is_All_You_Need.pdf), [Markdown](paper/K9D-v2_paper_One_Look_Is_All_You_Need.md), [LaTeX source](paper/K9D-v2_paper_One_Look_Is_All_You_Need_LaTeX_source.zip)). Every number in it links to the files in this folder (Section 14 tells you how to check them).
+
+**No GPU needed:** the official run used a 2-core cloud machine with no GPU. On the physical robot, HOS needs only a laptop and the robot assembly, which costs under ₹3,000 (about US$31). Official test videos: [YouTube @prolabsrobotics](https://www.youtube.com/@prolabsrobotics).
+
 ## Contents
 - 1. Results at a glance
 - 2. What LIBERO-PRO is

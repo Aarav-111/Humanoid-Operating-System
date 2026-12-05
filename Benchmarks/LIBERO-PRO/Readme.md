@@ -8,3 +8,6 @@
 Everything behind the result is in [K9D-v2](K9D-v2/README.md): the full write-up of how the benchmark was run and
 kept fair, the results of every episode, the frozen code and its hashes, the sealed plans, every episode's log and
 video, the run report and the paper.
+
+The scores, logs, frozen code, report and paper are also on Hugging Face, ready to download and cite:
+[Aarav111/HOS-LIBERO-Pro-Results](https://huggingface.co/datasets/Aarav111/HOS-LIBERO-Pro-Results).

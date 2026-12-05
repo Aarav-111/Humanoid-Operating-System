@@ -25,6 +25,8 @@ every file that backs the number is. Everything here can be checked.
 
 **No GPU needed:** the official run used a 2-core cloud machine with no GPU. On the physical robot, HOS needs only a laptop and the robot assembly, which costs under ₹3,000 (about US$31). Official test videos: [YouTube @prolabsrobotics](https://www.youtube.com/@prolabsrobotics).
 
+**Data on Hugging Face:** [Aarav111/HOS-LIBERO-Pro-Results](https://huggingface.co/datasets/Aarav111/HOS-LIBERO-Pro-Results) holds the scores, the evaluation and episode logs, the frozen code, the run report, the paper and the highlights video, byte-for-byte the same as the files here, with SHA-256 checksums and a citation entry.
+
 ## Contents
 - 1. Results at a glance
 - 2. What LIBERO-PRO is
@@ -286,6 +288,9 @@ The models in the table are end-to-end policies trained on demonstrations; K9D-v
 5. Watch any episode: `videos/episodes/<task>/<task>-epNN.mp4` is the video of every one of the 10,000 official
    episodes (NN is the starting-setup index), `videos/repaired/` holds the 150 repaired-task episodes,
    `videos/highlights.mp4` shows one successful episode per cell, and `videos/SHA256SUMS.txt` lists every video's hash.
+6. Download the same files from Hugging Face: [Aarav111/HOS-LIBERO-Pro-Results](https://huggingface.co/datasets/Aarav111/HOS-LIBERO-Pro-Results)
+   has the scores, the evaluation and episode logs, the frozen code, the report and the paper, and its
+   `SHA256SUMS.txt` lists their hashes.
 
 ## 15. Files in this folder
 

@@ -18,3 +18,8 @@ K9D-v2 scores 93.8% on LIBERO-PRO under the full official protocol: all 10,000 e
 | GitHub (logs, every episode video, code, LaTeX source) | [Benchmarks/LIBERO-PRO/K9D-v2](../Benchmarks/LIBERO-PRO/K9D-v2) |
 
 License: CC BY 4.0.
+
+## More in this repository
+
+- [Docs](../Docs): getting started and architecture guides
+- [Community](../Community): how to contribute and join

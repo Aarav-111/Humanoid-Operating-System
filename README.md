@@ -17,7 +17,7 @@
 </p>
 
 <p align="center">
-  <a href="#libero-pro-938"><b>LIBERO-PRO</b></a> &nbsp;|&nbsp; <a href="#what-hos-is"><b>About</b></a> &nbsp;|&nbsp; <a href="#how-hos-works"><b>How it works</b></a> &nbsp;|&nbsp; <a href="#releases"><b>Releases</b></a> &nbsp;|&nbsp; <a href="#news"><b>News</b></a> &nbsp;|&nbsp; <a href="#demo-videos"><b>Videos</b></a> &nbsp;|&nbsp; <a href="#benchmarks"><b>Benchmarks</b></a> &nbsp;|&nbsp; <a href="#hardware"><b>Hardware</b></a> &nbsp;|&nbsp; <a href="#run-it"><b>Run it</b></a> &nbsp;|&nbsp; <a href="#repository-map"><b>Repo map</b></a> &nbsp;|&nbsp; <a href="#contribute"><b>Contribute</b></a> &nbsp;|&nbsp; <a href="#cite"><b>Cite</b></a>
+  <a href="#libero-pro-938"><b>LIBERO-PRO</b></a> &nbsp;|&nbsp; <a href="#what-hos-is"><b>About</b></a> &nbsp;|&nbsp; <a href="#how-hos-works"><b>How it works</b></a> &nbsp;|&nbsp; <a href="#releases"><b>Releases</b></a> &nbsp;|&nbsp; <a href="#news"><b>News</b></a> &nbsp;|&nbsp; <a href="#demo-videos"><b>Videos</b></a> &nbsp;|&nbsp; <a href="#benchmarks"><b>Benchmarks</b></a> &nbsp;|&nbsp; <a href="#hardware"><b>Hardware</b></a> &nbsp;|&nbsp; <a href="#run-it"><b>Run it</b></a> &nbsp;|&nbsp; <a href="Docs"><b>Docs</b></a> &nbsp;|&nbsp; <a href="Research"><b>Research</b></a> &nbsp;|&nbsp; <a href="#repository-map"><b>Repo map</b></a> &nbsp;|&nbsp; <a href="#contribute"><b>Contribute</b></a> &nbsp;|&nbsp; <a href="#cite"><b>Cite</b></a>
 </p>
 
 > **BREAKING, 5 December 2026:** K9D-v2 scored **93.8% on LIBERO-PRO**, rank 1 under the full official protocol, over all 10,000 episodes with every task counted. [See the result](#libero-pro-938) &nbsp;|&nbsp; [Read the paper](Benchmarks/LIBERO-PRO/K9D-v2/paper/K9D-v2_paper_One_Look_Is_All_You_Need.pdf) &nbsp;|&nbsp; [Get the data](https://huggingface.co/datasets/Aarav111/HOS-LIBERO-Pro-Results)
@@ -506,7 +506,7 @@ The 14 November build used an MKS TMC2209 V2.0 on Z with StallGuard over UART. I
 
 ## Run It
 
-You need Git and Python 3. Hardware steps need the Arduino IDE or `arduino-cli`.
+You need Git and Python 3. Hardware steps need the Arduino IDE or `arduino-cli`. A step-by-step version is in [Docs/Getting-Started.md](Docs/Getting-Started.md).
 
 **Clone the repository**
 
@@ -606,6 +606,8 @@ A typical task costs about **$0.006 (about Rs 0.59)** in API calls: about $0.60 
 | [Simulation/Virtual](Simulation/Virtual) | K5D (the MMRO version), K9D-v1.py (type your own task), K9D-v2 (the code that ran on LIBERO-PRO) and K9D-Sim (K9D-v2 in large cluttered scenes) |
 | [Simulation/Physical](Simulation/Physical) | A3-Terra |
 | [Research](Research) | Research papers (PDF), with where each one is published |
+| [Docs](Docs) | Getting started and architecture guides |
+| [Community](Community) | Contributing guide, code of conduct, internships |
 | [Benchmarks](Benchmarks) | LIBERO-PRO results, logs, videos and paper; the MMRO dataset; the HOS-BT benchmark and score files |
 | [assets](assets) | The images and badges used in this README |
 
@@ -676,7 +678,7 @@ If you have ever wanted to work on a real robot that does real work in a real ho
 4. **Open a pull request** that says what you changed and why.
 5. Have a bigger idea? **Open an issue** or email prolabsrobotics@gmail.com first.
 
-No change is too small. A fixed typo, a clearer comment or one new test all move HOS forward.
+No change is too small. A fixed typo, a clearer comment or one new test all move HOS forward. Read the [contributing guide](Community/CONTRIBUTING.md) and [code of conduct](Community/CODE_OF_CONDUCT.md).
 
 **We are hiring student interns** who like robotics and maths, to work on robot control, planning and vision. Email prolabsrobotics@gmail.com.
 

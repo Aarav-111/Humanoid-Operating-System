@@ -72,7 +72,6 @@
 | The sealed plans and every planner call | [plans_official.json](Benchmarks/LIBERO-PRO/K9D-v2/proof/plans_official.json) · [planner_usage.jsonl](Benchmarks/LIBERO-PRO/K9D-v2/proof/planner_usage.jsonl) |
 | The frozen code and its hashes | [code](Benchmarks/LIBERO-PRO/K9D-v2/code) · [manifests](Benchmarks/LIBERO-PRO/K9D-v2/results) |
 | Scores, logs, code, report and paper in one download | [Hugging Face: Aarav111/HOS-LIBERO-Pro-Results](https://huggingface.co/datasets/Aarav111/HOS-LIBERO-Pro-Results) |
-| Re-score it in one command | `python3 Tools/rescore_libero_pro.py` ([Tools](Tools)) |
 | A step-by-step check | [How to check it](Benchmarks/LIBERO-PRO/K9D-v2/README.md#14-how-to-check-it) |
 
 The files on Hugging Face are byte-for-byte the same as the ones here, and their SHA-256 hashes are listed in its `SHA256SUMS.txt`.
@@ -611,12 +610,7 @@ A typical task costs about **$0.006 (about Rs 0.59)** in API calls: about $0.60 
 | [Research](Research) | Research papers (PDF), with where each one is published |
 | [Docs](Docs) | Getting started, architecture, hardware build, firmware commands, benchmarks, cost, troubleshooting, FAQ, glossary |
 | [Community](Community) | Contributing, code of conduct, support, security, governance, team, internships |
-| [Examples](Examples) | Small demos to try without the robot |
-| [Tools](Tools) | Scripts to re-score LIBERO-PRO and check every video hash |
-| [Tests](Tests) | Firmware and score checks |
-| [Datasets](Datasets) | Index of our datasets and how to cite them |
 | [Media](Media) | Videos, images and a press kit |
-| [Roadmap](Roadmap) | Milestones from HOS 0.9 to HOS 2.0 |
 | [Benchmarks](Benchmarks) | LIBERO-PRO results, logs, videos and paper; the MMRO dataset; the HOS-BT benchmark and score files |
 | [assets](assets) | The images and badges used in this README |
 

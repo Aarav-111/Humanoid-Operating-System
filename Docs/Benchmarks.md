@@ -15,4 +15,4 @@
 | Without all 5 zero-score tasks | 96.21% |
 | Environment / Language / Object / Swap / Task | 93.5 / 97.1 / 90.3 / 94.5 / 93.6% |
 
-Check it yourself with `python3 Tools/rescore_libero_pro.py`. All data is also on [Hugging Face](https://huggingface.co/datasets/Aarav111/HOS-LIBERO-Pro-Results).
+Check it yourself with the [step-by-step guide](../Benchmarks/LIBERO-PRO/K9D-v2/README.md#14-how-to-check-it). All data is also on [Hugging Face](https://huggingface.co/datasets/Aarav111/HOS-LIBERO-Pro-Results).

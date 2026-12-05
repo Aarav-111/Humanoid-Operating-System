@@ -8,7 +8,7 @@
 
 **How is HOS different from VLA models?** VLA models learn motions from demonstrations. HOS plans with a language model and acts with engineered skills that check their own results. See [Architecture](Architecture.md).
 
-**Is the 93.8% LIBERO-PRO score real?** Every episode's result, video, plan and the frozen code are public. Run `python3 Tools/rescore_libero_pro.py` or see the [write-up](../Benchmarks/LIBERO-PRO/K9D-v2/README.md#14-how-to-check-it).
+**Is the 93.8% LIBERO-PRO score real?** Every episode's result, video, plan and the frozen code are public. See the [write-up](../Benchmarks/LIBERO-PRO/K9D-v2/README.md#14-how-to-check-it).
 
 **Is the comparison with VLAs fair?** It is not like-for-like: K9D-v2 also uses depth and a planning model. The write-up lists every difference.
 

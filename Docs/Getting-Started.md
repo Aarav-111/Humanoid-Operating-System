@@ -16,8 +16,6 @@ python3 Simulation/Virtual/K9D-v1.py --scenes
 python3 Simulation/Virtual/K9D-v1.py --task "put the bowl on the plate" --scene libero_goal-0
 ```
 
-More in [Examples](../Examples).
-
 ## 3. Run the HOS software on the robot (S1.5-SRC)
 
 Needs an Apple Mac with macOS (Apple Silicon recommended).
@@ -42,9 +40,6 @@ Download the STL files from [Hardware/3D Models](../Hardware/3D%20Models).
 
 ## 6. Check the LIBERO-PRO result yourself
 
-```bash
-python3 Tools/rescore_libero_pro.py      # prints 93.80%
-python3 Tools/verify_video_hashes.py     # checks every episode video
-```
+Follow [How to check it](../Benchmarks/LIBERO-PRO/K9D-v2/README.md#14-how-to-check-it).
 
 No GPU is needed: a laptop and the robot assembly (under ₹3,000) are enough.

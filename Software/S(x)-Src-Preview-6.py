@@ -22153,14 +22153,42 @@ def alpha_flux_flatness(depth, masks, heat=None):
 ALPHA_FLUX_HEAT_MAX = 0.20     # unevenness drawn as the hottest red (as alphaflux.py)
 
 
-def alpha_flux_thermal(frame, infer=None, classes=False):
+def alpha_flux_view_masks(view, frame):
+    """Vision AI's (FastSAM's) outlines as filled masks on `frame`: the whole
+    objects only (no parts), scaled from Vision AI's frame to this one.
+    Alpha-Flux judges only what FastSAM outlined (user, 2026-12-06)."""
+    if not view or not view.get("objects") or frame is None:
+        return []
+    fh, fw = frame.shape[:2]
+    vf = view.get("frame")
+    vh, vw = (vf.shape[:2] if vf is not None else (fh, fw))
+    kx, ky = fw / float(vw), fh / float(vh)
+    parents = view.get("parents") or [None] * len(view["objects"])
+    masks = []
+    for i, contours in enumerate(view["objects"]):
+        if i < len(parents) and parents[i] is not None:
+            continue
+        m = np.zeros((fh, fw), np.uint8)
+        try:
+            cv2.drawContours(m, [np.round(np.asarray(c, np.float32).reshape(-1, 2)
+                                          * (kx, ky)).astype(np.int32)
+                                 for c in contours], -1, 255, cv2.FILLED)
+        except Exception:
+            continue
+        if cv2.countNonZero(m) > 50:
+            masks.append(m)
+    return masks
+
+
+def alpha_flux_thermal(frame, infer=None, classes=False, masks=None):
     """Alpha-Flux's thermal-camera picture of one photo (the look of
     alphaflux.py): the board dimmed grey, each object glowing by how uneven
     it is -- blue/green flat, yellow slightly not flat, red not flat; with
-    `classes`, three flat colours instead. -> (picture, [result])."""
+    `classes`, three flat colours instead. `masks`: FastSAM's objects
+    (alpha_flux_view_masks); nothing else is judged. -> (picture, [result])."""
     infer = infer or DEPTH_AI.infer
     fh, fw = frame.shape[:2]
-    masks = alpha_flux_masks(frame)
+    masks = list(masks or [])
     grey = cv2.cvtColor(cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY), cv2.COLOR_GRAY2BGR)
     img = (grey * 0.55).astype(np.uint8)
     if not masks:
@@ -22384,7 +22412,7 @@ def alpha_flux_render(frame, cell, grade, ring, labels):
     return shown
 
 
-def alpha_flux_check(frame, cell=ALPHA_FLUX_CELL_PX, infer=None):
+def alpha_flux_check(frame, cell=ALPHA_FLUX_CELL_PX, infer=None, masks=None):
     """Alpha-Flux on one photo: square cells `cell` px a side over the whole
     photo, Alpha-Flux's heights, each cell graded, each object's verdict.
     -> {"shown", "share", "ok", "objects": [(x px, y px, text)], "grade",
@@ -22408,7 +22436,8 @@ def alpha_flux_check(frame, cell=ALPHA_FLUX_CELL_PX, infer=None):
     share = {g: sum(1 for c in counted if grade[c] == g) / max(1, len(counted))
              for g in ("flat", "little", "too much")}
     labels = []
-    masks = alpha_flux_masks(frame)
+    if masks is None:       # only the stand-alone window, which has no FastSAM
+        masks = alpha_flux_masks(frame)
     if masks:
         depth = cv2.resize(np.asarray(infer(frame), np.float32), (fw, fh),
                            interpolation=cv2.INTER_CUBIC)
@@ -36507,7 +36536,7 @@ class ModelsPage(_Page):
     TABS = (("alphaflux", "Alpha-Flux"), ("vision", "Vision AI"), ("planner", "Task planner"),
             ("err", "Error Rebounds AI"), ("selftest", "Self-test"))
     ABOUT = {
-        "alphaflux": "Thermal camera of the board: each object glows by how uneven its top "
+        "alphaflux": "Thermal camera of the board: each object FastSAM outlined glows by how uneven its top "
                      "is -- blue/green flat, yellow slightly not flat, red not flat. HOS X "
                      "presses only on flat or slightly inclined surfaces. Live: a new "
                      "picture as soon as the last is done.",
@@ -36523,6 +36552,7 @@ class ModelsPage(_Page):
         self.tab = "alphaflux"
         self.source = None          # () -> the board's photo now (BGR) or None
         self.runners = {}           # "vision" / "planner": fn(frame[, task]) -> (pic, text)
+        self.outlines = None        # frame -> FastSAM's object masks on it
         self.pics = {}              # tab -> picture shown
         self.logs = {}              # tab -> [lines]
         self.busy = {}              # tab -> True while running
@@ -36577,7 +36607,10 @@ class ModelsPage(_Page):
         frame = self._frame()
         if frame is None:
             raise ModelError("No board photo yet (camera off and no imported image).")
-        pic, res = alpha_flux_thermal(frame, classes=self.classes)
+        masks = self.outlines(frame) if self.outlines else []
+        if not masks:
+            raise ModelError("No objects outlined by Vision AI (FastSAM) yet.")
+        pic, res = alpha_flux_thermal(frame, classes=self.classes, masks=masks)
         n_ok = sum(1 for r in res if r["flat"])
         text = (f"Alpha-Flux: {n_ok} of {len(res)} object(s) flat"
                 + "".join(f"\n  #{r['n']} " + (ALPHA_FLUX_OK if r["flat"] else ALPHA_FLUX_NO)
@@ -43161,10 +43194,11 @@ def main():
     name_macos_app()
     set_macos_app_icon()
     cam_settings, saved_grid = load_settings()
-    vision = LiveVision().start()
     if DEPTH_CHECK:
-        # Alpha-Flux opens beside FastSAM, so it is ready for the first press.
+        # Alpha-Flux's base model opens at the same time as FastSAM (each in
+        # its own process), so it is ready for the opening reading.
         DEPTH_AI.start()
+    vision = LiveVision().start()
     warm_openai()
     screen_w, screen_h = screen_size()
 
@@ -46182,7 +46216,20 @@ def main():
         names = ", ".join(str(o.get("name")) for o in job.objects) or "none"
         return None, f"Objects: {names}\nPlan:\n{job.plan}"
 
+    def models_outlines(frame):
+        """FastSAM's objects for Alpha-Flux: Vision AI's last look, or one
+        fresh look when it has none yet."""
+        view = vision.view()
+        if not view or not view.get("objects"):
+            h, w = frame.shape[:2]
+            vision.resume()
+            vision._fresh_from = time.time()
+            vision.submit(frame, (0, 0, w, h))
+            view = vision.snapshot(timeout=90)
+        return alpha_flux_view_masks(view, frame)
+
     models_page.source = models_board_photo
+    models_page.outlines = models_outlines
     models_page.runners = {"vision": models_vision, "planner": models_planner}
 
     def open_alpha_flux():
@@ -55332,7 +55379,8 @@ def run_initials(argv=None, hook=None):
         if ui["infer"] is None:
             ui["infer"] = AlphaFluxInfer()
         t = time.time()
-        r = alpha_flux_check(frame, ALPHA_FLUX_CELL_PX, infer=ui["infer"])
+        masks = alpha_flux_view_masks(vision_objects(frame), frame)
+        r = alpha_flux_check(frame, ALPHA_FLUX_CELL_PX, infer=ui["infer"], masks=masks)
         lines = [f"Alpha-Flux ({time.time() - t:.1f} s): "
                  + ("SUITABLE" if r["ok"] else "NOT SUITABLE")]
         lines += [f"  {g}: {v * 100:.0f}%" for g, v in r["share"].items()]

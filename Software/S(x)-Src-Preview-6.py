@@ -14655,6 +14655,12 @@ INCLINE. These grades are all it reports - there are no heights.
   becomes too much.
 - When these grades leave fewer cells than a recipe or a TOUCHES list names,
   the grades win: do the work on the cells that are allowed.
+- A grade is about pressing ON that object. The object HELD to press with
+  (a sponge, cloth, brush, duster, stamp) need not be flat: never refuse,
+  skip or change a task because the tool is NOT FLAT - grip it and press it
+  onto the surface. Only the surface it presses on is judged.
+- If the surface cannot be kept to allowed cells, still write the plan on
+  the best cells you can: HOS X asks the operator whether to continue.
 - The block now comes with EVERY task, also ones with no press, and each
   object's line carries PIXELS (how much of it is flat / slightly not flat /
   not flat). It is for pressing only: a task with no pressed move ignores it
@@ -21772,12 +21778,26 @@ def _flat_level(even, every):
     return float(np.median([w for w in even if abs(w - best) <= DEPTH_FLAT_CM]))
 
 
-def depth_grades_text(reading, objects) -> str:
+def task_tool_names(task, objects) -> set:
+    """The objects a task holds to work with ("dust the plate using the
+    sponge", "wipe it with the cloth", "via the brush"): the surface is what
+    is pressed ON, the tool need not be flat (user, 2026-12-06)."""
+    out = set()
+    for o in objects or ():
+        name = str(o.get("name") or "").strip().lower()
+        if name and re.search(r"\b(?:with|using|use|via|by|holding)\s+(?:the\s+|a\s+|an\s+|my\s+)?"
+                              + re.escape(name) + r"\b", task or "", re.I):
+            out.add(name)
+    return out
+
+
+def depth_grades_text(reading, objects, task="") -> str:
     """The SURFACE GRADES block for the planner's input: each object's cells
     as FLAT, A LITTLE INCLINE or TOO MUCH INCLINE (never a height). A cell
     is graded by how much it changes across itself and how far it is from
     the level of the object's own flat part. "" with nothing to grade."""
     lines = []
+    tools = task_tool_names(task, objects)
     try:
         verdicts = alpha_flux_verdicts(reading, objects)
     except Exception as e:
@@ -21818,7 +21838,11 @@ def depth_grades_text(reading, objects) -> str:
                 parts.append(f"PIXELS: {sh.get('flat', 0) * 100:.0f}% flat, "
                              f"{sh.get('slight', 0) * 100:.0f}% slightly not flat, "
                              f"{sh.get('not flat', 0) * 100:.0f}% not flat")
-            parts.append(f"{ALPHA_FLUX_NAME}: {v['word']}")
+            if str(o.get("name") or "").strip().lower() in tools:
+                parts.append(f"{ALPHA_FLUX_NAME}: THE TOOL in this task (held to press "
+                             f"with) - its own flatness does not matter, use it")
+            else:
+                parts.append(f"{ALPHA_FLUX_NAME}: {v['word']}")
         lines.append(f"- {o.get('name')} (CENTER {o.get('center')}): " + "; ".join(parts))
     if not lines:
         return ""
@@ -22596,6 +22620,9 @@ class AIJob:
         self.depth_flat = []
         self.depth_revised = 0
         self._depth_thread = None
+        self.flat_ask = None              # {"title", "text"} while the operator is asked
+        self.flat_reply = None            # True: carry on, False: stop
+        self._flat_answered = threading.Event()
         self.already_done = ""
         self.out_of_reach = []
         self.snap = None
@@ -22949,6 +22976,50 @@ class AIJob:
         self._depth_thread = threading.Thread(target=run, daemon=True)
         self._depth_thread.start()
 
+    def answer_flat(self, go: bool):
+        """The operator's Yes / No to "... is not flat, continue?"."""
+        self.flat_reply = bool(go)
+        self._flat_answered.set()
+
+    def _ask_flat(self, problems) -> bool:
+        """Alpha-Flux could not keep the presses off a NOT FLAT surface:
+        ask the operator (user, 2026-12-06: never just drop the task). True:
+        carry on with the plan as it is. With no one to ask (a repeated
+        task), False."""
+        if not self.can_ask or self.cancelled:
+            return False
+        names = []
+        try:
+            verdicts = alpha_flux_verdicts(self.depth, self.objects)
+        except Exception:
+            verdicts = []
+        for p in problems:
+            c = parse_coordinate(str(p.get("cell")))
+            under = alpha_flux_object_under(verdicts, c) if c is not None else None
+            name = under["name"] if under is not None else None
+            if name and name not in names:
+                names.append(name)
+        if names:
+            what = " and ".join(names) if len(names) < 3 else ", ".join(names)
+            title = f"The {what} {'is' if len(names) == 1 else 'are'} not flat"
+        else:
+            title = "Where it presses is not flat"
+        cells = ", ".join(str(p["cell"]) for p in problems[:6])
+        self._flat_answered.clear()
+        self.flat_reply = None
+        self.flat_ask = {"title": title + ".",
+                         "text": f"Alpha-Flux: the press lands on uneven cells ({cells}). "
+                                 f"Do you still want to continue?"}
+        self._set_stage("Waiting for you: the surface is not flat - continue?")
+        print(f"[alpha-flux] asking: {title} ({cells})")
+        while not self._flat_answered.wait(0.2):
+            if self.cancelled:
+                break
+        go = bool(self.flat_reply) and not self.cancelled
+        self.flat_ask = None
+        print(f"[alpha-flux] operator said {'yes - carrying on' if go else 'no - stopped'}")
+        return go
+
     def _depth_gate(self, client, system, user, effective_task, sweep_task):
         """Alpha-Flux before a plan that presses (user, 2026-12-01): the plan
         is accepted only when every cell it presses is flat or slopes a
@@ -22988,6 +23059,10 @@ class AIJob:
             if attempt >= DEPTH_REVISE_LIMIT or self.cancelled:
                 self.depth_lines = depth_summary_lines(problems, self.depth_trims, marks)
                 self.depth.lines = list(self.depth_lines)
+                if self._ask_flat(problems):
+                    self.depth.verdict = "accepted by you"
+                    self.depth_lines.insert(0, "the surface is not flat - you chose to continue")
+                    return
                 self.depth.verdict = "refused"
                 raise ModelError(
                     "Plan not accepted - Alpha-Flux: the plan presses where the "
@@ -23015,6 +23090,10 @@ class AIJob:
             if not has_plan_actions(parse_plan_commands(revised)):
                 self.depth_lines = depth_summary_lines(problems, self.depth_trims, marks)
                 self.depth.lines = list(self.depth_lines)
+                if self._ask_flat(problems):      # the last plan that had moves stays
+                    self.depth.verdict = "accepted by you"
+                    self.depth_lines.insert(0, "the surface is not flat - you chose to continue")
+                    return
                 self.depth.verdict = "refused"
                 raise ModelError(
                     "Plan not accepted - Alpha-Flux: the plan presses where the "
@@ -23165,7 +23244,7 @@ class AIJob:
                 self._depth_thread.join(DEPTH_GRADES_WAIT_S)
                 if self.depth is not None:
                     try:
-                        grades = depth_grades_text(self.depth, self.objects)
+                        grades = depth_grades_text(self.depth, self.objects, self.task)
                     except Exception as e:
                         grades = ""
                         print(f"[alpha-flux] grades failed ({e}) - planner works without them")
@@ -39692,6 +39771,7 @@ class AppState:
     suggestions: tuple = ()
     missing_asked: set = field(default_factory=set)
     missing_ask: Optional[dict] = None
+    flat_ask_rects: dict = field(default_factory=dict)
     missing_popup_done_rect: Optional[tuple] = None
     missing_popup_cancel_rect: Optional[tuple] = None
 
@@ -45157,6 +45237,16 @@ def main():
                 if kind == "stop":
                     tof_stop()
                     return
+            if state.flat_ask_rects and state.ai_job is not None \
+                    and getattr(state.ai_job, "flat_ask", None) is not None:
+                kind = popup_hit(state.flat_ask_rects, vx, vy)
+                if kind in ("yes", "no"):
+                    state.ai_job.answer_flat(kind == "yes")
+                    state.flat_ask_rects = {}
+                    state.status_message = ("Carrying on - the surface is not flat."
+                                            if kind == "yes" else "Task stopped.")
+                    return
+                return
             if state.missing_popup is not None:
                 task = state.missing_popup["task"]
                 if state.missing_popup_done_rect is not None:
@@ -46232,6 +46322,10 @@ def main():
         if state.dseq is not None:
             popups.append(("dseq", state.dseq.note,
                            dseq_name(state.dseq)))
+        state.flat_ask_rects = {}
+        _fj = state.ai_job
+        if _fj is not None and getattr(_fj, "flat_ask", None) is not None:
+            popups.append(("flat_ask", _fj.flat_ask))
         state.missing_popup_done_rect = None
         state.missing_popup_cancel_rect = None
         if state.missing_popup is not None:
@@ -46442,6 +46536,9 @@ def main():
                 card, cancel = draw_dseq_card(canvas, video_rect, args[1],
                                               args[0], taken=taken)
                 state.dseq_cancel_rect = in_video(cancel)
+            elif kind == "flat_ask":
+                card, yes, no = draw_flat_ask_popup(canvas, video_rect, args[0])
+                state.flat_ask_rects = {"yes": in_video(yes), "no": in_video(no)}
             elif kind == "missing":
                 card, done, cancel = draw_missing_popup(canvas, video_rect, args[0],
                                                         taken=taken)
@@ -47218,7 +47315,7 @@ def popup_rect_above(shape, video_rect, width, height, taken=()):
 
 
 def draw_popup_above(img, video_rect, title, lines, buttons, colours=None,
-                     taken=(), widths=None):
+                     taken=(), widths=None, centre=False):
     """One of HOS X's pop-ups, drawn above the camera display so the board stays
     in full view: a white card with a black outline, the title and up to three
     lines of text on the left, its buttons on the right. `buttons` are
@@ -47245,7 +47342,12 @@ def draw_popup_above(img, video_rect, title, lines, buttons, colours=None,
         shown += [(piece, colour) for piece in wrap_text(line or "", room, 0.56)[:2]]
     shown = shown[:3]
     height = max(2 * pad + 44, 2 * pad + 28 + 22 * len(shown))
-    rect = popup_rect_above(img.shape, video_rect, width, height, taken)
+    if centre:       # in the middle of the camera view (a question that must be answered)
+        cx, cy = (vx0 + vx1) // 2, (vy0 + vy1) // 2
+        rect = (int(cx - width // 2), int(cy - height // 2),
+                int(cx - width // 2 + width), int(cy - height // 2 + height))
+    else:
+        rect = popup_rect_above(img.shape, video_rect, width, height, taken)
     x0, y0, x1, y1 = rect
     glass_card(img, rect, POPOVER_RADIUS, shadow=False)
     rounded_rect(img, rect, POPOVER_RADIUS, C_TEXT, POPUP_OUTLINE)
@@ -47520,6 +47622,17 @@ def draw_step_fail_popup(img, video_rect, fail, seconds_left,
          ("NO", "step_fail_replan", "primary" if replan_first else "ghost")],
         colours=[None, C_TEXT], taken=taken)
     return card, cont, repl
+
+
+def draw_flat_ask_popup(img, video_rect, ask) -> tuple:
+    """Alpha-Flux found the surface a press lands on NOT FLAT (user,
+    2026-12-06): asked in the middle of the camera view, no timer -- Yes
+    carries the task on, No stops it. -> (card, Yes rect, No rect)."""
+    card, (no, yes) = draw_popup_above(
+        img, video_rect, ask["title"], [ask["text"]],
+        [("No", "flat_ask_no", "ghost"), ("Yes", "flat_ask_yes", "primary")],
+        centre=True)
+    return card, yes, no
 
 
 def draw_missing_popup(img, video_rect, names, taken=()) -> tuple:

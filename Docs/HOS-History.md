@@ -1,6 +1,6 @@
 # HOS History
 
-The major and minor changes in HOS, from the first launch to today. Small fixes, typos and file moves are left out. For every change, see the [commits page](https://github.com/Aarav-111/Humanoid-Operating-System/commits/main).
+The major and minor changes in HOS, from the first commit (22 December 2025) to today. Small fixes, typos and file moves are left out. For every change, see the [commits page](https://github.com/Aarav-111/Humanoid-Operating-System/commits/main).
 
 **Major** = a new HOS version, a new benchmark result, or a new hardware platform.
 **Minor** = a new feature, tool, document or date change inside a version.
@@ -9,21 +9,78 @@ The major and minor changes in HOS, from the first launch to today. Small fixes,
 
 | Version | Released | Status | What it brought |
 |---|---|---|---|
+| Navigation prototype | 22 Dec 2025 | Replaced | First HOS idea: top-view camera, LLM drives a mobile base |
+| ER models and planners | Jan to Feb 2026 | Replaced | Robotic arm ER 0.5 to 2.0, High level planner configs |
+| K-series simulators | Mar to Jun 2026 | K5D kept | K1 to K5D virtual simulators, first K9D |
+| A-series physical sims | Jun to Aug 2026 | A3-Terra kept | A1, A2, A2.6-Sol, A3-Terra |
 | HOS 0.9 | 21 Sep 2026 | Retired 30 Nov 2026 | First public launch |
-| HOS 1.0 | 2026 | Retired 30 Nov 2026 | First full release |
+| HOS 1.0 | 26 Sep 2026 | Retired 30 Nov 2026 | First full release |
 | HOS 1.5 | 11 Oct 2026 | Current | Task compilation, S1.5-SRC. HOS-BT: 29.8% |
 | HOS X | Dec 2026 | Launching | Real-world applications, S(x)-Src. HOS-BT: 59% |
 | K9D-v1 | 30 Nov 2026 | Replaced | Planner and skill system: 88.3% on LIBERO-PRO |
 | K9D-v2 | 5 Dec 2026 | Current | 93.8% on LIBERO-PRO, rank 1 |
 | HOS 2.0 | Late Jan or early Feb 2027 | Planned | Robotic arm, 45 cm reach, NEMA 17 steppers |
 
+## December 2025
+
+- **Major: HOS begins (22 Dec).** First commit. The idea: an LLM-powered "mind" for humanoid robots, no task-specific training.
+- **Major: Navigation prototype (23 Dec).** A top-view camera feed with the robot as a red circle; the LLM drives with one-word commands such as "front".
+- **Minor: First simulator game (23 to 25 Dec).** A Python game to test the navigation logic, with screenshots and fullscreen.
+- **Minor: Non-Commercial MIT License (23 Dec).**
+
+## January 2026
+
+- **Minor: First 3D prints (6 Jan).** HOS track and robotic arm demo parts (STL).
+- **Major: Robotic Arm ER 1.0 and High level planner 1.0 previews (7 Jan).** HOS moves from a mobile base to an arm.
+- **Minor: ER model versions (13 to 16 Jan).** Robotic arm ER 0.5, 1.5 and 2.0 (delta and non-delta) configs, High level planner 0.5.
+
+## February 2026
+
+- **Minor: Robotic arm ER 2.0 with a coordinate system (1 Feb).**
+- **Major: Cartesian gantry simulation with AI (21 Feb).** The gantry robot design that HOS still uses today (Pro4, Pro5).
+
+## March 2026
+
+- **Minor: K2 simulator (7 Mar).** Later renamed K1, the start of the K-series.
+
+## April 2026
+
+- **Major: K-series and hardware connectors (7 Apr).** K1, K1.5 and K3D simulators, Alpha_Sim UI, universal Arduino, ESP32 and Raspberry Pi connectors, HLP 2.0.
+
+## May 2026
+
+- **Minor: K5D testing and K3.6D (26 to 28 May).**
+
+## June 2026
+
+- **Minor: K3.5D and K5D versions (13 to 20 Jun).** Includes team builds by Siyona Chicker.
+- **Major: First K9D (16 Jun).**
+- **Major: MMRO benchmark (24 Jun).** HOS (K5D) later scores 99% on MMRO.
+- **Major: A1 and A2 physical simulators (28 to 30 Jun).** The first physical-robot control apps.
+
+## July 2026
+
+- **Minor: Benchmarking tasks for K5D (5 Jul).**
+- **Minor: A2.3 and A2.4 (14 to 19 Jul).**
+
+## August 2026
+
+- **Minor: A2.6-Sol (6 Aug).** With a usage guide.
+- **Major: A3-Terra previews 1 to 6 (9 to 24 Aug).** Cartesian gantry with a vision-guided LLM planner.
+- **Major: Error Rebounds AI (12 Aug).** Detects and recovers from errors during a task.
+- **Major: Shell firmware begins (19 to 29 Aug).** Shell 0.1, 0.4 and 0.5 for the Arduino, plus S1 software and the first hardware documentation.
+
 ## September 2026
 
-- **Major: A3-Terra, the HOS flagship.** Cartesian gantry robot with a vision-guided LLM task planner.
+- **Minor: Shell 0.6 to 0.9 and S0.7 to S0.9 (8 to 21 Sep).**
+- **Major: A3-Terra, the HOS flagship.** Launch video.
 - **Major: HOS 0.9 launch (21 Sep).** First public version of HOS.
+- **Major: HOS 1.0 (26 to 28 Sep).** S1-SRC software and Shell 1 firmware.
 
 ## October 2026
 
+- **Minor: S1.5-SRC preview and Shell 1.5 (3 to 4 Oct).**
+- **Minor: HOS-Trigonometry 1.5 hardware docs (8 to 9 Oct).**
 - **Major: HOS 1.5 (11 Oct).** Task compilation and the S1.5-SRC app.
 - **Minor: S1.5-SRC update (12 Oct).** New Re-execute button. The gantry lifts for one more second when the AprilTag comes back into view.
 - **Minor: MIT License (17 Oct).** The non-commercial clause was removed.

@@ -13,4 +13,5 @@ Guides for HOS (Humanoid Operating System), Prolabs Robotics. Start with **Getti
 | [Troubleshooting](Troubleshooting.md) | Common problems and fixes |
 | [FAQ](FAQ.md) | Short answers to common questions |
 | [Glossary](Glossary.md) | Terms used across the project |
+| [HOS History](HOS-History.md) | Every major and minor change, version by version |
 | [Hardware documentation v3.0 (PDF)](../Hardware/HOS-Documentation-v3.0.pdf) | The full build guide |

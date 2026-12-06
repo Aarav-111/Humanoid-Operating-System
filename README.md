@@ -252,7 +252,7 @@ K9D-v2 scored 93.80% on LIBERO-PRO under the full official protocol, over all 10
 
 </details>
 
-Full history: [commits page](https://github.com/Aarav-111/Humanoid-Operating-System/commits/main).
+Major and minor changes: [HOS History](Docs/HOS-History.md). Full history: [commits page](https://github.com/Aarav-111/Humanoid-Operating-System/commits/main).
 
 ---
 
@@ -608,7 +608,7 @@ A typical task costs about **$0.006 (about Rs 0.59)** in API calls: about $0.60 
 | [Simulation/Virtual](Simulation/Virtual) | K5D (the MMRO version), K9D-v1.py (type your own task), K9D-v2 (the code that ran on LIBERO-PRO) and K9D-Sim (K9D-v2 in large cluttered scenes) |
 | [Simulation/Physical](Simulation/Physical) | A3-Terra |
 | [Research](Research) | Research papers (PDF), with where each one is published |
-| [Docs](Docs) | Getting started, architecture, hardware build, firmware commands, benchmarks, cost, troubleshooting, FAQ, glossary |
+| [Docs](Docs) | Getting started, architecture, hardware build, firmware commands, benchmarks, cost, troubleshooting, FAQ, glossary, [HOS history](Docs/HOS-History.md) |
 | [Community](Community) | Contributing, code of conduct, support, security, governance, team, internships |
 | [Media](Media) | Videos, images and a press kit |
 | [Benchmarks](Benchmarks) | LIBERO-PRO results, logs, videos and paper; the MMRO dataset; the HOS-BT benchmark and score files |

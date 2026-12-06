@@ -34,13 +34,29 @@ Modes
   Window (default with no mode, or --window): pick a saved check, or before/
   after images, see the photos and the verdict.
 
-Data folder (models, key, saved checks): env HOS_DATA_DIR, else
+  --close-after SEC closes the window by itself after SEC seconds.
+
+Run (this file sits in "Individual models/" of the repo):
+    cd "Individual models"
+    python Error-Rebounds-AI.py --replay          # offline, no calls
+    HOS_DATA_DIR=/path/to/S1-data python Error-Rebounds-AI.py
+
+Data folder (key, saved checks, lessons): env HOS_DATA_DIR, else
 <this file's folder>/Other/S1-data, else <this file's folder>/../Other/S1-data.
+ERR uses no local models, so nothing is downloaded.
 Saved checks: <data>/err-checks (override with --checks).
-OpenAI key: env OPENAI_API_KEY, else <data>/openai.txt (first non-comment line).
-Operator lessons (optional): <data>/err-lessons.json or --lessons FILE, a JSON
-list of {"text", "source", "task", "timestamp"} (S(x)'s judgment_lessons;
-only source "operator" goes into the prompt, as in S(x)).
+OpenAI key (same order as HOS X): --key-file FILE if given, else
+<data>/openai.txt (first non-comment line), else env OPENAI_API_KEY.
+Operator lessons (optional), first found wins:
+  1. --lessons FILE (JSON list, or a dict with "judgment_lessons")
+  2. <data>/err-lessons.json
+  3. a HOS X source file: --hosx FILE, env HOSX_SRC, else auto-found next to
+     this file (../Software/S(x)-Src-Preview-*.py newest, ../S1/S(x)-SRC.py,
+     ../../S1/S(x)-SRC.py). It is read as TEXT: the HOSX_EMBEDDED_STATE_B64
+     line is decoded (base64 JSON, "judgment_lessons"); it is never imported
+     or run.
+Each lesson is {"text", "source", "task", "timestamp"}; only source
+"operator" goes into the prompt, as in S(x).
 Model: env HOS_ERR_MODEL (default gpt-6.2-sol), reasoning low.
 
 Needs: pip install opencv-python numpy openai pillow  (tkinter for the window)
@@ -105,8 +121,14 @@ def read_key_file(path=None) -> str:
     return ""
 
 
+KEY_FILE_OVERRIDE = None  # set by --key-file
+
+
 def resolve_api_key() -> str:
-    return os.environ.get("OPENAI_API_KEY", "").strip() or read_key_file()
+    """--key-file, then <data>/openai.txt, then env OPENAI_API_KEY (as HOS X)."""
+    if KEY_FILE_OVERRIDE:
+        return read_key_file(KEY_FILE_OVERRIDE)
+    return read_key_file() or os.environ.get("OPENAI_API_KEY", "").strip()
 
 
 def model_label(spec) -> str:
@@ -116,8 +138,8 @@ def model_label(spec) -> str:
 def make_client():
     key = resolve_api_key()
     if not key:
-        raise ModelError("No API key: set OPENAI_API_KEY or put it in "
-                         f"{OPENAI_KEY_FILE}.")
+        raise ModelError(f"No API key: put it in {OPENAI_KEY_FILE} "
+                         "or set OPENAI_API_KEY.")
     if OpenAI is None:
         raise ModelError("The 'openai' package is not installed (pip install openai).")
     return OpenAI(api_key=key, timeout=API_TIMEOUT_S, max_retries=0)
@@ -168,15 +190,66 @@ def call_model(client, *, model, messages, max_tokens, stage="request",
 
 
 # ---------------------------------------------------------------- lessons
-def load_lessons(path=None):
-    global LESSONS
-    path = path or LESSONS_FILE
-    try:
-        with open(path, encoding="utf-8") as fh:
-            data = json.load(fh)
-        LESSONS = data.get("judgment_lessons", []) if isinstance(data, dict) else data
-    except (OSError, ValueError):
-        LESSONS = []
+LESSONS_FROM = ""
+_STATE_RE = re.compile(r'^HOSX_EMBEDDED_STATE_B64 = "([A-Za-z0-9+/=]*)"', re.MULTILINE)
+
+
+def _lessons_from_json(path):
+    with open(path, encoding="utf-8") as fh:
+        data = json.load(fh)
+    items = data.get("judgment_lessons", []) if isinstance(data, dict) else data
+    return [it for it in items or [] if isinstance(it, dict)]
+
+
+def _lessons_from_hosx(path):
+    """Decode HOS X's embedded state line. Text only: never imported or run."""
+    with open(path, encoding="utf-8", errors="replace") as fh:
+        m = _STATE_RE.search(fh.read())
+    if not m:
+        raise ValueError("no HOSX_EMBEDDED_STATE_B64 line")
+    data = json.loads(base64.b64decode(m.group(1)).decode("utf-8"))
+    items = data.get("judgment_lessons", []) if isinstance(data, dict) else []
+    return [it for it in items or [] if isinstance(it, dict)]
+
+
+def find_hosx_source():
+    import glob
+    previews = glob.glob(os.path.join(HERE, "..", "Software", "S(x)-Src-Preview-*.py"))
+    def num(p):
+        m = re.search(r"Preview-(\d+)", p)
+        return (int(m.group(1)) if m else -1, os.path.getmtime(p))
+    for cand in sorted(previews, key=num, reverse=True) + [
+            os.path.join(HERE, "..", "S1", "S(x)-SRC.py"),
+            os.path.join(HERE, "..", "..", "S1", "S(x)-SRC.py")]:
+        if os.path.isfile(cand):
+            return os.path.normpath(cand)
+    return None
+
+
+def load_lessons(path=None, hosx=None, verbose=True):
+    """--lessons FILE, else <data>/err-lessons.json, else a HOS X source."""
+    global LESSONS, LESSONS_FROM
+    tries = []
+    if path:
+        tries.append(("json", path))
+    else:
+        if os.path.isfile(LESSONS_FILE):
+            tries.append(("json", LESSONS_FILE))
+        src = hosx or os.environ.get("HOSX_SRC", "").strip() or find_hosx_source()
+        if src:
+            tries.append(("hosx", src))
+    LESSONS, LESSONS_FROM = [], "none found"
+    for kind, p in tries:
+        try:
+            LESSONS = _lessons_from_json(p) if kind == "json" else _lessons_from_hosx(p)
+            LESSONS_FROM = os.path.normpath(p)
+            break
+        except (OSError, ValueError) as exc:
+            if verbose:
+                print(f"Lessons: could not read {p}: {exc}")
+    if verbose:
+        ops = sum(1 for it in LESSONS if it.get("source") == "operator")
+        print(f"Lessons: {len(LESSONS)} loaded ({ops} operator) from {LESSONS_FROM}")
     return LESSONS
 
 
@@ -1025,7 +1098,7 @@ def result_dict(job):
 
 
 # ----------------------------------------------------------------- window
-def run_window(checks_root):
+def run_window(checks_root, close_after=None):
     import tkinter as tk
     from tkinter import filedialog, ttk
     from PIL import Image, ImageTk
@@ -1141,6 +1214,8 @@ def run_window(checks_root):
         in_thread(lambda: report(judge(task, ui["before"], ui["after"], ui["start"])))
 
     lb.bind("<<ListboxSelect>>", on_pick)
+    if close_after:
+        root.after(int(close_after * 1000), root.destroy)
     root.mainloop()
 
 
@@ -1162,13 +1237,18 @@ def main(argv=None):
     ap.add_argument("--after-objects", help="text file: AFTER OBJECT LIST")
     ap.add_argument("--moves", help="text file: MEASURED BY HOS X block")
     ap.add_argument("--lessons", help="JSON file of lessons (default <data>/err-lessons.json)")
+    ap.add_argument("--hosx", help="HOS X source file to read lessons from (text only)")
+    ap.add_argument("--key-file", help="OpenAI key file (default <data>/openai.txt)")
+    ap.add_argument("--close-after", type=float, help="close the window after SEC seconds")
     ap.add_argument("--out", help="write the result as JSON here")
     ap.add_argument("--save", action="store_true", help="save the new check to the checks dir")
     ap.add_argument("--window", action="store_true", help="open the window")
     ap.add_argument("--no-window", action="store_true", help="never open the window")
     a = ap.parse_args(argv)
-    if a.lessons:
-        load_lessons(a.lessons)
+    global KEY_FILE_OVERRIDE
+    if a.key_file:
+        KEY_FILE_OVERRIDE = a.key_file
+    load_lessons(a.lessons, hosx=a.hosx)
     roots = a.checks or [ERR_CHECKS_DIR]
     if a.checks and len(a.checks) == 1 and not os.path.isfile(
             os.path.join(a.checks[0], "check.json")):
@@ -1202,7 +1282,7 @@ def main(argv=None):
     if a.no_window:
         ap.print_help()
         return
-    run_window(roots[0])
+    run_window(roots[0], close_after=a.close_after)
 
 
 if __name__ == "__main__":

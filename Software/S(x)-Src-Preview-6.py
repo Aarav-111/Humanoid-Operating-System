@@ -21258,6 +21258,57 @@ class DepthAI:
 DEPTH_AI = DepthAI()
 
 
+# Alpha-Flux's opening reading: made at the same time as Vision AI's opening
+# pass, before task 1 (user, 2026-12-06: "should run alphaflux while vision AI
+# is running, before task 1, exactly same time and in parallel").
+ALPHA_FLUX_OPENING = {"thread": None, "reading": None, "frame": None, "box": None}
+ALPHA_FLUX_OPENING_DIFF = 6.0      # mean grey difference that still counts as the same board
+
+
+def alpha_flux_opening_begin(frame, grid):
+    """Start the opening reading on its own thread (once)."""
+    st = ALPHA_FLUX_OPENING
+    if st["thread"] is not None or frame is None or grid is None:
+        return False
+    st["frame"], st["box"] = frame.copy(), tuple(grid.box)
+    g = Grid(grid.frame_width, grid.frame_height, list(grid.box),
+             square_cells=grid.square_cells)
+
+    def run():
+        try:
+            st["reading"] = depth_read_board(st["frame"], g)
+            print(f"[alpha-flux] opening reading (alongside Vision AI) in "
+                  f"{st['reading'].took_s:.1f} s")
+        except Exception as e:
+            print(f"[alpha-flux] opening reading failed: {e}")
+
+    st["thread"] = threading.Thread(target=run, daemon=True)
+    st["thread"].start()
+    return True
+
+
+def alpha_flux_opening_take(frame, grid):
+    """The opening reading for task 1, used once, only if the board looks
+    the same (same size, same box, little change); else None."""
+    st = ALPHA_FLUX_OPENING
+    if st["thread"] is None or st["frame"] is None:
+        return None
+    st["thread"].join(DEPTH_READY_WAIT_S + DEPTH_CALL_WAIT_S + 5.0)
+    rd, old, box = st["reading"], st["frame"], st["box"]
+    st["reading"] = st["frame"] = None          # one use only
+    try:
+        if (rd is None or frame is None or old.shape != frame.shape
+                or any(abs(a - b) > 2 for a, b in zip(box, grid.box))):
+            return None
+        a = cv2.cvtColor(old, cv2.COLOR_BGR2GRAY).astype(np.float32)
+        b = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY).astype(np.float32)
+        if float(np.mean(np.abs(a - b))) > ALPHA_FLUX_OPENING_DIFF:
+            return None
+        return rd
+    except Exception:
+        return None
+
+
 def depth_floor(depth, exclude=None, rounds=5):
     """The board's own reading under every pixel: a smooth surface through
     the pixels that are board (not in `exclude`, and not standing out above
@@ -22957,8 +23008,16 @@ class AIJob:
                     f"  {ln}" for ln in gripper_target_lines(self.grips_applied)))
 
     def _depth_begin(self):
-        """Alpha-Flux looks at this task's board photo, on its own thread."""
+        """Alpha-Flux looks at this task's board photo, on its own thread.
+        Task 1 takes the opening reading (made alongside Vision AI's opening
+        pass) when the board has not changed since."""
         if self._depth_thread is not None or self.snap is None or self.grid is None:
+            return
+        pre = alpha_flux_opening_take(self.snap["frame"], self.grid)
+        if pre is not None:
+            self.depth = pre
+            self.depth_state = "done"
+            print("[alpha-flux] task 1 uses the opening reading (made with Vision AI)")
             return
         self.depth_state = "measuring"
 
@@ -44653,8 +44712,18 @@ def main():
     def vision_wanted():
         """See vision_should_run: before the first task, a task's board read,
         a Vision AI sequence, the N key's look, Repeated Tasks watching.
-        Not while a plan is made or carried out, not between tasks."""
-        return vision_should_run(state)
+        Not while a plan is made or carried out, not between tasks.
+        Vision AI's opening pass also starts Alpha-Flux's opening reading,
+        in parallel."""
+        want = vision_should_run(state)
+        if (want and DEPTH_CHECK and not state.ahead_naming_closed
+                and ALPHA_FLUX_OPENING["thread"] is None and DEPTH_AI.ready):
+            try:
+                frame, g = vision_source(state, grid)
+                alpha_flux_opening_begin(frame, g)
+            except Exception as e:
+                print(f"[alpha-flux] opening reading could not start: {e}")
+        return want
 
     def launch_ai(task=None, ask=True, repeat=False, from_queue=False, confirmed=False):
         """Snapshot the board and hand it to vision, then the planner. With

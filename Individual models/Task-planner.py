@@ -18,15 +18,25 @@ What it does (the same pipeline HOS X runs for a task, on one picture):
 The whole picture is the board, cut into HOS X's default 20 x 20 grid
 (columns A-T, rows 1-20).
 
-Run:
-  python Task-planner.py --image board.jpg --task "put the book on the cloth"
-  python Task-planner.py --camera 0 --task "wipe the plate with the sponge"
-  python Task-planner.py --image board.jpg --task "..." --dry-run   # no paid calls:
-        prints the exact planner input (naming is skipped, outlines are
-        numbered "object 1..n", unless --objects gives names)
-  python Task-planner.py                    # opens the window (pick a picture, type a task)
+Run (from the repo root; this file is in "Individual models/"):
+  python "Individual models/Task-planner.py" --image board.jpg --task "put the book on the cloth"
+  python "Individual models/Task-planner.py" --camera 0 --task "wipe the plate with the sponge"
+  python "Individual models/Task-planner.py" --image board.jpg --task "..." --dry-run --no-window
+        # no paid calls: prints the exact planner input (naming is skipped,
+        # outlines are numbered "object 1..n", unless --objects gives names)
+  python "Individual models/Task-planner.py"   # opens the window (pick a picture, type a task)
+  With --image/--camera and --task the window plans straight away.
 Options: --no-window, --out PLAN.txt (also writes PLAN.png with the overlay),
-  --objects FILE.json, --grid COLSxROWS, --model, --effort, --data-dir.
+  --objects FILE.json, --grid COLSxROWS, --model, --effort, --data-dir,
+  --weights, --key-file, --no-alpha-flux, --close-after N (window closes after N s).
+
+Alpha-Flux: as in HOS X, after Vision AI the depth model grades every
+object's cells (FLAT / A LITTLE INCLINE / TOO MUCH INCLINE, FLAT / NOT FLAT
+per object) and the planner gets that SURFACE GRADES block; an object the
+task holds to press with ("using the sponge") is marked THE TOOL, whose own
+flatness does not matter. It is local (no paid call), so --dry-run shows it
+too. Left out from HOS X: the press re-check / revise loop after the plan,
+OUT OF REACH and saved lessons (they need the live robot).
 
 --objects FILE.json: a list of planner objects as HOS X builds them, e.g.
   [{"name": "book", "center": "E6", "touches": "D5,E5,D6,E6", "color": "blue",
@@ -34,14 +44,18 @@ Options: --no-window, --out PLAN.txt (also writes PLAN.png with the overlay),
     "polygon": [[3.1, 4.2], [6.0, 4.2], [6.0, 7.9], [3.1, 7.9]]}]
   (polygon in grid units: column A spans 0-1, row 1 spans 0-1). Every file
   this tool writes with --out also saves the object list as PLAN.objects.json,
-  which can be fed back with --objects.
+  which can be fed back with --objects. (No picture: Alpha-Flux is skipped.)
 
-Needs: pip install numpy opencv-python openai pillow ultralytics (ultralytics
-only for the FastSAM step). Model files: the data folder holds
-"Vision AI/FastSAM-s.pt". The data folder is $HOS_DATA_DIR, else
-<this folder>/Other/S1-data, else <this folder>/../Other/S1-data, or --data-dir.
-OpenAI key (as in HOS X): openai.txt in the data folder first, then the
-OPENAI_API_KEY environment variable. No key is stored in this file.
+Needs: pip install numpy opencv-python openai pillow ultralytics torch
+transformers huggingface_hub. Data folder: --data-dir, else $HOS_DATA_DIR,
+else Other/S1-data next to this file, else ../Other/S1-data (the repo's
+Other/S1-data). Models are not in the repo; a missing one is downloaded once
+into the data folder: "Vision AI/FastSAM-s.pt" (ultralytics release) and
+"Depth AI/Depth-Anything-V2-Base-hf" (Hugging Face
+depth-anything/Depth-Anything-V2-Base-hf).
+OpenAI key (same order as HOS X and every individual model): <data
+folder>/openai.txt first (or --key-file), then the OPENAI_API_KEY environment
+variable. No key is stored in this file.
 
 Everything between the "EXTRACTED FROM HOS X" markers is copied verbatim from
 HOS X (S(x)-SRC.py); only the glue at the bottom is new.
@@ -8252,6 +8266,525 @@ class Grid:
 
 
 
+# ---- Alpha-Flux (SURFACE GRADES), verbatim from HOS X ----
+
+DEPTH_AI_DIR = (os.environ.get("HOSX_DEPTH_AI_DIR", "").strip()
+                or os.path.join(DATA_DIR, "Depth AI"))
+
+
+DEPTH_MODEL_DIR = os.path.join(DEPTH_AI_DIR, "Depth-Anything-V2-Base-hf")
+
+
+DEPTH_MODEL_FILES = ("config.json", "preprocessor_config.json", "model.safetensors")
+
+
+# Height in cm = DEPTH_GAIN_CM x (how far the model puts a point above the
+# board, as a share of the board's own reading). Measured 2026-12-01 on the
+# saved board photos: a 2.5 cm sponge reads 0.45, a plate's inner base 0.1.
+DEPTH_GAIN_CM = 5.5
+
+
+# The model's picture has no scale of its own, and the same board can read
+# several times higher in one photo than in the next (measured 2026-12-01:
+# a 2.5 cm sponge read 2.3 cm in one photo and 20 cm in another). Nothing
+# the gripper works on stands taller than about DEPTH_TOP_CM, so a reading
+# whose tallest part is higher is scaled down to it.
+DEPTH_TOP_CM = 5.0
+
+
+DEPTH_FLAT_CM = 0.5
+
+
+DEPTH_INCLINE_CM = 2.0
+
+
+DEPTH_WORK_SIDE = 640
+
+
+DEPTH_CELL_PX = 16
+
+
+DEPTH_PRESS_WORDS_RE = re.compile(
+    r"\b(press\w*|push\w*|sweep\w*|wip(?:e|es|ed|ing)|scrub\w*|dust\w*|clean\w*|"
+    r"rub\w*|polish\w*|mop\w*|brush\w*|stamp\w*|slid(?:e|es|ing)|iron\w*|"
+    r"flatten\w*|smooth\w*|wash\w*)\b", re.IGNORECASE)
+
+
+def depth_model_present() -> bool:
+    return all(os.path.isfile(os.path.join(DEPTH_MODEL_DIR, f)) for f in DEPTH_MODEL_FILES)
+
+
+def depth_floor(depth, exclude=None, rounds=5):
+    """The board's own reading under every pixel: a smooth surface through
+    the pixels that are board (not in `exclude`, and not standing out above
+    the surface found so far). The model's picture of a flat board is not a
+    plane -- it bends towards the edges -- so the floor is followed locally."""
+    k = 160.0 / max(depth.shape)
+    d = cv2.resize(depth, None, fx=k, fy=k, interpolation=cv2.INTER_AREA).astype(np.float32)
+    fixed = None
+    if exclude is not None:
+        fixed = cv2.resize(exclude, (d.shape[1], d.shape[0]),
+                           interpolation=cv2.INTER_NEAREST) > 0
+    ok = np.ones(d.shape, np.float32)
+    if fixed is not None:
+        ok[fixed] = 0.0
+    if ok.sum() < 0.05 * ok.size:
+        ok[:] = 1.0
+        fixed = None
+    sigma = 0.07 * max(d.shape)
+    floor = np.full(d.shape, float(np.median(d)), np.float32)
+    for _ in range(rounds):
+        num = cv2.GaussianBlur(d * ok, (0, 0), sigma)
+        den = cv2.GaussianBlur(ok, (0, 0), sigma)
+        base = float(np.median(d[ok > 0]))
+        floor = np.where(den > 0.02, num / np.maximum(den, 0.02), base).astype(np.float32)
+        res = d - floor
+        spread = float(np.median(np.abs(res[ok > 0] - np.median(res[ok > 0])))) + 1e-6
+        new = (res < 2.5 * spread).astype(np.float32)
+        if fixed is not None:
+            new[fixed] = 0.0
+        if new.sum() < 0.1 * new.size:
+            break
+        ok = new
+    return cv2.resize(floor, (depth.shape[1], depth.shape[0]), interpolation=cv2.INTER_CUBIC)
+
+
+def depth_height_cm(depth, exclude=None):
+    """The model's picture as heights above the board, in cm (an estimate:
+    DEPTH_GAIN_CM sets the scale)."""
+    floor = depth_floor(depth, exclude)
+    return (DEPTH_GAIN_CM * (depth - floor) / np.maximum(np.abs(floor), 1e-6)).astype(np.float32)
+
+
+class DepthReading:
+    """The board's heights for one task: `board` is cm above the board,
+    DEPTH_CELL_PX pixels a cell, column A / row 1 at the top left."""
+
+    def __init__(self, board, took_s=0.0):
+        self.board = board.astype(np.float32)
+        self.px = DEPTH_CELL_PX
+        self.took_s = took_s
+        self.at = time.monotonic()
+        self.marks = {}
+        self.lines = []
+        self.verdict = ""
+        self.raw = None       # the model's own picture, on the same cells (Alpha-Flux)
+        self.alpha = None     # Alpha-Flux's verdicts, kept for this reading
+
+    def _patch(self, board, cell, inner=0.6):
+        c, r = cell
+        if not (0 <= c < CONFIG.n_cols and 0 <= r < CONFIG.n_rows):
+            return None
+        pad = int(round(self.px * (1.0 - inner) / 2.0))
+        return board[r * self.px + pad:(r + 1) * self.px - pad,
+                     c * self.px + pad:(c + 1) * self.px - pad]
+
+    def stats(self, cell, board=None):
+        """(level, relief) of a cell in cm: its middle's median height, and
+        how much the height changes across it. None off the board."""
+        v = self._patch(self.board if board is None else board, cell)
+        if v is None or v.size == 0:
+            return None
+        return float(np.median(v)), float(np.percentile(v, 90) - np.percentile(v, 10))
+
+    def level_at(self, col_f, row_f, board=None):
+        """The height at a point given in cell units (half a cell around it)."""
+        b = self.board if board is None else board
+        x, y = col_f * self.px, row_f * self.px
+        h = self.px // 4
+        x0, y0 = int(round(x)) - h, int(round(y)) - h
+        v = b[max(0, y0):max(0, y0 + 2 * h), max(0, x0):max(0, x0 + 2 * h)]
+        if v.size == 0:
+            return None
+        return float(np.median(v))
+
+    def without(self, polygon):
+        """The heights with one object lifted off: where it lay is taken as
+        board (what a held tool leaves behind)."""
+        if not polygon:
+            return self.board
+        b = self.board.copy()
+        pts = np.array([[p[0] * self.px, p[1] * self.px] for p in polygon], np.float32)
+        mask = np.zeros(b.shape, np.uint8)
+        cv2.fillPoly(mask, [np.round(pts).astype(np.int32)], 255)
+        mask = cv2.dilate(mask, np.ones((self.px // 2 + 1, self.px // 2 + 1), np.uint8))
+        b[mask > 0] = 0.0
+        return b
+
+
+def depth_read_board(frame, grid, contours=(), infer=None):
+    """Alpha-Flux's reading of one board photo -> DepthReading. `contours` are
+    Vision AI's outlines (camera pixels): they are left out when the board's
+    own level is found."""
+    t0 = time.time()
+    depth = (infer or DEPTH_AI.infer)(frame)
+    fh, fw = frame.shape[:2]
+    k = DEPTH_WORK_SIDE / float(max(fh, fw))
+    w, h = max(8, int(round(fw * k))), max(8, int(round(fh * k)))
+    depth = cv2.resize(depth, (w, h), interpolation=cv2.INTER_CUBIC)
+    depth = cv2.GaussianBlur(depth, (0, 0), 1.2)
+    exclude = np.zeros((h, w), np.uint8)
+    for obj in contours or ():
+        try:
+            cv2.drawContours(exclude, [np.round(np.asarray(c, np.float32) * k).astype(np.int32)
+                                       for c in obj], -1, 255, -1)
+        except Exception:
+            continue
+    x0, y0, x1, y1 = [v * k for v in grid.box]
+    if exclude.any():
+        exclude = cv2.dilate(exclude, np.ones((9, 9), np.uint8))
+        # Outside the grid is not board either (the frame, the table edge).
+        out = np.full((h, w), 255, np.uint8)
+        out[max(0, int(y0)):int(math.ceil(y1)), max(0, int(x0)):int(math.ceil(x1))] = 0
+        exclude |= out
+    height = depth_height_cm(depth, exclude if exclude.any() else None)
+    size = (CONFIG.n_cols * DEPTH_CELL_PX, CONFIG.n_rows * DEPTH_CELL_PX)
+    M = np.float32([[(x1 - x0) / size[0], 0, x0], [0, (y1 - y0) / size[1], y0]])
+    board = cv2.warpAffine(height, M, size, flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP,
+                           borderMode=cv2.BORDER_REPLICATE)
+    top = float(np.percentile(board, 99.5))
+    if top > DEPTH_TOP_CM:
+        board = board * (DEPTH_TOP_CM / top)
+    reading = DepthReading(board, time.time() - t0)
+    reading.raw = cv2.warpAffine(depth, M, size, flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP,
+                                 borderMode=cv2.BORDER_REPLICATE)
+    return reading
+
+
+def task_may_press(task) -> bool:
+    """Whether a task's words point at pressed work (so Alpha-Flux can look
+    while the plan is still being written). The plan itself decides."""
+    return bool(DEPTH_PRESS_WORDS_RE.search(str(task or ""))) or is_sweep_task(task)
+
+
+def depth_grade(relief, step=0.0, limit=None) -> str:
+    """Alpha-Flux's only verdict on a cell (user, 2026-12-01: "only take values
+    if like flat or not or how much incline, little or too much"): "flat",
+    "little" (a little incline) or "too much". The model's heights have no
+    dependable scale, so no height is ever reported as a number."""
+    limit = DEPTH_INCLINE_CM if limit is None else limit
+    worst = max(abs(relief), abs(step))
+    return "flat" if worst <= DEPTH_FLAT_CM else "little" if worst <= limit else "too much"
+
+
+def _flat_level(even, every):
+    """The level of a surface's flat part: the level most of its even cells
+    share (within DEPTH_FLAT_CM), so a few fringe cells at an object's edge,
+    which lie on the board, do not pass for its top. Without an even cell,
+    the middle level of all of them."""
+    if not even:
+        return float(np.median(every)) if every else 0.0
+    best = max(even, key=lambda v: (sum(1 for w in even if abs(w - v) <= DEPTH_FLAT_CM), v))
+    return float(np.median([w for w in even if abs(w - best) <= DEPTH_FLAT_CM]))
+
+
+def task_tool_names(task, objects) -> set:
+    """The objects a task holds to work with ("dust the plate using the
+    sponge", "wipe it with the cloth", "via the brush"): the surface is what
+    is pressed ON, the tool need not be flat (user, 2026-12-06)."""
+    out = set()
+    for o in objects or ():
+        name = str(o.get("name") or "").strip().lower()
+        if name and re.search(r"\b(?:with|using|use|via|by|holding)\s+(?:the\s+|a\s+|an\s+|my\s+)?"
+                              + re.escape(name) + r"\b", task or "", re.I):
+            out.add(name)
+    return out
+
+
+def depth_grades_text(reading, objects, task="") -> str:
+    """The SURFACE GRADES block for the planner's input: each object's cells
+    as FLAT, A LITTLE INCLINE or TOO MUCH INCLINE (never a height). A cell
+    is graded by how much it changes across itself and how far it is from
+    the level of the object's own flat part. "" with nothing to grade."""
+    lines = []
+    tools = task_tool_names(task, objects)
+    try:
+        verdicts = alpha_flux_verdicts(reading, objects)
+    except Exception as e:
+        verdicts = []
+        print(f"[alpha-flux] could not judge the objects ({e})")
+    for o in objects or ():
+        cells = [c for c in (parse_coordinate(t) for t in _touch_cells(o)) if c is not None]
+        if not cells and o.get("polygon"):
+            cells = list(polygon_to_cells(o["polygon"])[1])
+        stats = {c: reading.stats(c) for c in cells}
+        stats = {c: st for c, st in stats.items() if st is not None}
+        if not stats:
+            continue
+        # Alpha-Flux: a FLAT object's cells are graded against the plane of
+        # its own top (a tilted but even top is flat); any other object's
+        # against the level of its flat part. Its rim is not graded.
+        v = alpha_flux_verdict_of(verdicts, o)
+        if v is not None and v["flat"]:
+            levels = alpha_flux_plane_levels(stats)
+        else:
+            level = _flat_level([st[0] for st in stats.values() if st[1] <= DEPTH_FLAT_CM],
+                                [st[0] for st in stats.values()])
+            levels = {c: level for c in stats}
+        edge = alpha_flux_edge_cells(stats)
+        groups = {"flat": [], "little": [], "too much": [], "edge": []}
+        for c, (lvl, relief) in stats.items():
+            if c in edge:
+                groups["edge"].append(c)
+            else:
+                groups[depth_grade(relief, lvl - levels[c])].append(c)
+        parts = [f"{label}: {compact_cells(groups[key])}"
+                 for key, label in (("flat", "FLAT"), ("little", "A LITTLE INCLINE"),
+                                    ("too much", "TOO MUCH INCLINE"),
+                                    ("edge", "EDGE (its rim, not graded)")) if groups[key]]
+        if v is not None:
+            sh = v.get("share") or {}
+            if sh:
+                parts.append(f"PIXELS: {sh.get('flat', 0) * 100:.0f}% flat, "
+                             f"{sh.get('slight', 0) * 100:.0f}% slightly not flat, "
+                             f"{sh.get('not flat', 0) * 100:.0f}% not flat")
+            if str(o.get("name") or "").strip().lower() in tools:
+                parts.append(f"{ALPHA_FLUX_NAME}: THE TOOL in this task (held to press "
+                             f"with) - its own flatness does not matter, use it")
+            else:
+                parts.append(f"{ALPHA_FLUX_NAME}: {v['word']}")
+        lines.append(f"- {o.get('name')} (CENTER {o.get('center')}): " + "; ".join(parts))
+    if not lines:
+        return ""
+    return ("SURFACE GRADES (Alpha-Flux, from the top camera; the bare board around the "
+            "objects is flat). USE THESE ONLY FOR PRESSING: they say where a press "
+            "(press, press hard, stamp, push down, flatten on) may land - on FLAT or A "
+            "LITTLE INCLINE cells, never on an object Alpha-Flux calls NOT FLAT, and "
+            "on a vessel only on its inner base. For "
+            "every step that does not press (pick up, move, place, open, pour...) ignore "
+            "them completely; never change, refuse or add a step because of them, and "
+            "never press just because a surface is flat:\n" + "\n".join(lines))
+
+
+# ---------------------------------------------------------------- Alpha-Flux
+# Alpha-Flux (user, 2026-12-04/05): HOS X's own press-suitability model. It
+# grades a board photo (or one task's Alpha-Flux reading) as xy1.py does: the
+# board's tilt is taken out, and an object is FLAT when the top of its middle
+# rises less than ALPHA_FLUX_RELIEF of its own height above its middle level
+# (a gentle tilt of the whole top taken out first; a steep one is a slope).
+# Every object gets its own verdict -- FLAT - PRESS OK or NOT FLAT - NO PRESS
+# (a vessel: press on its inner base) -- and its cells are graded against its
+# OWN surface (a tilted but even top is flat; its rim, the edge cells, is not
+# counted). The planner gets the verdicts in SURFACE GRADES and the height
+# check refuses a press on a NOT FLAT object. Other Tools > Alpha-Flux
+# (Cmd+J), or `S(x)-SRC.py --alpha-flux [image]`, opens its window.
+ALPHA_FLUX_NAME = "Alpha-Flux"
+
+
+ALPHA_FLUX_RELIEF = 0.07          # xy1.py's test
+
+
+# A top whose own plane rises this share of its height across it is a slope,
+# not a flat top. Measured 2026-12-05 on the user's book + cloth photo: the
+# flat book 0.04 (photo) and 0.21 (in HOS X, Vision AI's outline), the cloth
+# 0.35 and 0.52, a dustpan-like ramp 1.8.
+ALPHA_FLUX_MAX_TILT = 0.30
+
+
+ALPHA_FLUX_EDGE_PX = 7            # the rim left out of an object's middle (at the reference size)
+
+
+ALPHA_FLUX_REF_SIDE = 1400        # pictures are judged at this long side
+
+
+ALPHA_FLUX_OK = "FLAT - PRESS OK"
+
+
+ALPHA_FLUX_NO = "NOT FLAT - NO PRESS"
+
+
+ALPHA_FLUX_VESSEL = "VESSEL - PRESS ON ITS INNER BASE"
+
+
+ALPHA_FLUX_VESSEL_RE = re.compile(
+    r"\b(?:plates?|platters?|saucers?|dish(?:es)?|trays?|bowls?|dustpans?|pans?|pots?|"
+    r"boxe?s?|baskets?|containers?|bins?|cups?|mugs?|buckets?|basins?|tubs?)\b", re.I)
+
+
+def alpha_flux_flatness(depth, masks):
+    """Alpha-Flux's verdict on each mask of one depth picture (any scale:
+    bigger = nearer the camera, or heights) -> [{"flat", "relief", "tilt",
+    "inside"}]. The board's tilt -- the plane through everything that is not
+    an object -- is taken out. An object's middle (its rim left out) is then
+    FLAT when, once the plane of its own top is taken out too, its 97th
+    percentile is less than ALPHA_FLUX_RELIEF of its median height above its
+    median, and that plane rises less than ALPHA_FLUX_MAX_TILT of its height
+    across it (a ramp is not flat; a flat top the camera sees tilted is).
+    `inside` is the point deepest inside the mask (for its label), in the
+    picture's own pixels. The picture is judged at ALPHA_FLUX_REF_SIDE."""
+    depth = np.asarray(depth, np.float32)
+    h0, w0 = depth.shape[:2]
+    f = ALPHA_FLUX_REF_SIDE / float(max(h0, w0))
+    if abs(f - 1.0) > 0.02:
+        size = (max(8, int(round(w0 * f))), max(8, int(round(h0 * f))))
+        depth = cv2.resize(depth, size, interpolation=cv2.INTER_CUBIC)
+        masks = [cv2.resize(m, size, interpolation=cv2.INTER_NEAREST) for m in masks]
+    else:
+        f = 1.0
+    h, w = depth.shape
+    allm = np.zeros((h, w), np.uint8)
+    for m in masks:
+        allm |= m
+    ys, xs = np.where(cv2.dilate(allm, np.ones((25, 25), np.uint8)) == 0)
+    if len(xs) < 100:
+        height = depth - float(depth.min())
+    else:
+        step = max(1, len(xs) // 20000)
+        xs, ys = xs[::step], ys[::step]
+        A0 = np.c_[xs, ys, np.ones_like(xs)].astype(np.float32)
+        z0 = depth[ys, xs]
+        keep = np.ones(len(z0), bool)
+        for _ in range(5):          # rails, the room, anything not board: dropped
+            coef = np.linalg.lstsq(A0[keep], z0[keep], rcond=None)[0]
+            r0 = z0 - A0 @ coef
+            mad = float(np.median(np.abs(r0[keep] - np.median(r0[keep])))) * 1.4826 + 1e-9
+            nk = np.abs(r0) < 2.5 * mad
+            if nk.sum() < 100:
+                break
+            keep = nk
+        gx, gy = np.meshgrid(np.arange(w, dtype=np.float32), np.arange(h, dtype=np.float32))
+        height = depth - (coef[0] * gx + coef[1] * gy + coef[2])
+    height = cv2.GaussianBlur(height, (0, 0), 3)
+    k = np.ones((2 * ALPHA_FLUX_EDGE_PX + 1, 2 * ALPHA_FLUX_EDGE_PX + 1), np.uint8)
+    # a pixel is flat when its small neighbourhood is level, whatever its
+    # height (a plate's floor and rim are both flat; the slope between is not)
+    hs = cv2.GaussianBlur(height, (0, 0), 6)
+    slope = np.hypot(cv2.Sobel(hs, cv2.CV_32F, 1, 0, ksize=3),
+                     cv2.Sobel(hs, cv2.CV_32F, 0, 1, ksize=3)) / 8.0 * 9
+    out = []
+    for m in masks:
+        if cv2.countNonZero(m) == 0:
+            out.append({"flat": True, "relief": 0.0, "inside": (0.0, 0.0),
+                        "share": {"flat": 1.0, "slight": 0.0, "not flat": 0.0}})
+            continue
+        core = cv2.erode(m, k)
+        if cv2.countNonZero(core) < 50:
+            core = m
+        yy, xx = np.where(core > 0)
+        v = height[yy, xx]
+        base = max(abs(float(np.percentile(v, 50))), 1e-6)
+        # The top's own gentle tilt is not unevenness (the camera's angle
+        # tilts a flat book's top in the model's picture): the plane through
+        # the middle is taken out, and its rise across the object is `tilt`.
+        A = np.c_[xx, yy, np.ones_like(xx)].astype(np.float32)
+        s = max(1, len(v) // 50000)
+        plane = A @ np.linalg.lstsq(A[::s], v[::s], rcond=None)[0]
+        tilt = float((np.percentile(plane, 97) - np.percentile(plane, 3)) / base)
+        res = v - plane
+        relief = float((np.percentile(res, 97) - np.percentile(res, 50)) / base)
+        _, _, _, inside = cv2.minMaxLoc(cv2.distanceTransform(m, cv2.DIST_L2, 5))
+        px_m = cv2.erode(m, np.ones((7, 7), np.uint8))
+        py_, pxx_ = np.where(px_m > 0)
+        hv = slope[py_, pxx_] / base if len(pxx_) else np.zeros(1)
+        share = {"flat": float((hv < ALPHA_FLUX_RELIEF).mean()),
+                 "not flat": float((hv >= 0.10).mean())}
+        share["slight"] = max(0.0, 1.0 - share["flat"] - share["not flat"])
+        out.append({"flat": relief < ALPHA_FLUX_RELIEF and tilt < ALPHA_FLUX_MAX_TILT,
+                    "relief": relief, "tilt": tilt, "share": share,
+                    "inside": (inside[0] / f, inside[1] / f)})
+    return out
+
+
+def alpha_flux_is_vessel(o) -> bool:
+    """A plate, tray, bowl, dustpan ... : not flat by design; its pressed work
+    goes on its inner base (the plate rule), so Alpha-Flux never refuses it."""
+    if is_plate(o):
+        return True
+    aka = o.get("aka") or []
+    aka = [aka] if isinstance(aka, str) else list(aka)
+    return any(ALPHA_FLUX_VESSEL_RE.search(str(n or ""))
+               for n in [o.get("name")] + aka)
+
+
+def alpha_flux_verdicts(reading, objects):
+    """Alpha-Flux's verdict on each of Vision AI's objects for one Alpha-Flux
+    reading -> [{"obj", "name", "center", "flat", "relief", "tilt", "vessel", "word",
+    "inside"}] (inside: cell units). Judged on the model's own picture of the
+    board (DepthReading.raw; the heights when there is none). Kept on the
+    reading, so the planner's grades and the height check agree."""
+    objs = [o for o in (objects or ()) if o.get("polygon") and len(o["polygon"]) >= 3]
+    key = tuple((id(o), str(o.get("name")), str(o.get("center"))) for o in objs)
+    cached = getattr(reading, "alpha", None)
+    if cached is not None and cached[0] == key:
+        return cached[1]
+    raw = getattr(reading, "raw", None)
+    raw = reading.board if raw is None else raw
+    px = float(reading.px)
+    masks, owners = [], []
+    for o in objs:
+        m = np.zeros(raw.shape[:2], np.uint8)
+        try:
+            pts = np.round(np.asarray(o["polygon"], np.float32) * px).astype(np.int32)
+            cv2.fillPoly(m, [pts], 255)
+        except Exception:
+            continue
+        if cv2.countNonZero(m) < 4:
+            continue
+        masks.append(m)
+        owners.append(o)
+    out = []
+    if masks:
+        for o, res in zip(owners, alpha_flux_flatness(raw, masks)):
+            vessel = alpha_flux_is_vessel(o)
+            word = ALPHA_FLUX_OK if res["flat"] else ALPHA_FLUX_VESSEL if vessel else ALPHA_FLUX_NO
+            out.append({"obj": o, "name": str(o.get("name") or "object"),
+                        "center": o.get("center"), "flat": bool(res["flat"]),
+                        "relief": res["relief"], "tilt": res.get("tilt", 0.0),
+                        "share": res.get("share"), "vessel": vessel, "word": word,
+                        "inside": (res["inside"][0] / px, res["inside"][1] / px)})
+    try:
+        reading.alpha = (key, out)
+    except Exception:
+        pass
+    return out
+
+
+def alpha_flux_verdict_of(verdicts, o):
+    return next((v for v in verdicts or () if v["obj"] is o), None)
+
+
+def alpha_flux_summary(verdicts) -> str:
+    """One chat line: every object's verdict, left to right."""
+    if not verdicts:
+        return ""
+    vs = sorted(verdicts, key=lambda v: v["inside"][0])
+    return (f"{ALPHA_FLUX_NAME}: "
+            + "; ".join(f"{v['name']} {v['word']}" for v in vs))
+
+
+def alpha_flux_edge_cells(cells) -> set:
+    """An area's edge: its cells with a side neighbour outside it. Empty when
+    every cell is an edge (a small object is graded whole)."""
+    cells = set(cells)
+    edge = {(c, r) for c, r in cells
+            if any((c + dc, r + dr) not in cells
+                   for dc, dr in ((1, 0), (-1, 0), (0, 1), (0, -1)))}
+    return set() if edge == cells else edge
+
+
+def alpha_flux_plane_levels(stats, cells=None):
+    """Each cell's level on the plane through an object's own cells (outliers
+    dropped, three rounds): a tilted but even top is flat against it.
+    stats: {cell: (level, relief)}. -> {cell: level}."""
+    members = [c for c in (cells if cells is not None else stats) if stats.get(c) is not None]
+    if len(members) < 3:
+        lvl = _flat_level([stats[c][0] for c in members if stats[c][1] <= DEPTH_FLAT_CM],
+                          [stats[c][0] for c in members])
+        return {c: lvl for c in members}
+    A = np.array([[c, r, 1.0] for c, r in members])
+    z = np.array([stats[m][0] for m in members])
+    keep = np.ones(len(members), bool)
+    coef = np.linalg.lstsq(A, z, rcond=None)[0]
+    for _ in range(3):
+        if keep.sum() < 3:
+            break
+        coef = np.linalg.lstsq(A[keep], z[keep], rcond=None)[0]
+        res = z - A @ coef
+        spread = max(DEPTH_FLAT_CM, 1.5 * float(np.median(np.abs(res[keep]))))
+        keep = np.abs(res) <= spread
+    return {m: float(A[i] @ coef) for i, m in enumerate(members)}
+
+
 # ========================== END EXTRACTED FROM HOS X ==========================
 #
 # New glue for the standalone tool: the OpenAI call, a minimal FastSAM step,
@@ -8318,6 +8851,112 @@ def call_model(client, *, model, messages, max_tokens, stage="request", reasonin
     raise ModelError(f"{stage} failed after {API_RETRIES} tries: {last}")
 
 
+# ---------------------------------------------------------------- models
+
+def set_data_dir(path):
+    """Point every data-folder path (key file, models) at `path`."""
+    global DATA_DIR, OPENAI_KEY_FILE, DEPTH_AI_DIR, DEPTH_MODEL_DIR
+    DATA_DIR = os.path.abspath(path)
+    OPENAI_KEY_FILE = os.path.join(DATA_DIR, "openai.txt")
+    DEPTH_AI_DIR = (os.environ.get("HOSX_DEPTH_AI_DIR", "").strip()
+                    or os.path.join(DATA_DIR, "Depth AI"))
+    DEPTH_MODEL_DIR = os.path.join(DEPTH_AI_DIR, "Depth-Anything-V2-Base-hf")
+
+
+def ensure_fastsam(weights):
+    """The FastSAM weights path; downloaded there (ultralytics' own release
+    file "FastSAM-s.pt") the first time when the file is missing."""
+    if os.path.isfile(weights):
+        return weights
+    print(f"[vision] FastSAM weights not found - downloading FastSAM-s.pt to {weights} (one time)")
+    os.makedirs(os.path.dirname(os.path.abspath(weights)) or ".", exist_ok=True)
+    from ultralytics.utils.downloads import attempt_download_asset
+    target = (weights if os.path.basename(weights) == "FastSAM-s.pt"
+              else os.path.join(os.path.dirname(os.path.abspath(weights)), "FastSAM-s.pt"))
+    got = str(attempt_download_asset(target))
+    if os.path.abspath(got) != os.path.abspath(weights):
+        import shutil
+        shutil.move(got, weights)
+    if not os.path.isfile(weights):
+        raise ModelError(f"Could not download FastSAM-s.pt to {weights}")
+    return weights
+
+
+class DepthModel:
+    """Alpha-Flux's depth model (Depth Anything V2 Base) in this process: read
+    from <data>/Depth AI/Depth-Anything-V2-Base-hf, downloaded there from
+    Hugging Face the first time (as HOS X's depth worker does)."""
+
+    def __init__(self):
+        self.box = None
+
+    def _open(self):
+        model_dir = DEPTH_MODEL_DIR
+        if not all(os.path.isfile(os.path.join(model_dir, f)) for f in DEPTH_MODEL_FILES):
+            print(f"[alpha-flux] depth model not found - downloading {DEPTH_MODEL_ID} "
+                  f"to {model_dir} (one time, about 400 MB)")
+            from huggingface_hub import snapshot_download
+            os.makedirs(model_dir, exist_ok=True)
+            snapshot_download(DEPTH_MODEL_ID, local_dir=model_dir,
+                              allow_patterns=list(DEPTH_MODEL_FILES))
+        os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
+        import torch
+        from transformers import AutoImageProcessor, AutoModelForDepthEstimation
+        processor = AutoImageProcessor.from_pretrained(model_dir, local_files_only=True)
+        model = AutoModelForDepthEstimation.from_pretrained(
+            model_dir, local_files_only=True).eval()
+        device = "mps" if torch.backends.mps.is_available() else "cpu"
+        model.to(device)
+        self.box = {"torch": torch, "processor": processor, "model": model, "device": device}
+        print(f"[alpha-flux] {DEPTH_MODEL_NAME} ready on {device}")
+
+    def infer(self, bgr):
+        """The model's raw picture of `bgr` (bigger = nearer), as HOS X."""
+        if self.box is None:
+            self._open()
+        from PIL import Image
+        b = self.box
+        h, w = bgr.shape[:2]
+        k = min(1.0, DEPTH_MAX_SIDE / float(max(h, w)))
+        if k < 1.0:
+            bgr = cv2.resize(bgr, (int(w * k), int(h * k)), interpolation=cv2.INTER_AREA)
+        rgb = Image.fromarray(cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB))
+        for _ in range(2):
+            try:
+                inputs = b["processor"](images=rgb, return_tensors="pt").to(b["device"])
+                with b["torch"].no_grad():
+                    out = b["model"](**inputs).predicted_depth
+                return out.squeeze().float().cpu().numpy().astype(np.float32)
+            except Exception:
+                if b["device"] == "cpu":
+                    raise
+                b["device"] = "cpu"
+                b["model"].to("cpu")
+
+
+DEPTH_MODEL_ID = "depth-anything/Depth-Anything-V2-Base-hf"
+DEPTH_MODEL_NAME = "Depth Anything V2 Base"
+DEPTH_MAX_SIDE = 1036
+DEPTH_AI = DepthModel()
+
+
+def surface_grades(frame, grid, outlines, objects, task):
+    """HOS X's SURFACE GRADES block for this picture ("" when Alpha-Flux
+    cannot run). HOS X runs Alpha-Flux after Vision AI on every task."""
+    try:
+        t0 = time.time()
+        reading = depth_read_board(frame, grid, outlines or (), infer=DEPTH_AI.infer)
+        print(f"[alpha-flux] heights measured in {time.time() - t0:.1f} s")
+        grades = depth_grades_text(reading, objects, task)
+        af = alpha_flux_summary((getattr(reading, "alpha", None) or (None, []))[1])
+        if af:
+            print(f"[alpha-flux] {af}")
+        return grades
+    except Exception as e:
+        print(f"[alpha-flux] could not grade the surfaces ({e}) - planner works without them")
+        return ""
+
+
 # ---------------------------------------------------------------- Vision AI
 
 def fastsam_outlines(frame, weights):
@@ -8327,6 +8966,7 @@ def fastsam_outlines(frame, weights):
     here it runs through ultralytics."""
     from ultralytics import FastSAM
     h, w = frame.shape[:2]
+    weights = ensure_fastsam(weights)
     model = FastSAM(weights)
     res = model(frame, imgsz=FASTSAM_IMGSZ, conf=VISION_CONF, iou=VISION_IOU,
                 retina_masks=True, verbose=False)[0]
@@ -8412,6 +9052,7 @@ def read_board(frame, client=None, offline=False, weights=None):
     objects = planner_objects(snap, namer, grid)
     if not objects:
         raise ModelError("Vision AI found no objects to work with.")
+    read_board.last_outlines = outlines
     return objects, grid
 
 
@@ -8428,10 +9069,11 @@ def finish_objects(objects, task, history=""):
     return objects, effective_task
 
 
-def planner_input(objects, task, history="", effective_task=None, grid=None):
+def planner_input(objects, task, history="", effective_task=None, grid=None, grades=""):
     """(system, user, sweep): the planner's messages, built in the same order
-    and with the same blocks as AIJob._run. Left out (they need HOS X's live
-    state): Alpha-Flux SURFACE GRADES, OUT OF REACH, saved lessons."""
+    and with the same blocks as AIJob._run, including Alpha-Flux's SURFACE
+    GRADES (`grades`). Left out (they need HOS X's live robot state): OUT OF
+    REACH, saved lessons."""
     effective_task = effective_task or task
     history_note = f"CONVERSATION SO FAR:\n{history}\n\n" if history else ""
     recipes = ""
@@ -8458,6 +9100,8 @@ def planner_input(objects, task, history="", effective_task=None, grid=None):
         print(f"[dust] area failed ({e}) - planner works from TOUCHES")
     if dust_note:
         recipes = (recipes + "\n\n" if recipes else "") + dust_note
+    if grades:
+        recipes = (recipes + "\n\n" if recipes else "") + grades
     if planner_prompt_kind(task, history) == "full":
         try:
             place = placement_recipe_text(objects, placement_task_text(task, history))
@@ -8477,12 +9121,13 @@ def planner_input(objects, task, history="", effective_task=None, grid=None):
     return system, user, sweep
 
 
-def plan_task(objects, task, client, model=None, effort=None, history="", grid=None):
+def plan_task(objects, task, client, model=None, effort=None, history="", grid=None,
+              grades=""):
     """The planner call(s) of AIJob._run: the plan (one retry without actions)."""
     model = model or PLANNER_MODEL
     effort = effort or PLANNER_EFFORT
     objects, eff = finish_objects(objects, task, history)
-    system, user, sweep = planner_input(objects, task, history, eff, grid)
+    system, user, sweep = planner_input(objects, task, history, eff, grid, grades)
     recipe_plan = recipe_is_the_plan(sweep, task, history)
     if recipe_plan:
         print("[sweep] the recipe is the whole plan - the planner was not called")
@@ -8625,23 +9270,29 @@ def draw_overlay(frame, objects, plan=""):
 # ---------------------------------------------------------------- run
 
 def run(frame, task, objects=None, offline=False, model=None, effort=None,
-        weights=None, log=print):
-    """(objects, user_input, plan or "") for one picture + task."""
+        weights=None, log=print, alpha_flux=True):
+    """(objects, user_input, plan or "") for one picture + task. Alpha-Flux
+    (local, no paid call) grades the surfaces when there is a real picture."""
     client = None if offline else make_client()
     fh, fw = frame.shape[:2]
     grid = Grid(fw, fh, [0.0, 0.0, float(fw), float(fh)], square_cells=False)
+    outlines = ()
     if objects is None:
         objects, _ = read_board(frame, client, offline=offline, weights=weights)
+        outlines = getattr(read_board, "last_outlines", ())
     log("=== OBJECT LIST (Vision AI) ===\n" + object_list_text(objects))
+    grades = surface_grades(frame, grid, outlines, objects, task) if alpha_flux else ""
     if offline:
         objs, eff = finish_objects(objects, task)
-        system, user, _ = planner_input(objs, task, effective_task=eff, grid=grid)
+        system, user, _ = planner_input(objs, task, effective_task=eff, grid=grid,
+                                        grades=grades)
         log(f"=== PLANNER SYSTEM PROMPT ({len(system)} chars, kind "
             f"{planner_prompt_kind(task)}, model {model or PLANNER_MODEL}, effort "
             f"{effort or PLANNER_EFFORT}) ===\n{system[:400]}...\n")
         log("=== PLANNER INPUT ===\n" + user)
         return objs, user, ""
-    plan, objs, user = plan_task(objects, task, client, model=model, effort=effort, grid=grid)
+    plan, objs, user = plan_task(objects, task, client, model=model, effort=effort, grid=grid,
+                                 grades=grades)
     log("=== PLANNER INPUT ===\n" + user)
     log(plan_report(plan))
     return objs, user, plan
@@ -8715,7 +9366,8 @@ def window(frame=None, task="", args=None):
                                  offline=offline_var.get(),
                                  model=args.model if args else None,
                                  effort=args.effort if args else None,
-                                 weights=args.weights if args else None, log=say)
+                                 weights=args.weights if args else None, log=say,
+                                 alpha_flux=not (args and args.no_alpha_flux))
                 state.update(objects=objs, plan=p)
                 root.after(0, show)
                 root.after(0, lambda: status.set("Done." if p else "Dry run done."))
@@ -8732,11 +9384,18 @@ def window(frame=None, task="", args=None):
         state["given"] = load_objects_json(args.objects)
         state["objects"] = state["given"]
     show()
+    root.lift()
+    root.attributes("-topmost", True)               # come to the front once
+    root.after(600, lambda: root.attributes("-topmost", False))
+    if task and (state["frame"] is not None or state["objects"] is not None):
+        root.after(300, plan)       # a picture and a task given: plan straight away
+    if args and args.close_after:
+        root.after(int(args.close_after * 1000), root.destroy)
     root.mainloop()
 
 
 def main(argv=None):
-    global DATA_DIR, OPENAI_KEY_FILE
+    global OPENAI_KEY_FILE
     ap = argparse.ArgumentParser(description="HOS X task planner (standalone).")
     ap.add_argument("--image", help="picture of the board (the whole picture is the board)")
     ap.add_argument("--camera", type=int, help="grab one frame from camera N")
@@ -8752,11 +9411,17 @@ def main(argv=None):
     ap.add_argument("--effort", default=None, help=f"reasoning effort (default {PLANNER_EFFORT})")
     ap.add_argument("--data-dir", help="the S1-data folder (models, openai.txt)")
     ap.add_argument("--weights", help="FastSAM weights (default <data>/Vision AI/FastSAM-s.pt)")
+    ap.add_argument("--key-file", help="read the OpenAI key from this file instead")
+    ap.add_argument("--no-alpha-flux", action="store_true",
+                    help="skip Alpha-Flux (no SURFACE GRADES block)")
+    ap.add_argument("--close-after", type=float, default=0,
+                    help="close the window after N seconds (for tests)")
     args = ap.parse_args(argv)
 
     if args.data_dir:
-        DATA_DIR = find_data_dir(args.data_dir)
-        OPENAI_KEY_FILE = os.path.join(DATA_DIR, "openai.txt")
+        set_data_dir(args.data_dir)
+    if args.key_file:
+        OPENAI_KEY_FILE = os.path.abspath(args.key_file)
     args.weights = args.weights or os.path.join(DATA_DIR, "Vision AI", "FastSAM-s.pt")
     m = re.fullmatch(r"(\d+)\s*[xX]\s*(\d+)", args.grid.strip())
     if not m:
@@ -8779,10 +9444,12 @@ def main(argv=None):
         ap.error("--task is needed with --no-window")
     if frame is None and given is None:
         ap.error("give --image, --camera or --objects")
-    if frame is None:
+    blank = frame is None
+    if blank:
         frame = np.full((800, 800, 3), 60, np.uint8)
     objs, user, plan = run(frame, args.task, objects=given, offline=args.dry_run,
-                           model=args.model, effort=args.effort, weights=args.weights)
+                           model=args.model, effort=args.effort, weights=args.weights,
+                           alpha_flux=not args.no_alpha_flux and not blank)
     print(f"[calls] paid calls made: {len(CALLS_MADE)} {CALLS_MADE}")
     if args.out:
         base = os.path.splitext(args.out)[0]

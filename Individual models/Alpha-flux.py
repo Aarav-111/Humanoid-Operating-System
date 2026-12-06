@@ -2,8 +2,22 @@
 """Alpha-Flux - open a webcam (you pick which one) and see, for every object
 on the board, whether it is FLAT, SLIGHTLY NOT FLAT or NOT FLAT.
 
-Run:   Other/.venv/bin/python Alpha-flux.py   (next to HOS X's Other/ folder)
-       ... alphaflux.py --image photo.png     (a photo instead of a camera)
+Run (from the repo's "Individual models" folder):
+       python Alpha-flux.py                              # window, pick a camera
+       python Alpha-flux.py --image photo.png            # a photo instead
+       python Alpha-flux.py --image photo.png --no-window [--out marked.png]
+       python Alpha-flux.py --camera 0 --no-window       # one camera frame
+If an Other/.venv exists next to this file it restarts in that Python,
+otherwise it runs in the Python that started it.
+
+Data dir = $HOS_DATA_DIR, else <this folder>/Other/S1-data, else
+<this folder>/../Other/S1-data (same search as Vision-AI.py). Models:
+  <data dir>/Depth AI/Depth-Anything-V2-Base-hf   (Hugging Face
+      depth-anything/Depth-Anything-V2-Base-hf)
+  <data dir>/Vision AI/FastSAM-s.pt               (ultralytics FastSAM-s.pt)
+Either one is downloaded once into those folders when missing.
+No OpenAI key is used. (The other standalone files read it from
+<data dir>/openai.txt first, then $OPENAI_API_KEY, as HOS X does.)
 
 How it decides (the same test as HOS X's Alpha-Flux, S(x)-SRC.py):
   1. Depth Anything V2 Base (Other/S1-data/Depth AI) turns the picture into heights.
@@ -38,7 +52,22 @@ import cv2
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-MODEL_DIR = os.path.join(HERE, "Other", "S1-data", "Depth AI", "Depth-Anything-V2-Base-hf")
+
+
+def find_data_dir():
+    env = os.environ.get("HOS_DATA_DIR", "").strip()
+    if env:
+        return env
+    for cand in (os.path.join(HERE, "Other", "S1-data"),
+                 os.path.join(HERE, "..", "Other", "S1-data")):
+        if os.path.isdir(cand):
+            return os.path.normpath(cand)
+    return os.path.normpath(os.path.join(HERE, "..", "Other", "S1-data"))
+
+
+DATA_DIR = find_data_dir()
+DEPTH_REPO = "depth-anything/Depth-Anything-V2-Base-hf"
+MODEL_DIR = os.path.join(DATA_DIR, "Depth AI", "Depth-Anything-V2-Base-hf")
 
 FLAT_RELIEF, FLAT_TILT = 0.07, 0.30
 SLIGHT_RELIEF, SLIGHT_TILT = 0.10, 0.45
@@ -90,8 +119,36 @@ def find_masks_colour(bgr):
     return masks
 
 
-FASTSAM_PATH = os.path.join(HERE, "Other", "S1-data", "Vision AI", "FastSAM-s.pt")
+FASTSAM_PATH = os.path.join(DATA_DIR, "Vision AI", "FastSAM-s.pt")
 _SEG = {}
+
+
+def ensure_fastsam(weights=FASTSAM_PATH):
+    """FastSAM-s.pt at `weights`, downloaded there first when missing."""
+    if os.path.exists(weights):
+        return weights
+    os.makedirs(os.path.dirname(os.path.abspath(weights)), exist_ok=True)
+    print(f"[alphaflux] FastSAM-s.pt not found - downloading it to {weights}")
+    from ultralytics.utils.downloads import attempt_download_asset
+    got = attempt_download_asset("FastSAM-s.pt")
+    if os.path.abspath(got) != os.path.abspath(weights):
+        import shutil
+        shutil.move(got, weights)
+    return weights
+
+
+def ensure_depth_model(model_dir=MODEL_DIR):
+    """Depth Anything V2 Base in `model_dir`, downloaded there when missing."""
+    if os.path.isfile(os.path.join(model_dir, "model.safetensors")):
+        return model_dir
+    os.makedirs(model_dir, exist_ok=True)
+    print(f"[alphaflux] Depth Anything V2 Base not found - downloading {DEPTH_REPO} "
+          f"to {model_dir}")
+    from huggingface_hub import snapshot_download
+    snapshot_download(DEPTH_REPO, local_dir=model_dir)
+    if not os.path.isfile(os.path.join(model_dir, "model.safetensors")):
+        raise SystemExit(f"Depth model download failed: nothing in {model_dir}")
+    return model_dir
 
 
 def find_masks(bgr):
@@ -103,7 +160,7 @@ def find_masks(bgr):
     try:
         if "model" not in _SEG:
             from ultralytics import FastSAM
-            _SEG["model"] = FastSAM(FASTSAM_PATH)
+            _SEG["model"] = FastSAM(ensure_fastsam())
         out = _SEG["model"](bgr, imgsz=640, conf=0.25, iou=0.7, retina_masks=True,
                             verbose=False)[0]
         raw = out.masks.data.cpu().numpy() if out.masks is not None else []
@@ -260,8 +317,7 @@ class DepthModel:
     def __init__(self):
         import torch
         from transformers import AutoImageProcessor, AutoModelForDepthEstimation
-        if not os.path.isfile(os.path.join(MODEL_DIR, "model.safetensors")):
-            raise SystemExit(f"Depth model not found in {MODEL_DIR}")
+        ensure_depth_model()
         self.torch = torch
         self.processor = AutoImageProcessor.from_pretrained(MODEL_DIR, local_files_only=True)
         self.model = AutoModelForDepthEstimation.from_pretrained(
@@ -571,13 +627,23 @@ def run_window(image_path=None):
 def main():
     ap = argparse.ArgumentParser(description="Alpha-Flux: flat / slightly not flat / not flat")
     ap.add_argument("--image", help="judge a photo instead of a camera")
-    ap.add_argument("--no-window", action="store_true", help="print the verdicts and exit (needs --image)")
+    ap.add_argument("--camera", type=int, help="with --no-window: judge one frame from this camera")
+    ap.add_argument("--no-window", action="store_true", help="print the verdicts and exit (needs --image or --camera)")
     ap.add_argument("--out", help="with --no-window: save the marked picture here")
     a = ap.parse_args()
     if a.no_window:
-        img = cv2.imread(a.image or "")
+        img = cv2.imread(a.image) if a.image else None
+        if img is None and a.camera is not None:
+            cap = cv2.VideoCapture(a.camera)
+            ok = False
+            for _ in range(10):          # let exposure settle
+                ok, frame = cap.read()
+            cap.release()
+            if not ok:
+                sys.exit(f"camera {a.camera} gave no frame (busy or missing?)")
+            img = frame
         if img is None:
-            sys.exit("--no-window needs --image <readable photo>")
+            sys.exit("--no-window needs --image <readable photo> or --camera N")
         res = analyse(DepthModel(), img)
         for r in res:
             print(f"#{r['n']} {r['word']:<18} relief {r['relief']:.3f}  tilt {r['tilt']:.3f}")

@@ -19,10 +19,14 @@ Needs:  pip install ultralytics opencv-python numpy pillow  (+ openai to name;
 Model:  <data dir>/Vision AI/FastSAM-s.pt
         data dir = $HOS_DATA_DIR, else <this folder>/Other/S1-data,
         else <this folder>/../Other/S1-data   (or pass --weights PATH)
-Key:    only for naming - <data dir>/openai.txt, else $OPENAI_API_KEY
-        (same order as HOS X). Naming is a paid call.
+        If it is missing it is downloaded once (ultralytics' FastSAM-s.pt)
+        and kept there.
+Key:    only for naming - <data dir>/openai.txt first, then $OPENAI_API_KEY
+        (--key-file PATH overrides both; same order as HOS X). Naming is a
+        paid call.
 
-Run:
+Run (from the repo's "Individual models" folder; data in Other/S1-data next
+to it or one folder up, or set HOS_DATA_DIR):
     python Vision-AI.py                         # window (open an image / camera)
     python Vision-AI.py --image board.jpg       # window with that photo
     python Vision-AI.py --image board.jpg --no-window --out outlined.png
@@ -88,6 +92,21 @@ API_TIMEOUT_S = 90.0
 
 
 # ---- FastSAM ----------------------------------------------------------------
+def ensure_fastsam(weights):
+    """Return a path to FastSAM-s.pt, downloading it into `weights` (its
+    folder is created) when it is not there yet."""
+    if os.path.exists(weights):
+        return weights
+    os.makedirs(os.path.dirname(os.path.abspath(weights)), exist_ok=True)
+    print(f"[vision] FastSAM-s.pt not found - downloading it to {weights}")
+    from ultralytics.utils.downloads import attempt_download_asset
+    got = attempt_download_asset("FastSAM-s.pt")
+    if os.path.abspath(got) != os.path.abspath(weights):
+        import shutil
+        shutil.move(got, weights)
+    return weights
+
+
 def fastsam_letterbox(frame):
     h, w = frame.shape[:2]
     r = min(FASTSAM_IMGSZ / h, FASTSAM_IMGSZ / w)
@@ -122,10 +141,7 @@ class FastSAMSegmenter:
                     raise
                 print(f"[vision] Core ML unavailable ({e}); using PyTorch")
         if self.backend is None:
-            if not os.path.exists(weights):
-                raise FileNotFoundError(
-                    f"FastSAM weights not found: {weights} (set HOS_DATA_DIR "
-                    "or pass --weights)")
+            weights = ensure_fastsam(weights)
             import torch
             from ultralytics import FastSAM
             net = FastSAM(weights).model.eval().float().cpu().fuse()
@@ -404,6 +420,13 @@ def naming_line_entries(text):
         n, name, colour, desc, flags, thing = cells[:6]
         if thing.upper() in ("R", "L"):
             flags, thing = flags + thing, ""
+        # A short line (no colour or no look) shifts the flag letter left
+        # into the colour/look cell, where it was printed as a stray "L"/"R":
+        # a bare flag there is a flag, not a word.
+        if re.fullmatch(r"[RL]{1,2}", desc.upper()):
+            flags, desc = flags + desc, ""
+        if re.fullmatch(r"[RL]{1,2}", colour.upper()):
+            flags, colour = flags + colour, ""
         entries.append({"n": n, "name": name, "color": colour.strip("-"),
                         "desc": desc.strip("-"), "robot": "R" in flags.upper(),
                         "loose": "L" in flags.upper(), "thing": thing.strip("-")})
@@ -646,6 +669,7 @@ def main(argv=None):
     ap.add_argument("--box", help="board box x0,y0,x1,y1 in pixels (default: whole image)")
     ap.add_argument("--weights", default=FASTSAM_WEIGHTS)
     ap.add_argument("--data-dir", help="override the data dir (Vision AI/, openai.txt)")
+    ap.add_argument("--key-file", help="read the OpenAI key from this file first")
     ap.add_argument("--backend", choices=("auto", "torch", "coreml"), default="auto")
     ap.add_argument("--close-after", type=float, help=argparse.SUPPRESS)  # test hook
     a = ap.parse_args(argv)
@@ -656,6 +680,8 @@ def main(argv=None):
         OPENAI_KEY_FILE = os.path.join(a.data_dir, "openai.txt")
         if a.weights == FASTSAM_WEIGHTS:
             weights = os.path.join(vdir, "FastSAM-s.pt")
+    if a.key_file:
+        OPENAI_KEY_FILE = a.key_file
 
     t0 = time.time()
     seg = FastSAMSegmenter(weights=weights, backend=a.backend)

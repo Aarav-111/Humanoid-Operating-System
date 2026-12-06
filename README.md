@@ -707,8 +707,9 @@ No change is too small. A fixed typo, a clearer comment or one new test all move
 | --- | --- |
 | Project Lead | Aarav Jaisingh |
 | Project Co-lead | Siyona Chicker |
-| Project Manager | Mathew Jose Tony |
-| Collaborators | Job San Jose, Sai Sachin, Atharva Roongta, Aarush Wagh |
+| Systems Engineer | Mathew Jose Tony |
+
+Team Contact: [prolabsrobotics@gmail.com](mailto:prolabsrobotics@gmail.com)
 
 <p align="center">
   <a href="https://sites.google.com/view/prolabsrobotics/HOS"><img src="https://img.shields.io/badge/Website-HOS-6366f1?style=for-the-badge" alt="HOS website"></a>

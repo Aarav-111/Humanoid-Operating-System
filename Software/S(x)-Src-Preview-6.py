@@ -22055,7 +22055,7 @@ def alpha_flux_masks(bgr):
     return masks
 
 
-def alpha_flux_flatness(depth, masks):
+def alpha_flux_flatness(depth, masks, heat=None):
     """Alpha-Flux's verdict on each mask of one depth picture (any scale:
     bigger = nearer the camera, or heights) -> [{"flat", "relief", "tilt",
     "inside"}]. The board's tilt -- the plane through everything that is not
@@ -22065,7 +22065,9 @@ def alpha_flux_flatness(depth, masks):
     median, and that plane rises less than ALPHA_FLUX_MAX_TILT of its height
     across it (a ramp is not flat; a flat top the camera sees tilted is).
     `inside` is the point deepest inside the mask (for its label), in the
-    picture's own pixels. The picture is judged at ALPHA_FLUX_REF_SIDE."""
+    picture's own pixels. The picture is judged at ALPHA_FLUX_REF_SIDE.
+    `heat`, a list, gets the thermal picture: (unevenness per pixel, object
+    mask) at the depth picture's own size."""
     depth = np.asarray(depth, np.float32)
     h0, w0 = depth.shape[:2]
     f = ALPHA_FLUX_REF_SIDE / float(max(h0, w0))
@@ -22106,6 +22108,8 @@ def alpha_flux_flatness(depth, masks):
     slope = np.hypot(cv2.Sobel(hs, cv2.CV_32F, 1, 0, ksize=3),
                      cv2.Sobel(hs, cv2.CV_32F, 0, 1, ksize=3)) / 8.0 * 9
     out = []
+    num = np.zeros((h, w), np.float32)
+    inm = np.zeros((h, w), np.uint8)
     for m in masks:
         if cv2.countNonZero(m) == 0:
             out.append({"flat": True, "relief": 0.0, "inside": (0.0, 0.0),
@@ -22130,13 +22134,67 @@ def alpha_flux_flatness(depth, masks):
         px_m = cv2.erode(m, np.ones((7, 7), np.uint8))
         py_, pxx_ = np.where(px_m > 0)
         hv = slope[py_, pxx_] / base if len(pxx_) else np.zeros(1)
+        if len(pxx_):
+            num[py_, pxx_] = hv
+            inm |= px_m
         share = {"flat": float((hv < ALPHA_FLUX_RELIEF).mean()),
                  "not flat": float((hv >= 0.10).mean())}
         share["slight"] = max(0.0, 1.0 - share["flat"] - share["not flat"])
         out.append({"flat": relief < ALPHA_FLUX_RELIEF and tilt < ALPHA_FLUX_MAX_TILT,
                     "relief": relief, "tilt": tilt, "share": share,
                     "inside": (inside[0] / f, inside[1] / f)})
+    if heat is not None:
+        heat.append((cv2.resize(cv2.GaussianBlur(num, (0, 0), 3.0), (w0, h0),
+                                interpolation=cv2.INTER_LINEAR),
+                     cv2.resize(inm, (w0, h0), interpolation=cv2.INTER_NEAREST)))
     return out
+
+
+ALPHA_FLUX_HEAT_MAX = 0.20     # unevenness drawn as the hottest red (as alphaflux.py)
+
+
+def alpha_flux_thermal(frame, infer=None, classes=False):
+    """Alpha-Flux's thermal-camera picture of one photo (the look of
+    alphaflux.py): the board dimmed grey, each object glowing by how uneven
+    it is -- blue/green flat, yellow slightly not flat, red not flat; with
+    `classes`, three flat colours instead. -> (picture, [result])."""
+    infer = infer or DEPTH_AI.infer
+    fh, fw = frame.shape[:2]
+    masks = alpha_flux_masks(frame)
+    grey = cv2.cvtColor(cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY), cv2.COLOR_GRAY2BGR)
+    img = (grey * 0.55).astype(np.uint8)
+    if not masks:
+        return img, []
+    depth = cv2.resize(np.asarray(infer(frame), np.float32), (fw, fh),
+                       interpolation=cv2.INTER_CUBIC)
+    heat = []
+    res = alpha_flux_flatness(depth, masks, heat=heat)
+    hv, inm = heat[0]
+    if classes:
+        th = np.empty(frame.shape, np.uint8)
+        th[:] = (80, 80, 240)
+        th[hv < 0.10] = (40, 200, 240)
+        th[hv < ALPHA_FLUX_RELIEF] = (76, 199, 100)
+    else:
+        th = cv2.applyColorMap((np.clip(hv / ALPHA_FLUX_HEAT_MAX, 0, 1) * 255
+                                ).astype(np.uint8), cv2.COLORMAP_TURBO)
+    soft = (inm > 0).astype(np.float32)[..., None] * 0.9
+    img = (th * soft + img * (1 - soft)).astype(np.uint8)
+    res = sorted(res, key=lambda r: r["inside"][0])
+    for i, r in enumerate(res, 1):
+        sh = r["share"]
+        x, y = int(r["inside"][0]), int(r["inside"][1])
+        col = (76, 199, 100) if r["flat"] else (80, 80, 240)
+        for text, dy in ((f"#{i} " + (ALPHA_FLUX_OK if r["flat"] else ALPHA_FLUX_NO), 0),
+                         (f"{sh['flat']:.0%} flat  {sh['slight']:.0%} slight  "
+                          f"{sh['not flat']:.0%} not", 22)):
+            (tw, tht), _ = cv2.getTextSize(text, cv2.FONT_HERSHEY_SIMPLEX, 0.6, 2)
+            x0 = max(0, min(fw - tw - 6, x - tw // 2))
+            y0 = max(tht + 6, min(fh - 6, y + dy))
+            cv2.rectangle(img, (x0 - 3, y0 - tht - 4), (x0 + tw + 3, y0 + 5), (20, 20, 20), -1)
+            cv2.putText(img, text, (x0, y0), cv2.FONT_HERSHEY_SIMPLEX, 0.6, col, 2, cv2.LINE_AA)
+        r["n"] = i
+    return img, res
 
 
 def alpha_flux_is_vessel(o) -> bool:
@@ -36437,6 +36495,250 @@ class SettingsPage(_Page):
         return self.act((action, pid)) if action and pid in PROVIDER_IDS else None
 
 
+class ModelsPage(_Page):
+    """Models: every model of HOS X tested on its own, on a screen inside the
+    window like ERR Studio (user, 2026-12-06: "new screen inside sx src ...
+    like err studio, alpha-flux should be like that"). Alpha-Flux shows its
+    thermal-camera picture of the board live; Vision AI, the task planner,
+    ERR and the self-test each run once on Run. It replaces the separate
+    Alpha-Flux and Initials windows. Nothing here moves the robot."""
+
+    TITLE = "Models"
+    TABS = (("alphaflux", "Alpha-Flux"), ("vision", "Vision AI"), ("planner", "Task planner"),
+            ("err", "Error Rebounds AI"), ("selftest", "Self-test"))
+    ABOUT = {
+        "alphaflux": "Thermal camera of the board: each object glows by how uneven its top "
+                     "is -- blue/green flat, yellow slightly not flat, red not flat. HOS X "
+                     "presses only on flat or slightly inclined surfaces. Live: a new "
+                     "picture as soon as the last is done.",
+        "vision": "FastSAM outlines every object on the board's photo (no names, no cost).",
+        "planner": "Vision AI, then the planner writes a plan for the task typed below. "
+                   "Uses the OpenAI key: paid calls. Nothing moves the robot.",
+        "err": "Judges the saved ERR checks again with today's rules (no calls sent).",
+        "selftest": "HOS X's own offline checks (about a minute).",
+    }
+
+    def __init__(self):
+        super().__init__()
+        self.tab = "alphaflux"
+        self.source = None          # () -> the board's photo now (BGR) or None
+        self.runners = {}           # "vision" / "planner": fn(frame[, task]) -> (pic, text)
+        self.pics = {}              # tab -> picture shown
+        self.logs = {}              # tab -> [lines]
+        self.busy = {}              # tab -> True while running
+        self.live = True            # Alpha-Flux's thermal view refreshes by itself
+        self.classes = False        # three colours instead of the thermal scale
+        self.values["task"] = "put the sponge on the plate"
+        self._af_thread = None
+        self._af_at = 0.0
+        self._lock = threading.Lock()
+
+    def show(self, tab=None):
+        super().show()
+        if tab in dict(self.TABS):
+            self.tab = tab
+        return f"{self.TITLE}: {dict(self.TABS)[self.tab]}."
+
+    def log(self, tab, text):
+        with self._lock:
+            lines = self.logs.setdefault(tab, [])
+            lines.extend(str(text).rstrip().splitlines() or [""])
+            del lines[:-200]
+
+    def _frame(self):
+        try:
+            f = self.source() if self.source else None
+        except Exception:
+            f = None
+        return None if f is None else np.ascontiguousarray(f)
+
+    def _run(self, tab, fn):
+        if self.busy.get(tab):
+            return self.say("Still working on the last one.")
+        self.busy[tab] = True
+
+        def go():
+            t0 = time.time()
+            try:
+                pic, text = fn()
+                if pic is not None:
+                    self.pics[tab] = pic
+                self.log(tab, text)
+            except Exception as e:
+                self.log(tab, f"Failed: {type(e).__name__}: {e}")
+            finally:
+                self.busy[tab] = False
+                self.log(tab, f"({time.time() - t0:.1f} s)")
+        threading.Thread(target=go, daemon=True).start()
+        return self.say(f"{dict(self.TABS)[tab]} is working...")
+
+    # Alpha-Flux: the thermal camera
+    def _alpha_once(self):
+        frame = self._frame()
+        if frame is None:
+            raise ModelError("No board photo yet (camera off and no imported image).")
+        pic, res = alpha_flux_thermal(frame, classes=self.classes)
+        n_ok = sum(1 for r in res if r["flat"])
+        text = (f"Alpha-Flux: {n_ok} of {len(res)} object(s) flat"
+                + "".join(f"\n  #{r['n']} " + (ALPHA_FLUX_OK if r["flat"] else ALPHA_FLUX_NO)
+                          + f"  relief {r['relief']:.3f}  tilt {r['tilt']:.3f}" for r in res))
+        return pic, text
+
+    def _alpha_tick(self):
+        """Live: start the next thermal picture once the last one is done."""
+        if not (self.open and self.tab == "alphaflux" and self.live):
+            return
+        if self._af_thread is not None and self._af_thread.is_alive():
+            return
+        if time.time() - self._af_at < 0.3:
+            return
+        if not DEPTH_AI.ready:
+            return
+
+        def go():
+            try:
+                pic, text = self._alpha_once()
+                self.pics["alphaflux"] = pic
+                with self._lock:
+                    self.logs["alphaflux"] = text.splitlines()
+            except Exception as e:
+                with self._lock:
+                    self.logs["alphaflux"] = [f"Alpha-Flux: {e}"]
+            self._af_at = time.time()
+        self._af_thread = threading.Thread(target=go, daemon=True)
+        self._af_thread.start()
+
+    @staticmethod
+    def _command(args, label):
+        env = dict(os.environ, HOSX_NO_VENV="1")
+        out = subprocess.run([sys.executable, SCRIPT_PATH] + args, capture_output=True,
+                             text=True, env=env, timeout=900)
+        tail = "\n".join((out.stdout + out.stderr).strip().splitlines()[-25:])
+        return None, f"{label} (exit {out.returncode}):\n{tail}"
+
+    def act(self, action):
+        kind = action[0]
+        if kind == "tab":
+            self.tab = action[1]
+            self.scroll = 0
+            return None
+        if kind == "live":
+            self.live = not self.live
+            return self.say("Live thermal view on." if self.live else "Live thermal view paused.")
+        if kind == "classes":
+            self.classes = not self.classes
+            return None
+        if kind == "run":
+            return self.run(self.tab)
+        return None
+
+    def run(self, tab):
+        if tab == "alphaflux":
+            return self._run(tab, self._alpha_once)
+        if tab == "err":
+            return self._run(tab, lambda: self._command(["--err-replay"], "Error Rebounds AI"))
+        if tab == "selftest":
+            return self._run(tab, lambda: self._command(["--self-test"], "Self-test"))
+        frame = self._frame()
+        if frame is None:
+            return self.say("No board photo yet (camera off and no imported image).")
+        fn = self.runners.get(tab)
+        if fn is None:
+            return self.say(f"Not available: {dict(self.TABS)[tab]}.")
+        if tab == "planner":
+            task = self.values.get("task", "").strip()
+            if not task:
+                return self.say("Not started: type a task first.")
+            self.log(tab, f"--- {task}")
+            return self._run(tab, lambda: fn(frame, task))
+        self.log(tab, f"--- {dict(self.TABS)[tab]}")
+        return self._run(tab, lambda: fn(frame))
+
+    def on_enter(self, field):
+        self.focus = None
+        return self.run("planner") if field == "task" else None
+
+    @staticmethod
+    def _put(img, pic, rect):
+        """The picture fitted into rect, centred."""
+        x0, y0, x1, y1 = (int(v) for v in rect)
+        if pic is None or x1 - x0 < 20 or y1 - y0 < 20:
+            return
+        h, w = pic.shape[:2]
+        k = min((x1 - x0) / float(w), (y1 - y0) / float(h))
+        nw, nh = max(1, int(w * k)), max(1, int(h * k))
+        small = cv2.resize(pic, (nw, nh), interpolation=cv2.INTER_AREA if k < 1
+                           else cv2.INTER_LINEAR)
+        ox, oy = x0 + (x1 - x0 - nw) // 2, y0 + (y1 - y0 - nh) // 2
+        img[oy:oy + nh, ox:ox + nw] = small
+
+    def draw(self, img, mouse=(-1, -1)):
+        self._alpha_tick()
+        h, w = img.shape[:2]
+        self._chrome(img, mouse)
+        x = 116 + int(text_size(self.TITLE, 0.72, 1, weight=650)[0]) + 28
+        self._btn_row(img, x, 8, [(label, ("tab", key), "ghost", self.tab == key)
+                                  for key, label in self.TABS], mouse, h=44)
+        tab = self.tab
+        side_w = min(360, max(260, w // 4))
+        card = (16, 68, 16 + side_w, h - 36)
+        css_rect(img, card, 24, C_CARD, C_BORDER)
+        cx, cy = card[0] + 20, card[1] + 40
+        draw_text(img, dict(self.TABS)[tab], (cx, cy), 0.72, C_TEXT, 1, weight=650)
+        cy = self._text_block(img, cx, cy + 30, side_w - 40, self.ABOUT[tab], 0.50,
+                              C_TEXT_DIM) + 10
+        if tab == "planner":
+            self._field(img, (cx, cy, card[2] - 20, cy + 44), "task", "Type a task", mouse)
+            cy += 58
+        busy = bool(self.busy.get(tab)) or (tab == "alphaflux" and self.live
+                                            and self._af_thread is not None
+                                            and self._af_thread.is_alive())
+        items = []
+        if tab == "alphaflux":
+            items.append(("Pause live" if self.live else "Live", ("live",), "ghost", self.live))
+            items.append(("3 colours" if not self.classes else "Thermal", ("classes",),
+                          "ghost", False))
+        if not (tab == "alphaflux" and self.live):
+            items.append(("Working..." if busy else "Run", ("run",), "primary", False))
+        self._btn_row(img, cx, cy, items, mouse)
+        cy += 60
+        if tab == "alphaflux":
+            if self.classes:
+                key = (((76, 199, 100), "Flat"), ((40, 200, 240), "A little incline"),
+                       ((80, 80, 240), "Not flat"))
+            else:
+                turbo = lambda v: tuple(int(c) for c in cv2.applyColorMap(
+                    np.uint8([[int(v * 255)]]), cv2.COLORMAP_TURBO)[0, 0])
+                key = ((turbo(0.15), "Flat"), (turbo(0.42), "A little incline"),
+                       (turbo(0.8), "Not flat"))
+            for colour, label in key:
+                cv2.circle(img, (cx + 8, cy - 6), 7, colour, -1, cv2.LINE_AA)
+                draw_text(img, label, (cx + 24, cy), 0.50, C_TEXT, 1)
+                cy += round(26 * TEXT_ZOOM)
+            if not DEPTH_AI.ready:
+                cy = self._text_block(img, cx, cy + 10, side_w - 40,
+                                      DEPTH_AI.failed or "Alpha-Flux is opening...",
+                                      0.50, C_TEXT_DIM)
+        right = (card[2] + 16, 68, w - 16, h - 36)
+        css_rect(img, right, 24, C_CARD_SOFT, C_BORDER)
+        with self._lock:
+            lines = list(self.logs.get(tab, []))
+        log_h = min(260, max(110, (right[3] - right[1]) // 3)) if lines else 0
+        pic_rect = (right[0] + 12, right[1] + 12, right[2] - 12, right[3] - 12 - log_h)
+        pic = self.pics.get(tab)
+        if pic is None and tab in ("alphaflux", "vision", "planner"):
+            pic = self._frame()
+        self._put(img, pic, pic_rect)
+        if lines:
+            ly = pic_rect[3] + 26
+            line_h = round(22 * TEXT_ZOOM)
+            room = max(1, (right[3] - 12 - ly) // line_h + 1)
+            for ln in lines[-room:]:
+                draw_text(img, fit_text(ln, right[2] - right[0] - 40, 0.48),
+                          (right[0] + 20, ly), 0.48, C_TEXT, 1)
+                ly += line_h
+
+
 class ErrPage(_Page):
     """ERR Studio (user, 2026-10-28: "make ERR studio very very good",
     "very detailed"): an overview, every ERR setting explained, testing on
@@ -43046,7 +43348,8 @@ def main():
     help_page = HelpPage()
     err_page = ErrPage()
     settings_page = SettingsPage()
-    pages = (help_page, err_page, settings_page)
+    models_page = ModelsPage()
+    pages = (help_page, err_page, settings_page, models_page)
 
     def open_page():
         """Help or the ERR page, when one is open: it is the whole window."""
@@ -43094,6 +43397,7 @@ def main():
         """The Settings screen (the top bar's button, the S key, Help)."""
         help_page.hide()
         err_page.hide()
+        models_page.hide()
         if teach.open:
             teach.hide()
         settings_panel.visible = False
@@ -43111,6 +43415,7 @@ def main():
     def show_err_page(tab=None):
         help_page.hide()
         settings_page.hide()
+        models_page.hide()
         if teach.open:
             teach.hide()
         settings_panel.visible = False
@@ -45828,32 +46133,66 @@ def main():
 
     alpha_flux_proc = {"p": None}
 
-    def open_alpha_flux():
-        """Other Tools > Alpha-Flux (Cmd+J): Alpha-Flux's window, on the
-        board's photo now (the imported picture in image mode)."""
-        p = alpha_flux_proc["p"]
-        if p is not None and p.poll() is None:
-            state.status_message = f"{ALPHA_FLUX_NAME} is already open."
-            return
+    def show_models_page(tab=None):
+        """The Models screen (user, 2026-12-06): inside the window, like ERR
+        Studio. Alpha-Flux's thermal camera, Vision AI, the planner, ERR and
+        the self-test, each tested on its own."""
+        help_page.hide()
+        err_page.hide()
+        settings_page.hide()
+        if teach.open:
+            teach.hide()
+        settings_panel.visible = False
+        return models_page.show(tab)
+
+    def models_board_photo():
         img = image_mode["img"] if image_mode["img"] is not None else state.board_raw
-        try:
-            alpha_flux_proc["p"] = subprocess.Popen(alpha_flux_command(
-                alpha_flux_save_board(img)))
-            state.status_message = (f"{ALPHA_FLUX_NAME} is opening"
-                                    + (" on the board's photo." if img is not None else "."))
-        except Exception as e:
-            state.status_message = f"Could not open {ALPHA_FLUX_NAME}: {e}"
+        return None if img is None else img.copy()
+
+    def models_vision(frame):
+        h, w = frame.shape[:2]
+        vision.resume()
+        vision._fresh_from = time.time()
+        vision.submit(frame, (0, 0, w, h))
+        view = vision.snapshot(timeout=90)
+        pic = frame.copy()
+        for i, contours in enumerate(view["objects"]):
+            col = tuple(int(c) for c in np.random.RandomState(i + 3).randint(60, 255, 3))
+            cv2.drawContours(pic, [np.asarray(c, np.int32) for c in contours], -1, col, 3)
+            pts = np.vstack([np.asarray(c).reshape(-1, 2) for c in contours])
+            x, y = pts.mean(axis=0)
+            cv2.putText(pic, f"#{i + 1}", (int(x), int(y)), cv2.FONT_HERSHEY_SIMPLEX,
+                        1.0, (255, 255, 255), 3)
+        return pic, f"Vision AI: {len(view['objects'])} objects."
+
+    def models_planner(frame, task):
+        h, w = frame.shape[:2]
+        job = AIJob(None, task, "", vision=vision,
+                    board_source=(frame, Grid(w, h, [0, 0, w, h])))
+        job.can_ask = False
+        job.start()
+        t = time.time()
+        while not job.done and time.time() - t < 240:
+            time.sleep(0.3)
+        if not job.done:
+            job.cancel()
+            return None, "Planner: no answer in 4 minutes."
+        if job.error:
+            return None, f"Planner failed: {job.error}"
+        names = ", ".join(str(o.get("name")) for o in job.objects) or "none"
+        return None, f"Objects: {names}\nPlan:\n{job.plan}"
+
+    models_page.source = models_board_photo
+    models_page.runners = {"vision": models_vision, "planner": models_planner}
+
+    def open_alpha_flux():
+        """Other Tools > Alpha-Flux (Cmd+J): the Models screen at Alpha-Flux's
+        live thermal camera, inside the window."""
+        state.status_message = show_models_page("alphaflux")
 
     def open_initials(name):
-        """Initials > Test ...: the bench for one sub-system, in its own
-        window and process, on the board's photo now."""
-        img = image_mode["img"] if image_mode["img"] is not None else state.board_raw
-        try:
-            path = alpha_flux_save_board(img)
-            subprocess.Popen(initials_command(name) + ([path] if path else []))
-            state.status_message = f"Initials: testing {name}."
-        except Exception as e:
-            state.status_message = f"Could not open Initials: {e}"
+        """Initials > Test ...: the Models screen at that model's tab."""
+        state.status_message = show_models_page(name)
 
     def import_image(path=None):
         """File > Import Image (Cmd+O, user 2026-10-19): a picture instead of
@@ -45916,6 +46255,8 @@ def main():
             show_help("overview")
         elif action == "err":
             state.status_message = show_err_page()
+        elif action == "models":
+            state.status_message = show_models_page()
         elif action == "priority":
             global PRIORITY_NAMING
             PRIORITY_NAMING = not PRIORITY_NAMING
@@ -47899,7 +48240,8 @@ MORE_ITEMS = (
     ("help", "Help", "How everything works"),
     ("err", "ERR Studio", "Error checks: results and settings"),
     ("magnifier", "Magnifier", "Zoom in on part of the board"),
-    ("alphaflux", "Alpha-Flux", "Is it flat enough to press? Each object's verdict"),
+    ("alphaflux", "Alpha-Flux", "Live thermal camera: is it flat enough to press?"),
+    ("models", "Models", "Test each model on its own: Alpha-Flux, Vision AI, planner, ERR"),
     ("move", "Manual move", "Move the robot yourself"),
     ("gripper", "Gripper", "Open, close, raise and lower"),
     ("console", "Serial Console", "Messages to and from the robot"),

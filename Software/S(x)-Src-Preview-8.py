@@ -54561,12 +54561,11 @@ def main():
     state = AppState()
 
     def memory_guard_tick():
-        """Once a frame: the memory guard's next notice (the Mac low on
-        memory, Low Power Mode), when no other pop-up is up."""
-        if state.notice is None and MEMORY_GUARD.notes:
-            note = MEMORY_GUARD.take_note()
-            if note:
-                show_notice(state, *note)
+        """Once a frame: the memory guard's notices (the Mac low on memory,
+        Low Power Mode) are NOT shown as pop-ups (the user asked for no such
+        warnings); they stay in the console log only."""
+        while MEMORY_GUARD.notes:
+            MEMORY_GUARD.take_note()
 
     win_w = max(960, screen_w - SCREEN_MARGIN_W)
     win_h = max(600, screen_h - SCREEN_MARGIN_H)
@@ -58969,7 +58968,8 @@ def main():
             popups.append(("notice", state.notice))
         state.depth_close_rect = None
         depth_shown = depth_popup_tick(state, pretask.active)
-        if depth_shown is not None:
+        if depth_shown is not None and not any(q[0] == "flat_ask" for q in popups):
+            # both sit in the middle of the camera view: a question wins
             popups.append(("depth", depth_shown))
 
         mx, my = state.mouse
@@ -60766,11 +60766,12 @@ def depth_popup_lines(job):
 
 
 def draw_depth_popup(img, video_rect, pop, taken=()):
-    """Alpha-Flux's pop-up above the camera display. -> (card, Close rect)."""
+    """Alpha-Flux's pop-up in the middle of the camera view. -> (card, Close rect)."""
     title, lines, colours = depth_popup_lines(pop["job"])
     card, (close,) = draw_popup_above(
         img, video_rect, title, lines or [""],
-        [("Close", "depth_close", "ghost")], colours=colours, taken=taken)
+        [("Close", "depth_close", "ghost")], colours=colours, taken=taken,
+        centre=True)      # in the middle of the camera view (user, 2026-12-07)
     return card, close
 
 

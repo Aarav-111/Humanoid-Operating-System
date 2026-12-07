@@ -7537,6 +7537,10 @@ class SettingsPanel:
             global DEXTERITY_CHECK
             DEXTERITY_CHECK = not DEXTERITY_CHECK
 
+        def step_live_chat(_d):
+            global LIVE_CHAT_ON
+            LIVE_CHAT_ON = not LIVE_CHAT_ON
+
         def step_depth_check(_d):
             global DEPTH_CHECK
             DEPTH_CHECK = not DEPTH_CHECK
@@ -7752,6 +7756,9 @@ class SettingsPanel:
             SettingRow("dexterity_check", "Dexterity check",
                        lambda: "On" if DEXTERITY_CHECK else "Off",
                        step_dexterity_check, toggle=True),
+            SettingRow("live_chat", "Live chat (voice button)",
+                       lambda: "On" if LIVE_CHAT_ON else "Off",
+                       step_live_chat, toggle=True),
             SettingRow("depth_check", "Alpha-Flux before a press",
                        lambda: "On" if DEPTH_CHECK else "Off",
                        step_depth_check, toggle=True),
@@ -8668,6 +8675,7 @@ def save_settings(cam: CameraSettings, grid: Grid):
             "grip_ask_model": GRIP_ASK_MODEL,
             "err_auto": ERR_AUTO,
             "interactive_mode": INTERACTIVE_MODE,
+            "live_chat": LIVE_CHAT_ON,
             "interactive_limit": INTERACTIVE_RECOVER_LIMIT,
             "check_mode": CHECK_MODE,
             "err_final": ERR_FINAL,
@@ -8879,6 +8887,8 @@ def load_settings():
     # Interactive mode is ERR on the go's switch now (2026-12-02): a save
     # from before it follows ERR-go's own setting.
     global INTERACTIVE_MODE, INTERACTIVE_RECOVER_LIMIT, CHECK_MODE
+    global LIVE_CHAT_ON
+    LIVE_CHAT_ON = behaviour.get("live_chat") is True
     if isinstance(behaviour.get("interactive_mode"), bool):
         INTERACTIVE_MODE = behaviour["interactive_mode"]
     else:
@@ -21578,6 +21588,12 @@ def enforce_gripper_targets(text: str, objects, task="", grips=None, seen=None):
                 c = parse_coordinate(m.get("pick_cell") or "")
                 if c is not None:
                     fold_cells.add(c)
+            if garment_family(o):
+                # A pickup anywhere on the cloth in a fold task is a fold
+                # point, never the "left side" grip: after a fold that went
+                # wrong the re-plan's corner is not any cell of the recipe
+                # of the cloth as it lies now (user, 2026-12-07).
+                fold_cells |= _cells_of(o)
 
     def on_board(c):
         return 0 <= c[0] < CONFIG.n_cols and 0 <= c[1] < CONFIG.n_rows
@@ -26471,6 +26487,10 @@ DEPTH_MODEL_NAME = "Depth Anything V2 Base"
 DEPTH_MODEL_DIR = os.path.join(DEPTH_AI_DIR, "Depth-Anything-V2-Base-hf")
 DEPTH_MODEL_FILES = ("config.json", "preprocessor_config.json", "model.safetensors")
 DEPTH_CHECK = True
+# Live chat (the voice button by the prompt box) is off until Settings turns it
+# on (user, 2026-12-07: "remove live feature ... we should be able to enable it
+# via settings"); its code stays.
+LIVE_CHAT_ON = False
 # Height in cm = DEPTH_GAIN_CM x (how far the model puts a point above the
 # board, as a share of the board's own reading). Measured 2026-12-01 on the
 # saved board photos: a 2.5 cm sponge reads 0.45, a plate's inner base 0.1.
@@ -31756,7 +31776,21 @@ def s1_score(f, k, near=S1_NEAR_OTHER_CELLS) -> float:
                         + (f.get("solid", 1) - k.get("solid", 1)) ** 2) / (2 * S1_SHAPE_SIGMA ** 2)))
     d = math.hypot(f["c"][0] - k["at"][0], f["c"][1] - k["at"][1])
     place = math.exp(-(d / max(near, 0.5)) ** 2)
-    return col * size * sides * math.sqrt(shape) * math.sqrt(place)
+    score = col * size * sides * math.sqrt(shape) * math.sqrt(place)
+    # A folded, crumpled or squashed object (a cloth after its first fold) is
+    # no longer its old size or shape, but it is the same colour, smaller, and
+    # lies mostly inside the footprint it had: HOS X's own look still calls
+    # it that object, a little below a true match (user, 2026-12-07: when a
+    # fold's first corner shifts the cloth, the rest must still find it).
+    kp, fp = k.get("pts"), f.get("pts")
+    if (kp is not None and fp is not None and col >= 0.6
+            and 0.2 <= f["area"] / k["area"] <= 1.15):
+        mine = [(float(x), float(y)) for x, y in fp.reshape(-1, 2)]
+        old = [(float(x), float(y)) for x, y in kp.reshape(-1, 2)]
+        whole = _poly_overlap(mine, mine)
+        if whole > 0 and _poly_overlap(mine, old) / whole >= 0.7:
+            score = max(score, 0.7 * col)
+    return score
 
 
 def s1_rename(snap, namer):
@@ -32122,10 +32156,37 @@ def repickup_plan(cmds, index, old, new, moved=(0, 0), fold=False):
           if 0 < index <= len(cmds) else None)
     gi = index - 1 if gm else None
     was = parse_coordinate(f"{gm.group(1)}{gm.group(2)}") if gm else None
+    remap = None
     if fold and was is not None and c_new is not None and c_old is not None:
         d = (_round_cells(c_new[0] - c_old[0]), _round_cells(c_new[1] - c_old[1]))
         grip = (was[0] + d[0], was[1] + d[1])
         shift = d
+        po, pn = old.get("polygon") or (), new.get("polygon") or ()
+        if len(po) >= 3 and len(pn) >= 3:
+            ao = abs(_poly_feats(po)["area"]) or 1e-6
+            an = abs(_poly_feats(pn)["area"])
+            if not 0.85 <= an / ao <= 1.18:
+                # The cloth is no longer the size it was (a fold is made, or a
+                # corner is short): sliding the points by the centre's change
+                # would leave the cloth. Each point keeps its place in the
+                # cloth's box instead -- a corner stays a corner (user,
+                # 2026-12-07: when one corner shifts the cloth, the next must
+                # still reach it).
+                ox0, oy0 = min(q[0] for q in po), min(q[1] for q in po)
+                ox1, oy1 = max(q[0] for q in po), max(q[1] for q in po)
+                nx0, ny0 = min(q[0] for q in pn), min(q[1] for q in pn)
+                nx1, ny1 = max(q[0] for q in pn), max(q[1] for q in pn)
+
+                def remap(cell, _b=(ox0, oy0, ox1, oy1, nx0, ny0, nx1, ny1)):
+                    a0, b0, a1, b1, c0, d0, c1, d1 = _b
+                    u = min(1.0, max(0.0, (cell[0] + 0.5 - a0) / max(a1 - a0, 1e-6)))
+                    v = min(1.0, max(0.0, (cell[1] + 0.5 - b0) / max(b1 - b0, 1e-6)))
+                    return (int(min(max(math.floor(c0 + u * (c1 - c0) - 1e-6), 0),
+                                    CONFIG.n_cols - 1)),
+                            int(min(max(math.floor(d0 + v * (d1 - d0) - 1e-6), 0),
+                                    CONFIG.n_rows - 1)))
+                grip = remap(was)
+                shift = (0, 0)
     else:
         pt = geometric_grip(new, reachable_cells())
         grip = micro_macro_cell(pt) if pt is not None else parse_coordinate(
@@ -32159,6 +32220,14 @@ def repickup_plan(cmds, index, old, new, moved=(0, 0), fold=False):
                 route.append((j, c))
         elif _bare_step(cmds[j]) == "keep":
             break
+    if remap is not None:
+        for j, c in route:
+            cmds[j] = _set_goto_cell(cmds[j], *remap(c))
+        info.update({"was": coordinate_name(*was) if was is not None else "",
+                     "now": coordinate_name(*grip), "shift": (0, 0),
+                     "route": [coordinate_name(*remap(c)) for _, c in route],
+                     "kept_route": False})
+        return cmds, index, info
     moved_ok = all(0 <= c[0] + shift[0] < CONFIG.n_cols
                    and 0 <= c[1] + shift[1] < CONFIG.n_rows for _, c in route)
     if shift != (0, 0) and moved_ok:
@@ -44659,6 +44728,8 @@ SETTING_TIPS = {
     "vision_names": "Shows each object's name on the camera picture.",
     "namer_model": "The model that names the objects.",
     "dexterity_check": "Checks that the gripper can do the task before it runs.",
+    "live_chat": "Shows the Live chat button by the prompt box: talk to HOS X by voice, "
+                 "and it does tasks, asks to clarify, and answers. Off by default.",
     "depth_check": "Before a plan that presses, measures the board's heights from the "
                    "top camera. The plan is accepted only on flat cells.",
     "depth_incline": "Where a little incline becomes too much. Higher lets a press "
@@ -45436,7 +45507,7 @@ SETTINGS_SECTION_TAB = {
 SETTINGS_KEY_TAB = {
     "depth_check": "depth", "depth_incline": "depth", "depth_gain": "depth",
     "interactive_limit": "checks", "check_mode": "checks",
-    "dexterity_check": "checks", "main_grid": "board", "namer_model": "",
+    "dexterity_check": "checks", "live_chat": "checks", "main_grid": "board", "namer_model": "",
 }
 SETTINGS_TAB_ABOUT = {
     "general": "How HOS X looks and how much it tells you.",
@@ -51847,8 +51918,8 @@ def a3_compose_layout(x, y, width, k=1):
     (user, 2026-12-06: "near the text box, like how it is in ChatGPT")."""
     w = int(width // k)
     send = w - 22 - A3_BTN
-    live = send - 8 - A3_BTN
-    mic = live - 8 - A3_BTN
+    live = send - 8 - A3_BTN if LIVE_CHAT_ON else send       # off: no button, no gap
+    mic = (live if LIVE_CHAT_ON else send) - 8 - A3_BTN
     hist = mic - 8 - A3_BTN
     top = 17
     bottom = top + A3_EDIT_H
@@ -51858,7 +51929,8 @@ def a3_compose_layout(x, y, width, k=1):
     return {"edit": at(26, top, hist - 8, bottom),
             "history": at(hist, bottom - A3_BTN, hist + A3_BTN, bottom),
             "mic": at(mic, bottom - A3_BTN, mic + A3_BTN, bottom),
-            "live": at(live, bottom - A3_BTN, live + A3_BTN, bottom),
+            "live": at(live, bottom - A3_BTN,
+                       live + (A3_BTN if LIVE_CHAT_ON else 0), bottom),
             "send": at(send, bottom - A3_BTN, send + A3_BTN, bottom)}
 
 
@@ -52185,6 +52257,7 @@ class AISidebar:
         self.mic_btn = Button("", *lay["mic"], "ai_mic")
         self.live_btn = Button("", *lay["live"], "ai_live")
         self.history_btn = Button("", *lay["history"], "ai_history")
+        self._lay_live = LIVE_CHAT_ON
         ew = round(button_width("Examples", outlined=True))
         cw = round(button_width("Check"))
         self.examples_btn = Button("Examples", right - ew, y0 + 4, right,
@@ -52952,6 +53025,8 @@ class AISidebar:
         message box with ChatGPT's line under it, then whichever popover is
         open. (`shadow` is left from when the panel floated; unused.)"""
         mx, my = mouse
+        if getattr(self, "_lay_live", None) != LIVE_CHAT_ON:
+            self.set_geometry(self.x0, self.y0, self.width, self.height)   # Live chat switched
         if card:
             self.paint_card(canvas)
 
@@ -53078,10 +53153,11 @@ class AISidebar:
         b = self.live_btn
         live = getattr(state, "live_chat", None)
         info = live.panel() if live is not None and live.on else None
-        a3_live_button(canvas, b.x0, b.y0, on=info is not None,
-                       phase=(info or {}).get("phase", "off"),
-                       level=(info or {}).get("level", 0.0),
-                       hover=self._over(b, mx, my), k=k)
+        if LIVE_CHAT_ON:
+            a3_live_button(canvas, b.x0, b.y0, on=info is not None,
+                           phase=(info or {}).get("phase", "off"),
+                           level=(info or {}).get("level", 0.0),
+                           hover=self._over(b, mx, my), k=k)
         b = self.send_btn
         a3_round_button(canvas, b.x0, b.y0, "send", busy=busy,
                         hover=self._over(b, mx, my), k=k)
@@ -57595,6 +57671,8 @@ def main():
         live = state.live_chat
         if live.on:
             return live.close()
+        if not LIVE_CHAT_ON:
+            return "Live chat is off. Turn it on in Settings."
         if MIC.active:
             return "Finish the voice take first (press the microphone), then Live chat."
         return live.open()
@@ -58826,6 +58904,8 @@ def main():
                   + (", then the final check" if ERR_FINAL else ""))
             park_after_task(check=ERR_FINAL)
         collect_transcript()
+        if not LIVE_CHAT_ON and state.live_chat.on:
+            state.live_chat.close()                  # switched off in Settings
         state.live_chat.tick()
         if MIC.active and MIC.elapsed() > STT_MAX_SECONDS:
             toggle_voice(state)
@@ -63070,8 +63150,37 @@ def feed_and_log_checks():
     print("[feed+log] checks passed")
 
 
+def live_chat_switch_checks():
+    """Live chat is off until Settings turns it on (user, 2026-12-07): off,
+    the bar has no voice button and no gap; on, it is back; the switch is a
+    Settings row and a saved behaviour that loads back."""
+    def check(ok, what):
+        if not ok:
+            raise AssertionError(what)
+    was = LIVE_CHAT_ON
+    try:
+        globals()["LIVE_CHAT_ON"] = False
+        off = a3_compose_layout(0, 0, 400, 1)
+        check(off["live"][0] == off["live"][2], "off: the Live chat button still has a size")
+        check(off["mic"][2] + 8 == off["send"][0], "off: a gap is left where Live chat was")
+        sb = AISidebar(0, 0, 420, 700)
+        check(sb.hit_test((sb.live_btn.x0 + sb.live_btn.x1) // 2, sb.live_btn.y0 + 5) != "ai_live",
+              "off: the Live chat button can still be clicked")
+        globals()["LIVE_CHAT_ON"] = True
+        on = a3_compose_layout(0, 0, 400, 1)
+        check(on["live"][2] > on["live"][0] and on["live"][2] + 8 == on["send"][0]
+              and on["mic"][2] + 8 == on["live"][0], "on: the Live chat button is not between mic and send")
+        check(AISidebar(0, 0, 420, 700)._lay_live is True, "on: the sidebar was not laid out with it")
+        check('"live_chat"' in inspect.getsource(save_settings)
+              and 'behaviour.get("live_chat")' in inspect.getsource(load_settings),
+              "Live chat is not saved or loaded")
+    finally:
+        globals()["LIVE_CHAT_ON"] = was
+
+
 def _run_single_file_self_test_impl():
     """Exercise the critical gripper/state paths without any sidecar files."""
+    globals()["LIVE_CHAT_ON"] = True       # the Live chat button's checks need it on
     checks_top = 0
 
     def check_top(condition, message):
@@ -69026,6 +69135,7 @@ def _run_single_file_self_test_impl():
     alpha_flux_checks()
     alpha_flux_view_checks()
     live_chat_checks()
+    live_chat_switch_checks()
     providers_settings_checks()
     interactive_mode_checks()
     interactive_gate_checks()

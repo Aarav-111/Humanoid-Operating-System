@@ -114,6 +114,7 @@ The major and minor changes in HOS, from the first commit (22 December 2025) to 
 - **Minor: Alpha-Flux (6 Dec).** Live per-pixel flatness map: flat, slightly not flat, not flat.
 - **Minor: S(x) Preview 6 (6 Dec).** Initials menu, Alpha-Flux grades, Yes/No pop-up for a not-flat surface.
 - **Minor: Individual models (6 Dec).** Vision AI, Task planner and Error Rebounds AI run on their own, without HOS X.
+- **Minor: S(x) Preview 8 (7 Dec).** Yellow "cannot verify" for tasks that can't be judged, much stronger AprilTag tracking in low light, blurred rounded-corner board view, Interactive mode switch with a gpt-6-luna check before each sub-step and a 100-step guide, live voice-style chat that runs tasks, turn system (yaw/roll/pitch, simulator only), and direct left-grip pickups (Y then X, no end adjusting).
 
 ## Coming next
 

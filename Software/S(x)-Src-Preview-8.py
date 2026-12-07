@@ -32156,7 +32156,7 @@ def repickup_plan(cmds, index, old, new, moved=(0, 0), fold=False):
           if 0 < index <= len(cmds) else None)
     gi = index - 1 if gm else None
     was = parse_coordinate(f"{gm.group(1)}{gm.group(2)}") if gm else None
-    remap = None
+    remap_cell = None
     if fold and was is not None and c_new is not None and c_old is not None:
         d = (_round_cells(c_new[0] - c_old[0]), _round_cells(c_new[1] - c_old[1]))
         grip = (was[0] + d[0], was[1] + d[1])
@@ -32177,7 +32177,7 @@ def repickup_plan(cmds, index, old, new, moved=(0, 0), fold=False):
                 nx0, ny0 = min(q[0] for q in pn), min(q[1] for q in pn)
                 nx1, ny1 = max(q[0] for q in pn), max(q[1] for q in pn)
 
-                def remap(cell, _b=(ox0, oy0, ox1, oy1, nx0, ny0, nx1, ny1)):
+                def _remap_def(cell, _b=(ox0, oy0, ox1, oy1, nx0, ny0, nx1, ny1)):
                     a0, b0, a1, b1, c0, d0, c1, d1 = _b
                     u = min(1.0, max(0.0, (cell[0] + 0.5 - a0) / max(a1 - a0, 1e-6)))
                     v = min(1.0, max(0.0, (cell[1] + 0.5 - b0) / max(b1 - b0, 1e-6)))
@@ -32185,7 +32185,8 @@ def repickup_plan(cmds, index, old, new, moved=(0, 0), fold=False):
                                     CONFIG.n_cols - 1)),
                             int(min(max(math.floor(d0 + v * (d1 - d0) - 1e-6), 0),
                                     CONFIG.n_rows - 1)))
-                grip = remap(was)
+                remap_cell = _remap_def
+                grip = remap_cell(was)
                 shift = (0, 0)
     else:
         pt = geometric_grip(new, reachable_cells())
@@ -32220,12 +32221,12 @@ def repickup_plan(cmds, index, old, new, moved=(0, 0), fold=False):
                 route.append((j, c))
         elif _bare_step(cmds[j]) == "keep":
             break
-    if remap is not None:
+    if remap_cell is not None:
         for j, c in route:
-            cmds[j] = _set_goto_cell(cmds[j], *remap(c))
+            cmds[j] = _set_goto_cell(cmds[j], *remap_cell(c))
         info.update({"was": coordinate_name(*was) if was is not None else "",
                      "now": coordinate_name(*grip), "shift": (0, 0),
-                     "route": [coordinate_name(*remap(c)) for _, c in route],
+                     "route": [coordinate_name(*remap_cell(c)) for _, c in route],
                      "kept_route": False})
         return cmds, index, info
     moved_ok = all(0 <= c[0] + shift[0] < CONFIG.n_cols
@@ -33398,6 +33399,9 @@ _CHECK_TERM_RE = re.compile(
     r'|"(?P<text>[^"]+)")\s*', re.I)
 
 
+DEST_TEXT_RE = re.compile(r"the (.+?) is still where .*\(([A-Z]{1,2}\d{1,2})\)")
+
+
 def is_check_line(cmd) -> bool:
     """True for a plan's IF line (interactive mode)."""
     return bool(CHECK_LINE_RE.match(str(cmd or "").strip()))
@@ -33526,7 +33530,8 @@ def strip_checks(text):
     for raw, cmd in lines:
         if cmd is not None and is_check_line(cmd):
             spec = parse_check_line(cmd)
-            free = [t for t in spec["terms"] if t["kind"] == "text"]
+            free = [t for t in spec["terms"] if t["kind"] == "text"
+                    and not DEST_TEXT_RE.search(t["text"])]   # HOS X's own: rebuilt
             if free and last is not None:
                 custom.append((last, check_line(free, spec["else"])))
             continue
@@ -33595,6 +33600,25 @@ def _pickup_object(plain, k, objs, task="", slips=None):
     return plan_pickup_object(plain, k, objs, slips)
 
 
+def _destination_object(objs, cell, carried):
+    """The name of the object (not the carried one, not a garment) standing on the
+    put-down `cell` in the board as planned -- what the carry lands on -- or None."""
+    if cell is None:
+        return None
+    pt = (float(cell[0]) + 0.5, float(cell[1]) + 0.5)
+    best = None
+    for o in objs or ():
+        if o is carried or not o.get("polygon") or len(o["polygon"]) < 3:
+            continue
+        if str(o.get("name") or "").strip().lower() in ("", "robot"):
+            continue
+        if _dist_to_poly(pt, o["polygon"]) <= 0.0:
+            area = abs(cv2.contourArea(np.array(o["polygon"], np.float32)))
+            if best is None or area < best[0]:
+                best = (area, str(o["name"]))
+    return best[1] if best else None
+
+
 def add_interactive_checks(text, objects, task="", custom=()):
     """The plan with its IF lines (interactive mode, user 2026-12-02): after
     each pickup the object is held; before a keep that carried it somewhere
@@ -33641,9 +33665,18 @@ def add_interactive_checks(text, objects, task="", custom=()):
         bare = None if goto else _bare_step(cmd)
         if bare == "keep" and held and not held["fold"] and held["gotos"] > 0:
             to = parse_coordinate(_cell_before(cmds, k) or "")
+            dest = _destination_object(objs, to, held["obj"])
             if (held["from"] is None or to is None or held["obj"] is None
-                    or _cheb(held["from"], to) >= held_reach(held["obj"])):
-                put(check_line([{"kind": "held", "object": held["name"]}]))
+                    or _cheb(held["from"], to) >= held_reach(held["obj"]) or dest):
+                if (held["from"] is None or to is None or held["obj"] is None
+                        or _cheb(held["from"], to) >= held_reach(held["obj"])):
+                    put(check_line([{"kind": "held", "object": held["name"]}]))
+                if dest:
+                    # whatever the put-down lands on (a plate, a box, a shelf) can have
+                    # been moved since the plan was made: ask before putting down
+                    put(check_line([{"kind": "text",
+                                     "text": f"the {dest} is still where the {held['name']} "
+                                             f"is being taken to ({coordinate_name(*to)})"}]))
         out.append((raw if re.match(r"^\s*\d+\.", raw) or not raw.strip()
                     or cmd.lower() == "task_completed" else f"1. {cmd}", cmd))
         if goto:
@@ -47953,6 +47986,7 @@ def live_chat_checks():
     launched as typed, one clarifying question, spoken answers, spoken
     progress, barge-in, the echo filter, the speaker's queue, and the button
     and panel."""
+    globals()["LIVE_CHAT_ON"] = True    # the button and panel exist only with the switch on
     def check(ok, what):
         if not ok:
             raise AssertionError(what)
@@ -48663,8 +48697,9 @@ def interactive_mode_checks():
                 "3. goto_coordinate = M, 6\n4. keep\n5. Task_Completed")
         out, added = add_interactive_checks(move, objs, "put the sponge on the plate")
         oc = parse_plan_commands(out)
-        check(oc[2] == oc[4] == "IF held(sponge) THEN continue ELSE recover" and len(added) == 2
-              and oc[5] == "keep", f"the move's checks: {oc}")
+        check(oc[2] == oc[4] == "IF held(sponge) THEN continue ELSE recover" and len(added) == 3
+              and "the plate is still where the sponge is being taken to" in oc[5]
+              and oc[6] == "keep", f"the move's checks: {oc}")
         check(add_interactive_checks(out, objs, "put the sponge on the plate")[0] == out
               and strip_checks(out)[0].splitlines() == move.splitlines(),
               "adding or stripping checks is not stable")
@@ -48899,7 +48934,12 @@ def interactive_mode_checks():
                   f"the keep's IF line did not wait: {started} {run.index} {run.mode}")
             pending.clear()
             tick()
-            check(run.index == 5 and run.mode != "gate", "the keep did not start after its check")
+            check(started == [2, 4, 5] and run.mode == "gate" and run.index == 5,
+                  f"the put-down's own check (the plate is still there) did not wait: "
+                  f"{started} {run.index} {run.mode}")
+            pending.clear()
+            tick()
+            check(run.index == 6 and run.mode != "gate", "the keep did not start after its check")
             tick(6)
             check(run.finished, "the run did not end after its checks")
             # no step of any kind -- a move included -- starts while a check
@@ -56553,6 +56593,68 @@ def main():
         state.exec_cancelled = True
         chat_say(state, role, msg)
 
+    def recover_destination(job):
+        """The put-down's target (a plate, a box, a shelf) is no longer where the
+        plan was made for: the object is still in the claws, so nothing is parked
+        and nothing is let go. HOS X finds the target again by colour and shape,
+        goes to where it is now and checks there. False when it cannot (the
+        normal recovery then parks and plans again)."""
+        if len(job.terms) != 1 or job.terms[0]["kind"] != "text":
+            return False
+        m = DEST_TEXT_RE.search(job.terms[0]["text"])
+        if not m:
+            return False
+        try:
+            known, before, _info = decision_reference()
+            dest = _find_object(known, m.group(1))
+            view = vision.view()
+            if dest is None or view is None:
+                return False
+            sc, at = s1_find_target(view, dest, before=before)
+            c0 = _centre_point(dest)
+            if at is None or c0 is None or sc < 0.3:
+                return False
+            cmds = list(runner.commands)
+            j = next((q for q in range(job.index - 1, -1, -1)
+                      if GOTO_RE.match(str(cmds[q]).strip())), None)
+            old = parse_coordinate(m.group(2))
+            if j is None or old is None:
+                return False
+            dc, dr = at[0] - c0[0], at[1] - c0[1]
+            if math.hypot(dc, dr) < 1.0:
+                return False                   # it did not move: the check is wrong, not the plan
+            new = (int(min(max(old[0] + round(dc), 0), CONFIG.n_cols - 1)),
+                   int(min(max(old[1] + round(dr), 0), CONFIG.n_rows - 1)))
+            text = job.terms[0]["text"].replace(f"({m.group(2)})", f"({coordinate_name(*new)})")
+            rest = [_set_goto_cell(cmds[j], *new),
+                    check_line([{"kind": "text", "text": text}])] + cmds[job.index + 1:]
+        except Exception as e:
+            print(f"[recover] could not follow the moved {job.terms[0]['text'][:40]} ({e})")
+            return False
+        for c in state.checks:
+            c.handled = True
+        state.checks = []
+        state.recovers += 1
+        plan = "# Take it to where the target is now, then carry on.\n" + "\n".join(
+            f"{i + 1}. {c}" for i, c in enumerate(rest))
+        runner.load(plan)
+        sim.load(runner.commands)
+        chat_say(state, "assistant",
+                 f"{INTERACTIVE_NAME}: the {m.group(1)} is not where it was - it moved "
+                 f"{math.hypot(dc, dr):.1f} cells. Carrying it to {coordinate_name(*new)} "
+                 f"(still held) and carrying on.")
+        chat_plan(state, runner.commands)
+        state.plan_text = plan
+        ref = dict(state.dseq_ref or {})
+        ref["objects"] = [moved_object(o, dc, dr) if o is dest else o
+                          for o in list(ref.get("objects") or [])]
+        state.dseq_ref = ref
+        state.resume_run = True
+        mark_execution_start()
+        runner.start(state)
+        state.status_message = "The target moved - carrying on to where it is now."
+        return True
+
     def start_recovery(job):
         """A check said NO: the robot stops where it is, the head goes up,
         the jaws open and the gantry parks on C18 for a clear look; then the
@@ -56567,6 +56669,8 @@ def main():
                              f"{state.recovers} time{'s' if state.recovers != 1 else ''} "
                              f"in this task - stopping here. Put it right by hand, or "
                              f"give the task again.")
+            return
+        if recover_destination(job):
             return
         if state.dseq is not None:
             cancel_decision_sequence("interactive mode is recovering")
@@ -63151,6 +63255,7 @@ def feed_and_log_checks():
 
 
 def live_chat_switch_checks():
+    import inspect
     """Live chat is off until Settings turns it on (user, 2026-12-07): off,
     the bar has no voice button and no gap; on, it is back; the switch is a
     Settings row and a saved behaviour that loads back."""

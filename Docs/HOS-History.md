@@ -115,6 +115,7 @@ The major and minor changes in HOS, from the first commit (22 December 2025) to 
 - **Minor: S(x) Preview 6 (6 Dec).** Initials menu, Alpha-Flux grades, Yes/No pop-up for a not-flat surface.
 - **Minor: Individual models (6 Dec).** Vision AI, Task planner and Error Rebounds AI run on their own, without HOS X.
 - **Minor: S(x) Preview 8 (7 Dec).** Yellow "cannot verify" for tasks that can't be judged, much stronger AprilTag tracking in low light, blurred rounded-corner board view, Interactive mode switch with a gpt-6-luna check before each sub-step and a 100-step guide, voice-style live chat (off by default, switch in Settings), turn system (yaw/roll/pitch, simulator only), and direct left-grip pickups (Y then X, no end adjusting).
+- **Minor: S(x) Preview 9 (7 Dec).** Interactive recovery approaches every re-pickup from the left, and the gantry parks on C18 by driving fully down, stopping on the row, then fully left (one side at a time, no rounded corners). Main screen: Teach a Task and ERR Studio moved into "More actions", and a small Simulation switch turns the practice run off.
 
 ## Coming next
 

@@ -237,7 +237,7 @@ K9D-v2 scored 93.80% on LIBERO-PRO under the full official protocol, over all 10
 
 ### 19 October 2026: S(x) preview (HOS X)
 
-- The S(x) preview went through Preview-1 to Preview-3 ([9ca4149](https://github.com/Aarav-111/Humanoid-Operating-System/commit/9ca4149), [bf82d60](https://github.com/Aarav-111/Humanoid-Operating-System/commit/bf82d60), [384c4e0](https://github.com/Aarav-111/Humanoid-Operating-System/commit/384c4e0)). The current file is [S(x)-Src-Preview-5.py](Software/S%28x%29-Src-Preview-5.py).
+- The S(x) preview went through Preview-1 to Preview-3 ([9ca4149](https://github.com/Aarav-111/Humanoid-Operating-System/commit/9ca4149), [bf82d60](https://github.com/Aarav-111/Humanoid-Operating-System/commit/bf82d60), [384c4e0](https://github.com/Aarav-111/Humanoid-Operating-System/commit/384c4e0)). The current file is [S(x)-Src-Preview-12.py](Software/S%28x%29-Src-Preview-12.py).
 - New in the app: a micro trigonometry correction panel, a support camera view, a time-of-flight sensor monitor and pickup check, a grip reachability check, a magnifier, a light and dark theme, and chat prompts for missing task details.
 - It is a preview build and the code changes often. Install the packages it imports before you run it.
 
@@ -608,7 +608,7 @@ A typical task costs about **$0.006 (about Rs 0.59)** in API calls: about $0.60 
 
 | Folder | What you will find |
 | --- | --- |
-| [Software](Software) | S1.5-SRC (HOS 1.5) and the S(x) preview for HOS X (Preview-5) |
+| [Software](Software) | S1.5-SRC (HOS 1.5) and the S(x) preview for HOS X (Preview-12) |
 | [Hardware](Hardware) | Firmware, the hardware documentation and 3D models |
 | [Simulation/Virtual](Simulation/Virtual) | K5D (the MMRO version), K9D-v1.py (type your own task), K9D-v2 (the code that ran on LIBERO-PRO) and K9D-Sim (K9D-v2 in large cluttered scenes) |
 | [Simulation/Physical](Simulation/Physical) | A3-Terra |
@@ -624,7 +624,7 @@ A typical task costs about **$0.006 (about Rs 0.59)** in API calls: about $0.60 
 
 | Folder | Files |
 | --- | --- |
-| Software | [S1.5-SRC.py](Software/S1.5-SRC.py) · [S(x)-Src-Preview-5.py](Software/S%28x%29-Src-Preview-5.py) |
+| Software | [S1.5-SRC.py](Software/S1.5-SRC.py) · [S(x)-Src-Preview-12.py](Software/S%28x%29-Src-Preview-12.py) |
 | Hardware/Firmware | [Shell_x.ino](Hardware/Firmware/Shell_x.ino) · [Shell_1.5.ino](Hardware/Firmware/Shell_1.5.ino) |
 | Hardware (docs) | [HOS Documentation v3.0, Shell-x (PDF)](Hardware/HOS-Documentation-v3.0.pdf) |
 | Hardware/3D Models | [apriltag-connector](Hardware/3D%20Models/apriltag-connector.stl) · [basic-robot](Hardware/3D%20Models/basic-robot.stl) · [gripper-part-1](Hardware/3D%20Models/gripper-part-1.stl) · [gripper-part-2-sponge](Hardware/3D%20Models/gripper-part-2-sponge.stl) · [hub](Hardware/3D%20Models/hub.stl) · [l-bracket](Hardware/3D%20Models/l-bracket.stl) · [legs](Hardware/3D%20Models/legs.stl) · [pulley-mount](Hardware/3D%20Models/pulley-mount.stl) · [xy-interaxis-connector](Hardware/3D%20Models/xy-interaxis-connector.stl) · [y-axis-holder](Hardware/3D%20Models/y-axis-holder.stl) · [z-axis-mounter](Hardware/3D%20Models/z-axis-mounter.stl) |

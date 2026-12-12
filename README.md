@@ -107,7 +107,7 @@ Instead of training isolated models per task (the approach used by most VLA mode
   <img src="assets/hos-stats.svg" alt="HOS at a glance: 1.5 release, 99% MMRO, 1000x cheaper vision, 8x cheaper planner" width="80%">
 </p>
 
-**Status (5 December 2026):** HOS 1.5 is the current release (11 October 2026). HOS X launches in December 2026. HOS 1.0 and earlier were retired on 30 November 2026. HOS 2.0 is planned for late January or early February 2027. HOS is built by Prolabs Robotics in Bengaluru, India, and is backed by investor funding from Makers Asylum.
+**Status (12 December 2026):** HOS 1.5 is the current release (11 October 2026). HOS X launches in December 2026. HOS 1.0 and earlier were retired on 30 November 2026. HOS 2.0 is planned for late January or early February 2027. HOS is built by Prolabs Robotics in Bengaluru, India, and is backed by investor funding from Makers Asylum. The [HOS newsletter](https://prolabsrobotics.substack.com) comes out weekly on Substack.
 
 ---
 
@@ -174,6 +174,11 @@ timeline
 ---
 
 ## News
+
+### 6 December 2026: Independent re-run, and the newsletter moves to Substack
+
+- **Independent re-run requested.** We asked the LIBERO team (UT Austin) and the LIBERO-PRO team to re-run the frozen K9D-v2 code themselves. We offered to pay the API cost. All eval logs and data are in this repository, under [Benchmarks/LIBERO-PRO/K9D-v2](Benchmarks/LIBERO-PRO/K9D-v2).
+- **Newsletter on Substack.** The HOS newsletter now lives at [prolabsrobotics.substack.com](https://prolabsrobotics.substack.com) and goes out weekly.
 
 ### 5 December 2026: K9D-v2 reaches 93.8% on LIBERO-PRO
 <!-- libero-pro-v2:update -->
@@ -643,7 +648,7 @@ A typical task costs about **$0.006 (about Rs 0.59)** in API calls: about $0.60 
 
 ## Roadmap
 
-Next up: the HOS X launch (December 2026), the arXiv version of the LIBERO-PRO paper, the second IEEE paper, the camera-ready gripper files, and HOS 2.0 in late January or early February 2027.
+Next up: the HOS X launch (December 2026), the arXiv and SSRN versions of the LIBERO-PRO paper (submitted 5 December 2026, in review), the second IEEE paper, the camera-ready gripper files, and HOS 2.0 in late January or early February 2027.
 
 <p align="center">
   <img src="assets/hos-roadmap.svg" alt="Roadmap: done, now and next, with HOS X and HOS 2.0" width="80%">
@@ -725,7 +730,8 @@ Team Contact: [prolabsrobotics@gmail.com](mailto:prolabsrobotics@gmail.com)
 | LIBERO-PRO data | [Hugging Face: Aarav111/HOS-LIBERO-Pro-Results](https://huggingface.co/datasets/Aarav111/HOS-LIBERO-Pro-Results) |
 | Product Hunt | [Humanoid Operating System](https://www.producthunt.com/products/humanoid-operating-system) |
 | Hackaday | [Humanoid Operating System](https://hackaday.io/project/205206-humanoid-operating-system) |
-| Newsletter, collaboration and questions | [prolabsrobotics@gmail.com](mailto:prolabsrobotics@gmail.com) |
+| Newsletter | [prolabsrobotics.substack.com](https://prolabsrobotics.substack.com) |
+| Collaboration and questions | [prolabsrobotics@gmail.com](mailto:prolabsrobotics@gmail.com) |
 
 ---
 

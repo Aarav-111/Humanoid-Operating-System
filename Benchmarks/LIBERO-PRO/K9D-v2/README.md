@@ -4,19 +4,22 @@
   <img src="../../../assets/badges/libero-pro-v2-total.svg" alt="total">
   <img src="../../../assets/badges/libero-pro-v2-episodes.svg" alt="episodes">
   <img src="../../../assets/badges/libero-pro-v2-protocol.svg" alt="protocol">
-  <img src="../../../assets/badges/libero-pro-v2-calls.svg" alt="model calls per episode">
+  <img src="../../../assets/badges/libero-pro-v2-camera.svg" alt="cameras used: colour + depth">
+  <img src="../../../assets/badges/libero-pro-v2-calls.svg" alt="planner calls: 69 before the run, 0 during episodes">
 </p>
 
 # K9D-v2 on LIBERO-PRO: 93.80% under the official protocol
 
 **Total (the benchmark's own metric, the mean of its 20 suite × perturbation cells): 93.80%**, over all 10,000
-episodes, with every task counted, including three tasks whose published files are defective.
+episodes, with every task counted, including three tasks whose published files are defective. The run used the
+simulator's depth images as well as colour, and its planner was called 69 times before the run; please read
+["Read this first"](#read-this-first-depth-model-calls-and-how-the-skills-were-made) below.
 
 K9D-v2 is the second version of K9D, the planner and skill system of the Humanoid Operating System (HOS) by Prolabs
 Robotics. It does not learn its motions from demonstrations. A language model reads each task once, from its first
 camera frame, and names the objects and the steps. Then, in every episode, the robot finds the named objects again in
-3D with its own cameras, acts on them with general skills, and checks every result. No model is called during an
-episode.
+3D from its own cameras' colour and depth images, acts on them with general skills, and checks every result. No model
+is called during an episode; the planner is called only before the run (69 calls for all tasks, section 6).
 
 This page explains how the run was done, what the robot was and was not allowed to know, what went wrong, and where
 every file that backs the number is. Everything here can be checked.
@@ -27,14 +30,42 @@ every file that backs the number is. Everything here can be checked.
 
 **Data on Hugging Face:** [Aarav111/HOS-LIBERO-Pro-Results](https://huggingface.co/datasets/Aarav111/HOS-LIBERO-Pro-Results) holds the scores, the evaluation and episode logs, the frozen code, the run report, the paper and the highlights video, byte-for-byte the same as the files here, with SHA-256 checksums and a citation entry.
 
+## Read this first: depth, model calls and how the skills were made
+
+Added 13 December 2026, after questions from an outside reviewer. Three points could be misread in earlier versions of
+this page, so they are stated plainly here.
+
+**1. The 93.8% run used depth as well as colour.** In every episode K9D-v2 read the simulator's depth images from
+both cameras (`camera_depths=True`), not only the colour images. Depth is not part of LIBERO's default observations,
+and many researchers treat simulator depth as privileged information for LIBERO: the published policies use colour
+images only, and a real robot's colour cameras do not give the simulator's clean depth. So **the 93.8% should be read
+as a result with colour plus depth input, and it is not directly comparable with colour-only results.** Every part of
+K9D-v2 that finds, measures or checks an object (the 3D segments, grounding, grasp and placement geometry, the lift
+and slip checks) is built on the point cloud made from depth. A colour-only version of K9D-v2, with no depth at any
+point (setting `K9D_RGB_ONLY`), is being built now. It has no score yet. Once it has been run under the same official
+protocol, it will be reported separately and will not replace this result or be mixed with it.
+
+**2. "0 model calls" means no model calls during the 10,000 episodes.** No language model or other model was called
+while the official episodes ran, and the API key was not in the run's environment. The planner (gpt-6-luna) was
+called before the run: **69 planning calls** on 2 December 2026, 18:27 to 18:47 IST, to make one plan for each of the
+200 official tasks and the 3 repaired tasks (10 tasks per call, each group asked 3 times, up to 5 times when the
+answers disagreed), plus 1 call that tested the API key on development frames: **70 calls, $0.6134 in all**. The
+per-call log is `proof/planner_usage.jsonl`; section 6 has the details. During development, the skills were tested
+with plans that gpt-6-luna had made from development frames; the number of calls used for those plans is not recorded
+in this folder.
+
+**3. How the skills were made, how they work, and the compute used.** See section 7: 7.1 (what the skills are and how
+they work), 7.2 (how they were made, including where simulator state was used during development) and 7.3 (compute).
+
 ## Contents
+- Read this first: depth, model calls and how the skills were made
 - 1. Results at a glance
 - 2. What LIBERO-PRO is
 - 3. The official protocol we followed
 - 4. The fairness rules
 - 5. How K9D-v2 works
 - 6. The planner (the only model) and its calls
-- 7. How it was developed
+- 7. How it was developed (7.1 what the skills are and how they work, 7.2 how they were made, 7.3 compute used)
 - 8. The runs: timeline and machine
 - 9. Full results
 - 10. Failure analysis
@@ -54,7 +85,9 @@ every file that backs the number is. Everything here can be checked.
 | Without all 5 tasks that scored 0 | 96.21% (of 9,750 episodes) |
 | The 3 defective tasks, repaired, run separately (never in the headline) | 146 of 150 (97.3%) |
 | Tasks with 50 of 50 | 130 of 200 |
+| Camera input | colour **and depth** from both cameras (simulator depth, see "Read this first") |
 | Model calls during the 10,000 episodes | 0 |
+| Planner calls before the run, to make the sealed plans | 69 (plus 1 key test), $0.61 |
 
 <p align="center"><img src="../../../assets/libero-pro-v2/cells.svg" alt="Success rate per cell" width="88%"></p>
 
@@ -99,6 +132,9 @@ captured once, planned once and sealed with SHA-256 before the run (`proof/SEAL.
 
 Note (13 December 2026): the gate is a rule the code follows, not something the code enforces; see section 13, note 6.
 
+Note (13 December 2026): the depth images in the left-hand column are the simulator's own depth, which many treat as
+privileged information for LIBERO. See "Read this first".
+
 ## 5. How K9D-v2 works
 
 **Plan once.** Before a task's episodes, its first frame becomes numbered 3D segments. The planner sees the
@@ -125,10 +161,12 @@ the drawer move) and a recovery (grasp again from another side, push a neighbour
 | --- | --- |
 | Model | gpt-6-luna (OpenAI), through its API |
 | Input | each task's first official frame (after the 10 waiting steps) and its instruction, nothing else |
-| Calls | 69 planning calls for all 200 official tasks and the 3 repaired tasks, $0.61; one more call tested the key on development frames (70 calls, $0.6134 in all) |
+| Calls | 69 planning calls for all 200 official tasks and the 3 repaired tasks, $0.6098; one more call tested the key on development frames (70 calls, $0.6134 in all) |
+| What the calls were for | only to make the plans: 10 tasks per call, each group of tasks asked 3 times (up to 5) for the vote below |
+| Tokens (69 calls) | 4,274,577 input, 364,734 output (282,586 of them reasoning), reasoning effort "medium" |
 | Votes | each task planned 3 times, up to 5 when the answers disagree; the largest group of agreeing plans wins |
 | When | 2 December 2026, before any official episode; the plans and frames were hashed and sealed |
-| During the run | no model was called; the API key was not present in the run's environment |
+| During the run | no model was called; the API key was not present in the run's environment. This is what "0 model calls" on this page means |
 
 The per-call log (tokens, seconds, cost) is `proof/planner_usage.jsonl`; the plans are `proof/plans_official.json`.
 
@@ -153,6 +191,63 @@ cameras' 256 x 256; see section 13, note 3.
 
 Note (13 December 2026): see section 13, notes 2, 4 and 5, for what this development means for the comparison and
 for the wording of the seal.
+
+### 7.1 What the skills are and how they work
+
+The skills are hand-written Python code, not a learned model. There is no neural network in the policy and no training
+step: nothing was fitted to demonstrations or to LIBERO data. The ten files on the policy's code path
+(`official_eval.py`, `ksense.py`, `perceive.py`, `vscene.py`, `vground.py`, `vskills.py`, `vfixtures.py`, `vmicro.py`,
+`vrack.py`, `skills.py`; all in [Simulation/Virtual/K9D-v2](../../../Simulation/Virtual/K9D-v2)) hold about 12,000
+lines; the largest, `vskills.py`, about 5,300.
+
+Each skill takes one plan step (for example pick "the black bowl", then place_in "the basket"), the point cloud built
+from the two cameras' colour and depth images, the hand pose, the finger positions and joint angles, and the robot's
+own model (for reach and collision checks). In outline:
+
+| Skill | What it does | How it checks itself |
+| --- | --- | --- |
+| pick | chooses a grasp from the measured shape (rim pinch for bowls and plates, face pinch for boxes, chord pinch for wide things, handle grasp for mugs), checks with the robot model that the arm can reach it without hitting neighbours, moves in and closes | did the object lift, is it still held |
+| place_in, place_on | measures the target's floor and walls, finds a free spot, checks that the way down is clear for the held object's outline, lowers and lets go | where the object ended up; a nudge if it is off centre |
+| open, close | finds the drawer front and handle from the measured cabinet, pulls or pushes along the drawer's axis | how far the drawer moved |
+| turn_on | turns a stove knob | the knob's angle as seen by the wrist camera |
+| push, microwave door, wine rack | fixture skills that follow the measured geometry (a push path, the door's arc, the rack's bars) | the measured result of the move |
+
+When a check fails and steps remain, the skill recovers: it grasps again from another side, pushes a neighbour aside,
+or looks again and retries. No skill names a task, a scene or an object. The numbers inside the skills (distances,
+speeds, angles, margins) are fixed values chosen during development; 478 distinct `K9D_` setting names appear in the
+ten policy files, each with a default in the code. The official run set only one of them explicitly
+(`K9D_RGB_ONLY=0`, in the start manifest's `settings`); all others ran at their defaults in the frozen code.
+
+### 7.2 How the skills were made
+
+- **Engineered, not trained.** Aarav Jaisingh wrote and tuned the skills with Claude (Anthropic) as a coding
+  assistant (section 16). K9D-v2 is the second version of K9D; the first, K9D-v1, finished its official LIBERO-PRO run
+  (88.3%) on 30 November 2026 (commit `7806cf8`; its results were later removed from this repository in commit
+  `59d5b7e`).
+- **The development loop.** Run a development round (one episode of each of the 200 tasks, on fresh random layouts
+  from a development seed); read the logs and videos of the failed episodes; find the root cause; write a general rule
+  (no task, scene or object named); test it paired (the same development episodes with and without the change); keep
+  it only if it gained more than it lost. The changes of 1 to 3 December, with their tests and results, are in
+  `proof/DEVLOG_2026-12-02.md` and `proof/FIX_LOG_2026-12-03.md`.
+- **Simulator state was used to diagnose failures during development, never by the policy.** `devtruth.py` runs a
+  development round and, after each episode, reads the simulator's own record of the goal (whether each goal
+  condition holds, and how far apart the objects' middles are), so that the cause of a failure could be judged. Some
+  findings in the development log come from it (for example "truth 1.8 cm"). It is not imported by
+  `official_eval.py` and did not run in the official run, but it is one way in which simulator state shaped the skills.
+- **Scale.** `proof/dev_rounds.json` lists 23 full development rounds (4,599 episodes). Paired tests, single-task
+  checks and earlier development added more episodes; their total is not recorded.
+- **Not recorded.** When development of K9D-v2 began and how many hours it took are not recorded in this folder. The
+  code was added to this repository as one frozen copy (commit `ed4290a`, 5 December 2026), so the git history does
+  not show how it was developed. The planner code (`vplan_ff.py`) also contains a client for Claude Sonnet 5.5, added
+  during development (development log); the sealed plans and the planner log show only gpt-6-luna.
+
+### 7.3 Compute used
+
+| Stage | Compute |
+| --- | --- |
+| Official run | one cloud machine, 2 CPU cores, 8 GB memory, no GPU, MuJoCo rendering through EGL; 3 episodes in parallel; 3 Dec 15:29 to 5 Dec 02:45 IST (about 35 hours of wall-clock time, including two machine restarts); 32.9 seconds per episode on average |
+| Planner, before the run | 69 calls to gpt-6-luna on OpenAI's servers, 2 Dec 18:27 to 18:47 IST: 4,274,577 input and 364,734 output tokens, 2,871 seconds of model time summed over the calls, $0.6098; with the key test, 70 calls and $0.6134 |
+| Development of the skills | CPU simulation in MuJoCo; no model of any kind was trained. The development machine, its total CPU hours and the planner calls for the development plans are not recorded in this folder |
 
 ## 8. The runs: timeline and machine
 
@@ -269,7 +364,9 @@ Some papers average only the four perturbation types without Env: there K9D-v2 s
 strongest published system (MFM-VLA with a code policy, [arXiv:2611.31452](https://arxiv.org/abs/2611.31452)).
 
 The models in the table are end-to-end policies trained on demonstrations; K9D-v2 is a different kind of system:
-1. It uses the depth channel of the two cameras; the published VLA results use colour only.
+1. It uses the simulator's depth images from the two cameras, which many treat as privileged information for LIBERO;
+   the published VLA results use colour only. A colour-only run of K9D-v2 is in progress and will be reported
+   separately.
 2. Its planner is a large general-purpose language model, called before the run (never during an episode).
 3. Its skills are engineered, not learned, and were developed on LIBERO-PRO's own tasks (on random layouts).
 4. Each plan was made from the first frame of the task's episode 0, so in 1 of a task's 50 episodes the planner had
@@ -281,6 +378,8 @@ The models in the table are end-to-end policies trained on demonstrations; K9D-v
 - This shows that LIBERO-PRO's tasks can be solved reliably by a system that grounds what it is asked to do in what it
   sees and checks its own actions. It does not show that such a system is better than a learned policy on every kind
   of task.
+- The result uses the simulator's depth images as well as colour, so it is a colour plus depth result (see "Read this
+  first"). A colour-only run is in progress and has no score yet.
 - The simulator gives clean depth and simple contact physics; the physical robots of HOS do not, and the same
   protocol on hardware is our next step.
 - Two tasks were never solved and three cannot be solved as published; LIBERO-10 (86.0%) is the weakest suite.

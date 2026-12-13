@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210" height="22" role="img" aria-label="cameras used: colour + depth">
+  <rect width="210" height="22" rx="4" fill="#555"/><rect x="98" width="112" height="22" rx="4" fill="#d35400"/>
+  <rect x="98" width="6" height="22" fill="#d35400"/>
+  <g fill="#fff" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="11">
+    <text x="49.0" y="15">cameras used</text><text x="154.0" y="15" font-weight="bold">colour + depth</text>
+  </g>
+</svg>

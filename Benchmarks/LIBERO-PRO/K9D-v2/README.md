@@ -97,6 +97,8 @@ LIBERO fall to between 40% and 53% here, and close to zero when the objects are 
 One module (`ksense.py`) is the only gate between the simulator and the policy. The official first frames were
 captured once, planned once and sealed with SHA-256 before the run (`proof/SEAL.txt`).
 
+Note (13 December 2026): the gate is a rule the code follows, not something the code enforces; see section 13, note 6.
+
 ## 5. How K9D-v2 works
 
 **Plan once.** Before a task's episodes, its first frame becomes numbered 3D segments. The planner sees the
@@ -130,6 +132,9 @@ the drawer move) and a recovery (grasp again from another side, push a neighbour
 
 The per-call log (tokens, seconds, cost) is `proof/planner_usage.jsonl`; the plans are `proof/plans_official.json`.
 
+Note (13 December 2026): the planner's two pictures were rendered at 1024 x 1024 pixels from the same moment, not at the
+cameras' 256 x 256; see section 13, note 3.
+
 ## 7. How it was developed
 
 - **Never on the test setups.** Development used fresh random layouts of the same 200 tasks, generated from
@@ -145,6 +150,9 @@ The per-call log (tokens, seconds, cost) is `proof/planner_usage.jsonl`; the pla
 - **Development rounds** (one episode of each of the 200 tasks per round, `proof/dev_rounds.json`): the last three,
   with the near-final code, scored 98.5%, 95.9% and 97.9% on the 195 tasks outside section 11; the official run
   scored 96.21% on the same tasks.
+
+Note (13 December 2026): see section 13, notes 2, 4 and 5, for what this development means for the comparison and
+for the wording of the seal.
 
 ## 8. The runs: timeline and machine
 
@@ -162,6 +170,9 @@ The per-call log (tokens, seconds, cost) is `proof/planner_usage.jsonl`; the pla
 
 Machine: one cloud machine with 2 CPU cores, 8 GB of memory and no GPU; MuJoCo rendering through EGL. An episode took
 32.9 seconds on average. Only the frozen code ran during the official run (`logs/watchdog.log`).
+
+Note (13 December 2026): besides the two machine restarts, the operating system killed an episode's process 94 times
+during the run; see section 13, note 1.
 
 ## 9. Full results
 
@@ -274,6 +285,48 @@ The models in the table are end-to-end policies trained on demonstrations; K9D-v
   protocol on hardware is our next step.
 - Two tasks were never solved and three cannot be solved as published; LIBERO-10 (86.0%) is the weakest suite.
 - This is our second official run of K9D-v2 (the first was stopped, section 8).
+
+**Self-audit notes (13 December 2026).** A recheck of this folder, done the way a hostile reviewer would, found the
+score, the episode counts and all the hashes correct. It also found these gaps in how the run is described above:
+
+1. **Process restarts.** Besides the two machine restarts, the operating system killed an episode's process 94 times
+   (exit code -9; `results/run_log.txt`), in 22 tasks (most often `libero_10_env-4`, 20 times;
+   `libero_spatial_env-0`, 13; `libero_spatial_env-6`, 10). Each time, `official_run.py` started the process
+   again at the first unfinished episode, so an episode cut off part-way was run again from its start. In all, 99
+   episodes were the first episode of a restarted process (the rows with `first_frame_match: false` in
+   `results/official_eval.jsonl`). 94 of them succeeded (94.9%), against 1,231 of 1,301 (94.6%) for the other
+   episodes of the same 28 tasks. Only `libero_10_env-4` setup 13 died twice and was counted as a failure.
+2. **Tuned with knowledge of the benchmark.** The skills were developed on the same 200 task files that the official
+   run used (random layouts, not the official setups). The planner prompt also carries knowledge of LIBERO-PRO's
+   perturbations: rule 8 in `vplan_ff.py` (line 89) tells the planner that an object can be swapped for one of another
+   colour, size or shape while the instruction keeps the old words, and that colours can be changed on purpose. The
+   reference cards (`catalog/catalog.png`, rule at line 113) show the original LIBERO products. K9D-v2 is not trained
+   on LIBERO data, but its prompt and skills were shaped with these tasks and perturbation types in mind.
+3. **Sharper planner pictures.** The planner's two images were rendered from the same simulator state at 1024 x 1024
+   pixels (`vfirst.py` line 46, setting `K9D_FF_HIRES`, default 1024), not at the benchmark cameras' 256 x 256. They
+   show the same moment from the same cameras. The 3D segments and every episode use the 256 x 256 pictures.
+4. **Seal wording.** `proof/SEAL.txt` says the plans were "not opened during dev work". That held when it was written
+   on 2 December. Before the official run, the plans' step structure was compared with the development plans
+   (`proof/OFFICIAL_RUN_PROTOCOL.md`), and development rounds o50 to o62 ran the sealed plans on development seeds
+   (section 7). The plans themselves never changed: their hash is the same in the seal, both manifests and the frozen
+   code zip. The seal also names a run time of 3 December, 9 PM IST; the official run started at 15:29 that day.
+5. **Feedback from the stopped run.** The stopped first run used the official setups, and 4 of the 11 changes kept
+   afterwards were prompted by its failures (section 8). Each was reproduced on development seeds and written as a
+   general rule, but this is still feedback from the test set, so the second run was not fully blind.
+6. **The sensing gate is not enforced.** `ksense.py` is the only module that reads the robot's sensors and the
+   calibration, but the policy code also holds the simulator object: it sends actions through it, renders the two
+   cameras (`rgbdepth.py`, `vfirst.py`), draws the robot's own body (`rgbmarks.py`) and records the videos
+   (`krecord.py`). Nothing in the code blocks a read of object state; that the run makes no such read is checked by
+   reading the code. Two debug settings read object positions and only save them to a file (`K9D_DUMP_PLATE` and
+   `K9D_DUMP_TARGET`, `vskills.py` lines 1668 and 4455); neither was set in the official run (the start manifest's
+   `settings` lists only `K9D_RGB_ONLY=0`). Some development files in the code folder, such as `lpplan.py`, read
+   object positions; none of them is imported by `official_eval.py`.
+7. **Task files are not hashed.** The manifest hashes our code, plans, frames and the 3 repaired task files, but not
+   the 200 official task (`.bddl`) files or their setup (init) files. The perturbed task files are not in LIBERO-PRO's
+   git repository; they come from its Hugging Face dataset
+   ([zhouxueyang/LIBERO-Pro](https://huggingface.co/datasets/zhouxueyang/LIBERO-Pro)), not from commit
+   `eafdb809426b`. The manifest also records the LIBERO-PRO checkout as changed (`libero_pro_dirty: true`, from
+   `git status --porcelain`, which also counts files git does not track) without listing which files.
 
 ## 14. How to check it
 

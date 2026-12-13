@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use HOS in your work, please cite it as below."
+title: "Humanoid Operating System (HOS)"
+abstract: "An open, LLM-powered operating system for humanoid robots, built by Prolabs Robotics in Bengaluru, India."
+type: software
+authors:
+  - family-names: Jaisingh
+    given-names: Aarav
+    affiliation: Prolabs Robotics
+    email: aaravjaisingh@gmail.com
+repository-code: "https://github.com/Aarav-111/Humanoid-Operating-System"
+url: "https://sites.google.com/view/prolabsrobotics/HOS"
+license: MIT
+keywords:
+  - humanoid robot
+  - robotics
+  - large language models
+  - LIBERO-PRO
+date-released: 2026-09-21

@@ -8,6 +8,41 @@ plans in `proof/plans_official.json` are reused, so no language model is called.
 If you also want to make fresh plans with the planner instead of reusing ours, write to aaravjaisingh@gmail.com:
 we pay the API cost.
 
+## Quick check (no simulator)
+
+Check the published records (no LIBERO install, no simulator, a few seconds; needs only Python 3, tested with 3.13):
+
+```
+python3 rerun/verify.py
+```
+
+It checks that the evaluation log is complete (10,000 episodes, setups 0-49 of all 200 tasks), recomputes the 93.80%
+and every count line of `results/SCORE.txt`, compares the per-task logs with the evaluation log, checks the code,
+plans and first-frame hashes against the manifests and `proof/SEAL.txt`, checks the planner record, and reports the
+process restarts. It prints PASS or FAIL for each of 17 checks and exits with code 0 only when all pass.
+
+## One-command rerun
+
+Rerun episodes with one command, run from this folder's parent (`Benchmarks/LIBERO-PRO/K9D-v2`). It does steps 2 to 6
+of the long way below, in order, and still needs what step 1 lists (Linux, Python 3.10, git, unzip, EGL libraries):
+
+```
+python3 rerun/rerun.py WORK                 # one cell: LIBERO-Goal with language changes, 500 episodes
+python3 rerun/rerun.py WORK --suite libero_10 --set env --episodes 0-9
+python3 rerun/rerun.py WORK --all           # all 200 tasks
+python3 rerun/rerun.py WORK --dry-run       # print the steps, run nothing
+```
+
+`rerun.py` runs `setup.sh`, downloads the task files from Hugging Face (or takes your copy with
+`--task-files DIR`), regenerates and compares the first frames, runs the episodes with the sealed plans and compares
+them with the official run. **So far `rerun.py` has been tested only as a dry run** (13 Dec 2026): the machine it was
+written on had no Python 3.10 and could not reach Hugging Face. If a step fails, run that step by hand as described
+below, and please tell us.
+
+## The long way, step by step
+
+The same rerun, one step at a time.
+
 ## 1. What you need
 
 - Linux (Ubuntu 22.04 tested) with Python 3.10, git and unzip.

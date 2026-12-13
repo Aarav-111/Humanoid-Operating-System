@@ -1,0 +1,24 @@
+# K9D-v2 rerun environment (Python 3.10).
+# numpy, mujoco and robosuite are the versions recorded in results/manifest_start.json.
+# The other versions were not recorded in the run; these are the versions this guide was tested with on 13 Dec 2026.
+numpy==1.24.4
+mujoco==2.3.7
+robosuite==1.4.0
+scipy==1.15.3
+opencv-python-headless==4.11.0.86
+numba==0.68.1
+bddl==1.0.1
+easydict==1.9
+future==0.18.2
+cloudpickle==2.1.0
+gym==0.25.2
+pyyaml==6.0.4
+termcolor==3.3.0
+pillow==12.3.0
+pynput==1.8.2
+pyopengl==3.1.10
+imageio==2.38.0
+imageio-ffmpeg==0.8.2
+matplotlib==3.10.9
+hydra-core==1.2.0
+# torch is installed on its own (see RERUN.md), because LIBERO's benchmark loader imports it.

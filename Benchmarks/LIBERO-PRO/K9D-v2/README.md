@@ -288,7 +288,9 @@ The models in the table are end-to-end policies trained on demonstrations; K9D-v
 5. Watch any episode: `videos/episodes/<task>/<task>-epNN.mp4` is the video of every one of the 10,000 official
    episodes (NN is the starting-setup index), `videos/repaired/` holds the 150 repaired-task episodes,
    `videos/highlights.mp4` shows one successful episode per cell, and `videos/SHA256SUMS.txt` lists every video's hash.
-6. Download the same files from Hugging Face: [Aarav111/HOS-LIBERO-Pro-Results](https://huggingface.co/datasets/Aarav111/HOS-LIBERO-Pro-Results)
+6. Rerun it yourself: [rerun/RERUN.md](rerun/RERUN.md) sets up the frozen code on a clean machine, checks the first
+   frames against the sealed hashes and compares your episodes with ours. No GPU or API key needed.
+7. Download the same files from Hugging Face: [Aarav111/HOS-LIBERO-Pro-Results](https://huggingface.co/datasets/Aarav111/HOS-LIBERO-Pro-Results)
    has the scores, the evaluation and episode logs, the frozen code, the report and the paper, and its
    `SHA256SUMS.txt` lists their hashes.
 
@@ -306,6 +308,7 @@ The models in the table are end-to-end policies trained on demonstrations; K9D-v
 | `logs/stopped_first_run/` | the stopped first run: summary, manifest, results, logs and its code |
 | `proof/` | sealed plans and votes, seal file, planner usage, fix log, development log, protocol, development rounds, first-frame hashes and samples |
 | `code/K9D-v2_frozen_code.zip` | the frozen code as it was at the start of the run |
+| `rerun/` | guide and scripts for rerunning the frozen code yourself (`RERUN.md`) |
 | `report/K9D-v2_LIBERO-PRO_Report.pdf` | the run report |
 | `videos/episodes/` | the video of every one of the 10,000 official episodes, one folder per task |
 | `videos/repaired/` | the videos of the 150 repaired-task episodes |

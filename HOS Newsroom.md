@@ -1,1 +1,105 @@
+<h1 align="center">HOS Newsroom</h1>
 
+<p align="center"><b>The big HOS news of 2026, newest first.</b><br>Built by Prolabs Robotics, Bengaluru, India.</p>
+
+---
+
+## December 2026
+
+### 14 December: HOS X launch is coming
+- HOS X is getting ready for launch: our biggest launch yet.
+- HOS X adds **3D manipulation**.
+- HOS X scores **59%** on HOS-BT (L2, real hardware), about double HOS 1.5 (29.8%).
+- Team: Aarav J. (Lead), Siyona C. (Co-Lead), Mathew T. (Systems Engineer).
+
+### 6 December: Independent re-run, newsletter moves to Substack
+- We asked the LIBERO team (UT Austin) and the LIBERO-PRO team to re-run the frozen K9D-v2 code themselves, and offered to pay the API cost.
+- All eval logs and data are on GitHub in [Benchmarks/LIBERO-PRO](Benchmarks/LIBERO-PRO).
+- The HOS newsletter is now weekly on [prolabsrobotics.substack.com](https://prolabsrobotics.substack.com).
+
+### 5 December: K9D-v2 hits 93.8% on LIBERO-PRO
+- K9D-v2, the HOS planner and skill system, scored **93.8%** on a full official LIBERO-PRO run: frozen code, fixed seeds, camera-only, one planner.
+- Paper "One Look Is All You Need" submitted to arXiv (cs.RO, cross-listed cs.AI).
+- No GPU needed: a laptop plus the robot is all it takes.
+
+### 2 December: arXiv endorsement
+- The LIBERO-PRO paper got its arXiv endorsement from Xueyang Zhou, first author of LIBERO-PRO.
+
+## November 2026
+
+### 30 November: HOS 1.0 and earlier retired
+- HOS 1.0 and older versions no longer get fixes or support. Use HOS 1.5, or HOS X.
+
+### 24 November: HOS-BT benchmark released
+- **HOS-BT**, our own physical benchmark, compares HOS models on 10 real household tasks (Hard, Super hard, Near-impossible).
+- It replaces Robobench. Scores: [Score-Justification-and-Calculation](Benchmarks/HOS-BT/Score-Justification-and-Calculation).
+- HOS X moved to December 2026 to keep quality high. HOS 2.0 set for late January or early February 2027.
+
+### 23 November: Makers Asylum funding and precision gripper
+- HOS is now **backed by investor funding from Makers Asylum**.
+- The camera-ready gripper uses back EMF readings for positioning: **15x fewer errors** in physical accuracy.
+- New IEEE paper on HOS methods coming soon.
+- Hiring student interns (robotics and maths): prolabsrobotics@gmail.com.
+
+### 22 November: Shell-X hardware guide
+- Shell-X firmware ([Shell_x.ino](Hardware/Firmware/Shell_x.ino)) and the new [HOS-Documentation-v3.0.pdf](Hardware/HOS-Documentation-v3.0.pdf) are out.
+- Robot assembly costs under ₹3,000.
+
+### 3 November: HOS newsletter launched
+- First issue of the HOS newsletter on feature updates.
+- Older virtual simulators (K1, K1.5, K3D, K3.5D) removed.
+
+## October 2026
+
+### 25 October: Hardware docs for open source certification
+- Hardware guide v2.5 written for OSHWA certification (CC BY-SA 4.0 docs, CERN-OHL-S-2.0 hardware).
+
+### 21 October: HOS 1.5 benchmarked on HOS-BT
+- HOS 1.5 scored **29.8%** on HOS-BT L2 (real hardware).
+
+### 17 to 19 October: MIT License, HOS X preview
+- HOS is now under the standard **MIT License**.
+- HOS on [Product Hunt](https://www.producthunt.com/products/humanoid-operating-system).
+- S(x) preview builds of HOS X (Preview-1 to Preview-3).
+- Repo reorganised: Simulation/Virtual and Physical, Hardware/Firmware.
+
+### 11 October: HOS 1.5 released
+- Task compilation, S1.5-SRC and Re-execute.
+- Demo: [HOS 1.5 task compilation](https://www.youtube.com/watch?v=wpmh6HE-oz8).
+
+## September 2026
+
+### 21 September: HOS 0.9, first public launch
+- HOS 0.9 shipped with the S1-SRC app and Shell 0.9 firmware (Arduino Uno + CNC Shield).
+- Built up fast through Shell 0.5 to 0.8 and S0.7 / S0.8 in early September.
+
+## August 2026
+
+### 6 August: A2.6-Sol physical simulator
+- A2.6-Sol released for the physical robot, after A2.3 and A2.4 in July.
+- 29 August: Teach Studio 11 and A3-Terra, a vision-augmented LLM task planner for the gantry.
+
+## June to July 2026
+
+### MMRO benchmark: 99%
+- HOS scored **99% on MMRO**, the highest score recorded on the benchmark. Dataset and answers in [Benchmarks/MMRO](Benchmarks/MMRO).
+- K5D autonomous agent (observe, reason, plan, execute, replan) launched, with benchmarking tasks added on 5 July.
+- A1 and A2 physical simulators created (28 to 30 June).
+
+## April to May 2026
+
+### 7 April: Big HOS update
+- New K1, K1.5 and K3D virtual simulators, hardware documentation, and connectors for Arduino, ESP32 and Raspberry Pi.
+- 26 to 28 May: K5D testing build and K3.6D.
+
+## January to March 2026
+
+### Robotic arm and Cartesian gantry
+- 7 January: HOS Robotic Arm ER 1.0 preview and High Level Planner 1.0 preview.
+- 13 to 16 January: Robotic Arm ER 2.0 configs (delta and non-delta).
+- 21 February: Cartesian gantry robot simulation with AI integration.
+- 7 March: K2 simulator.
+
+---
+
+<p align="center"><b>Next up:</b> HOS X launch (December 2026) and HOS 2.0, a 45 cm reach robotic arm on NEMA 17 steppers (late January or early February 2027).</p>

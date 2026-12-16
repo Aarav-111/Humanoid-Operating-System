@@ -2753,12 +2753,13 @@ class HeadTracker:
             moving = self.moving
         return moving is None and self.down_left(now) <= self.UP_TOL_S
 
-    def lift_time(self, now=None) -> float:
+    def lift_time(self, now=None, extra=None) -> float:
         """How long an hu brings the head fully back up from here: the down
-        time left, plus the lift's AUTO_LIFT_EXTRA_S."""
+        time left, plus the lift's `extra` (AUTO_LIFT_EXTRA_S; a pickup's is
+        PICKUP_LIFT_EXTRA_S)."""
         cap = max(self.longest_s, AUTO_RELEASE_DURATION_S)
         return (min(self.down_left(now), cap) * max(1.0, AUTO_PICKUP_HU_SCALE)
-                + AUTO_LIFT_EXTRA_S)
+                + (AUTO_LIFT_EXTRA_S if extra is None else extra))
 
     def brought_down(self, now=None):
         """The limit switch was pressed with no move down of ours running:
@@ -2779,21 +2780,23 @@ class HeadTracker:
 HEAD = HeadTracker()
 
 
-def full_lift_s(hd_s, scale=1.0, already_down=False, now=None) -> float:
+def full_lift_s(hd_s, scale=1.0, already_down=False, now=None, extra=None) -> float:
     """How long hu runs to bring the head fully back up after a pickup's or a
     press's hd that took `hd_s` (user, 2026-11-25: "the amount of time you are
     going down in HD is the same amount of time you need to come up in HU,
     not less. Actually, do 2 seconds more"). Never less than that hd, nor
     than all the way the head has gone down since it was last fully up (an
     hd stopped half way before, a press pressed again: HEAD), times `scale`
-    (at least 1), plus AUTO_LIFT_EXTRA_S. `already_down`: the board refused
+    (at least 1), plus `extra`: AUTO_LIFT_EXTRA_S, and for a pickup
+    PICKUP_LIFT_EXTRA_S (user, 2026-12-16: "in pickup, when it does HU, add
+    4 more seconds for it to do hu"). `already_down`: the board refused
     the hd, the switch already pressed (the joystick had taken the head down
     onto the work) -- a whole descent, the longest one measured."""
     whole = max(HEAD.longest_s, hd_s, AUTO_RELEASE_DURATION_S)
     down = max(hd_s, min(HEAD.down_left(now), whole))
     if already_down and down <= GRIP_DOWN_ARM_S:
         down = HEAD.longest_s or AUTO_RELEASE_DURATION_S
-    return down * max(1.0, scale) + AUTO_LIFT_EXTRA_S
+    return down * max(1.0, scale) + (AUTO_LIFT_EXTRA_S if extra is None else extra)
 
 
 class SerialLines:
@@ -2999,6 +3002,7 @@ AUTO_PICKUP_COIL_S = 0.5
 AUTO_PICKUP_COIL_GAP_S = 0.2
 AUTO_PICKUP_HU_SCALE = 1.0
 AUTO_LIFT_EXTRA_S = 3.0
+PICKUP_LIFT_EXTRA_S = 7.0
 PICKUP_AFTER_G90_S = 5.0
 G90_TURN_MAX_S = 8.0
 AUTO_GRIP_P1_SETTLE_S = 0.5
@@ -3036,6 +3040,7 @@ AUTO_GRIPPER_TIMING_SETTINGS = {
     "pickup_coil_s": ("AUTO_PICKUP_COIL_S", 0.0, 5.0, 0.1),
     "pickup_hu_scale": ("AUTO_PICKUP_HU_SCALE", 1.0, 2.0, 0.05),
     "lift_extra_s": ("AUTO_LIFT_EXTRA_S", 0.0, 10.0, 0.1),
+    "pickup_lift_extra_s": ("PICKUP_LIFT_EXTRA_S", 0.0, 20.0, 0.1),
     "command_delay_s": ("AUTO_GRIP_COMMAND_DELAY_S", 0.1, 5.0, 0.1),
     "g90_settle_s": ("AUTO_GRIP_P1_SETTLE_S", 0.1, 3.0, 0.1),
     "action_gap_s": ("AUTO_ACTION_GAP_S", 0.05, 3.0, 0.05),
@@ -8662,7 +8667,10 @@ class SettingsPanel:
             SettingRow("auto_hu_scale", "Pickup HU lift scale",
                        lambda: f"{AUTO_PICKUP_HU_SCALE:.2f}x",
                        lambda d: step_auto_gripper_timing("pickup_hu_scale", d)),
-            SettingRow("auto_lift_extra", "HU longer than HD (pickup, press)",
+            SettingRow("auto_pickup_lift_extra", "Pickup: HU longer than HD",
+                       lambda: f"+{PICKUP_LIFT_EXTRA_S:.1f}s",
+                       lambda d: step_auto_gripper_timing("pickup_lift_extra_s", d)),
+            SettingRow("auto_lift_extra", "Press: HU longer than HD",
                        lambda: f"+{AUTO_LIFT_EXTRA_S:.1f}s",
                        lambda d: step_auto_gripper_timing("lift_extra_s", d)),
             SettingRow("pretask_hu", "While planning: 1. hu (head up)",
@@ -11232,7 +11240,8 @@ class GripperPanel:
                 and now >= self.auto_grip_up_until):
             hu_duration = full_lift_s(self.auto_grip_down_duration,
                                       AUTO_PICKUP_HU_SCALE,
-                                      self.auto_grip_already_down, now)
+                                      self.auto_grip_already_down, now,
+                                      PICKUP_LIFT_EXTRA_S)
             if ARDUINO.send_command(HEIGHT_UP_CMD):
                 self._tof_mark("bottom_to", now)
                 self.auto_grip_phase = self.AUTO_GRIP_UP
@@ -11475,7 +11484,7 @@ class GripperPanel:
         """
         if (self.offset_action == "pickup" and self.offset_phase != "safety_lift"
                 and getattr(ARDUINO, "connected", False) and not HEAD.is_up()):
-            lift = HEAD.lift_time()
+            lift = HEAD.lift_time(extra=PICKUP_LIFT_EXTRA_S)
             if ARDUINO.send_command(HEIGHT_UP_CMD):
                 self._safety_msg = message
                 self.offset_phase = "safety_lift"
@@ -14239,6 +14248,7 @@ def call_planner(client, *, model, messages, max_tokens, stage, reasoning):
         system = origin_text(system) + "\n\n" + origin_note()
         turns = [dict(t, content=origin_text(t["content"]))
                  if isinstance(t["content"], str) else t for t in turns]
+        skills = origin_text(skills) if skills else skills
     if skills:
         turns.insert(0, {"role": "developer", "content": skills})
     kw = {"model": bare, "instructions": system, "input": turns,
@@ -14548,6 +14558,8 @@ VISION_LIMITS = {"conf_thres": (0.05, 0.95, 0.05),
                  "outline_px": (1, 6, 1)}
 
 REGION_BACKGROUND_SHARE = 0.75
+SURFACE_SPAN = 0.9
+SURFACE_MIN_SHARE = 0.3
 COMPONENT_CONTAINMENT = 0.90
 NAMER_MAX_SIDE = 1600
 NAMER_MAX_TOKENS = 4000
@@ -15016,15 +15028,27 @@ def keep_on_board(objects, box):
     """Drops any object whose centre is off the board, and the board's own
     surface: it comes back as one shape covering most of the box (measured
     93% on the bench), which would otherwise make everything on it look like
-    a part."""
+    a part -- or, with many things on the board cut out of it, as a shape
+    reaching across the whole box (SURFACE_SPAN each way) that still covers
+    SURFACE_MIN_SHARE of it (user, 2026-12-16: a cluttered board's surface,
+    62% of it, was named "assorted clothes" and swallowed every cloth)."""
     x0, y0, x1, y1 = box
-    background = REGION_BACKGROUND_SHARE * max(1.0, (x1 - x0) * (y1 - y0))
+    w, h = max(1.0, x1 - x0), max(1.0, y1 - y0)
+    background = REGION_BACKGROUND_SHARE * w * h
     kept = []
     for contours in objects:
         bx1, by1, bx2, by2 = object_bbox(contours)
         cx, cy = (bx1 + bx2) / 2, (by1 + by2) / 2
-        if x0 <= cx <= x1 and y0 <= cy <= y1 and object_area(contours) < background:
-            kept.append(contours)
+        if not (x0 <= cx <= x1 and y0 <= cy <= y1):
+            continue
+        area = object_area(contours)
+        if area >= background:
+            continue
+        if ((min(bx2, x1) - max(bx1, x0)) >= SURFACE_SPAN * w
+                and (min(by2, y1) - max(by1, y0)) >= SURFACE_SPAN * h
+                and area >= SURFACE_MIN_SHARE * w * h):
+            continue
+        kept.append(contours)
     return kept
 
 
@@ -15058,23 +15082,58 @@ def drop_tag_objects(objects, tag_pts):
     return kept
 
 
-def label_points(objects, parents):
-    """A spot well inside each object for its number: the point farthest from its
-    edge, ignoring the area its own parts cover, so a notebook's number doesn't
-    land on its logo.
-    """
-    points = []
-    for i, contours in enumerate(objects):
-        x1, y1, x2, y2 = object_bbox(contours)
-        mask = np.zeros((y2 - y1 + 1, x2 - x1 + 1), np.uint8)
-        cv2.drawContours(mask, [c - (x1, y1) for c in contours], -1, 255, -1)
+def label_points(objects, parents, sizes, room):
+    """[(x, y, anchor)]: where the middle of each object's number goes. Its
+    best spot is the point farthest from its edge, ignoring the area smaller
+    outlines cover, so a notebook's number doesn't land on its logo. No
+    number covers another one or hangs out of the picture `room` (left, top,
+    right, bottom) (user's board, 2026-12-16: the 26 was drawn right over
+    the 12, and the model guessed what 12 was): the smaller outline takes
+    its spot first, the next one the best spot left on its own. One with no
+    such spot goes to the nearest free place beside it and has an `anchor`,
+    its best spot, for the line that joins them; None for all others.
+    `sizes`: each number's (width, height) as drawn."""
+    areas = [object_area(c) for c in objects]
+    out, taken = [None] * len(objects), []
+    for i in sorted(range(len(objects)), key=lambda k: areas[k]):
+        x1, y1, x2, y2 = object_bbox(objects[i])
+        x1, y1 = x1 - 1, y1 - 1
+        w, h = sizes[i][0] / 2.0, sizes[i][1] / 2.0
+        mask = np.zeros((y2 - y1 + 2, x2 - x1 + 2), np.uint8)
+        cv2.drawContours(mask, [c - (x1, y1) for c in objects[i]], -1, 255, -1)
+        own = mask.copy()
         for j, p in enumerate(parents):
-            if p == i:
-                cv2.drawContours(mask, [c - (x1, y1) for c in objects[j]], -1, 0, -1)
-        dist = cv2.distanceTransform(mask, cv2.DIST_L2, 3)
+            if p == i or (j != i and areas[j] < areas[i]):
+                cv2.drawContours(own, [c - (x1, y1) for c in objects[j]], -1, 0, -1)
+        dist = cv2.distanceTransform(own if own.any() else mask, cv2.DIST_L2, 3)
         y, x = np.unravel_index(int(np.argmax(dist)), dist.shape)
-        points.append((x1 + int(x), y1 + int(y)))
-    return points
+        best = (x1 + int(x), y1 + int(y))
+        lo_x, lo_y, hi_x, hi_y = room[0] + w, room[1] + h, room[2] - w, room[3] - h
+        no_go = [(l - w, t - h, r + w, b + h) for l, t, r, b in taken]
+        free = np.zeros_like(dist)
+        a, b = max(0, int(math.ceil(lo_x)) - x1), max(0, int(math.ceil(lo_y)) - y1)
+        c, d = max(0, int(hi_x) - x1 + 1), max(0, int(hi_y) - y1 + 1)
+        free[b:d, a:c] = dist[b:d, a:c]
+        for l, t, r, b in no_go:
+            free[max(0, int(t) - y1):max(0, int(b) - y1 + 1),
+                 max(0, int(l) - x1):max(0, int(r) - x1 + 1)] = 0
+        spot, anchor = best, None
+        if free.max() > 0:
+            y, x = np.unravel_index(int(np.argmax(free)), free.shape)
+            spot = (x1 + int(x), y1 + int(y))
+        else:
+            step = max(2.0, h / 2.0)
+            ring = ((best[0] + step * n * math.cos(q * math.pi / 12),
+                     best[1] + step * n * math.sin(q * math.pi / 12))
+                    for n in range(1, 41) for q in range(24))
+            got = next(((px, py) for px, py in ring
+                        if lo_x <= px <= hi_x and lo_y <= py <= hi_y
+                        and not any(l < px < r and t < py < b for l, t, r, b in no_go)), None)
+            if got is not None:
+                spot, anchor = (int(round(got[0])), int(round(got[1]))), best
+        taken.append((spot[0] - w, spot[1] - h, spot[0] + w, spot[1] + h))
+        out[i] = (*spot, anchor)
+    return out
 
 
 NAMING_MARGIN_CELLS = 2.0
@@ -15113,8 +15172,18 @@ def naming_images(frame, objects, parents, box, is_part=None, max_side=None):
     for j, (contours, p) in enumerate(zip(objects, parents)):
         part = is_part[j] if is_part is not None else p is not None
         cv2.drawContours(marked, contours, -1, (0, 0, 255) if part else (0, 255, 0), line)
-    for n, (x, y) in enumerate(label_points(objects, parents), 1):
-        (tw, th), _ = cv2.getTextSize(str(n), cv2.FONT_HERSHEY_SIMPLEX, fs, ft)
+    text = [cv2.getTextSize(str(n), cv2.FONT_HERSHEY_SIMPLEX, fs, ft)[0]
+            for n in range(1, len(objects) + 1)]
+    fh, fw = frame.shape[:2]
+    x0, y0, x1, y1 = box if box is not None else (0, 0, fw, fh)
+    spots = label_points(objects, parents, [(tw + 2 * (px + edge), th + 2 * (py + edge))
+                                            for tw, th in text],
+                         (max(0, x0), max(0, y0), min(fw, x1), min(fh, y1)))
+    for x, y, anchor in spots:
+        if anchor is not None:
+            cv2.line(marked, (x, y), anchor, (255, 255, 255), line + 2 * edge)
+            cv2.line(marked, (x, y), anchor, (0, 0, 0), line)
+    for n, ((x, y, _anchor), (tw, th)) in enumerate(zip(spots, text), 1):
         cv2.rectangle(marked, (x - tw // 2 - px, y - th // 2 - py), (x + tw // 2 + px, y + th // 2 + py), (255, 255, 255), -1)
         cv2.rectangle(marked, (x - tw // 2 - px, y - th // 2 - py), (x + tw // 2 + px, y + th // 2 + py), (0, 0, 0), edge)
         cv2.putText(marked, str(n), (x - tw // 2, y + th // 2), cv2.FONT_HERSHEY_SIMPLEX, fs, (0, 0, 0), ft)
@@ -15145,7 +15214,8 @@ def naming_prompt(n, part_of, scene_hint, facts=()):
     return (
         f"These are two photos of the same board seen from above by a fixed camera. {scene_hint.strip()} "
         "The first photo is the plain view of the whole board. In the second, each outline to name is drawn "
-        f"with a white label holding its number, from 1 to {n}. Red outlines are parts of a bigger object:\n"
+        f"with a white label holding its number, from 1 to {n}; a label beside its outline has a line to it. "
+        "Red outlines are parts of a bigger object:\n"
         f"{parts or '- (none)'}\n\n"
         + (f"MEASURED BY HOS X (each number's outline as the vision system traced it, its size - a "
            f"turned one measured as itself):\n{measured}\n\n" if measured else "")
@@ -15165,8 +15235,9 @@ def naming_prompt(n, part_of, scene_hint, facts=()):
         "something is, use the plain general word a person would (a scattering of small bits you can't "
         'identify is "debris") rather than a specific guess. Name only what you can see: never use a name '
         "because it appears in these instructions. Only when the board really holds a "
-        "dustpan or a brush, name their pieces this way: a dustpan's hollow inside is its \"tray\", its front "
-        "edge its \"lip\", a brush's or broom's brush end its \"bristles\".\n\n"
+        "dustpan or a brush, name their RED parts this way: a dustpan's hollow inside is its \"tray\", its "
+        "front edge its \"lip\", a brush's or broom's brush end its \"bristles\"; a green outline on a "
+        "dustpan is the \"dustpan\", even when only its inside was traced.\n\n"
         "THE ROBOT is in view too: its aluminium frame, steel rods, lead screw, stepper motors, belts, the "
         "carriage block riding on the rods and the gripper under it - and everything fixed to the carriage "
         "or the gripper: sponge or foam pads on the jaws, wires, connectors, small circuit boards, zip ties, "
@@ -15217,42 +15288,114 @@ def naming_prompt_fast(n, part_of, scene_hint, facts=()):
     measured = "\n".join(facts)
     return (
         f"Two top-down photos of a small gantry robot's board. {scene_hint.strip()} "
-        f"First plain, second the same with outlines numbered 1-{n} (red = part of a "
-        f"bigger object: {parts or 'none'}). Name what lies inside each outline, judged "
-        "in the plain photo.\n"
+        f"First plain, second the same with outlines numbered 1-{n} (green = a whole "
+        f"object; red = part of a bigger object: {parts or 'none'}; a number beside its "
+        "outline has a line to it). Name what lies inside each outline, judged in the "
+        "plain photo.\n"
         + (f"Measured sizes:\n{measured}\n" if measured else "")
-        + "Reply ONLY one line per number, no other text:\n"
+        + "Reply ONLY one line per number, no other text, always all 6 fields (- for "
+        "an empty one):\n"
         "n|name|colour|look (max 8 words)|flags|thing\n"
-        "name: everyday 1-3 lowercase words, the plain general word if unsure; bare "
-        "board, shadow or reflection = surface; a person's hand = hand. A kitchen "
-        "scouring block is a sponge; a flat stiff matte brown-grey sheet is cardboard; "
-        "a dustpan's inside is its tray, a brush's end its bristles; a whole object "
-        "with red parts inside is named for the whole.\n"
-        "flags: R = the robot's own machinery or anything fixed to it (frame, rails "
+        "name: everyday 1-3 lowercase words; the plain general word when unsure "
+        "(fabric you cannot place is cloth); bare board, shadow or reflection = "
+        "surface; a person's hand = hand. A kitchen scouring block is a sponge; a flat "
+        "stiff matte brown-grey sheet is cardboard. A green outline is named for the "
+        "whole object it lies on, even when only part of it was traced (a dustpan, "
+        "never its tray); only a red part inside a dustpan or a brush is its tray, "
+        "lip or bristles.\n"
+        "colour: one or two words.\n"
+        "flags: robot = the robot's own machinery or anything fixed to it (frame, rails "
         "along the board edges and everything on them, rods, motors, belts, carriage, "
-        "gripper, its pads, wires, circuit boards); L = a red part that is a separate "
-        "thing lying on the bigger one and could be lifted off; - otherwise. Loose "
-        "things on the board are not the robot.\n"
+        "gripper, its pads, wires, circuit boards) - never clothes, a dustpan, a sponge "
+        "or anything else lying loose on the board; loose = a red part that is a "
+        "separate thing lying on the bigger one and could be lifted off; - otherwise.\n"
         "thing: only when the outline is one piece of a larger thing split across "
         "numbers, that thing's name; otherwise -."
     )
 
 
+NAMING_FLAG_RE = re.compile(r"\s*(?:r|l|rl|lr|robot|loose)(?:\s*[,/+ ]\s*(?:robot|loose|r|l))*\s*",
+                            re.I)
+NAMING_COLOUR_WORDS = frozenset((
+    "black", "white", "grey", "gray", "red", "blue", "green", "yellow", "orange", "purple",
+    "pink", "brown", "silver", "gold", "golden", "navy", "teal", "beige", "cream", "maroon",
+    "tan", "khaki", "dark", "light", "clear", "transparent"))
+
+
+def naming_flags(text):
+    """(robot, loose) from a fast reply's flags field: the words robot and
+    loose, or the letters R and L."""
+    words = re.findall(r"[a-z]+", str(text or "").lower())
+    letters = "".join(w for w in words if set(w) <= {"r", "l"})
+    return "robot" in words or "r" in letters, "loose" in words or "l" in letters
+
+
 def naming_line_entries(text):
-    """The fast reply's lines as parse_naming_reply's JSON entries."""
+    """The fast reply's lines as parse_naming_reply's JSON entries. A line
+    that left out fields before its flags (the flags in the look's or the
+    colour's place: "gripper|small white metal claw|R|-", "gripper|R|-") is
+    read from where its flags are, its colour taken from the look."""
     entries = []
     for line in text.splitlines():
         cells = [c.strip() for c in line.strip().strip("`").split("|")]
         if len(cells) < 2 or not cells[0].isdigit():
             continue
         cells += [""] * (6 - len(cells))
-        n, name, colour, desc, flags, thing = cells[:6]
-        if thing.upper() in ("R", "L"):
-            flags, thing = flags + thing, ""
+        n, name, *rest = cells[:6]
+        k = next((i for i in range(3) if NAMING_FLAG_RE.fullmatch(rest[i])), 2)
+        if k < 2 and not NAMING_FLAG_RE.fullmatch(rest[2]):
+            look = rest[0] if k == 1 else ""
+            hue = [w for w in re.findall(r"[a-z]+", look.lower()) if w in NAMING_COLOUR_WORDS]
+            rest = [" ".join(hue[:2]), look, rest[k], rest[k + 1]]
+        colour, desc, flags, thing = rest
+        if NAMING_FLAG_RE.fullmatch(thing):
+            flags, thing = flags + " " + thing, ""
+        robot, loose = naming_flags(flags)
         entries.append({"n": n, "name": name, "color": colour.strip("-"),
-                        "desc": desc.strip("-"), "robot": "R" in flags.upper(),
-                        "loose": "L" in flags.upper(), "thing": thing.strip("-")})
+                        "desc": desc.strip("-"), "robot": robot,
+                        "loose": loose, "thing": thing.strip("-")})
     return entries
+
+
+ROBOT_PART_WORDS = frozenset((
+    "rail", "screw", "rod", "motor", "stepper", "belt", "pulley", "carriage", "gripper",
+    "wire", "cable", "connector", "bracket", "gantry"))
+ROBOT_PLACE_RE = re.compile(
+    r"(?<!\w)(at|part of|attached to|mounted (?:on|to)|fixed to|bolted to)\s+(?:the\s+)?"
+    r"(?:(?:upper|lower|left|right|front|rear|back|top)\s+)?(robot|gantry|carriage|gripper)(?!\w)")
+
+
+ROBOT_NAME_WORDS = ROBOT_PART_WORDS | frozenset((
+    "robot", "frame", "extrusion", "profile", "washer", "nut", "bolt", "bearing", "wheel",
+    "idler", "spring", "clamp", "mount", "spacer", "standoff", "shaft", "axle", "gear",
+    "coupler", "coupling", "sensor", "switch", "endstop", "module", "chip", "pcb", "circuit",
+    "arduino", "breadboard", "jaw", "claw", "finger", "servo", "actuator", "pad", "foam",
+    "zip", "label", "sticker", "block", "part", "housing", "enclosure", "led", "camera",
+    "apriltag", "fiducial", "track", "slider", "support", "post", "pillar"))
+
+
+def robot_name_ok(name, thing="") -> bool:
+    """Whether a name can be the robot's: machinery (ROBOT_NAME_WORDS) in it
+    or in the thing it is a piece of. A namer's robot flag on anything else
+    -- a dustpan, a shirt, a cloth mask (user, 2026-12-16: the dustpan was
+    flagged and left off the planner's list) -- is not taken."""
+    words = re.findall(r"[a-z]+", f"{name or ''} {thing or ''}".lower())
+    return any(w in ROBOT_NAME_WORDS or _one_of(w) in ROBOT_NAME_WORDS for w in words)
+
+
+def robot_by_own_words(name, desc, loose, thing="") -> bool:
+    """A machine part the namer's own words fix to the robot ("motor",
+    "small cylindrical housing at upper carriage"; or a "screw" it calls a
+    piece of the gantry) is the robot's, whatever its robot flag says (user,
+    2026-12-16: a gantry motor and a gantry screw were listed to the
+    planner). One named otherwise is not, nor a loose one only its
+    description places there."""
+    words = re.findall(r"[a-z]+", str(name or "").lower())
+    if not words or _one_of(words[-1]) not in ROBOT_PART_WORDS:
+        return False
+    if re.search(r"(?<!\w)(robot|gantry|carriage|gripper)(?!\w)", str(thing or "").lower()):
+        return True
+    return not loose and bool(ROBOT_PLACE_RE.search(str(desc or "").lower()))
 
 
 def parse_naming_reply(text, n):
@@ -15266,7 +15409,7 @@ def parse_naming_reply(text, n):
     else:
         data = json.loads(text[text.index("{"):text.rindex("}") + 1])
         entries = data.get("objects", []) if isinstance(data, dict) else []
-    names = {}
+    names, doubted = {}, []
     for item in entries if isinstance(entries, list) else []:
         if not isinstance(item, dict):
             continue
@@ -15279,13 +15422,45 @@ def parse_naming_reply(text, n):
         if not re.search(r"[a-z]{2}", thing):
             thing = ""
         if 1 <= num <= n and name and name != "unknown":
+            desc = str(item.get("desc") or "").strip()
+            said = item.get("robot") is True
+            if said and not robot_name_ok(name, thing):
+                said = False
+                doubted.append(num)
             names[num] = {"name": name,
                           "color": str(item.get("color") or "").strip().lower(),
-                          "desc": str(item.get("desc") or "").strip(),
-                          "robot": item.get("robot") is True,
+                          "desc": desc,
+                          "robot": said or robot_by_own_words(
+                              name, desc, item.get("loose") is True, thing),
                           "loose": item.get("loose") is True,
                           "thing": thing}
+            if num in doubted:
+                names[num]["robot_said"] = True
     return names
+
+
+ROBOT_SMALL_CELLS = 3.5
+
+
+def robot_by_place(outline, name, robots, area, cell) -> bool:
+    """Whether a thing the namer flagged as the robot under a name that is no
+    machinery ("knob", "clip") is the robot by where it is: small
+    (ROBOT_SMALL_CELLS), no fabric and no bare board, and against one of the
+    `robots` outlines or cut by the edge of the traced `area` (x0, y0, x1,
+    y1). A dustpan or a shirt is not."""
+    if is_soft_item({"name": name}) or is_surface_name(name):
+        return False
+    x1, y1, x2, y2 = object_bbox(outline)
+    if max(x2 - x1, y2 - y1) > ROBOT_SMALL_CELLS * cell:
+        return False
+    near = 0.15 * cell
+    if area is not None and (x1 - area[0] <= near or y1 - area[1] <= near
+                             or area[2] - x2 <= near or area[3] - y2 <= near):
+        return True
+    grown = [[x - near, y - near, x + w + near, y + h + near]
+             for o in robots for x, y, w, h in [cv2.boundingRect(
+                 np.concatenate([c.reshape(-1, 2) for c in o]).astype(np.int32))]]
+    return any(x1 <= b[2] and b[0] <= x2 and y1 <= b[3] and b[1] <= y2 for b in grown)
 
 
 def naming_groups(parents, centers=None, per_call=None, max_calls=None):
@@ -15509,6 +15684,8 @@ def find_place_outline(snap, namer, words):
     tid = ids[pick[n - 1]]
     old = namer.names.get(tid) or "unnamed"
     namer.names[tid] = new
+    if isinstance(getattr(namer, "carried", None), set):
+        namer.carried.discard(tid)
     info = namer.info.setdefault(tid, {})
     info["desc"] = f"the {new} the task means (named {old} before)"
     info["robot"] = False
@@ -15589,7 +15766,7 @@ def _unique_pairs(pairs):
             and sum(q[1] == b for q in pairs) == 1]
 
 
-def recall_outlines(snap, todo, seen):
+def recall_outlines(snap, todo, seen, how=None):
     """Which of the snapshot's outlines `todo` (indices of outlines with no
     answer yet) are things seen before under another ID: {index: old ID}.
 
@@ -15602,7 +15779,8 @@ def recall_outlines(snap, todo, seen):
        down, and nothing else on the board, or remembered, looks like it;
     3. a part of an object known now (by 1 or 2, or one the tracker never
        lost), as far from the object's centre as before.
-    Whatever is left over is new on the board."""
+    Whatever is left over is new on the board. `how`, a dict, gets each
+    match's tier: "place", "look" or "part"."""
     ids = snap["ids"]
     on_board = set(ids)
     free = {tid: t for tid, t in seen.items() if tid not in on_board}
@@ -15616,6 +15794,8 @@ def recall_outlines(snap, todo, seen):
     for _, i, tid in pairs:
         if i not in found and tid not in found.values():
             found[i] = tid
+            if how is not None:
+                how[i] = "place"
 
     def gone():
         return {tid: t for tid, t in free.items() if tid not in found.values()}
@@ -15624,6 +15804,8 @@ def recall_outlines(snap, todo, seen):
             (i, tid) for i in todo if i not in found
             for tid, t in gone().items() if _same_look(traits[i], t)]):
         found[i] = tid
+        if how is not None:
+            how[i] = "look"
 
     def depth(i):
         d, p = 0, traits[i]["parent"]
@@ -15646,6 +15828,8 @@ def recall_outlines(snap, todo, seen):
                       and _same_part(traits[i], t, size)]
         for i, tid in _unique_pairs(pairs):
             found[i] = tid
+            if how is not None:
+                how[i] = "part"
     return found
 
 
@@ -15812,6 +15996,46 @@ def naming_ahead_open(state, runner_active, sim_active) -> bool:
     return not runner_active and not sim_active
 
 
+PIECES_GAP_CELLS = 1.0
+
+
+def pieces_apart(snap, news):
+    """Of outlines `news` (track IDs) found again as one object, those not
+    lying with the first: outlines join a group when their boxes come
+    within PIECES_GAP_CELLS of a member's. [] when all lie together or the
+    snapshot cannot tell."""
+    ids = list(snap.get("ids") or [])
+    objects = snap.get("objects") or []
+    frame = snap.get("frame")
+    if frame is None or not snap.get("box") or not objects:
+        return []
+    at = {tid: i for i, tid in enumerate(ids)}
+    news = [n for n in news if n in at and at[n] < len(objects)]
+    if len(news) < 2:
+        return []
+    fh, fw = frame.shape[:2]
+    grid = Grid(fw, fh, list(snap["box"]), square_cells=False)
+    p0, p1 = grid.grid_to_pixel(0.0, 0.0), grid.grid_to_pixel(1.0, 1.0)
+    cell = max(1.0, min(abs(p1[0] - p0[0]), abs(p1[1] - p0[1])))
+    boxes = {n: object_bbox(objects[at[n]]) for n in news}
+
+    def gap(a, b):
+        dx = max(0, a[0] - b[2], b[0] - a[2])
+        dy = max(0, a[1] - b[3], b[1] - a[3])
+        return math.hypot(dx, dy)
+
+    group, todo = [news[0]], list(news[1:])
+    grew = True
+    while grew:
+        grew = False
+        for n in list(todo):
+            if any(gap(boxes[n], boxes[g]) <= PIECES_GAP_CELLS * cell for g in group):
+                group.append(n)
+                todo.remove(n)
+                grew = True
+    return todo
+
+
 class ObjectNamer:
     """Names the outlined objects with a vision model in a background thread, so
     the video never waits. Every call asks only about objects without a name;
@@ -15855,6 +16079,75 @@ class ObjectNamer:
         self._live_gone = {}
         self._prep_lock = threading.Lock()
         self._prep = None
+        self.carried = set()
+        self.carried_how = {}
+        self.carried_from = {}
+        self.robot_moved = set()
+        self.planned_moves = set()
+        self.asking = set()
+
+    def forget_gone(self, ids):
+        """Drops everything known of outlines that are not on the board now
+        (`ids`): Retry Vision AI starts over, and a name from the naming
+        before it must not come back (user, 2026-12-16: "handle", from an
+        outline two namings old, went onto the dustpan after the run)."""
+        with self._recall_lock, self._lock:
+            keep = set(ids)
+            for kept in (self.names, self.info, self.seen, self.s1, self.carried_how,
+                         self.carried_from, self._live_gone):
+                for tid in [t for t in kept if t not in keep]:
+                    del kept[tid]
+            self.asked &= keep
+            self.carried &= keep
+
+    def note_carried(self, new, old, how):
+        """`new` got the answer of `old` with no look by a model, found by
+        `how` (place, look, part, s1, lone, doi)."""
+        self.carried.add(new)
+        self.carried_how[new] = how
+        self.carried_from[new] = old
+
+    def _robot_moved(self, tid):
+        """Was what outline `tid` shows moved by the robot's own last run:
+        it, or what it was carried from, an object that run picked up."""
+        seen = 0
+        while tid is not None and seen < 64:
+            if tid in self.robot_moved:
+                return True
+            tid, seen = self.carried_from.get(tid), seen + 1
+        return False
+
+    def unverified(self, snap):
+        """The outlines on the board whose names S1 carried over but cannot
+        vouch for (user, 2026-12-16: the board was cleared and three
+        cloths laid out, and the old names went onto them): a thing found
+        in the same place keeps its name, and so does a part of it, and so
+        does one the robot's last run moved -- found elsewhere by its look.
+        One found anywhere else moved without the robot, or is something
+        else: Vision AI looks at it."""
+        ids = list(snap.get("ids") or [])
+        parents = snap.get("parents") or find_parents(snap.get("objects") or [])
+
+        def depth(i):
+            d, p = 0, parents[i]
+            while p is not None and d < len(ids):
+                d, p = d + 1, parents[p]
+            return d
+
+        bad = set()
+        for i in sorted(range(len(ids)), key=depth):
+            tid = ids[i]
+            if tid not in self.carried:
+                continue
+            how = self.carried_how.get(tid, "")
+            if how == "place":
+                continue
+            if how == "part" and parents[i] is not None and ids[parents[i]] not in bad:
+                continue
+            if self._robot_moved(tid):
+                continue
+            bad.add(tid)
+        return bad
 
     def recovering(self, now=None):
         """True while S1 is waiting for a named object to come back: one
@@ -15898,6 +16191,7 @@ class ObjectNamer:
                     carried.update(self._lone_match(snap))
                 except Exception as e:
                     print(f"[S1] live rename failed ({e})")
+            self.mark_pieces(carried, snap)
             if carried or now - self._live_kept >= LIVE_S1_KEEP_S:
                 self.remember(snap, carried.values())
                 self._live_kept = now
@@ -15921,7 +16215,7 @@ class ObjectNamer:
             return {}
         on_board = set(ids)
         gone = {tid: f for tid, f in self.s1.items()
-                if tid not in on_board and tid in self.names and f}
+                if tid not in on_board and tid in self.names and f and tid not in self.asking}
         todo = [i for i, tid in enumerate(ids)
                 if tid not in self.names and tid not in self.asked]
         if not gone or not todo:
@@ -15948,13 +16242,61 @@ class ObjectNamer:
             if tid in self.info:
                 self.info[new] = dict(self.info[tid])
             self.asked.add(new)
+            self.note_carried(new, tid, "lone")
             found[new] = tid
         return found
+
+    def mark_pieces(self, carried, snap=None):
+        """Outlines found again as ONE earlier object ({new ID: old ID} with
+        an old ID twice or more): the outlines now cut that one thing in
+        pieces, so each piece is marked a piece of it -- its `piece_of` the
+        old ID, its `thing` the old name -- and keeps the old name. Each
+        piece is still listed on its own: HOS X never joins outlines (user,
+        2026-12-16).
+
+        Pieces of one thing lie together. With `snap`, outlines more than
+        PIECES_GAP_CELLS apart are not its pieces (user, 2026-12-16: the old
+        sponge was "found again" as a cloth in the middle and the robot's
+        carriage at the edge): the first one found keeps the name with the
+        pieces beside it, the rest lose it and go to Vision AI. `carried`
+        loses them too."""
+        by_old = {}
+        for new, old in carried.items():
+            by_old.setdefault(old, []).append(new)
+        for old, news in by_old.items():
+            if len(news) < 2:
+                continue
+            name = clean_object_name(self.names.get(old)) or ""
+            apart = pieces_apart(snap, news) if snap is not None else []
+            for new in apart:
+                self.names.pop(new, None)
+                self.info.pop(new, None)
+                self.asked.discard(new)
+                self.carried.discard(new)
+                carried.pop(new, None)
+            if apart:
+                print(f"[vision] the {name or 'object'} was found again in places "
+                      f"{PIECES_GAP_CELLS:g}+ cells apart - {len(apart)} of them are "
+                      f"something else, left for Vision AI")
+            news = [n for n in news if n not in apart]
+            if len(news) < 2:
+                continue
+            for new in news:
+                info = self.info.setdefault(new, {})
+                info["piece_of"] = info.get("piece_of") or str(old)
+                if name and not str(info.get("thing") or "").strip():
+                    info["thing"] = name
+            print(f"[vision] the {name or 'object'} was found again in {len(news)} pieces - "
+                  f"each keeps its name")
 
     def recall(self, snap):
         """Gives each outline with no answer that is something a task saw
         before -- the tracker gave it a fresh ID -- the answer it had (see
-        recall_outlines). Returns {new ID: old ID}."""
+        recall_outlines). Returns {new ID: old ID}. An outline a naming call
+        is asking about right now (`asking`) is left out: its old name is
+        about to be replaced (user, 2026-12-16: the tracker renumbered the
+        cloth while Retry Vision AI ran, the new number got the old "glove"
+        and the new answer, "cloth", went to the number that was gone)."""
         with self._recall_lock:
             return self._recall(snap)
 
@@ -15963,12 +16305,12 @@ class ObjectNamer:
         frame = snap.get("frame")
         parents = snap.get("parents") or find_parents(snap["objects"])
         with self._lock:
-            seen = (dict(self.seen) if frame is not None
-                    and self._seen_shape == frame.shape[:2] else {})
+            seen = ({t: v for t, v in self.seen.items() if t not in self.asking}
+                    if frame is not None and self._seen_shape == frame.shape[:2] else {})
         todo = [i for i, tid in enumerate(ids)
                 if tid not in self.names and tid not in self.asked]
-        carried = {}
-        for i, old in sorted(recall_outlines(snap, todo, seen).items()):
+        carried, how = {}, {}
+        for i, old in sorted(recall_outlines(snap, todo, seen, how).items()):
             new = ids[i]
             info = dict(self.info.get(old) or {})
             if seen[old]["parent"] is None and parents[i] is not None:
@@ -15978,6 +16320,7 @@ class ObjectNamer:
             if old in self.names:
                 self.names[new] = self.names[old]
             self.asked.add(new)
+            self.note_carried(new, old, how.get(i, "look"))
             carried[new] = old
         return carried
 
@@ -16049,6 +16392,8 @@ class ObjectNamer:
             return
         snap = {"frame": frame, "objects": objects, "ids": list(ids),
                 "box": box}
+        if fresh:
+            self.forget_gone(ids)
         self._launch(frame, objects, ids, pending, box, remember_snap=snap)
 
     def name_ahead(self, snap, force=False):
@@ -16129,7 +16474,7 @@ class ObjectNamer:
         return [tid for tid in ids
                 if tid not in self.names and tid not in self.asked]
 
-    def name_now(self, frame, objects, ids, box):
+    def name_now(self, frame, objects, ids, box, doubt=()):
         """For a task: names every object the model has not answered for
         yet before it returns. Waits for a call already in flight first,
         since that one may be naming the same objects. Returns "" or why
@@ -16137,22 +16482,66 @@ class ObjectNamer:
 
         An outline the model already called "unknown" is NOT asked about
         again: it never gets a name, so counting it as unnamed made every
-        single task pay a full naming round trip for the same shadow."""
+        single task pay a full naming round trip for the same shadow.
+
+        The same call also looks again at `doubt`: outlines whose names S1
+        carried over without a look and cannot vouch for
+        (ObjectNamer.unverified) -- the user cleared the board and laid out
+        three cloths, and the old sponge's, paper's and dustpan's names went
+        onto a cloth and the robot's carriage, and from there into the
+        naming question ("part of the glove, already named"). With any of
+        them on the board the call is made even when nothing is new. A
+        carried name the model gives again (the same kind of thing) stays as
+        it was; one it does not is replaced by the model's. Names S1 vouches
+        for (same place, moved by the robot) are not asked about again."""
         deadline = time.time() + 2 * (API_TIMEOUT_S * API_RETRIES + 30)
         while time.time() < deadline:
+            doubt = {t for t in doubt or () if t in self.carried}
             pending = [i for i, tid in enumerate(ids)
                        if tid not in self.names and tid not in self.asked]
-            if not pending:
+            if not pending and not any(t in doubt for t in ids):
                 return ""
             if not self._claim():
                 self._idle.wait(timeout=1.0)
                 continue
+            recheck = [i for i, tid in enumerate(ids)
+                       if tid in doubt and i not in pending]
+            before = {ids[i]: (self.names.get(ids[i]), dict(self.info.get(ids[i]) or {}))
+                      for i in recheck}
+            pending = sorted(pending + recheck)
+            self.asking = {ids[i] for i in pending}
             job = self._prepare(frame, objects, ids, pending, box)
             if job is None:
                 self._release()
                 return self.current_message() or "Naming could not start."
-            return self._run(*job)
+            problem = self._run(*job)
+            self._confirm_carried(before)
+            return problem
         return "Naming did not finish in time."
+
+    def _confirm_carried(self, before):
+        """After a call that looked again at carried names (`before`, {ID:
+        (name, info) as carried}): the same kind of thing -> the carried
+        name and info back (a piece of one cloth stays one); something else
+        -> the model's answer stays. Not answered -> still carried."""
+        got = set(getattr(self, "_last_got", ()) or ())
+        kept, changed = [], []
+        for tid, (name, info) in before.items():
+            if tid not in got:
+                self.carried.add(tid)
+                continue
+            new = self.names.get(tid)
+            if name and same_thing_name(name, new, info, self.info.get(tid)):
+                self.names[tid] = name
+                self.info[tid] = info
+                kept.append(name)
+            elif name:
+                changed.append(f"{name} -> {new}")
+        if kept or changed:
+            print(f"[vision] Vision AI looked again at {len(kept) + len(changed)} name(s) "
+                  f"S1 carried over: {len(kept)} kept"
+                  + (f", {len(changed)} wrong and renamed ({', '.join(changed)})"
+                     if changed else ""))
 
     def _claim(self):
         with self._lock:
@@ -16163,6 +16552,7 @@ class ObjectNamer:
             return True
 
     def _release(self):
+        self.asking = set()
         with self._lock:
             self.busy = False
             self._idle.set()
@@ -16236,6 +16626,7 @@ class ObjectNamer:
         during the settle wait; the photos are not made again."""
         if not self._claim():
             return False
+        self.asking = {ids[i] for i in pending}
         self._launched = {"frame": frame, "objects": list(objects), "ids": list(ids), "box": box}
         try:
             job = prepared if prepared is not None else self._prepare(
@@ -16260,6 +16651,7 @@ class ObjectNamer:
     def _prepare(self, frame, objects, ids, pending, box):
         """(images, prompt, ids, model, groups) for one naming, or None
         without a key. `groups` are the numbers each parallel call answers."""
+        self._asked_on = (dict(zip(ids, objects)), box)
         if not naming_key():
             self.say(naming_key_missing())
             return None
@@ -16327,6 +16719,26 @@ class ObjectNamer:
                    f"({str(failed[0])[:60]})" if failed else "")
         return got, answered, problem
 
+    def _settle_robot(self, got, ids):
+        """The robot's flag on names that are no machinery (robot_said),
+        settled by where those outlines lay when the photo was made
+        (_asked_on, robot_by_place)."""
+        said = [n for n, e in got.items() if e.pop("robot_said", False) and not e.get("robot")]
+        where, box = getattr(self, "_asked_on", None) or ({}, None)
+        robots = [where[t] for t in where if (self.info.get(t) or {}).get("robot")]
+        robots += [where[ids[n - 1]] for n, e in got.items()
+                   if e.get("robot") and ids[n - 1] in where]
+        for n in said:
+            name, o = got[n]["name"], where.get(ids[n - 1])
+            if o is not None and box is not None and robot_by_place(
+                    o, name, robots, box,
+                    (box[2] - box[0]) / float(CONFIG.n_cols)):
+                got[n]["robot"] = True
+                print(f"[vision] #{n} {name}: a piece of the robot by where it is")
+            else:
+                print(f"[vision] #{n} {name}: flagged as the robot, but a {name} is no "
+                      f"machinery - kept as an object")
+
     def _run(self, images, prompt, ids, model, groups=None, remember_snap=None):
         error = ""
         try:
@@ -16335,12 +16747,15 @@ class ObjectNamer:
             calls = max(1, len([g for g in (groups or []) if g]))
             print(f"[timing] naming {len(ids)} outline(s) took {time.time() - t0:.1f} s "
                   f"in {calls} call(s) at once")
+            self._settle_robot(got, ids)
             for n, entry in got.items():
                 tid = ids[n - 1]
                 self.info[tid] = {k: entry.get(k, "") for k in
                                   ("color", "desc", "robot", "loose", "thing")}
                 self.names[tid] = entry["name"]
             self.asked.update(answered)
+            self.carried.difference_update(answered)
+            self._last_got = {ids[n - 1] for n in got}
             launched = getattr(self, "_launched", None)
             if got and launched is not None and launched.get("frame") is not None:
                 self.named_snap = dict(launched, time=time.time())
@@ -16512,6 +16927,10 @@ class LiveVision:
                     objects = drop_tag_objects(keep_on_board(objects, area),
                                                tag_pts)
                     objects = drop_rail(objects, box)
+                    try:
+                        objects = cut_shadows(frame, objects, box)
+                    except Exception as e:
+                        print(f"[vision] shadows were not cut out ({e})")
                 parents = find_parents(objects)
                 now = time.time()
                 ids = self.tracker.update(objects, parents, now, frame)
@@ -16831,17 +17250,21 @@ THING_PIECE_WORDS = frozenset((
     "tray", "body", "blade", "connector", "collar", "ring", "cap"))
 
 
-def thing_groups(keys, objects, thing_of, frame_shape=None, name_of=None,
-                 doubtful=None, piles=None):
-    """[(thing, [indices])]: the outlines in `keys` the namer called pieces of
-    one thing (the same thing_of(i)) whose boxes meet, two or more each. An
-    outline NAMED for a thing that other pieces belong to (the namer called
-    the brush's main piece "hand brush", its bristles a piece of "hand
-    brush") is that thing's main body and joins them. Two separate dustpans
-    on one board stay two: their pieces do not touch. Pieces join only along
-    a shared seam (seam_share, THING_SEAM); the body on any contact.
-    `doubtful`, a set, gets the pieces that touch their thing without sharing
-    a seam with it."""
+def thing_groups(keys, objects, thing_of, name_of, frame_shape=None, kin_of=None,
+                 colour_of=None):
+    """The groups of outlines in `keys` the namer called pieces of one
+    thing (the same thing_of(i)) whose boxes meet: [(thing, [its outlines],
+    [the separate items among them])] -- the items pile_items finds, [] when
+    the pieces are one thing. planner_objects drops an outline that only
+    wraps a pile's items, and makes a piece lying inside another outline of
+    its one thing a part of it (pieces_inside). HOS X never joins outlines
+    into one object (user, 2026-12-16). An outline NAMED for the thing the
+    others are pieces of (the brush's main piece "hand brush", its bristles
+    a piece of "hand brush") is in the group on any contact, the other
+    pieces only along a shared seam (seam_share, THING_SEAM). A heap word's
+    thing ("clothes") is made of garments: a thing of another kind the namer
+    put in it (a sponge lying on a cloth, a tray), PILE_MIN_SHARE of a
+    typical garment or bigger, is not in its group; a cuff is."""
     pad = THING_JOIN_PAD * max(frame_shape[:2]) if frame_shape else 20.0
     by_thing = {}
     bodies = set()
@@ -16849,30 +17272,38 @@ def thing_groups(keys, objects, thing_of, frame_shape=None, name_of=None,
         t = str(thing_of(i) or "").strip().lower()
         if t:
             by_thing.setdefault(t, []).append(i)
-    if name_of is not None:
-        loose = []
-        for i in keys:
-            if str(thing_of(i) or "").strip():
-                continue
-            n = str(name_of(i) or "").strip().lower()
-            if n in by_thing:
-                by_thing[n].append(i)
-                bodies.add(i)
-                continue
-            hit = [t for t in by_thing if re.search(rf"(?<!\w){re.escape(t)}(?!\w)", n)]
-            if len(hit) == 1:
-                by_thing[hit[0]].append(i)
-            elif n in THING_PIECE_WORDS:
-                loose.append(i)
-        for i in loose:
-            bi = object_bbox(objects[i])
-            near = [t for t, idx in by_thing.items() if any(
-                bi[0] - pad <= object_bbox(objects[j])[2]
-                and object_bbox(objects[j])[0] - pad <= bi[2]
-                and bi[1] - pad <= object_bbox(objects[j])[3]
-                and object_bbox(objects[j])[1] - pad <= bi[3] for j in idx)]
-            if len(near) == 1:
-                by_thing[near[0]].append(i)
+    loose = []
+    for i in keys:
+        if str(thing_of(i) or "").strip():
+            continue
+        n = str(name_of(i) or "").strip().lower()
+        if n in by_thing:
+            by_thing[n].append(i)
+            bodies.add(i)
+            continue
+        hit = [t for t in by_thing if re.search(rf"(?<!\w){re.escape(t)}(?!\w)", n)]
+        if len(hit) == 1:
+            by_thing[hit[0]].append(i)
+        elif n in THING_PIECE_WORDS:
+            loose.append(i)
+    for i in loose:
+        bi = object_bbox(objects[i])
+        near = [t for t, idx in by_thing.items() if any(
+            bi[0] - pad <= object_bbox(objects[j])[2]
+            and object_bbox(objects[j])[0] - pad <= bi[2]
+            and bi[1] - pad <= object_bbox(objects[j])[3]
+            and object_bbox(objects[j])[1] - pad <= bi[3] for j in idx)]
+        if len(near) == 1:
+            by_thing[near[0]].append(i)
+    for thing, idx in list(by_thing.items()):
+        if not HEAP_WORDS_RE.search(thing):
+            continue
+        worn = [i for i in idx if is_soft_item({"name": str(name_of(i) or "")})]
+        if not worn:
+            continue
+        typical = float(np.median([object_area(objects[i]) for i in worn]))
+        by_thing[thing] = [i for i in idx if i in worn or heap_piece(name_of(i))
+                           or object_area(objects[i]) < PILE_MIN_SHARE * typical]
     groups = []
     for thing, idx in by_thing.items():
         boxes = {i: object_bbox(objects[i]) for i in idx}
@@ -16897,69 +17328,112 @@ def thing_groups(keys, objects, thing_of, frame_shape=None, name_of=None,
         sets = {}
         for i in idx:
             sets.setdefault(find(i), []).append(i)
-        joined = [m for m in sets.values() if len(m) > 1]
-        if name_of is not None:
-            kept = []
-            for m in joined:
-                parts = pile_items(m, objects, name_of)
-                if parts:
-                    if piles is not None:
-                        piles.append((thing, sorted(m), [i for g in parts for i in g]))
-                    groups += [(str(name_of(g[0]) or thing).strip().lower(), g)
-                               for g in parts if len(g) > 1]
-                    continue
-                kept.append(m)
-            joined = kept
-        groups += [(thing, sorted(m)) for m in joined]
-        if doubtful is not None:
-            for m in sets.values():
-                if len(m) == 1 and any(seam_share(objects[m[0]], objects[j]) > 0
-                                       for g in joined for j in g):
-                    doubtful.add(m[0])
+        for m in sets.values():
+            if len(m) < 2:
+                continue
+            parts = pile_items(m, objects, name_of, kin_of, colour_of)
+            groups.append((thing, sorted(m), [i for g in parts for i in g]))
     return groups
 
 
+def pieces_inside(members, objects) -> dict:
+    """{piece: the outline it is a part of} among the outlines of one thing
+    that are not separate items: a piece with PILE_COVER of it inside a
+    bigger one (FastSAM outlined the whole cloth and also its folds) is a
+    part of the biggest outline it lies in. Listing both would count one
+    cloth as four; no outline is joined to another."""
+    area = {i: object_area(objects[i]) for i in members}
+    order = sorted(members, key=lambda i: (-area[i], i))
+    host = {}
+    for k, i in enumerate(order):
+        over = [j for j in order[:k]
+                if covered_share(objects[i], [objects[j]]) >= PILE_COVER]
+        if over:
+            j, seen = over[0], 0
+            while j in host and seen < len(order):
+                j, seen = host[j], seen + 1
+            host[i] = j
+    return host
+
 PILE_COVER = 0.7
+GARMENT_PART_WORDS = frozenset((
+    "waistband", "waist", "band", "cuff", "collar", "sleeve", "hem", "pocket", "leg", "hood",
+    "strap", "button", "zipper", "zip", "fold", "seam", "neckline", "neck", "elastic", "label",
+    "tag", "lining", "drawstring", "trim", "ribbing", "shoulder", "flap", "edge", "corner"))
+
+
+def heap_piece(name) -> bool:
+    """A garment, or a garment's part ("waistband", "cuff"): what a heap of
+    clothes is made of. A sponge or a tray in it is not."""
+    words = re.findall(r"[a-z]+", clean_object_name(name) or "")
+    return (is_soft_item({"name": name or ""})
+            or bool(words and _one_of(words[-1]) in GARMENT_PART_WORDS))
+
+
 HEAP_WORDS_RE = re.compile(r"(?<!\w)(cloth(es|ing)?|garments?|laundry|apparel|pile|heap)(?!\w)")
+CATEGORY_THING_RE = re.compile(
+    r"(?<!\w)(clothes|clothing|garments|laundry|apparel|outfits|pile|heap|stack|bundle|items|"
+    r"objects|things|stuff|mess|clutter|debris|rubbish|trash|junk|toys|tools|utensils|dishes|"
+    r"cutlery|crockery|stationery|groceries)(?!\w)")
+
+
+def said_clothes(o) -> bool:
+    """Whether an object's name, or another name of it, ends on a word for
+    clothes ("clothing", "blue clothes"; not "laundry basket")."""
+    aka = (o or {}).get("aka") or []
+    for label in [(o or {}).get("name")] + ([aka] if isinstance(aka, str) else list(aka)):
+        words = re.findall(r"[a-z]+", str(label or "").lower())
+        if words and CLOTHES_WORDS_RE.fullmatch(words[-1]):
+            return True
+    return False
 ROBOT_RIDER_MAX_IN = 4.0
 PART_OF_HOST_SHARE = 0.10
+GARMENT_MIN_IN = 3.0
 PILE_MIN_SHARE = 0.25
 PILE_WHOLE_SHARE = 0.15
 
 
-def pile_items(members, objects, name_of):
+def pile_items(members, objects, name_of, kin_of=None, colour_of=None):
     """The separate items among a thing's pieces: two or more with one name
-    ("cloth", "cloth") -- or, failing that, two or more garments under any
-    names ("pants", "pants", "cloth": three cloths in one heap) -- of like
+    ("cloth", "cloth") -- or two or more garments under any names when that
+    finds more ("pants", "pants", "cloth": three cloths in one heap) -- of like
     size and not lying over each other: a pile of socks, not one tool's
-    parts. A part's word ("body", "sleeve") is never an item. An outline
+    parts. A part's word ("body", "sleeve") is never an item. Pieces with
+    one `kin_of` key (outlines that cut one earlier object in pieces,
+    ObjectNamer.mark_pieces) are one item (user, 2026-12-15: one cloth
+    listed as three was gripped at the middle of its top piece -- the
+    cloth's top left). The namer's words cannot tell this: it calls whole
+    cloths "left fabric fold" or "hanging folded fabric leg". An outline
     over two or more of them is the pile's whole outline, not an item. Any
     other big piece they do not cover is a body they lie on (two stickers
     on a dustpan): not a pile. [] when the pieces are one thing. For a
     garment name an outline is the whole when it lies over two garments of
     any name: "pants" over a "pants" and a "cloth" is two cloths' outline,
     and so is "clothing" over a "clothing" and a "cloth" (is_soft_item: a
-    general word for clothes is a garment's name too)."""
+    general word for clothes is a garment's name too). `colour_of(i)`
+    (colour word, Lab) keeps pieces of clearly different colours apart
+    (pile_segments)."""
     said = {i: str(name_of(i) or "").strip().lower() for i in members}
     worn = [i for i in members if said[i] and is_soft_item({"name": said[i]})]
+    mixed = (_pile_of(worn, members, objects, kin_of=kin_of, colour_of=colour_of)
+             if len(worn) >= 2 and len({said[i] for i in worn}) >= 2 else [])
     for name in sorted(set(said.values())):
         same = [i for i in members if said[i] == name]
         if not name or len(same) < 2:
             continue
-        got = _pile_of(same, members, objects,
-                       pool=worn if is_soft_item({"name": name}) else None)
+        soft = is_soft_item({"name": name})
+        got = _pile_of(same, members, objects, pool=worn if soft else None, kin_of=kin_of,
+                       colour_of=colour_of)
         if got:
-            return got
-    if len(worn) >= 2 and len({said[i] for i in worn}) >= 2:
-        return _pile_of(worn, members, objects)
-    return []
+            return mixed if soft and len(mixed) > len(got) else got
+    return mixed
 
 
-def _pile_of(same, members, objects, pool=None):
-    """pile_items for one group of candidate pieces: the items, joined as
-    pile_segments joins them, or [] when they are one thing's parts. An
-    outline of the group over two or more pieces of `pool` (default: the
-    group) is the pile's whole outline."""
+def _pile_of(same, members, objects, pool=None, kin_of=None, colour_of=None):
+    """pile_items for one group of candidate pieces: the items, grouped as
+    pile_segments groups them and then by one `kin_of` key, or [] when they
+    are one thing's parts. An outline of the group over two or more pieces
+    of `pool` (default: the group) is the pile's whole outline."""
     pool = same if pool is None else pool
     whole = [i for i in same if sum(
         covered_share(objects[j], [objects[i]]) >= PILE_COVER
@@ -16981,8 +17455,28 @@ def _pile_of(same, members, objects, pool=None):
              and covered_share(objects[i], [objects[k] for k in items]) < PILE_COVER]
     if under:
         return []
-    groups = pile_segments(sorted(items), objects)
+    groups = pile_segments(sorted(items), objects, colour_of)
+    if kin_of is not None:
+        groups = _kin_joined(groups, kin_of)
     return groups if len(groups) >= 2 else []
+
+
+def _kin_joined(groups, kin_of):
+    """`groups` with every two that hold pieces of one `kin_of` key joined."""
+    groups = [sorted(g) for g in groups]
+    merged = True
+    while merged:
+        merged = False
+        for a in range(len(groups)):
+            ka = {kin_of(i) for i in groups[a]} - {None, ""}
+            for b in range(a + 1, len(groups)):
+                if ka & ({kin_of(i) for i in groups[b]} - {None, ""}):
+                    groups[a] = sorted(groups[a] + groups.pop(b))
+                    merged = True
+                    break
+            if merged:
+                break
+    return groups
 
 
 PILE_JOIN_SEAM = 0.15
@@ -17049,20 +17543,64 @@ def _solidity(outlines) -> float:
     return float(cv2.contourArea(big) / hull) if hull > 0 else 0.0
 
 
-def pile_segments(items, objects) -> list:
+COLOUR_FAMILIES = {
+    "black": "black", "white": "white", "cream": "white", "ivory": "white",
+    "grey": "grey", "gray": "grey", "silver": "grey", "charcoal": "grey",
+    "red": "red", "maroon": "red", "crimson": "red", "blue": "blue", "navy": "blue",
+    "teal": "blue", "denim": "blue", "green": "green", "olive": "green",
+    "yellow": "yellow", "gold": "yellow", "golden": "yellow", "orange": "orange",
+    "purple": "purple", "violet": "purple", "pink": "pink", "brown": "brown",
+    "beige": "beige", "tan": "beige", "khaki": "beige"}
+PILE_COLOUR_APART = 20.0
+
+
+def colour_family(word) -> str:
+    """The one basic colour a colour word names ("dark grey" -> grey), or
+    "" for none or several ("blue and black")."""
+    found = {COLOUR_FAMILIES[w] for w in re.findall(r"[a-z]+", str(word or "").lower())
+             if w in COLOUR_FAMILIES}
+    return found.pop() if len(found) == 1 else ""
+
+
+def colours_apart(a, b) -> bool:
+    """Two pieces' (colour word, Lab) are two things: the photo shows clearly
+    different colours (Lab distance PILE_COLOUR_APART or more) and the namer
+    did not call both the same basic colour -- one cloth's fold in shadow is
+    still "blue". The namer's word cannot hide a difference the photo shows
+    (user, 2026-12-16: a teal cloth it called "mixed" was joined to a grey
+    sleeve)."""
+    if not a or not b:
+        return False
+    fa, fb = colour_family(a[0]), colour_family(b[0])
+    if (fa and fa == fb) or a[1] is None or b[1] is None:
+        return False
+    return float(np.linalg.norm(np.asarray(a[1], float) - np.asarray(b[1], float))) \
+        >= PILE_COLOUR_APART
+
+
+def pile_segments(items, objects, colour_of=None) -> list:
     """`items` grouped into the things they are: a piece that is no whole
     thing's shape by itself (a strip, an L -- a cloth's border Vision AI cut
     off along a fold) that shares a long seam with another and makes one
     compact outline with it is part of it, and so is a band along it
     (_band_along). Two pieces each shaped like a whole thing (two cloths side
-    by side or one over the other) stay two."""
+    by side or one over the other) stay two, and so do two of clearly
+    different colours (colours_apart, by `colour_of(i)`; user, 2026-12-16:
+    a grey cloth under a black one was listed as the black one's piece)."""
     groups = [[i] for i in items]
+
+    def biggest(g):
+        return max(g, key=lambda i: object_area(objects[i]))
+
     joined = True
     while joined:
         joined = False
         for a in range(len(groups)):
             for b in range(a + 1, len(groups)):
                 ga, gb = groups[a], groups[b]
+                if colour_of is not None and colours_apart(colour_of(biggest(ga)),
+                                                           colour_of(biggest(gb))):
+                    continue
                 oa = [objects[i] for i in ga]
                 ob = [objects[i] for i in gb]
                 band = _band_along(oa, ob) or _band_along(ob, oa)
@@ -17084,6 +17622,43 @@ def pile_segments(items, objects) -> list:
             if joined:
                 break
     return groups
+
+
+ONE_FABRIC_GAP = 0.045
+ONE_FABRIC_LIGHT = 0.75
+SEVERAL_THINGS_RE = re.compile(
+    r"(?<!\w)(?:piles?|heaps?|stacks?|bundles?|clusters?|several|multiple|many|two|three|four|five|"
+    r"garments|items|pieces|sections|cloths|fabrics|clothes|clothing|laundry|apparel)(?!\w)")
+
+
+def fabric_tone(frame, outline):
+    """(a/L, b/L, L): a fabric's colour with the light on it taken out, and
+    how bright it is, from the middle pixel value of its outline; None when
+    too little of it is brighter than black. Pieces of one garment measured
+    0.01 to 0.03 apart in the first two, two blue cloths 0.055 and more."""
+    x1, y1, x2, y2 = object_bbox(outline)
+    crop = np.ascontiguousarray(frame[max(0, y1):y2 + 1:2, max(0, x1):x2 + 1:2])
+    if crop.size == 0:
+        return None
+    mask = np.zeros(crop.shape[:2], np.uint8)
+    cv2.drawContours(mask, [((c - (max(0, x1), max(0, y1))) // 2).astype(np.int32)
+                            for c in outline], -1, 255, -1)
+    lab = cv2.cvtColor(np.float32(crop) / 255, cv2.COLOR_BGR2LAB)[mask > 0]
+    lab = lab[lab[:, 0] > 12]
+    if len(lab) < 40:
+        return None
+    light, a, b = (float(v) for v in np.median(lab, axis=0))
+    return a / light, b / light, light
+
+
+def one_fabric(tones) -> bool:
+    """Whether fabric_tone's values are all of the very same fabric."""
+    tones = list(tones)
+    if len(tones) < 2 or any(t is None for t in tones):
+        return False
+    return (max(math.hypot(p[0] - q[0], p[1] - q[1]) for p in tones for q in tones)
+            <= ONE_FABRIC_GAP
+            and min(t[2] for t in tones) >= ONE_FABRIC_LIGHT * max(t[2] for t in tones))
 
 
 def covered_share(a, others):
@@ -17481,25 +18056,18 @@ def guess_mouth(poly):
             finally:
                 guess_mouth._raw = False
             if got is not None:
-                n = np.array(got["n"], np.float64)
-                c0 = pts.mean(0)
-                best = None
-                for i in range(len(pts)):
-                    p0, p1 = pts[i], pts[(i + 1) % len(pts)]
-                    ln = float(np.hypot(*(p1 - p0)))
-                    if ln < 0.75:
-                        continue
-                    m = np.array([-(p1 - p0)[1], (p1 - p0)[0]]) / ln
-                    if ((p0 + p1) / 2.0 - c0) @ m < 0:
-                        m = -m
-                    if m @ n >= 0.95 and (best is None or ln > best[0]):
-                        best = (ln, p0, p1, m)
+                best = _straight_run(pts, np.array(got["n"], np.float64))
                 if best is not None:
                     _ln, p0, p1, m = best
                     return {"a": tuple(p0), "b": tuple(p1), "n": (float(m[0]), float(m[1]))}
                 return got
     size = float(np.hypot(*np.ptp(pts, axis=0)))
     c = np.array(_poly_centroid([tuple(q) for q in pts]), np.float64)
+    cut = _board_cut(pts)
+    if cut is not None:
+        got = _side_facing(pts, c, size, -cut, PAN_CUT_FACING)
+        if got is not None:
+            return got
     dense = []
     for i, a in enumerate(pts):
         b = pts[(i + 1) % len(pts)]
@@ -17511,6 +18079,56 @@ def guess_mouth(poly):
     if float(dist.max()) < 1.3 * float(np.median(dist)):
         return _flat_side_mouth(pts, c, size)
     away = -(tip - c) / max(1e-9, float(np.hypot(*(tip - c))))
+    return _side_facing(pts, c, size, away)
+
+
+def _straight_run(pts, n):
+    """The longest straight stretch of the outline `pts` facing `n` (within
+    about 18 degrees): neighbouring edges that each face that way joined
+    into one -- an outline traced in short pieces has its pan's front in
+    several (user, 2026-12-15: the front was cut at a bend of 0.06 cell and
+    the bristles no longer fitted the shorter piece). -> (length, a, b,
+    outward normal), or None."""
+    k = len(pts)
+    c0 = pts.mean(0)
+
+    def facing(p0, p1):
+        ln = float(np.hypot(*(p1 - p0)))
+        if ln < 1e-9:
+            return None
+        m = np.array([-(p1 - p0)[1], (p1 - p0)[0]]) / ln
+        if ((p0 + p1) / 2.0 - c0) @ m < 0:
+            m = -m
+        return m if m @ n >= 0.95 else None
+
+    ok = [facing(pts[i], pts[(i + 1) % k]) is not None for i in range(k)]
+    if not any(ok):
+        return None
+    runs = [[i] for i in range(k) if ok[i]] if all(ok) else []
+    if not all(ok):
+        s0, cur = ok.index(False), []
+        for t in range(1, k + 1):
+            j = (s0 + t) % k
+            if ok[j] and t < k:
+                cur.append(j)
+            elif cur:
+                runs.append(cur)
+                cur = []
+    best = None
+    for run in runs:
+        p0, p1 = pts[run[0]], pts[(run[-1] + 1) % k]
+        ln = float(np.hypot(*(p1 - p0)))
+        m = facing(p0, p1)
+        if ln >= 0.75 and m is not None and (best is None or ln > best[0]):
+            best = (ln, p0, p1, m)
+    return best
+
+
+def _side_facing(pts, c, size, away, within=0.7):
+    """guess_mouth's dict for the longest straight side of the outline
+    `pts` (centre `c`, diagonal `size`) facing `away` (a unit vector) --
+    its outward normal at least `within` along it, about 45 degrees at
+    0.7; None when no side does."""
     cnt = np.round(pts * 100).astype(np.int32).reshape(-1, 1, 2)
     poly2 = cv2.approxPolyDP(cnt, 0.012 * cv2.arcLength(cnt, True), True).reshape(-1, 2) / 100.0
     best, best_len = None, 0.0
@@ -17522,12 +18140,43 @@ def guess_mouth(poly):
         n = np.array([-(p1 - p0)[1], (p1 - p0)[0]]) / length
         if ((p0 + p1) / 2.0 - c) @ n < 0:
             n = -n
-        if n @ away >= 0.7:
+        if n @ away >= within:
             best, best_len = (p0, p1, n), length
     if best is None:
         return None
     p0, p1, n = best
     return {"a": tuple(p0), "b": tuple(p1), "n": (float(n[0]), float(n[1]))}
+
+
+PAN_CUT_TOL = 0.2
+PAN_CUT_MIN = 1.0
+PAN_CUT_FACING = 0.9
+
+
+def _board_cut(pts):
+    """Where a pan's outline is cut off by the edge of the board, as the
+    unit vector pointing off the board there, or None (user, 2026-12-15: a
+    dustpan standing past the board's right edge; its outline ended in a
+    straight line along that edge, as long as its real front, so no side
+    stood out and the planner swept in from the top). That line is no side
+    of the pan: the pan goes on past it, its back and handle with it, so
+    its open front faces back onto the board, within about 25 degrees
+    (PAN_CUT_FACING: a pan cut by two edges at a corner faces neither
+    clearly, and is left to the other rules). Only stretches of at least
+    PAN_CUT_MIN along an edge count -- a handle's tip reaching it does not."""
+    W, H = float(CONFIG.n_cols), float(CONFIG.n_rows)
+    total, n = np.zeros(2), len(pts)
+    for axis, edge, out in ((0, 0.0, (-1.0, 0.0)), (0, W, (1.0, 0.0)),
+                            (1, 0.0, (0.0, -1.0)), (1, H, (0.0, 1.0))):
+        on = 0.0
+        for i in range(n):
+            p0, p1 = pts[i], pts[(i + 1) % n]
+            if abs(p0[axis] - edge) <= PAN_CUT_TOL and abs(p1[axis] - edge) <= PAN_CUT_TOL:
+                on += float(np.hypot(*(p1 - p0)))
+        if on >= PAN_CUT_MIN:
+            total += np.array(out) * on
+    size = float(np.hypot(*total))
+    return total / size if size > 1e-9 else None
 
 
 SWEEP_TASK_RE = re.compile(r"(?<!\w)(sweep\w*|broom\w*|dust ?pan|dustpan)(?!\w)", re.I)
@@ -17695,6 +18344,52 @@ def pan_container(pan, objects):
     print(f"[sweep] the '{pan.get('name')}' at {pan.get('center')} lies inside the bigger "
           f"{best[1].get('name')} - sweeping into that")
     return best[1]
+
+
+def name_the_dustpan(objects, task):
+    """The task says dustpan and no listed object is called one, but exactly
+    one is a tray, a scoop or a pan: a dustpan whose handle is off the
+    picture or covered looks like one (user, 2026-12-16). It gets the task's
+    word, with vision's kept as another name of it."""
+    if not re.search(r"\bdust ?pans?\b", task or "", re.I):
+        return objects
+    pans = [o for o in objects or () if not o.get("robot")
+            and _PAN_HINT_RE.search(str(o.get("name") or "").lower())]
+    if len(pans) == 1 and not re.search(r"\bdust ?pan", _names_of(pans[0]).lower()):
+        o = pans[0]
+        print(f"[vision] the task's dustpan is what vision calls the {o.get('name')} "
+              f"at {o.get('center')}")
+        o["aka"] = [str(o["name"])] + [a for a in o.get("aka") or [] if a != o["name"]]
+        o["name"] = "dustpan"
+    return objects
+
+
+def name_by_task(objects, task, namer=None):
+    """The operator's own word for a thing vision called something else: the
+    dustpan (name_the_dustpan), and a plain cloth (user, 2026-12-16: "keep
+    the cloth in the dustpan", and the one cloth there was shown as "hat").
+    With the task saying cloth or fabric, no listed thing called that and
+    exactly one fabric thing it can mean (garment_word_objects), that one
+    gets the word; vision's stays as another name of it. `namer` gets the
+    new names too, so the video shows what the list says."""
+    was = [(o, str(o.get("name") or "")) for o in objects or ()]
+    objects = name_the_dustpan(objects, task)
+    for phrase, names in garment_word_objects(task, objects):
+        word = phrase.split()[-1]
+        fits = [o for o in objects if str(o.get("name")) in names and not o.get("robot")]
+        if len(fits) != 1 or not PLAIN_FABRIC_RE.fullmatch(word):
+            continue
+        o = fits[0]
+        print(f"[vision] the task's {word} is what vision calls the {o.get('name')} "
+              f"at {o.get('center')}")
+        o["aka"] = [str(o["name"])] + [a for a in o.get("aka") or [] if a != o["name"]]
+        o["name"] = word[:-1] if word.endswith("s") else word
+    for o, name in was:
+        tid = o.get("track_id")
+        if namer is not None and tid is not None and name and o.get("name") != name:
+            namer.names[tid] = o["name"]
+            namer.info.setdefault(tid, {})["called"] = name
+    return objects
 
 
 def unnamed_dustpan(objects):
@@ -18255,20 +18950,6 @@ def sweep_plan_text(rec, why="the planner's strokes did not match it") -> str:
             + "\n".join(rec["lines"]) + "\nTask_Completed")
 
 
-def merge_outlines(outlines):
-    """One outline (a list of contours) covering several touching outlines:
-    their union, the hairline seams between them closed."""
-    pts = np.concatenate([c.reshape(-1, 2) for o in outlines for c in o])
-    x0, y0 = (pts.min(0) - 4).astype(int)
-    x1, y1 = (pts.max(0) + 4).astype(int)
-    mask = np.zeros((y1 - y0 + 1, x1 - x0 + 1), np.uint8)
-    for o in outlines:
-        cv2.drawContours(mask, [(c - (x0, y0)).astype(np.int32) for c in o], -1, 255, -1)
-    mask = cv2.dilate(mask, np.ones((5, 5), np.uint8))
-    merged, _ = cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
-    return [c + np.int32([x0, y0]) for c in merged]
-
-
 _NAME_LEAD = (r"(?:(?:bare|the|a|wooden|wood|light|dark|brown|grey|gray|white|black|plain|empty|flat|"
               r"blue|green|gridded|grid|squared|floor|table|desk|left|right|human|person's|persons)\s+)*")
 _SURFACE_NAME_RE = re.compile(
@@ -18320,10 +19001,115 @@ def is_hand_name(name) -> bool:
     return bool(_HAND_NAME_RE.match(clean_object_name(name)))
 
 
+BARE_FAR = 35.0
+BARE_GAP = 7.0
+BARE_TEXTURE = 2.0
+BARE_EDGE = 2.0
+BARE_OWN_SHARE = 0.15
+BARE_SIDE_PX = 600.0
+
+
+def bare_board(frame, objects, i, box) -> bool:
+    """Whether outline i holds nothing but bare board: a gap between cloths
+    FastSAM traced and the namer called a "white cloth" (user, 2026-12-16).
+    It is coloured like the board round it (BARE_GAP, Lab), as smooth
+    (BARE_TEXTURE times the board's own grain; a picture with no grain at
+    all is a drawing, and tells nothing), and where no other outline runs
+    along it there is no edge (BARE_EDGE times the board's). Measured
+    on 1596 outlines of 120 boards: a real thing on its own has an edge of 5
+    or more and lies 30 or more away in colour."""
+    x1, y1, x2, y2 = object_bbox(objects[i])
+    cell = (box[2] - box[0]) / float(CONFIG.n_cols)
+    height, width = frame.shape[:2]
+    others = [(object_bbox(o), o) for j, o in enumerate(objects) if j != i]
+    for pad in (cell, 2 * cell, 4 * cell):
+        a, b = int(max(0, box[0], x1 - pad)), int(max(0, box[1], y1 - pad))
+        c, d = int(min(width, box[2], x2 + pad + 1)), int(min(height, box[3], y2 + pad + 1))
+        if c - a < 12 or d - b < 12:
+            return False
+        photo = frame[b:d, a:c]
+        scale = min(1.0, BARE_SIDE_PX / max(c - a, d - b))
+        if scale < 1.0:
+            photo = cv2.resize(photo, None, fx=scale, fy=scale, interpolation=cv2.INTER_AREA)
+
+        def drawn(o, thick=-1):
+            m = np.zeros(photo.shape[:2], np.uint8)
+            cv2.drawContours(m, [((q - (a, b)) * scale).astype(np.int32) for q in o], -1, 255, thick)
+            return m
+        me = drawn(objects[i])
+        rest, seams, on_it = np.zeros_like(me), np.zeros_like(me), np.zeros_like(me)
+        mine = object_area(objects[i])
+        for (l, t, r, e), o in others:
+            if r < a or l > c or e < b or t > d:
+                continue
+            m = drawn(o)
+            rest |= m
+            seams |= drawn(o, 13)
+            if object_area(o) < mine:
+                on_it |= m
+        free = cv2.dilate(me | rest, np.ones((13, 13), np.uint8)) == 0
+        if np.count_nonzero(free) >= 400:
+            break
+    else:
+        return False
+    core = cv2.erode(me & ~on_it, np.ones((9, 9), np.uint8)) > 0
+    if np.count_nonzero(core) < 150:
+        return False
+    lab = cv2.cvtColor(photo, cv2.COLOR_BGR2LAB).astype(np.float32)
+    if np.linalg.norm(np.median(lab[core], axis=0) - np.median(lab[free], axis=0)) > BARE_GAP:
+        return False
+    light = cv2.GaussianBlur(lab[..., 0], (0, 0), 1.0)
+    grain = np.hypot(cv2.Sobel(light, cv2.CV_32F, 1, 0), cv2.Sobel(light, cv2.CV_32F, 0, 1)) / 4
+    board = float(np.percentile(grain[free], 75))
+    if board < 0.1 or np.percentile(grain[core], 75) > BARE_TEXTURE * board:
+        return False
+    rim = drawn(objects[i], 1) > 0
+    own = rim & (seams == 0)
+    own[:3] = own[-3:] = False
+    own[:, :3] = own[:, -3:] = False
+    if np.count_nonzero(own) < max(12, BARE_OWN_SHARE * np.count_nonzero(rim)):
+        return True
+    step = cv2.dilate(grain, np.ones((7, 7), np.uint8))
+    return float(np.median(step[own])) <= BARE_EDGE * float(np.percentile(step[free], 75))
+
+
+def bare_outlines(snap, namer, parents) -> set:
+    """The outlines that are bare board (bare_board), whatever the namer
+    called them: those lying on the board or in a heap of clothes -- on
+    anything else no board shows -- that hold no outlines of their own, or
+    hold some and have no name."""
+    frame, box, objects, ids = (snap.get("frame"), snap.get("box"), snap["objects"], snap["ids"])
+    if frame is None or box is None:
+        return set()
+    x0, y0, x1, y1 = (int(max(0, v)) for v in box)
+    patch = frame[y0:y1:8, x0:x1:8]
+    if patch.size == 0:
+        return set()
+    board = np.median(cv2.cvtColor(np.ascontiguousarray(patch), cv2.COLOR_BGR2LAB)
+                      .reshape(-1, 3).astype(float), axis=0)
+    holds = {p for p in parents if p is not None}
+    out = set()
+    for i, tid in enumerate(ids):
+        name = namer.names.get(tid)
+        p = parents[i]
+        if (namer.info.get(tid) or {}).get("robot") or (name and i in holds):
+            continue
+        if p is not None and not (is_soft_item({"name": namer.names.get(ids[p])})
+                                  or HEAP_WORDS_RE.search(str(namer.names.get(ids[p]) or ""))):
+            continue
+        colour = _s1_lab(snap_color(snap, i))
+        if colour is None or np.linalg.norm(colour - board) > BARE_FAR:
+            continue
+        if bare_board(frame, objects, i, box):
+            out.add(i)
+    return out
+
+
 def ignored_outlines(snap, namer):
     """(surface, hands): the indices of the outlines HOS X plans around but never
-    with -- bare table the outliner traced, a hand holding something, and an
-    outline as big as a tenth of the board that the namer could not name."""
+    with -- bare table the outliner traced (by its name, or by the photo:
+    bare_outlines), a hand holding something, and an outline as big as a
+    tenth of the board that the namer could not name."""
     objects, ids = snap["objects"], snap["ids"]
     region = snap.get("region") or snap.get("box")
     frame = snap.get("frame")
@@ -18355,7 +19141,67 @@ def ignored_outlines(snap, namer):
         name = namer.names.get(tid)
         if name and is_clutter_name(name) and not (namer.info.get(tid) or {}).get("robot"):
             surface.add(i)
+    try:
+        surface |= bare_outlines(snap, namer, parents) - hands
+    except Exception as e:
+        print(f"[vision] the bare-board check was skipped ({e})")
     return surface, hands
+
+
+WRAP_INSIDE_SHARE = 0.5
+WRAP_STRIP = 0.025
+
+
+def taken_out(outer, inner):
+    """The pieces left of the outline `outer` once the thing `inner` is taken
+    out of it; None when they barely overlap or next to nothing is left. A
+    strip thinner than WRAP_STRIP of the thing's own size is the outline's
+    slack round it, not a rim, and goes with it."""
+    thin = max(3, int(WRAP_STRIP * math.sqrt(max(0.0, object_area(inner)))) | 1)
+    x1, y1, x2, y2 = object_bbox(outer)
+    x1, y1 = x1 - thin, y1 - thin
+    left = np.zeros((y2 - y1 + 1 + thin, x2 - x1 + 1 + thin), np.uint8)
+    cv2.drawContours(left, [(np.asarray(c) - (x1, y1)).astype(np.int32) for c in outer],
+                     -1, 1, -1)
+    whole = int(left.sum())
+    cv2.drawContours(left, [(np.asarray(c) - (x1, y1)).astype(np.int32) for c in inner],
+                     -1, 0, -1)
+    kept = int(left.sum())
+    if whole - kept < 0.03 * whole or kept < 0.25 * whole:
+        return None
+    left = cv2.morphologyEx(left, cv2.MORPH_OPEN, np.ones((thin, thin), np.uint8))
+    pieces, _ = cv2.findContours(left, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+    pieces = [p + np.int32([x1, y1]) for p in pieces if cv2.contourArea(p) >= 0.02 * whole]
+    return pieces or None
+
+
+def wrapped_beside(objects, parents, loose):
+    """{outline: the outline it is nested in} for every loose thing (the
+    namer's flag, `loose(i)`) that outline only wraps: FastSAM traced one
+    outline round a thing and what it lies BESIDE (user, 2026-12-16: a cloth
+    touching a dustpan's corner was nested in the dustpan's outline, listed
+    as lying in it, and "put all the clothes in the tray" left it out). With
+    the thing taken out, what is left of the outer one reaches round under
+    WRAP_INSIDE_SHARE of it (its convex hull): a sock in a bowl, a scrap in
+    a tray stay in."""
+    out = {}
+    for i, p in enumerate(parents):
+        if p is None or p == i or not loose(i):
+            continue
+        rest = taken_out(objects[p], objects[i])
+        if rest is None:
+            continue
+        hull = cv2.convexHull(np.concatenate(rest)).reshape(-1, 2)
+        x1, y1, x2, y2 = object_bbox(objects[i])
+        mine = np.zeros((y2 - y1 + 1, x2 - x1 + 1), np.uint8)
+        cv2.drawContours(mine, [(np.asarray(c) - (x1, y1)).astype(np.int32)
+                                for c in objects[i]], -1, 1, -1)
+        round_it = np.zeros_like(mine)
+        cv2.fillConvexPoly(round_it, (hull - (x1, y1)).astype(np.int32), 1)
+        area = int(mine.sum())
+        if area and int((mine & round_it).sum()) < WRAP_INSIDE_SHARE * area:
+            out[i] = p
+    return out
 
 
 def _kept_parents(parents, skipped):
@@ -18536,6 +19382,167 @@ def drop_rail(objects, box):
     return out
 
 
+SHADOW_EDGE_PX = 7.2
+SHADOW_MIN_SHARE = 0.12
+SHADOW_KEEP_SHARE = 0.25
+SHADOW_SIDE_PX = 480
+SHADOW_TEXTURE = 2.0
+
+
+def lit_board(small, taken):
+    """The bare board's own colour with the light on it, all over the small
+    picture: a quadratic surface per channel through what no outline covers,
+    the darker part (shadows, rails) left out. None when there is no plain
+    board to go by."""
+    h, w = small.shape[:2]
+    ys, xs = np.mgrid[0:h, 0:w].astype(np.float32)
+    u, v = xs / w - 0.5, ys / h - 0.5
+    terms = np.stack([np.ones_like(u), u, v, u * u, u * v, v * v], -1)
+    free = taken == 0
+    if np.count_nonzero(free) < 0.1 * free.size:
+        return None
+    at, colour = terms[free], small[free].astype(np.float32)
+    grey = colour.mean(1)
+    keep = grey >= np.percentile(grey, 40)
+    for _ in range(5):
+        fit = np.linalg.lstsq(at[keep], colour[keep], rcond=None)[0]
+        off = (colour - at @ fit).mean(1)
+        spread = 1.4826 * float(np.median(np.abs(off[keep] - np.median(off[keep])))) + 0.5
+        keep = (off > -2.5 * spread) & (off < 4 * spread)
+        if np.count_nonzero(keep) < 200:
+            return None
+    if spread > 12:
+        return None
+    return np.maximum(terms @ fit, 1.0)
+
+
+def soft_edge(frame, lit, cut):
+    """How many pixels (of a 1920 wide picture) the edge of `cut`, a contour,
+    takes from the lit board to its inside: the median over the rim where
+    lit board lies outside. A shadow fades over 8 or more, a thing's own
+    edge takes 3 to 7. 0 when too little of the rim borders on lit board."""
+    pts = cut.reshape(-1, 2).astype(np.float32)
+    ring = np.r_[pts, pts[:1]]
+    along = np.r_[0, np.cumsum(np.hypot(*np.diff(ring, axis=0).T))]
+    unit = frame.shape[1] / 1920.0
+    t = np.arange(0, along[-1], 5 * unit)
+    if len(t) < 12:
+        return 0.0
+    x, y = np.interp(t, along, ring[:, 0]), np.interp(t, along, ring[:, 1])
+    tx, ty = np.roll(x, -2) - np.roll(x, 2), np.roll(y, -2) - np.roll(y, 2)
+    size = np.hypot(tx, ty) + 1e-6
+    side = 1.0 if cv2.contourArea(pts.reshape(-1, 1, 2), oriented=True) > 0 else -1.0
+    nx, ny = side * ty / size, -side * tx / size
+    s = np.arange(-14, 15) * unit
+    px = (x[:, None] + nx[:, None] * s).astype(np.float32)
+    py = (y[:, None] + ny[:, None] * s).astype(np.float32)
+    k = lit.shape[1] / float(frame.shape[1])
+    seen = cv2.remap(frame, px, py, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+    base = cv2.remap(lit.astype(np.float32), px * k, py * k, cv2.INTER_LINEAR,
+                     borderMode=cv2.BORDER_REPLICATE)
+    r = cv2.blur((seen / base).mean(2).astype(np.float32), (3, 1))
+    inner, outer = np.median(r[:, :9], 1), np.median(r[:, -9:], 1)
+    on = (outer > 0.88) & (inner < outer - 0.06)
+    if np.count_nonzero(on) < max(6, 0.15 * len(t)):
+        return 0.0
+    steep = np.abs(r[:, 4:] - r[:, :-4]).max(1) / 4.0
+    return float(np.median((outer - inner)[on] / np.maximum(steep[on], 1e-4)))
+
+
+def cut_shadows(frame, objects, box):
+    """The outlines without the shadows in them (user, 2026-12-16: "keep all
+    the strawberries in the plate" drove to a strawberry's shadow first:
+    FastSAM had outlined it, the namer called it "leafy top of strawberry").
+
+    A shadow is the board's own colour, only darker, and fades out at its
+    edge; a grey thing ends sharply (soft_edge), and fabric has a grain the
+    board lacks (SHADOW_TEXTURE). It is cut out only of an
+    outline that also holds something clearly not of that colour -- what
+    casts it. An outline lying in what was cut out is the shadow itself and
+    is dropped, and so is one that now repeats the outline round it. A grey
+    thing on its own is never touched."""
+    if frame is None or not objects:
+        return objects
+    k = SHADOW_SIDE_PX / float(frame.shape[1])
+    small = cv2.resize(frame, None, fx=k, fy=k, interpolation=cv2.INTER_AREA).astype(np.float32)
+    h, w = small.shape[:2]
+
+    def drawn(o):
+        m = np.zeros((h, w), np.uint8)
+        cv2.drawContours(m, [(np.asarray(c) * k).astype(np.int32) for c in o], -1, 1, -1)
+        return m
+    masks = [drawn(o) for o in objects]
+    taken = np.ones((h, w), np.uint8)
+    x0, y0, x1, y1 = (int(max(0, v * k)) for v in box)
+    taken[y0:y1, x0:x1] = 0
+    for m in masks:
+        taken |= cv2.dilate(m, np.ones((5, 5), np.uint8))
+    lit = lit_board(small, taken)
+    if lit is None:
+        return objects
+    light = cv2.GaussianBlur(cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY).astype(np.float32), (0, 0), 1.0)
+    detail = np.abs(light - cv2.GaussianBlur(light, (0, 0), 2.5))
+    detail = cv2.resize(detail, (w, h), interpolation=cv2.INTER_AREA)
+    plain = float(np.median(detail[taken == 0])) + 0.1
+    ratio = cv2.GaussianBlur(small, (0, 0), 0.8) / lit
+    level = ratio.mean(2)
+    grey = (np.ptp(ratio, axis=2) < 0.10) & (level > 0.4)
+    out, gone = list(objects), {}
+    for i, m in enumerate(masks):
+        area = int(m.sum())
+        if area < 60:
+            continue
+        thing = cv2.morphologyEx(m & (~grey).astype(np.uint8), cv2.MORPH_OPEN,
+                                 np.ones((3, 3), np.uint8))
+        if int(thing.sum()) < SHADOW_KEEP_SHARE * area:
+            continue
+        dark = cv2.morphologyEx(m & (grey & (level < 0.95)).astype(np.uint8), cv2.MORPH_OPEN,
+                                np.ones((3, 3), np.uint8))
+        n, lab, stats, _ = cv2.connectedComponentsWithStats(dark, connectivity=4)
+        cut = np.zeros_like(m)
+        for j in range(1, n):
+            if stats[j, cv2.CC_STAT_AREA] < SHADOW_MIN_SHARE * area:
+                continue
+            lump = (lab == j).astype(np.uint8)
+            core = cv2.erode(lump, np.ones((5, 5), np.uint8)) > 0
+            if (np.count_nonzero(core) < 12
+                    or np.median(detail[core]) > SHADOW_TEXTURE * plain):
+                continue
+            c = max(cv2.findContours(lump, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)[0],
+                    key=cv2.contourArea)
+            if soft_edge(frame, lit, c / k) >= SHADOW_EDGE_PX:
+                cut |= lump
+        if not cut.any():
+            continue
+        big = np.zeros(frame.shape[:2], np.uint8)
+        cv2.drawContours(big, [np.asarray(c).astype(np.int32) for c in objects[i]], -1, 1, -1)
+        big[cv2.resize(cv2.dilate(cut, np.ones((3, 3), np.uint8)), big.shape[::-1],
+                       interpolation=cv2.INTER_LINEAR) > 0] = 0
+        r = max(3, int(3 / k)) | 1
+        big = cv2.morphologyEx(big, cv2.MORPH_OPEN,
+                               cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (r, r)))
+        left = cv2.findContours(big, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)[0]
+        top = max((cv2.contourArea(c) for c in left), default=0)
+        left = [c for c in left if cv2.contourArea(c) >= 0.1 * top and len(c) >= 3]
+        if top > 0:
+            out[i], gone[i] = left, cut
+    if not gone:
+        return objects
+    drop = set()
+    now = {i: drawn(out[i]) for i in gone}
+    for j, m in enumerate(masks):
+        for i, cut in gone.items():
+            mine = float(m.sum())
+            if j in gone or not mine:
+                continue
+            if (m & cut).sum() >= 0.6 * mine:
+                drop.add(j)
+            elif (m & now[i]).sum() >= 0.75 * (m | now[i]).sum():
+                out[i] = objects[j]
+                drop.add(j)
+    return [o for j, o in enumerate(out) if j not in drop]
+
+
 def clean_outlines(objects, parents, skipped, frame, is_robot):
     """The outlines with the table taken out of every top-level object's mask."""
     if frame is None:
@@ -18602,31 +19609,92 @@ def planner_objects(snap, namer, grid: Grid, drop_riders=False, roles=None):
                   f"({object_area(a):.0f} -> {object_area(b):.0f} px)")
     objects = trimmed
 
+    def strange(i):
+        """Fabric in the outline of something that is none, with no word of
+        the namer's that it is a piece of a bigger thing (a mop's cloth): a
+        thing of its own, flagged loose or not. A cloth is no part of a
+        dustpan (2026-12-16: FastSAM traced one outline round a dustpan and
+        the trousers touching it, the namer saw them lie beside it and left
+        the flag out, and "put all the clothes in the tray" skipped them)."""
+        p = parents[i]
+        host_name = clean_object_name(names.get(ids[p])) if p is not None else ""
+        return bool(host_name and not (info.get(ids[i]) or {}).get("thing")
+                    and is_soft_item({"name": clean_object_name(names.get(ids[i]))})
+                    and not heap_piece(host_name) and not HEAP_WORDS_RE.search(host_name))
+
+    def apart(i):
+        """A loose thing the namer says is something other than the named
+        outline round it: not its piece (a cuff of that glove, a scrap of
+        that dustpan). An unnamed outline, or one round a pile of soft
+        things (a cloth, "clothes"), is left to the pile rules."""
+        m = info.get(ids[i]) or {}
+        p = parents[i]
+        host_name = clean_object_name(names.get(ids[p])) if p is not None else ""
+        if (not (m.get("loose") or strange(i)) or not host_name
+                or is_soft_item({"name": host_name}) or HEAP_WORDS_RE.search(host_name)):
+            return False
+        own = {str(m.get("thing") or "").strip().lower(), clean_object_name(names.get(ids[i]))}
+        host = {clean_object_name(names.get(ids[p])),
+                str((info.get(ids[p]) or {}).get("thing") or "").strip().lower()}
+        return not any(a and h and (a in h or h in a) for a in own for h in host)
+
+    beside = wrapped_beside(objects, parents, apart)
+    if beside:
+        objects, parents = list(objects), list(parents)
+        for i, p in sorted(beside.items()):
+            objects[p] = taken_out(objects[p], objects[i]) or objects[p]
+            parents[i] = parents[p]
+            say(f"[vision] #{i + 1} {names.get(ids[i]) or 'outline'} lies beside the "
+                f"{names.get(ids[p]) or 'object'} (#{p + 1}), not on or in it - "
+                f"taken out of its outline")
+
     def meta(i):
         return info.get(ids[i]) or {}
+
+    def said(i):
+        return clean_object_name(names.get(ids[i])) or ""
 
     def foreign(i):
         """A part tagged as a piece of some OTHER thing than the object it
         lies on (the brush's handle lying in a dustpan) belongs to that
-        thing, not to the dustpan - whatever its loose flag says."""
+        thing, not to the dustpan - whatever its loose flag says. So does a
+        cloth lying in one (strange)."""
         t = str(meta(i).get("thing") or "").strip().lower()
         p = parents[i]
         if not t or p is None:
-            return False
+            return strange(i)
         host = (clean_object_name(names.get(ids[p])) or "",
                 str(meta(p).get("thing") or "").strip().lower())
         return not any(h and (t in h or h in t) for h in host)
+
+    labs = {}
+
+    def colour_of(i):
+        if i not in labs:
+            labs[i] = (_s1_lab(object_color(frame, objects[i]))
+                       if frame is not None else None)
+        return (meta(i).get("color") or "", labs[i])
 
     area_of = {}
 
     def piece_of_host(i):
         """A loose-flagged outline under PART_OF_HOST_SHARE of the one it
         lies on that the namer calls a piece of that very thing (a button,
-        a fold, a stain: its thing is the host's name or thing) is a part of
-        it, not a separate item."""
+        a fold, a stain: its thing is the host's name or thing; or fabric on
+        fabric described as an edge or a fold) is a part of it, not a
+        separate item."""
         t = str(meta(i).get("thing") or "").strip().lower()
         p = parents[i]
-        if not t or p is None:
+        if p is None:
+            return False
+        if not t:
+            look = re.findall(r"[a-z]+", str(meta(i).get("desc") or "").lower())
+            t = (clean_object_name(names.get(ids[p])) or "" if look
+                 and _one_of(look[-1]) in GARMENT_PART_WORDS
+                 and is_soft_item({"name": names.get(ids[i]) or ""})
+                 and is_soft_item({"name": names.get(ids[p]) or ""})
+                 and not colours_apart(colour_of(i), colour_of(p)) else "")
+        if not t:
             return False
         for j in (i, p):
             if j not in area_of:
@@ -18637,24 +19705,74 @@ def planner_objects(snap, namer, grid: Grid, drop_riders=False, roles=None):
                 str(meta(p).get("thing") or "").strip().lower())
         return any(h and (t in h or h in t) for h in host)
 
+    in_px = cw * CONFIG.n_cols / max(1.0, abs(float(grid.box[2]) - float(grid.box[0])))
+    scraps = {}
+
+    def scrap(i):
+        """Fabric lying on fabric and under GARMENT_MIN_IN at its longest: no
+        garment is that small, so it is a fold, an edge or a patch of the
+        cloth it lies on, whatever the namer's loose flag and colour say
+        (2026-12-16: four such bits, 0.7 to 2.7 in, were listed as cloths;
+        the smallest garment on the recorded boards is 4.9 in)."""
+        if i not in scraps:
+            p = parents[i]
+            scraps[i] = bool(
+                p is not None and is_soft_item({"name": said(i)}) and heap_piece(said(p))
+                and in_px * max(cv2.minAreaRect(np.concatenate(
+                    [np.float32(c).reshape(-1, 2) for c in objects[i]]))[1]) < GARMENT_MIN_IN)
+        return scraps[i]
+
+    def one_garment(o):
+        """The fabric pieces of outline o when they are ONE garment Vision
+        AI cut along a fold or a waistband: the namer took the outline round
+        them for one thing, not for a pile or two of anything, they fill it,
+        and their fabric is the very same in the photo (one_fabric). Else
+        []. The words for the pieces do not matter (user, 2026-12-16: one
+        blue cloth, its body "glove" and its waistband "hat", was listed as
+        two things, and the final check could not find the second)."""
+        if (frame is None or o in skipped or meta(o).get("robot")
+                or not is_soft_item({"name": said(o)})
+                or SEVERAL_THINGS_RE.search(f"{said(o)} {meta(o).get('desc') or ''}".lower())):
+            return []
+        inside = [i for i in range(len(objects)) if parents[i] == o and i not in skipped
+                  and heap_piece(said(i)) and not meta(i).get("robot")]
+        big = [i for i in inside
+               if object_area(objects[i]) >= PILE_WHOLE_SHARE * object_area(objects[o])]
+        if len(big) < 2 or covered_share(objects[o], [objects[i] for i in big]) < PILE_COVER:
+            return []
+        tones = {i: fabric_tone(frame, objects[i]) for i in inside}
+        if not one_fabric(tones[i] for i in big):
+            return []
+        say(f"[vision] #{o + 1} {said(o)}: {len(big)} pieces of the very same fabric fill its "
+            f"outline - one garment, not {len(big)} things")
+        return [i for i in inside if i in big or one_fabric([tones[i], tones[big[0]]])]
+
+    bound = {i for o in range(len(objects)) for i in one_garment(o)}
     freed, wholes = set(), set()
+
+    robot_outlines = [objects[j] for j in range(len(objects)) if meta(j).get("robot")]
 
     def rides_robot(i):
         """Whether outline i lies on or in a robot part (the namer's robot
-        flag on any outline under it)."""
+        flag on any outline under it), or is named as a machine part
+        (ROBOT_PART_WORDS) and lies against the robot's outlines: a screw at
+        the gantry's edge, outside its outline (user, 2026-12-16)."""
         p, seen = parents[i], 0
         while p is not None and seen < len(objects):
             if meta(p).get("robot"):
                 return True
             p, seen = parents[p], seen + 1
-        return False
+        words = re.findall(r"[a-z]+", clean_object_name(names.get(ids[i])) or "")
+        return bool(words and _one_of(words[-1]) in ROBOT_PART_WORDS and robot_outlines
+                    and covered_share(objects[i], robot_outlines) >= PILE_COVER)
 
     def owner(i):
         """The object this outline belongs to: itself when it stands alone
         (or lies loose on something), else the nearest such ancestor."""
         seen = 0
-        while (parents[i] is not None and (not meta(i).get("loose") or piece_of_host(i))
-               and i not in freed and not foreign(i) and seen < len(objects)):
+        while (parents[i] is not None and i not in freed and seen < len(objects)
+               and (i in bound or scrap(i)
+                    or (not foreign(i) and (not meta(i).get("loose") or piece_of_host(i))))):
             i, seen = parents[i], seen + 1
         return i
 
@@ -18669,21 +19787,45 @@ def planner_objects(snap, namer, grid: Grid, drop_riders=False, roles=None):
         while p is not None and seen < len(objects):
             below.setdefault(p, []).append(i)
             p, seen = parents[p], seen + 1
-    segment_joins = []
 
-    def said(i):
-        return clean_object_name(names.get(ids[i])) or ""
+    def stands_alone(i, items):
+        """Whether part i of an outline HOS X does not list -- one that only
+        wraps the separate `items` -- is a thing of its own that must not go
+        with it (user, 2026-12-16: a sponge on a heap, and a black cloth the
+        namer took for part of the outline round two shirts, were lost):
+        named, not a garment's part word, PILE_MIN_SHARE of a typical item or
+        bigger, and not lying in one of the items. A fold or a tag goes."""
+        words = re.findall(r"[a-z]+", said(i))
+        if not words or not items or _one_of(words[-1]) in GARMENT_PART_WORDS:
+            return False
+        typical = float(np.median([object_area(objects[k]) for k in items]))
+        return (object_area(objects[i]) >= PILE_MIN_SHARE * typical
+                and not any(covered_share(objects[i], [objects[k]]) >= PILE_COVER
+                            for k in items))
 
     heaps = [o for o in range(len(objects))
              if o not in kids and o not in skipped and not meta(o).get("robot")
-             and below.get(o) and HEAP_WORDS_RE.search(said(o))]
+             and below.get(o) and (HEAP_WORDS_RE.search(said(o))
+                                   or (len(below[o]) >= 2 and is_soft_item({"name": said(o)})))]
+    def heap_members(o, inside):
+        """The pieces pile_items weighs for outline o: in a heap of clothes
+        a thing that is no fabric (a sponge on it) is not what they lie on."""
+        if not (is_soft_item({"name": said(o)}) or HEAP_WORDS_RE.search(said(o))):
+            return inside
+        return [i for i in inside if not said(i) or heap_piece(said(i))]
+
+    def kin_of(i):
+        return meta(i).get("piece_of")
+
     for o, inside in list(kids.items()) + [(o, []) for o in heaps]:
-        parts = pile_items(inside, objects, said)
+        inside = [i for i in inside if not scrap(i) and i not in bound]
+        parts = pile_items(heap_members(o, inside), objects, said, kin_of, colour_of)
         items = [i for g in parts for i in g]
         heap = parts and covered_share(objects[o], [objects[i] for i in items]) >= PILE_COVER
-        more = [i for i in below.get(o, []) if i not in inside]
+        more = [i for i in below.get(o, [])
+                if i not in inside and not scrap(i) and i not in bound]
         if more and (is_soft_item({"name": said(o)}) or HEAP_WORDS_RE.search(said(o))):
-            wide = pile_items(inside + more, objects, said)
+            wide = pile_items(heap_members(o, inside + more), objects, said, kin_of, colour_of)
             spread = [i for g in wide for i in g]
             if (wide and len(wide) > (len(parts) if heap else 0)
                     and (not inside or any(
@@ -18694,154 +19836,178 @@ def planner_objects(snap, namer, grid: Grid, drop_riders=False, roles=None):
         if heap:
             freed.update(items)
             wholes.add(o)
-            segment_joins += [(clean_object_name(names.get(ids[g[0]])) or "object", g)
-                              for g in parts if len(g) > 1]
             say(f"[vision] #{o + 1}: {len(parts)} separate items inside one outline - "
                   f"listed one by one")
     for o in range(len(objects)):
         if (o in wholes or o in freed or o in skipped or meta(o).get("robot")
                 or not (is_soft_item({"name": said(o)}) or HEAP_WORDS_RE.search(said(o)))):
             continue
-        inner = [j for j in freed if j != o
+        inner = [j for j in freed | {k for k in kids.get(o, []) if is_soft_item({"name": said(k)})}
+                 if j != o and j not in bound
                  and object_area(objects[j]) >= PILE_WHOLE_SHARE * object_area(objects[o])
                  and covered_share(objects[j], [objects[o]]) >= PILE_COVER]
-        if len(inner) >= 2 and covered_share(objects[o], [objects[j] for j in inner]) >= PILE_COVER:
+        if (len(inner) >= 2 and any(j in freed for j in inner)
+                and covered_share(objects[o], [objects[j] for j in inner]) >= PILE_COVER):
             wholes.add(o)
+            freed.update(inner)
             say(f"[vision] #{o + 1}: the outline round {len(inner)} separate items - "
                   f"not listed itself")
+    for o in sorted(wholes):
+        held = [i for i in below.get(o, []) if i in freed]
+        alone = [i for i in kids.get(o, []) if i not in freed and stands_alone(i, held)]
+        if alone:
+            freed.update(alone)
+            say(f"[vision] #{o + 1}: the {', '.join(said(i) for i in alone)} inside it "
+                f"is a thing of its own - listed on its own")
 
     entries, components, part_of, gone = {}, {}, {}, set(wholes)
-    for i, contours in enumerate(objects):
-        if meta(i).get("robot") or i in skipped or i in wholes:
-            continue
-        poly = outline_polygon(contours, grid)
+
+    def as_part(i, o, entry):
+        """`entry` (name, cells, polygon) made outline i's entry as a part of o."""
+        xs, ys = [p[0] for p in entry["polygon"]], [p[1] for p in entry["polygon"]]
+        w_in, h_in = (max(xs) - min(xs)) * cw, (max(ys) - min(ys)) * ch
+        entry.update({
+            "color": meta(i).get("color") or (
+                colour_word(object_color(frame, objects[i])) if frame is not None else "?"),
+            "size": size_class(max(w_in, h_in)),
+            "desc": meta(i).get("desc") or "",
+        })
+        entry["edge"] = edge_share(objects[i], objects[o])
+        if TRAY_WORDS_RE.search(entry["name"]) or LIP_WORDS_RE.search(entry["name"]):
+            entry["mouth"] = mouth_line(objects[i], objects[o], grid)
+        part_of[i] = o
+        return entry
+
+    def outline_entry(i, name):
+        """Outline i's name, cells and polygon, or None when it has no cells."""
+        poly = outline_polygon(objects[i], grid)
         if poly is None:
-            continue
+            return None
         cell, cells, pt = polygon_to_cells(poly)
         if cell is None:
-            continue
-        o = owner(i)
-        name = clean_object_name(names.get(ids[i])) or (
-            "part" if o != i else "unidentified object")
+            return None
         entry = {"name": name, "center": coordinate_name(*cell),
                  "touches": ",".join(coordinate_name(*c) for c in cells),
                  "polygon": poly}
         set_center_pt(entry, pt)
-        if o != i:
-            xs, ys = [p[0] for p in poly], [p[1] for p in poly]
-            w_in, h_in = (max(xs) - min(xs)) * cw, (max(ys) - min(ys)) * ch
-            entry.update({
-                "color": meta(i).get("color") or (
-                    colour_word(object_color(frame, contours)) if frame is not None else "?"),
-                "size": size_class(max(w_in, h_in)),
-                "desc": meta(i).get("desc") or "",
-            })
-            entry["edge"] = edge_share(contours, objects[o])
-            if TRAY_WORDS_RE.search(name) or LIP_WORDS_RE.search(name):
-                entry["mouth"] = mouth_line(contours, objects[o], grid)
-            components.setdefault(o, []).append(entry)
-            part_of[i] = o
-            continue
+        return entry
+
+    def as_object(i, entry):
+        """`entry` made outline i's entry as an object of its own; None for a
+        small thing lying on the robot (drop_riders)."""
+        poly = entry["polygon"]
         colour = meta(i).get("color") or (
-            colour_word(object_color(frame, contours)) if frame is not None else "?")
+            colour_word(object_color(frame, objects[i])) if frame is not None else "?")
         xs, ys = [p[0] for p in poly], [p[1] for p in poly]
         w_in, h_in = (max(xs) - min(xs)) * cw, (max(ys) - min(ys)) * ch
         if drop_riders and max(w_in, h_in) <= ROBOT_RIDER_MAX_IN and rides_robot(i):
-            say(f"[vision] not planned with: the {name} at {entry['center']} - "
+            say(f"[vision] not planned with: the {entry['name']} at {entry['center']} - "
                   f"it lies on the robot, so it is part of it")
-            continue
+            return None
         desc = meta(i).get("desc") or ""
         bits = [desc] if desc else []
         bits.append(f"about {w_in:.1f} x {h_in:.1f} in")
-        up = parents[i]
-        while up is not None and (up in wholes or owner(up) in wholes):
-            up = parents[up]
-        if up is not None:
-            under = names.get(ids[up])
-            bits.append(f"lying on/in the {under}" if under else "lying on another object")
+        called = str(meta(i).get("called") or "")
         entry.update({"color": colour, "size": size_class(max(w_in, h_in)),
-                      "desc": ", ".join(bits), "aka": [], "components": [],
+                      "desc": ", ".join(bits), "components": [],
+                      "aka": [called] if called and called != entry["name"] else [],
                       "track_id": ids[i]})
         if ids[i] not in names:
             entry["name_uncertain"] = True
-        entries[i] = entry
+        return entry
+
+    for i in range(len(objects)):
+        if meta(i).get("robot") or i in skipped or i in wholes:
+            continue
+        o = owner(i)
+        entry = outline_entry(i, clean_object_name(names.get(ids[i])) or (
+            "part" if o != i else "unidentified object"))
+        if entry is None:
+            continue
+        if o != i:
+            components.setdefault(o, []).append(as_part(i, o, entry))
+        elif as_object(i, entry) is not None:
+            entries[i] = entry
     for o, comps in components.items():
         if o in entries:
             parent_poly = entries[o]["polygon"]
             entries[o]["components"] = [c for c in comps
                                         if component_on_parent(c["polygon"], parent_poly)]
 
-    doubtful, piles = set(), []
-    joins = thing_groups(
-            list(entries), objects, lambda i: meta(i).get("thing"),
-            frame.shape if frame is not None else None,
-            name_of=lambda i: entries[i]["name"], doubtful=doubtful, piles=piles)
-    for thing, members, items in piles:
+    groups = thing_groups(list(entries), objects, lambda i: meta(i).get("thing"),
+                          lambda i: entries[i]["name"],
+                          frame.shape if frame is not None else None,
+                          kin_of=kin_of, colour_of=colour_of)
+    for thing, members, items in groups:
+        if not items:
+            inside = pieces_inside(members, objects)
+            for m, o in inside.items():
+                e = entries.pop(m)
+                part = {"name": clean_object_name(names.get(ids[m])) or "part",
+                        "center": e["center"], "touches": e["touches"],
+                        "polygon": e["polygon"]}
+                set_center_pt(part, e.get("center_pt"))
+                as_part(m, o, part)
+                if component_on_parent(part["polygon"], entries[o]["polygon"]):
+                    entries[o]["components"].append(part)
+            if inside:
+                say(f"[vision] {thing}: {len(inside)} pieces lie inside its whole outline - "
+                    f"listed as its parts")
+            continue
         for m in members:
             if m in items:
                 continue
             if covered_share(objects[m], [objects[j] for j in items]) >= PILE_COVER:
                 entries.pop(m, None)
                 gone.add(m)
+                for k in [k for k, o in part_of.items() if o == m and stands_alone(k, items)]:
+                    entry = outline_entry(k, said(k))
+                    if entry is not None and as_object(k, entry) is not None:
+                        entries[k] = entry
+                        del part_of[k]
+                        say(f"[vision] the {said(k)} inside the outline round the {thing} "
+                            f"is a thing of its own - listed on its own")
         say(f"[vision] {thing}: {len(set(items))} pieces are separate items, not one thing")
-    joins = list(joins) + [(t, [m for m in g if m in entries]) for t, g in segment_joins
-                           if sum(m in entries for m in g) > 1]
-    for thing, members in joins:
-        members = [m for m in members if m in entries]
-        if len(members) < 2:
-            continue
-        merged = merge_outlines([objects[m] for m in members])
-        poly = outline_polygon(merged, grid) if merged else None
-        cell, cells, pt = polygon_to_cells(poly) if poly else (None, [], None)
-        if cell is None:
-            continue
-        main = max(members, key=lambda m: object_area(objects[m]))
-        pieces = []
-        for m in sorted(members, key=lambda m: _reading_order(entries[m])):
-            e = entries[m]
-            piece = {"name": "body" if e["name"] == thing else e["name"],
-                     "center": e["center"],
-                     "touches": e["touches"], "polygon": e["polygon"],
-                     "edge": edge_share(objects[m], merged)}
-            for key in ("color", "size", "desc"):
-                if e.get(key):
-                    piece[key] = e[key]
-            if TRAY_WORDS_RE.search(piece["name"]) or LIP_WORDS_RE.search(piece["name"]):
-                piece["mouth"] = mouth_line(objects[m], merged, grid)
-            if "center_pt" in e:
-                piece["center_pt"] = e["center_pt"]
-            pieces.append(piece)
-            pieces.extend(e.get("components") or [])
-        xs, ys = [q[0] for q in poly], [q[1] for q in poly]
-        w_in, h_in = (max(xs) - min(xs)) * cw, (max(ys) - min(ys)) * ch
-        whole = dict(entries[main])
-        whole.update({
-            "name": thing, "center": coordinate_name(*cell),
-            "touches": ",".join(coordinate_name(*c) for c in cells),
-            "polygon": poly, "size": size_class(max(w_in, h_in)),
-            "desc": (f"seen as {len(members)} pieces ("
-                     + ", ".join("body" if entries[m]["name"] == thing
-                                 else entries[m]["name"] for m in members)
-                     + f"), about {w_in:.1f} x {h_in:.1f} in"),
-            "components": pieces})
-        set_center_pt(whole, pt)
-        for m in members:
-            entries.pop(m, None)
-            part_of[m] = main
-        part_of.pop(main, None)
-        entries[main] = whole
-        say(f"[vision] {thing}: joined {len(members)} pieces")
+
+    for i in list(entries):
+        t = str(meta(i).get("thing") or "").strip().lower()
+        if t and not is_soft_item({"name": t}) and any(
+                entries[j]["name"] == t
+                and object_area(objects[i]) < PART_OF_HOST_SHARE * object_area(objects[j])
+                and covered_share(objects[i], [objects[j]]) > 0.0
+                for j in entries if j != i):
+            say(f"[vision] #{i + 1}: a sliver at the edge of the {t} - not listed on its own")
+            entries.pop(i)
+            gone.add(i)
+
+    def listed(j):
+        hops = 0
+        while j not in entries and j in part_of and hops <= len(objects):
+            j, hops = part_of[j], hops + 1
+        return j in entries
+
+    for i, e in entries.items():
+        up, hops = parents[i], 0
+        while up is not None and not listed(up) and hops <= len(objects):
+            up, hops = parents[up], hops + 1
+        if up is not None and up != i:
+            under = names.get(ids[up])
+            e["desc"] = ", ".join(b for b in (str(e.get("desc") or ""), (
+                f"lying on/in the {under}" if under else "lying on another object")) if b)
     for e in entries.values():
         note_opening(e)
     for i, e in entries.items():
         thing = str(meta(i).get("thing") or "").strip().lower()
-        if i in doubtful:
-            e["name_uncertain"] = True
-            e["desc"] = (f"{e.get('desc', '')}; only touches the {thing}, "
-                         f"not one of its pieces").lstrip("; ")
-        elif (thing and e.get("name") != thing and thing not in str(e.get("name"))
-                and not str(e.get("desc", "")).startswith("seen as ")):
-            e["name"] = f"{thing} {e['name']}"
+        name = str(e.get("name") or "")
+        if not thing or name == thing or thing in name:
+            continue
+        if CATEGORY_THING_RE.search(thing):
+            words = re.findall(r"[a-z]+", name)
+            if not (words and _one_of(words[-1]) in GARMENT_PART_WORDS):
+                continue
+        elif HEAP_WORDS_RE.search(thing) and not heap_piece(name):
+            continue
+        e["name"] = f"{thing} {name}"
     if roles is not None:
         roles.update(listed_roles(entries, part_of, gone, ids, parents, names, objects))
     return [entries[i] for i in sorted(entries, key=lambda i: _reading_order(entries[i]))]
@@ -18849,8 +20015,8 @@ def planner_objects(snap, namer, grid: Grid, drop_riders=False, roles=None):
 
 
 def listed_roles(entries, part_of, gone, ids, parents, names, objects) -> dict:
-    """{track ID: role} for planner_objects: ("object", the name to show:
-    the thing's when it was seen as pieces, else "" for the namer's own);
+    """{track ID: role} for planner_objects: ("object", "": the namer's own
+    name is shown);
     ("part", the object's track ID, its own name, shown) -- shown only when
     that name is not the object's, nor that of an outline between them, nor
     fabric on a soft thing (a cloth's fold the namer called "cloth" or
@@ -18861,9 +20027,7 @@ def listed_roles(entries, part_of, gone, ids, parents, names, objects) -> dict:
     def same(a, b):
         return bool(a and b and (a in b or b in a))
 
-    out = {ids[i]: ("object", str(e.get("name") or "")
-                    if str(e.get("desc") or "").startswith("seen as ") else "")
-           for i, e in entries.items()}
+    out = {ids[i]: ("object", "") for i in entries}
     parts = {}
     for i, o in part_of.items():
         if i in entries:
@@ -19005,6 +20169,43 @@ def _name_kind(name: str) -> str:
     words = [w for w in re.split(r"[\s/_-]+", clean_object_name(name)) if w]
     kept = [w for w in words if w not in QUALIFIER_WORDS]
     return " ".join(kept) if kept else " ".join(words)
+
+
+def _one_of(word: str) -> str:
+    """A plural word's singular, roughly: gloves -> glove, boxes -> box."""
+    w = str(word or "")
+    if len(w) > 4 and w.endswith("ies"):
+        return w[:-3] + "y"
+    if len(w) > 4 and w.endswith(("ses", "xes", "ches", "shes")):
+        return w[:-2]
+    if len(w) > 3 and w.endswith("s") and not w.endswith("ss"):
+        return w[:-1]
+    return w
+
+
+def same_thing_name(old, new, old_info=None, new_info=None) -> bool:
+    """Do two answers for one outline say the same kind of thing? Equal
+    once the describing words are off ("black glove" / "glove"), the same
+    head word ("grey pants" / "pants"), one names the other as the thing it
+    is a piece of, or both are pans (dustpan / tray). A robot part and a
+    loose thing never agree."""
+    a, b = clean_object_name(old), clean_object_name(new)
+    if not a or not b:
+        return False
+    if bool((old_info or {}).get("robot")) != bool((new_info or {}).get("robot")):
+        return False
+    if _PAN_HINT_RE.search(a) and _PAN_HINT_RE.search(b):
+        return True
+
+    def kinds(name, info):
+        out = set()
+        for text in (name, str((info or {}).get("thing") or "")):
+            k = _name_kind(text) if clean_object_name(text) else ""
+            if k:
+                out |= {_one_of(k), _one_of(k.split()[-1])}
+        return out
+
+    return bool(kinds(a, old_info) & kinds(b, new_info))
 
 
 def _attr_values(objects, attr):
@@ -20632,11 +21833,8 @@ assume either way; read what this OBJECT LIST gives:
   object's CENTER.
 - Vision often outlines a thing as separate PIECES side by side (a brush's
   handle and its bristles; a dustpan's back wall, its lip and its floor).
-  It joins the pieces it knows belong together into ONE OBJECT named for
-  the whole thing: its DESC says "seen as N pieces", its TOUCHES are all
-  their cells, and each piece is a COMPONENT with its own cells. When it
-  could not join them, pieces arrive as OBJECTS side by side - e.g. "broom
-  handle" and "broom head" whose TOUCHES meet. Pieces whose names say they
+  HOS X never joins outlines: every piece arrives as an OBJECT of its own,
+  side by side - e.g. "broom handle" and "broom head" whose TOUCHES meet. Pieces whose names say they
   belong to one thing and whose cells touch are ONE object: its footprint
   is all their cells together. Pick it up once, by the piece a hand would
   hold (the handle), and read the other piece's cells as that part of it
@@ -20663,8 +21861,8 @@ Matching rules:
   `close_door` at that part's cell (lid, hatch, door - whichever name the
   OBJECT LIST uses) or, with none listed, at the appliance's CENTER - never a
   bare press/release, and never skip it because no door is listed.
-- Components are never picked up as separate objects; only the parent is
-  movable unless the task names the parent.
+- Components are never picked up as separate objects: a Task about a part
+  (the mug's handle, the shirt's sleeve) moves the whole object it belongs to.
 
 ---
 
@@ -20760,6 +21958,12 @@ There is no drag() command. Sliding is always press -> goto -> release.
       press / goto A,1 / release / goto T,2 / press / goto A,1 / release ...
   RIGHT - one press, every cell, one release:
       goto FIRST / press / goto NEXT / goto NEXT / ... / goto LAST / release
+- LOADING A TOOL IS ONE PRESS, NEVER A PASS. When the Task dips, dunks, dabs, soaks or wets the held
+  tool in something (soap, water, paint, butter), go to that thing's CENTER, press, release - no
+  goto between them, once unless the Task says more. Only the surface to be covered gets a pass.
+  "Dip the sponge in the soap and apply it on the plate":
+      goto SPONGE / pickup / goto SOAP_CENTER / press / release /
+      goto PLATE_CELL / press / goto NEXT / ... / release / goto SPONGE_HOME / keep
 - Sweeping, mopping, wiping or scrubbing an AREA - a floor, a counter, a rug,
   a corner of the room, the space under or around something - always crosses
   several cells. After the single `press`, write one `goto_coordinate` per
@@ -20997,6 +22201,7 @@ At every moment the plan is in exactly one of these states: holding nothing, or 
 - Place into free cells unless the task says on/into a specific object.
 - Stacking: final resting object must be above the base's CENTER (or the cell the task names). Do not leave a stack offset onto empty cells unless asked.
 - PLACEMENTS: when the input has a PLACEMENTS block, HOS X has measured where a move puts the WHOLE object - its size, the other objects' edges, the board's edges and the red band. A destination that puts an object to one side (of where it is now, of the board, or of another object), against an edge, in a corner or the middle, beside / next to / touching / left of / right of / above / below / on another object, between two objects, or with an edge level with another object's, is the cell on that object's line in the block: copy it into DESTINATIONS and into the goto before the keep. Never work such a destination out from CENTER, TOUCHES or EDGES yourself: a CENTER sent to the cell beside another object leaves a big object lying on it or hanging off the board. A side with "no room" cannot be used - take the line nearest to what the Task asks. A cell marked "(lands on the X)" puts the object on top of the X: use it only when the Task puts it on the X - otherwise take that line's "nearest free spot", or another line that lands on nothing.
+- SPREAD: a Task that spreads things out or keeps them apart (far from each other, apart, not touching, scattered, spaced out) comes with a SPREAD block when HOS X could measure one: move exactly the objects it lists, in its order, each to its cell - copy the cells into DESTINATIONS and into the goto before each keep; one that "stays" is not moved. Never work spread-out cells out yourself: a big cloth put down by guesswork lands on another one or hangs into the red band.
 - Whose side it is: "keep / move / put X to its right", "X to the right", "X on the right side" name only X, so it is X's own move: "right: clear of where it is now" - or "against the board's right edge" when the Task says the board's side or edge, or as far as it goes. "its" is X. It never means beside an object the Task does not name. Only a Task that names a second object Y ("to the right of Y", "next to Y", "on Y") places X by Y.
 - A number of cells ("3 cells down", "two to the left"): X's CENTER moves exactly that many cells that way - the PLACEMENTS line for that direction says how much room there is.
 - "on Y", "on top of Y", "onto Y", "in Y", "into Y", "inside Y" stack X onto Y: X's CENTER goes to Y's CENTER (Y's opening, for a container that lists one). "above it" and "below it" in PLACEMENTS are sides on the board - toward row 1 and toward the last row - never on top of.
@@ -21036,15 +22241,18 @@ For ANY task that moves, swaps, rotates, or repositions objects:
 goto object's CENTER -> pickup -> goto destination -> keep
 (For stacking: repeat with the SAME destination cell for every object.)
 WRITE EVERY PICKUP AT THE OBJECT'S OWN CENTER, and every destination as
-the cell the object's CENTER should end up on - the PLACEMENTS block's cell
-whenever it has a line for that place (a side, an edge, a corner, the
-middle, beside / on / level with another object). The robot itself then closes
-on the object's TOP-RIGHT CORNER and shifts every move while it is held by
-the same amount, so the object still lands exactly where you planned. Never
-pick a corner or edge cell yourself, and never use a part's cell for a
-plain pickup - that correction is applied once, automatically, and a cell
-you chose would be corrected a second time. (Fold moves are the exception:
-they grip the exact cells the FOLD RECIPES block gives.)
+the cell the object's CENTER should end up on - the PLACEMENTS or SPREAD
+block's cell whenever it has a line for that place (a side, an edge, a
+corner, the middle, beside / on / level with another object, apart from the
+others). The robot itself then grips the object where its claws can close
+on it (the middle of its left side; a brush or broom by its bristles) and
+shifts every move while it is held by the same amount, so the object still
+lands exactly where you planned; a cloth or garment hangs from the claws and
+goes down in a heap right on the cell you wrote. Never pick a corner, edge
+or part cell yourself for a plain pickup - that correction is applied once,
+automatically, and a cell you chose would be corrected a second time. (Fold
+moves are the exception: they grip the exact cells the FOLD RECIPES block
+gives.)
 A `press` on an object with nothing held lands on the object's CENTER the
 same way - write the CENTER, or the cell of the working part being pressed
 (a button, a switch, a door).
@@ -21208,7 +22416,7 @@ INCLINE. These grades are all it reports - there are no heights.
   onto the surface. Only the surface it presses on is judged.
 - If the surface cannot be kept to allowed cells, still write the plan on
   the best cells you can: HOS X asks the operator whether to continue.
-- The block now comes with EVERY task, also ones with no press, and each
+- The block can come with any task, also one with no press, and each
   object's line carries PIXELS (how much of it is flat / slightly not flat /
   not flat). It is for pressing only: a task with no pressed move ignores it
   entirely - never add, drop, move or refuse a step because of it, and never
@@ -22604,10 +23812,10 @@ the job, not matching a verb to a name.
 
 **A task that names no object or tool anywhere in this list still has a
 shape.** Match the SUBSTANCE or GOAL word to whatever the OBJECT LIST offers
-that could plausibly serve (see **NO TRUE MEMBER OF THE CLASS** above - the
-same rule that lets a sock stand in for a cloth lets any flat graspable
-object stand in for a spreading tool, and any object of the right texture
-stand in for the named substance's container) before ever writing MISSING.
+that could plausibly serve (when the board holds no true member of the
+class, the nearest stand-in does: a sock stands in for a cloth, any flat
+graspable object for a spreading tool, any object of the right texture for
+the named substance's container) before ever writing MISSING.
 The shape of the motion is what this appendix teaches; which specific
 object plays which role in it is decided fresh, from the real board, every
 time - never memorised per task name.
@@ -22816,7 +24024,9 @@ PLANNER_SKILL_SPECS = (
             "other objects or containers",
      "triggers": ("put", "putting", "place", "move", "bring", "take", "carry", "stack", "pile", "collect",
                   "gather", "sort", "line * up", "arrange", "transfer", "set", "drop", "return", "group",
-                  "separate", "next to", "beside", "on top of", "onto", "into", "relocate", "shift", "hand"),
+                  "separate", "next to", "beside", "on top of", "onto", "into", "relocate", "shift", "hand",
+                  "apart", "far * from", "away from", "spread * out", "spread out", "scatter",
+                  "space * out", "keep * on", "keep * in", "keep * away", "keep * to", "keep * at"),
      "steps": "goto the object's CENTER -> pickup -> goto the cell its CENTER should end on -> keep; "
               "finish one object before the next; a stack reuses one destination cell",
      "parts": (("**Move / Stack / Collect**", (PLANNER_CORE_RULE,)),
@@ -22933,7 +24143,8 @@ PLANNER_SKILL_SPECS = (
                ("## 3. Clean a Surface / Countertop / Table (wipe)", _PB_END),
                ("- **pickup cloth/tool/source -> contact pass over every cell", _LN_END),
                ("- Dusting a shelf/table/desk ->", _LN_END)),
-     "fails": ("Covering only part of the surface: every cell needs the pass (on a plate, every "
+     "fails": ("Rubbing over the soap or water a tool is only dipped in: that is one press, release.",
+               "Covering only part of the surface: every cell needs the pass (on a plate, every "
                "inner-base cell).",
                "Dusting over objects that stand on the surface instead of moving them aside first.",
                "Wiping with a spray bottle.")},
@@ -22954,12 +24165,13 @@ PLANNER_SKILL_SPECS = (
             "lotion) across a surface with a tool or its own container",
      "triggers": ("spread", "apply", "coat", "butter", "jam", "frosting", "icing", "glaze", "paint",
                   "oil", "wax", "glue", "sunscreen", "lotion", "smear", "dab", "chalk", "season",
-                  "grease", "varnish", "cream", "sauce"),
+                  "grease", "varnish", "cream", "sauce", "dip", "dunk"),
      "steps": "goto the tool or the substance's container -> pickup -> goto the first cell of the "
               "surface -> press -> goto every other cell -> release -> goto its home -> keep",
      "parts": (("## 3c. Apply / Spread / Coat a substance across a surface", _PB_END),),
      "fails": ("Calling the task unsupported because its verb is not written anywhere: it is a "
                "contact pass.",
+               "Rubbing over the source a tool is only dipped in: that is one press, release.",
                "Covering only part of the surface, or pressing on a plate's rim.",
                "Writing MISSING for a spreading tool when a flat graspable object can stand in.")},
     {"name": "cut-slice",
@@ -24400,7 +25612,7 @@ def _with_note(line: str, note: str) -> str:
 
 
 def enforce_gripper_targets(text: str, objects, task="", grips=None, seen=None,
-                            picked=None, blocked=None):
+                            picked=None, blocked=None, pick_index=None):
     """Rewrite a plan so every pickup closes on the left side of the object
     (of its handle) and every bare press lands on the object's centre.
 
@@ -24412,6 +25624,7 @@ def enforce_gripper_targets(text: str, objects, task="", grips=None, seen=None,
     a list, gets every pickup's object name in plan order (None where no
     object is found): the grip cell on an object's left edge may lie on a
     neighbour too, so the checks name what each pickup was for from this.
+    `pick_index`, a list, gets the same as object indices.
     `blocked`, a list, gets (pickup number, object index, [the objects the
     claws would come down on], the approach cell) for each pickup no row of
     whose left side has a bare approach cell.
@@ -24521,12 +25734,16 @@ def enforce_gripper_targets(text: str, objects, task="", grips=None, seen=None,
             n_pick += 1
             if picked is not None:
                 picked.append(None)
+            if pick_index is not None:
+                pick_index.append(None)
             if last_goto is not None and last_goto[1] is not None:
                 gi, planned = last_goto
                 ahead = held_route(i, ("keep",))
                 idx = find(planned, GRIP_CELL_SLACK, ahead[-1][1] if ahead else None)
                 if picked is not None and idx is not None:
                     picked[-1] = objs[idx].get("name")
+                if pick_index is not None and idx is not None:
+                    pick_index[-1] = idx
                 if idx is not None and planned not in fold_cells:
                     o = objs[idx]
                     if seen is not None and idx not in seen:
@@ -24537,6 +25754,15 @@ def enforce_gripper_targets(text: str, objects, task="", grips=None, seen=None,
                         from_model = False
                     else:
                         from_model = True
+                    if g is not None and from_model:
+                        mc = micro_macro_cell((g[0] + moved[idx][0], g[1] + moved[idx][1]))
+                        if approach_blocker((mc[0] - 1, mc[1]), [o], [moved[idx]]) is o:
+                            if not getattr(_GRIP_TRIAL, "quiet", False):
+                                print(f"[gripper] {o.get('name')}: Gripper AI's grip at "
+                                      f"{coordinate_name(*mc)} brings the claws down on the "
+                                      f"{o.get('name')} itself - gripping at the leftmost of "
+                                      f"its middle row instead")
+                            g, from_model = geometric_grip(o, reachable_cells()), False
                     if g is not None:
                         stuck = []
                         clear = clear_approach_grip(o, idx, g, objs, moved, report=stuck)
@@ -24619,75 +25845,26 @@ def approach_blocker(cell, objs, moved, gripped=None):
 _GRIP_TRIAL = threading.local()
 
 
-def approach_depth(cell, objs, moved):
-    """How far inside an object the claws come down at `cell` (the approach
-    cell): grid units into the deepest outline, negative when that far
-    outside the nearest one; None off the board or with no outline."""
-    if cell[0] < 0:
-        return None
-    lx, ly = micro_landing(cell)
-    best = None
-    for k, other in enumerate(objs):
-        dx, dy = moved[k] if k < len(moved) else (0, 0)
-        for poly in object_polygons(other):
-            true = np.array([micro_true_point(c + dx, r + dy) for c, r in poly],
-                            np.float32).reshape(-1, 1, 2)
-            if len(true) >= 3:
-                d = float(cv2.pointPolygonTest(true, (float(lx), float(ly)), True))
-                best = d if best is None else max(best, d)
-    return best
-
-
 def clear_approach_grip(o, idx, g, objs, moved, report=None):
-    """The grip `g` (a seen point) moved up or down the object's middle
-    (GRIP_ROW_SPAN) to the nearest row whose approach cell, one cell left of
-    the grip cell, is bare board -- the claws come down beside the object,
-    never on it or on another one. `g` itself when its approach is bare.
-    When no row's is, the row whose approach comes down least far onto an
-    object (approach_depth), `g` on a tie; then `report`, a list, gets (idx,
-    [every object the claws would come down on, the middle row's first],
-    the approach cell)."""
-    def approach(pt):
-        cell = micro_macro_cell((pt[0] + moved[idx][0], pt[1] + moved[idx][1]))
-        return (cell[0] - 1, cell[1])
-
-    first = approach_blocker(approach(g), objs, moved)
-    if first is None:
-        return g
-    hit = [first]
-    tried = [g]
-    for shift in (0.5, -0.5, 1.0, -1.0, 1.5, -1.5, 2.0, -2.0):
-        alt = geometric_grip(o, reachable_cells(), row_shift=shift)
-        on = approach_blocker(approach(alt), objs, moved) if alt is not None else None
-        if alt is not None:
-            tried.append(alt)
-        if on is not None and not any(on is x for x in hit):
-            hit.append(on)
-        if alt is not None and on is None:
-            was, now = approach(g), approach(alt)
-            if not getattr(_GRIP_TRIAL, "quiet", False):
-                print(f"[gripper] {o.get('name')}: the claws would come down on an object at "
-                      f"{coordinate_name(*was)} - coming down at {coordinate_name(*now)} instead "
-                      f"and gripping at {coordinate_name(now[0] + 1, now[1])}, "
-                      f"still on its left side")
-            return alt
-    depth = {}
-    for pt in tried:
-        d = approach_depth(approach(pt), objs, moved)
-        depth[id(pt)] = d if d is not None else float("inf")
-    best = min(tried, key=lambda pt: depth[id(pt)])
-    if best is not g and depth[id(best)] < depth[id(g)] - 0.05:
-        was, now = approach(g), approach(best)
+    """The grip `g` as it is: on the middle row of the object, at its left
+    (user, 2026-12-15: "middle it should see first, then ... the leftest
+    part of the middle coordinate row") -- never moved up or down that side
+    to find bare board for the claws. When their way down, one cell left of
+    the grip cell, is on another object, `report`, a list, gets (idx, [that
+    object], that cell): order_for_clear_approach then picks that object up
+    first when the plan moves it too, and the planner hears the object is
+    hemmed in (hemmed_note)."""
+    cell = micro_macro_cell((g[0] + moved[idx][0], g[1] + moved[idx][1]))
+    way = (cell[0] - 1, cell[1])
+    first = approach_blocker(way, objs, moved)
+    if first is not None:
         if not getattr(_GRIP_TRIAL, "quiet", False):
-            print(f"[gripper] {o.get('name')}: no bare board left of it - coming down at "
-                  f"{coordinate_name(*now)} ({depth[id(best)]:+.2f} cell into the nearest "
-                  f"object, {depth[id(g)]:+.2f} at {coordinate_name(*was)}) and gripping at "
-                  f"{coordinate_name(now[0] + 1, now[1])}, still on its left side")
-    else:
-        best = g
-    if report is not None:
-        report.append((idx, hit, approach(best)))
-    return best
+            print(f"[gripper] {o.get('name')}: the claws come down at {coordinate_name(*way)} "
+                  f"on the {first.get('name') or 'object'} there - gripping at "
+                  f"{coordinate_name(*cell)} anyway, the middle row of its left side")
+        if report is not None:
+            report.append((idx, [first], way))
+    return g
 
 
 PICK_ORDER_OVERLAP = 0.15
@@ -24719,21 +25896,13 @@ def _outline_overlap(a, b, px=8):
     return np.count_nonzero(cv2.bitwise_and(ma, mb)) / float(min(na, nb))
 
 
-def order_for_clear_approach(text, objects, task="", grips=None):
-    """The plan with its moves reordered so the claws come down on bare
-    board (user, 2026-12-14: "Gripping from the top, and a lot of times,
-    actually"): when no row of an object's left side has a bare approach
-    cell -- cloths lying side by side -- and what the claws would come down
-    on is moved later in the plan anyway, that move is done first. Only for
-    plans made of plain goto, pickup, goto, keep moves, each of a different
-    object. A move is brought forward only past moves whose objects do not
-    lie on its object (PICK_ORDER_OVERLAP), that put nothing where it lay,
-    and when it puts nothing where they lie; kept only when fewer pickups
-    come down on an object. -> (text, [notes])."""
-    objs = list(objects or [])
+def _pickup_blocks(text):
+    """(head, blocks, tail) of a plan made only of plain goto, pickup, goto,
+    keep moves -- each block the lines of one move, `head` and `tail` the
+    lines before and after them -- or None for any other plan."""
     lines = _plan_lines(text)
-    if len(objs) < 2 or not lines:
-        return text, []
+    if not lines:
+        return None
     head, blocks, pending, tail = [], [], [], []
     cur, phase, done = None, 0, False
 
@@ -24746,7 +25915,7 @@ def order_for_clear_approach(text, objects, task="", grips=None):
             (cur if cur is not None else (pending if blocks else head)).append((raw, cmd))
             continue
         if done:
-            return text, []
+            return None
         if cur is None and cmd.strip().lower() == "task_completed":
             done = True
             tail, pending = pending + [(raw, cmd)], []
@@ -24754,7 +25923,7 @@ def order_for_clear_approach(text, objects, task="", grips=None):
         step = "goto" if GOTO_RE.match(cmd) else _bare_step(cmd)
         if cur is None:
             if step != "goto":
-                return text, []
+                return None
             cur, phase, pending = pending + [(raw, cmd)], 0, []
         elif step == "goto":
             cur.append((raw, cmd))
@@ -24766,10 +25935,28 @@ def order_for_clear_approach(text, objects, task="", grips=None):
             blocks.append(cur)
             cur = None
         else:
-            return text, []
-    if cur is not None or len(blocks) < 2:
+            return None
+    if cur is not None:
+        return None
+    return head, blocks, tail + pending
+
+
+def order_for_clear_approach(text, objects, task="", grips=None):
+    """The plan with its moves reordered so the claws come down on bare
+    board (user, 2026-12-14: "Gripping from the top, and a lot of times,
+    actually"): when no row of an object's left side has a bare approach
+    cell -- cloths lying side by side -- and what the claws would come down
+    on is moved later in the plan anyway, that move is done first. Only for
+    plans made of plain goto, pickup, goto, keep moves, each of a different
+    object. A move is brought forward only past moves whose objects do not
+    lie on its object (PICK_ORDER_OVERLAP), that put nothing where it lay,
+    and when it puts nothing where they lie; kept only when fewer pickups
+    come down on an object. -> (text, [notes])."""
+    objs = list(objects or [])
+    got = _pickup_blocks(text) if len(objs) >= 2 else None
+    if got is None or len(got[1]) < 2:
         return text, []
-    tail = tail + pending
+    head, blocks, tail = got
 
     def text_of(order):
         out = list(head)
@@ -24956,19 +26143,10 @@ GRIP_BALANCE = 0.5
 GRIP_SNAP = 0.5
 
 GRIP_INSET = 0.4
-GRIP_SOLID = 0.9
-GRIP_SOLID_SOFT = 0.8
-GRIP_BAND_CELLS = 0.6
-GRIP_ROW_SPAN = 0.6
 GRIP_CLAW_CLEAR = 0.25
+GRIP_FRAME_RIM = 0.5
 GRIP_EDGE_IN = 0.05
 GRIP_LAND_OFF = 0.25
-GRIP_EDGE_MIN = 1.5
-GRIP_SIDE_LEAN = 52.0
-GRIP_SIDE_DENT = 0.35
-GRIP_SIDE_NEAR = 1.0
-GRIP_SIDE_SHARE = 0.3
-GRIP_SIDE_SMOOTH = 0.2
 GRIP_SPUR = 0.2
 GRIP_LAND_TOL = 0.1
 GRIP_THIN = 1.2
@@ -25079,54 +26257,6 @@ def _grip_raster(polys, ext, reach):
     return mask, res, pad
 
 
-def _left_side(mask, res):
-    """The left side of the material in `mask`: (top row, bottom row, the
-    leftmost material of every row, the mask with its spurs taken off).
-
-    The side is the stretch of the left edge round the leftmost point that
-    faces left -- it ends where the outline turns under or over the piece (a
-    corner), or draws back from its hull (the end of a flap). The leftmost
-    point alone is a corner of anything that does not lie quite straight."""
-    k = max(1, int(round(GRIP_SPUR * res)) | 1)
-    opened = cv2.morphologyEx(mask, cv2.MORPH_OPEN, cv2.getStructuringElement(
-        cv2.MORPH_ELLIPSE, (k, k)))
-    if int(opened.sum()) * 2 >= int(mask.sum()):
-        mask = opened
-    has = mask.any(1)
-    n = len(has)
-    left = np.where(has, mask.argmax(1), 0).astype(np.float64)
-    ys, xs = np.nonzero(has)[0], np.nonzero(mask.any(0))[0]
-    big = max(xs[-1] - xs[0], ys[-1] - ys[0]) / res
-    ker = np.ones(max(1, int(round(GRIP_SIDE_SMOOTH * res)) | 1))
-    even = (np.convolve(left * has, ker, "same")
-            / np.maximum(1e-9, np.convolve(has.astype(np.float64), ker, "same")))
-    seed = int(ys[np.argmin(even[ys])])
-    hull = []
-    for y in ys:
-        p = (float(y), float(even[y]))
-        while (len(hull) >= 2
-               and (hull[-1][0] - hull[-2][0]) * (p[1] - hull[-2][1])
-               <= (hull[-1][1] - hull[-2][1]) * (p[0] - hull[-2][0])):
-            hull.pop()
-        hull.append(p)
-    hull_x = np.interp(np.arange(n, dtype=np.float64),
-                       [h[0] for h in hull], [h[1] for h in hull])
-    lean = np.full(n, np.inf)
-    for (y0, x0), (y1, x1) in zip(hull, hull[1:]):
-        rows = slice(int(y0), int(y1) + 1)
-        lean[rows] = np.minimum(lean[rows], abs(x1 - x0) / (y1 - y0))
-    near = max(GRIP_SIDE_NEAR, GRIP_SIDE_SHARE * big) * res
-    keep = (has & (lean <= math.tan(math.radians(GRIP_SIDE_LEAN)))
-            & (even - hull_x <= GRIP_SIDE_DENT * res)
-            & (even - even[seed] <= near))
-    top = bottom = seed
-    while top - 1 >= 0 and keep[top - 1]:
-        top -= 1
-    while bottom + 1 < n and keep[bottom + 1]:
-        bottom += 1
-    return top, bottom, left, mask
-
-
 def _seen_from_true(x, y):
     """The point the camera sees for board point (x, y): micro_true_point
     undone."""
@@ -25137,105 +26267,127 @@ def _seen_from_true(x, y):
     return px, py
 
 
-def _left_place(polys, ext, reach, row_shift=0.0):
-    """Where the jaws close on the piece `polys`: halfway down the whole
-    piece, right at its left edge on that row (GRIP_EDGE_IN) for any piece
-    at least GRIP_SOLID_SOFT solid, a crumpled cloth too -- its macro cell is the outline's own edge cell, so the pickup
-    stops one cell left of the outline and nudges right onto it (user,
-    2026-12-14: "just one coordinate left to the outline, middle left")
-    (user, 2026-12-14: "middle left, not top left corner"); for a T- or
-    L-like one the middle of its leftmost side. The gripper goes to whole cells: when the one it is
-    in would bring it down beside the piece (a thin one, lying across the
-    grid), the nearest cell that brings it down on the piece. The jaws close
-    in the middle of the grip cell: when that is more than GRIP_LAND_OFF left
-    of the outline's edge on that row (the edge lies far right in its cell),
-    the next cell right -- so they close on the piece, and the approach one
-    cell left stays clear of it. None when `reach` leaves none of it."""
-    mask, res, pad = _grip_raster(polys, ext, reach)
+def _left_place(polys, ext, reach, row_shift=0.0, rows=None, middle_of=None):
+    """Where the jaws close on the piece `polys` (user, 2026-12-15: "middle
+    it should see first, then not the left most part but the leftest part
+    of the middle coordinate row"): first the middle -- halfway between the
+    piece's top and bottom -- then the board row (macro cell row) that
+    middle lies in, and the leftmost of the piece on that row. Whatever its
+    shape: a flap or corner reaching further left above or below that row
+    is never gripped. The grip cell is that row's leftmost cell of the
+    piece -- the pickup stops one cell left of it and nudges right onto it
+    (user, 2026-12-14: "just one coordinate left to the outline, middle
+    left"). The jaws close in the middle of the grip cell: when that is
+    more than GRIP_LAND_OFF left of the piece's edge there, the next cells
+    right on the same row until it is not. A thin piece (under GRIP_THIN
+    across) is gripped a little way in from its edge; when the jaws would
+    close beside it, the nearest cell of the same row that brings them down
+    on it, a row up or down only when none does. `rows` (top, bottom; grid
+    units) keeps only that band of the piece; `row_shift` (cells) moves the
+    middle; `middle_of` (outlines) sets the middle instead of `polys` -- a
+    cloth's own outline, its fabric past it (fabric_fill) only moving the
+    leftmost of that row. None when `reach` leaves none of it."""
+    def raster(of):
+        m, res, pad = _grip_raster(of, ext, reach)
+        if rows is not None:
+            m[:max(0, int(math.floor((rows[0] - ext[1]) * res + pad))), :] = 0
+            m[max(0, int(math.ceil((rows[1] - ext[1]) * res + pad)) + 1):, :] = 0
+        if m.any():
+            k = max(1, int(round(GRIP_SPUR * res)) | 1)
+            opened = cv2.morphologyEx(m, cv2.MORPH_OPEN, cv2.getStructuringElement(
+                cv2.MORPH_ELLIPSE, (k, k)))
+            if int(opened.sum()) * 2 >= int(m.sum()):
+                m = opened
+        return m, res, pad
+
+    mask, res, pad = raster(polys)
     if not mask.any():
         return None
-    top, bottom, left, mask = _left_side(mask, res)
-    mid = (top + bottom) / 2.0
-    y, x0 = int(round(mid)), int(left[int(round(mid))])
-    cnts = cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)[0]
-    if cnts:
-        big = max(cnts, key=cv2.contourArea)
-        hull = cv2.contourArea(cv2.convexHull(big))
-        _bw, _bh = cv2.minAreaRect(big)[1]
-        if (hull > 0 and cv2.contourArea(big) / hull >= GRIP_SOLID_SOFT
-                and min(_bw, _bh) >= GRIP_EDGE_MIN * res):
-            rows = np.nonzero(mask.any(axis=1))[0]
-            mid = (float(rows[0]) + float(rows[-1])) / 2.0
-            if row_shift:
-                half = GRIP_ROW_SPAN * (float(rows[-1]) - float(rows[0])) / 2.0
-                mid += max(-half, min(half, row_shift * res))
-            y = int(round(mid))
-            if not mask[y].any():
-                y = int(rows[np.argmin(np.abs(rows - mid))])
-                mid = float(y)
-            band = int(round(GRIP_BAND_CELLS * res))
-            x0 = min(int(np.nonzero(mask[r])[0][0])
-                     for r in range(max(0, y - band), min(mask.shape[0], y + band + 1))
-                     if mask[r].any())
-            ex, ey = micro_true_point(ext[0] + (x0 - pad) / res, ext[1] + (mid - pad) / res)
-            lx, ly = micro_land_cells()
-            cell = micro_macro_cell((ex + GRIP_EDGE_IN, ey), reach)
-            land = _seen_from_true(cell[0] + 0.5 + lx, cell[1] + 0.5 + ly)
-            ry = int(round((land[1] - ext[1]) * res + pad))
-            if 0 <= ry < mask.shape[0] and mask[ry].any():
-                edge = ext[0] + (float(np.nonzero(mask[ry])[0][0]) - pad) / res
-                if (land[0] < edge - GRIP_LAND_OFF
-                        and (reach is None or cell[0] + 1 < reach[2])):
-                    land = _seen_from_true(cell[0] + 1.5 + lx, cell[1] + 0.5 + ly)
-            return land
-    gap = np.nonzero(mask[y, x0:] == 0)[0]
+    has = np.nonzero(mask.any(axis=1))[0]
+    left = mask.argmax(axis=1)
+    span_rows = has
+    if middle_of:
+        own_rows = np.nonzero(raster(middle_of)[0].any(axis=1))[0]
+        if len(own_rows):
+            span_rows = own_rows
+    mid = (float(span_rows[0]) + float(span_rows[-1])) / 2.0 + row_shift * res
+    y = int(has[np.argmin(np.abs(has - mid))])
+
+    def grid_pt(x, yy):
+        return ext[0] + (x - pad) / res, ext[1] + (yy - pad) / res
+
+    def macro(x, yy):
+        tx, ty = micro_true_point(*grid_pt(x, yy))
+        return micro_macro_cell((tx + GRIP_EDGE_IN, ty), reach)
+
+    row = macro(int(left[y]), y)[1]
+    span = int(math.ceil(1.5 * res))
+    band = [r for r in range(max(0, y - span), min(mask.shape[0], y + span + 1))
+            if mask[r].any() and macro(int(left[r]), r)[1] == row] or [y]
+    yb = min(band, key=lambda r: (int(left[r]), abs(r - y)))
+    x0 = int(left[yb])
+    cell = (macro(x0, yb)[0], row)
+    gap = np.nonzero(mask[yb, x0:] == 0)[0]
     across = int(gap[0]) if len(gap) else mask.shape[1] - x0
-    x = x0 + min(GRIP_INSET * res, max(0.0, across - 1.0) / 2.0)
-    pt = (ext[0] + (x - pad) / res, ext[1] + (mid - pad) / res)
     depth = cv2.distanceTransform(mask, cv2.DIST_L2, 5)
-    thin = (2.0 * float(depth[y, x0:x0 + max(1, min(across, int(1.5 * res)))].max())
+    thin = (2.0 * float(depth[yb, x0:x0 + max(1, min(across, int(1.5 * res)))].max())
             < GRIP_THIN * res)
+    c0, r0, c1, r1 = reach if reach else (0, 0, CONFIG.n_cols, CONFIG.n_rows)
+    if not thin:
+        lx, ly = micro_land_cells()
+
+        def land_of(c):
+            return _seen_from_true(c[0] + 0.5 + lx, c[1] + 0.5 + ly)
+
+        land = land_of(cell)
+        ry = int(round((land[1] - ext[1]) * res + pad))
+        if 0 <= ry < mask.shape[0] and mask[ry].any():
+            edge = ext[0] + (float(left[ry]) - pad) / res
+            while land[0] < edge - GRIP_LAND_OFF and cell[0] + 1 < c1:
+                cell = (cell[0] + 1, cell[1])
+                land = land_of(cell)
+        return land
+    x = x0 + min(GRIP_INSET * res, max(0.0, across - 1.0) / 2.0)
+    pt = grid_pt(x, yb)
     true = [np.array([micro_true_point(c, r) for c, r in poly],
                      np.float32).reshape(-1, 1, 2) for poly in polys]
 
-    def beside(cell):
-        lx, ly = micro_landing(cell)
+    def beside(c):
+        lx, ly = micro_landing(c)
         return max(0.0, min(-cv2.pointPolygonTest(p, (float(lx), float(ly)), True)
                             for p in true))
 
     at = micro_true_point(*pt)
-    cell = micro_macro_cell(at, reach)
     if beside(cell) <= GRIP_LAND_TOL:
         return pt
-    c0, r0, c1, r1 = reach if reach else (0, 0, CONFIG.n_cols, CONFIG.n_rows)
 
     def cost(c):
         lx, ly = micro_landing(c)
         return (10.0 * max(0.0, beside(c) - GRIP_LAND_TOL)
                 + math.hypot(lx - at[0], ly - at[1]))
 
-    around = ([(dc, dr) for dr in (0, -1, 1) for dc in (0, 1, -1)] if thin
-              else [(0, 0), (1, 0)])
-    best = min([(cell[0] + dc, cell[1] + dr) for dc, dr in around
-                if c0 <= cell[0] + dc < c1 and r0 <= cell[1] + dr < r1]
-               or [cell], key=cost)
+    def inside(c):
+        return c0 <= c[0] < c1 and r0 <= c[1] < r1
+
+    same = [c for c in ((cell[0] + dc, cell[1]) for dc in (0, 1, -1)) if inside(c)]
+    other = [c for c in ((cell[0] + dc, cell[1] + dr) for dr in (-1, 1) for dc in (0, 1, -1))
+             if inside(c)]
+    on = [c for c in same if beside(c) <= GRIP_LAND_TOL] or [
+        c for c in other if beside(c) <= GRIP_LAND_TOL]
+    best = min(on or same + other or [cell], key=cost)
     if best == cell:
         return pt
-    if thin:
-        return _seen_from_true(*micro_landing(best))
-    lx, _ly = micro_land_cells()
-    return _seen_from_true(max(at[0], best[0] + lx + 0.01), at[1])
+    return _seen_from_true(*micro_landing(best))
 
 
-def left_grip_point(piece, reach=None, include_parts=False, row_shift=0.0):
+def left_grip_point(piece, reach=None, include_parts=False, row_shift=0.0, rows=None,
+                    middle_of=None):
     """The left place to grip `piece` from, seen from above, or None: the
-    middle of its left side, a little way in (_left_place).
+    leftmost of the piece on its middle row (_left_place).
 
-    With no outline: the leftmost cell of the row in the middle of its left
-    side -- the rows within a cell (or GRIP_SIDE_SHARE of it) of its leftmost
-    column. `include_parts` is the whole object: its outline and its parts.
+    With no outline: the leftmost cell of its middle row of cells. `include_parts` is the whole object: its outline and its parts.
     `reach` (c0, r0, c1, r1) keeps the point on a cell the gripper can come
-    down on."""
+    down on. `rows` (top, bottom) keeps it within that band of rows."""
     if include_parts:
         polys, ext = object_polygons(piece), object_extent(piece)
     else:
@@ -25247,7 +26399,7 @@ def left_grip_point(piece, reach=None, include_parts=False, row_shift=0.0):
         else:
             ext = None
     if polys and ext is not None:
-        pt = _left_place(polys, ext, reach, row_shift)
+        pt = _left_place(polys, ext, reach, row_shift, rows, middle_of)
         if pt is not None:
             return pt
     cells = []
@@ -25262,25 +26414,18 @@ def left_grip_point(piece, reach=None, include_parts=False, row_shift=0.0):
     if reach is not None:
         cells = [c for c in cells
                  if reach[0] <= c[0] < reach[2] and reach[1] <= c[1] < reach[3]]
+    if rows is not None:
+        cells = [c for c in cells if rows[0] - 1 < c[1] < rows[1]]
     if not cells:
         return None
     first = {}
     for c, r in cells:
         first[r] = min(first.get(r, c), c)
-    big = max(max(c for c, _ in cells) - min(c for c, _ in cells),
-              max(first) - min(first)) + 1
-    near = min(first.values()) + (max(1, int(GRIP_SIDE_SHARE * big))
-                                  if big >= 4 else 0)
-    r = min(first, key=lambda k: (first[k], k))
-    top = bottom = r
-    while first.get(top - 1, near + 1) <= near and abs(first[top - 1] - first[top]) <= 1:
-        top -= 1
-    while (first.get(bottom + 1, near + 1) <= near
-           and abs(first[bottom + 1] - first[bottom]) <= 1):
-        bottom += 1
-    mid = (top + bottom + 1) / 2.0
-    row = min(max(int(math.floor(mid)), top), bottom)
-    return float(first[row]) + GRIP_INSET, mid
+    mid = (min(first) + max(first) + 1) / 2.0
+    middle = [r for r in first if abs(r + 0.5 - mid) <= 0.5 + 1e-9]
+    row = (min(middle, key=lambda r: (first[r], -r)) if middle
+           else min(first, key=lambda r: (abs(r + 0.5 - mid), -r)))
+    return float(first[row]) + GRIP_INSET, row + 0.5
 
 
 def _part_containing(o, pt):
@@ -25305,13 +26450,17 @@ def _part_containing(o, pt):
 
 def geometric_grip(o, reach=None, near=None, part=None, row_shift=0.0):
     """Where the gripper closes, from above: the left of the object -- the
-    middle of its left side, a little way in, never a corner of it (user,
-    2026-11-25).
+    leftmost of it on its middle row, never a corner of it (user, 2026-11-25;
+    2026-12-15: the middle first, then the leftest part of that row).
 
     `part` (a name) or the part `near` lies on is gripped instead when one is
     given, a broom's or brush's bristles, and a handle when the object has
     one (grippable_part). `reach`,
     (c0, r0, c1, r1) cells, keeps it where the gripper can come down.
+    A cloth whose fabric the photo showed past its outline (fabric_pickups:
+    its "fabric_fill") is gripped on its outline's middle row at the
+    leftmost of outline and fill together, while the outline is still the
+    one the fill was measured against.
     -> a grid point as the camera sees it, or None."""
     piece = None
     if part:
@@ -25321,10 +26470,534 @@ def geometric_grip(o, reach=None, near=None, part=None, row_shift=0.0):
     if piece is None:
         piece = grippable_part(o)
     whole = piece is o
-    pt = left_grip_point(piece, reach, include_parts=whole, row_shift=row_shift)
+    fill = o.get("fabric_fill") if whole and isinstance(o, dict) else None
+    middle_of = None
+    if fill and o.get("fabric_fill_of") == outline_key(o):
+        middle_of = object_polygons(o)
+        piece = dict(o, components=list(o.get("components") or []) + [
+            {"name": "", "polygon": q, "components": []} for q in fill])
+    pt = left_grip_point(piece, reach, include_parts=whole, row_shift=row_shift,
+                         middle_of=middle_of)
     if pt is None and not whole:
         pt = left_grip_point(o, reach, include_parts=True, row_shift=row_shift)
+    elif pt is not None and not whole:
+        pt = _framed_part_grip(o, piece, pt, reach, row_shift) or pt
     return pt
+
+
+def _framed_part_grip(o, piece, pt, reach=None, row_shift=0.0):
+    """A part with the object's own body on its left -- bristles set in a
+    brush's frame -- is gripped where the object's left edge runs beside it:
+    the middle of the part's rows, at the object's outer edge, so the claws
+    come down on bare board left of the object and close on its side there
+    (user, 2026-12-15: "gripper should grip from middle left, not top left
+    anytime" -- the approach left of the bristles was on the brush's own
+    frame, and moving the grip row until it was clear took it to a corner).
+    Only a rim counts as a frame: the object's edge left of the part's grip
+    by at most GRIP_FRAME_RIM of the part's own width. A handle reaching
+    further left is not gripped at its far end -- the part keeps its own
+    grip. None when the claws' way
+    down beside the part's grip is bare board, or the body on its left is
+    no rim."""
+    cell = micro_macro_cell(micro_true_point(*pt), reach)
+    if approach_blocker((cell[0] - 1, cell[1]), [o], [(0, 0)]) is None:
+        return None
+    pts = [p for poly in _piece_polys(piece) for p in poly]
+    if pts:
+        xs, ys = [p[0] for p in pts], [p[1] for p in pts]
+    else:
+        cs = list(_piece_cells(piece))
+        if not cs:
+            return None
+        xs = [min(c[0] for c in cs), max(c[0] for c in cs) + 1]
+        ys = [min(c[1] for c in cs), max(c[1] for c in cs) + 1]
+    got = left_grip_point(o, reach, include_parts=True, row_shift=row_shift,
+                          rows=(min(ys), max(ys)))
+    if got is None or pt[0] - got[0] > GRIP_FRAME_RIM * (max(xs) - min(xs)):
+        return None
+    return got
+
+
+FABRIC_PX = 16
+FABRIC_CORE = 0.15
+FABRIC_GROW = 0.25
+FABRIC_CLOSE = 0.3
+FABRIC_L_WEIGHT = 0.7
+FABRIC_DE_MIN = 14.0
+FABRIC_DE_SPREAD = 2.5
+FABRIC_SAME = 18.0
+FABRIC_OWN_SHARE = 0.6
+FABRIC_MEMBER_SHARE = 0.6
+FABRIC_ON = 0.25
+FABRIC_THERE = 0.35
+FABRIC_GONE = 0.12
+FABRIC_BARE = 0.5
+FABRIC_FILL_DE = 2.5
+FABRIC_FILL_REACH = 1.5
+FABRIC_FILL_MIN = 0.25
+
+
+def board_lab(frame, grid, px=FABRIC_PX):
+    """The board inside `grid`'s box, `px` pixels a cell, in Lab (float32,
+    OpenCV's 0-255 scale): grid point (x, y) is pixel (x * px, y * px).
+    None with no photo."""
+    if frame is None or grid is None:
+        return None
+    h, w = frame.shape[:2]
+    bx0, by0, bx1, by1 = [int(round(v)) for v in grid.box]
+    if bx1 - bx0 < 4 or by1 - by0 < 4:
+        return None
+    pad = (max(0, -by0), max(0, by1 - h), max(0, -bx0), max(0, bx1 - w))
+    src = frame if frame.ndim == 3 else cv2.cvtColor(frame, cv2.COLOR_GRAY2BGR)
+    if any(pad):
+        src = cv2.copyMakeBorder(src, *pad, cv2.BORDER_REPLICATE)
+    crop = src[by0 + pad[0]:by1 + pad[0], bx0 + pad[2]:bx1 + pad[2], :3]
+    img = cv2.resize(crop, (CONFIG.n_cols * px, CONFIG.n_rows * px),
+                     interpolation=cv2.INTER_AREA)
+    return cv2.cvtColor(img, cv2.COLOR_BGR2LAB).astype(np.float32)
+
+
+def _fabric_mask(polys, shape, px=FABRIC_PX):
+    """Outlines in grid units filled into a 0/1 mask of board_lab's size."""
+    m = np.zeros(shape[:2], np.uint8)
+    for poly in polys:
+        pts = np.round(np.asarray(poly, np.float32) * px).astype(np.int32).reshape(-1, 1, 2)
+        if len(pts) >= 3:
+            cv2.fillPoly(m, [pts], 1)
+    return m
+
+
+def _lab_distance(lab, ref):
+    """Colour distance of every Lab pixel from `ref`, lightness weighed down
+    (FABRIC_L_WEIGHT): a fold's shadow is the same cloth."""
+    d = np.asarray(lab, np.float32) - np.asarray(ref, np.float32)
+    d[..., 0] *= FABRIC_L_WEIGHT
+    return np.sqrt((d * d).sum(-1))
+
+
+def _fabric_core(mask, px=FABRIC_PX):
+    """`mask` eroded FABRIC_CORE, so its colour is not its edge's."""
+    k = max(1, int(round(FABRIC_CORE * px)))
+    core = cv2.erode(mask, np.ones((2 * k + 1, 2 * k + 1), np.uint8))
+    return core if core.sum() >= 0.25 * mask.sum() else mask
+
+
+def bare_board_lab(lab, objects, px=FABRIC_PX):
+    """(Lab, spread) of the bare board in `lab`: what lies outside every
+    listed outline by half a cell. None when too little is bare."""
+    if lab is None:
+        return None
+    used = np.zeros(lab.shape[:2], np.uint8)
+    for o in objects or ():
+        if isinstance(o, dict):
+            used |= _fabric_mask(object_polygons(o), lab.shape, px)
+    g = max(1, int(round(0.5 * px)))
+    used = cv2.dilate(used, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * g + 1, 2 * g + 1)))
+    bare = lab[used == 0]
+    if len(bare) < 4 * px * px:
+        return None
+    ref = np.median(bare, axis=0)
+    spread = float(np.median(_lab_distance(bare[None], ref)))
+    return [float(v) for v in ref], spread
+
+
+def _fabric_ref(lab, mask, px=FABRIC_PX, board=None):
+    """(Lab, spread) of what lies inside `mask`, its edge left out -- and,
+    given the bare board's (Lab, spread), the pixels that look like bare
+    board too, while most are left (an outline that takes in a strip of
+    the board beside a dark cloth)."""
+    pix = lab[_fabric_core(mask, px) > 0]
+    if board is not None and len(pix):
+        off = _lab_distance(pix[None], board[0])[0] > max(FABRIC_DE_MIN, FABRIC_DE_SPREAD * board[1])
+        if off.sum() >= 0.3 * len(pix):
+            pix = pix[off]
+    ref = np.median(pix, axis=0)
+    return ref, float(np.median(_lab_distance(pix[None], ref)))
+
+
+def fabric_patch(lab, o, objects, px=FABRIC_PX):
+    """The cloth `o` really is, from the photo: the fabric of its colour
+    joined to its outline, within the listed soft things' outlines. Vision
+    AI cuts a crumpled cloth into pieces at its folds and the pieces are
+    listed as cloths of their own (user, 2026-12-15: "picking up from top
+    left, WHYYYYYY NOT MIDDLE LEFT" -- the grip was the middle of a piece's
+    left side, the cloth's top left). Each pixel goes to the nearest colour
+    among the listed soft things and the bare board (this camera's colours
+    are faint: a gray cloth and a blue one differ mostly in lightness, and a
+    crumpled cloth's own shades spread widely), and o's fabric is what goes
+    to a thing of o's colour (within FABRIC_SAME of it). -> {"polygon": the
+    patch in grid units, "members": indices in `objects` of the soft things
+    lying mostly in it (o's own included), "lab" and "thr": o's colour and
+    how far from it is still its fabric, "share": the patch's area over o's
+    own} or None (no photo, o is no soft thing, or no patch holds o). The
+    patch only spreads over the outlines of things of o's colour: the
+    in-between shades along a dark cloth's edge on a light board would pass
+    for a gray cloth's."""
+    if lab is None or not isinstance(o, dict) or not is_soft_item(o):
+        return None
+    shape = lab.shape[:2]
+    own = _fabric_mask(object_polygons(o), shape, px)
+    if not own.any():
+        return None
+    board = bare_board_lab(lab, objects, px)
+    ref, spread = _fabric_ref(lab, own, px, board)
+    thr = max(FABRIC_DE_MIN, FABRIC_DE_SPREAD * spread)
+    masks, refs = {}, []
+    for j, x in enumerate(objects or ()):
+        if isinstance(x, dict) and is_soft_item(x):
+            m = own if x is o else _fabric_mask(object_polygons(x), shape, px)
+            if m.any():
+                masks[j] = m
+                refs.append((_fabric_ref(lab, m, px, board)[0] if x is not o else ref, j))
+    if not any(objects[j] is o for _r, j in refs):
+        refs.append((ref, None))
+    if board is not None:
+        refs.append((np.asarray(board[0], np.float32), -1))
+    mine = np.array([j != -1 and float(_lab_distance(np.asarray(r)[None], ref)[0]) <= FABRIC_SAME
+                     for r, j in refs])
+    allowed = own.copy()
+    for (r, j), kin in zip(refs, mine):
+        if kin and j is not None and j in masks:
+            allowed |= masks[j]
+    g = max(1, int(round(FABRIC_GROW * px)))
+    allowed = cv2.dilate(allowed, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * g + 1, 2 * g + 1)))
+    dist = np.stack([_lab_distance(lab, r) for r, _j in refs])
+    near = dist.argmin(0)
+    same = (mine[near] & (dist.min(0) <= thr) & (allowed > 0)).astype(np.uint8)
+    k = max(1, int(round(FABRIC_CORE * px)))
+    same = cv2.morphologyEx(same, cv2.MORPH_OPEN,
+                            cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * k + 1, 2 * k + 1)))
+    c = max(1, int(round(FABRIC_CLOSE * px)))
+    same = cv2.morphologyEx(same, cv2.MORPH_CLOSE,
+                            cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * c + 1, 2 * c + 1)))
+    core = _fabric_core(own, px)
+    n, lbl = cv2.connectedComponents(same, connectivity=8)
+    if n < 2:
+        return None
+    hits = np.bincount(lbl[core > 0].ravel(), minlength=n)
+    hits[0] = 0
+    best = int(hits.argmax())
+    if hits[best] < FABRIC_OWN_SHARE * float((core > 0).sum()):
+        return None
+    patch = (lbl == best).astype(np.uint8)
+    cnts = cv2.findContours(patch, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)[0]
+    if not cnts:
+        return None
+    cnt = max(cnts, key=cv2.contourArea)
+    pts = cv2.approxPolyDP(cnt, max(1.0, 0.004 * cv2.arcLength(cnt, True)), True).reshape(-1, 2)
+    if len(pts) < 3:
+        return None
+    members = [j for j, m in masks.items()
+               if float((m & patch).sum()) >= FABRIC_MEMBER_SHARE * float(m.sum())]
+    return {"polygon": [(float(x) / px, float(y) / px) for x, y in pts],
+            "members": members, "lab": [float(v) for v in ref], "thr": thr,
+            "share": float(patch.sum()) / max(1.0, float(own.sum()))}
+
+
+def outline_key(o):
+    """The outline an object's "fabric_fill" was measured against: the fill
+    is used only while the outline is still that one -- an outline moved
+    since (the live tracker, a later look) is gripped from itself again."""
+    pts = (o.get("polygon") if isinstance(o, dict) else None) or ()
+    return (len(pts), round(sum(float(p[0]) for p in pts), 3),
+            round(sum(float(p[1]) for p in pts), 3)) if len(pts) else None
+
+
+def fabric_fill(lab, o, objects, px=FABRIC_PX):
+    """The fabric of the cloth `o` that the photo shows beside its outline
+    and no outline holds (user, 2026-12-15, the 20:33 board: a dark fold
+    across a crumpled cloth ends Vision AI's outline there, the cloth past
+    the fold -- a cell of it -- was left out, and the leftmost of the
+    outline's middle row was not the cloth's: the claws came down on it).
+    A pixel is o's fabric when it is nearer o's colour than the bare
+    board's, of o's tint -- its a and b within o's own spread of o's,
+    faded toward gray as much as it is darker -- and within FABRIC_FILL_DE times o's own spread of o's colour, darker
+    counting as no difference: a fold's shadow is the same cloth only
+    darker, a dustpan under a gray cloth another tint. It also
+    lies in no other listed object's outline and
+    nearer o's than any other (a neighbouring cloth is never taken in, and
+    fabric between two outlines is shared out between them), joins o's
+    outline and lies within FABRIC_FILL_REACH cells of it. -> [polygons in
+    grid units] of what it adds, each at least FABRIC_FILL_MIN cells, or
+    []."""
+    if lab is None or not isinstance(o, dict) or not is_soft_item(o):
+        return []
+    shape = lab.shape[:2]
+    own = _fabric_mask(object_polygons(o), shape, px)
+    if not own.any():
+        return []
+    board = bare_board_lab(lab, objects, px)
+    if board is None:
+        return []
+    ref, spread = _fabric_ref(lab, own, px, board)
+    thr = FABRIC_FILL_DE * max(FABRIC_DE_MIN, FABRIC_DE_SPREAD * spread)
+    near = _lab_distance(lab, ref)
+    hue = np.asarray(ref[1:], np.float32) - 128.0
+
+    def tint_of(pix):
+        fade = np.clip(pix[..., :1] / max(1.0, float(ref[0])), 0.0, 1.0)
+        return np.sqrt(((pix[..., 1:] - 128.0 - hue * fade) ** 2).sum(-1))
+
+    core = lab[_fabric_core(own, px) > 0]
+    tint = tint_of(lab)
+    tint_thr = (max(FABRIC_DE_MIN, FABRIC_DE_SPREAD * float(np.median(tint_of(core))))
+                if len(core) else FABRIC_DE_MIN)
+    lighter = np.maximum(0.0, lab[..., 0] - float(ref[0])) * FABRIC_L_WEIGHT
+    shade = np.sqrt(lighter * lighter + tint * tint)
+    cloth = (shade <= thr) & (near < _lab_distance(lab, board[0])) & (tint <= tint_thr)
+    others = np.zeros(shape, np.uint8)
+    for x in objects or ():
+        if isinstance(x, dict) and x is not o:
+            others |= _fabric_mask(object_polygons(x), shape, px)
+    g = max(1, int(round(FABRIC_FILL_REACH * px)))
+    reach = cv2.dilate(own, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * g + 1, 2 * g + 1)))
+    to_own = cv2.distanceTransform((own == 0).astype(np.uint8), cv2.DIST_L2, 5)
+    to_other = (cv2.distanceTransform((others == 0).astype(np.uint8), cv2.DIST_L2, 5)
+                if others.any() else np.full(shape, np.inf, np.float32))
+    grow = (cloth & (others == 0) & (reach > 0) & (own == 0)
+            & (to_own < to_other)).astype(np.uint8)
+    k = max(1, int(round(FABRIC_CORE * px)))
+    grow = cv2.morphologyEx(grow, cv2.MORPH_OPEN,
+                            cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * k + 1, 2 * k + 1)))
+    n, lbl = cv2.connectedComponents(grow, connectivity=8)
+    touch = cv2.dilate(own, np.ones((3, 3), np.uint8)) > 0
+    out = []
+    for i in range(1, n):
+        part = (lbl == i).astype(np.uint8)
+        if part.sum() < FABRIC_FILL_MIN * px * px or not (touch & (part > 0)).any():
+            continue
+        part = cv2.dilate(part, np.ones((5, 5), np.uint8)) & (part | own)
+        cnts = cv2.findContours(part, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)[0]
+        for cnt in cnts:
+            pts = cv2.approxPolyDP(cnt, 1.0, True).reshape(-1, 2)
+            if len(pts) >= 3:
+                out.append([(float(x) / px, float(y) / px) for x, y in pts])
+    return out
+
+
+def _move_block_first(text, objs, picks, mover, before, kin=()):
+    """The plan with the move of objs[mover] done just before that of
+    objs[before] -- both plain moves of `picks` (each pickup's object index,
+    in plan order) -- when nothing it passes lies on it or under it
+    (PICK_ORDER_OVERLAP) and neither puts something down where the other
+    lies. `kin`: pieces of one fabric (fabric_pickups) -- one lying on
+    another is the same cloth, so it may be passed. None when it cannot be
+    moved."""
+    got = _pickup_blocks(text)
+    if got is None:
+        return None
+    head, blocks, tail = got
+    if len(blocks) != len(picks) or mover not in picks or before not in picks:
+        return None
+    a, b = picks.index(mover), picks.index(before)
+    if a <= b:
+        return text
+    drops = []
+    for block in blocks:
+        cmds = [c for _r, c in block if c is not None]
+        drops.append(parse_coordinate(_cell_before(cmds, len(cmds) - 1) or ""))
+    for k in range(b, a):
+        o = picks[k]
+        if ((o not in kin and _outline_overlap(objs[mover], objs[o]) >= PICK_ORDER_OVERLAP)
+                or (drops[a] is not None and drops[a] in _cells_of(objs[o]))
+                or (drops[k] is not None and drops[k] in _cells_of(objs[mover]))):
+            return None
+    order = list(range(len(blocks)))
+    order.insert(b, order.pop(a))
+    out = list(head)
+    for k in order:
+        out += blocks[k]
+    return _renumber(out + tail)
+
+
+def fabric_pickups(text, objects, frame, grid, task=""):
+    """Every cloth the plan picks up checked against its real fabric in the
+    photo (fabric_patch), before the grips are worked out. When several
+    picked "cloths" are one patch -- one cloth Vision AI cut in pieces, or
+    cloths of one colour lying touching, which one photo cannot tell apart
+    -- the one holding the patch's middle-left goes first; the later ones
+    are looked at first, on the run, and left out when their spot is bare
+    (look_first_specs). The pieces go in the user's grip order (2026-12-15):
+    of what is left of the fabric, its middle row first, then the piece
+    holding the leftmost of that row. Every cloth is still gripped from its
+    own outline, the leftmost of it on its middle row (geometric_grip) --
+    never from the patch, which may be two cloths.
+    The fabric past a cloth's outline that no outline holds (fabric_fill)
+    is the cloth's too: it is gripped from outline and fill together.
+    -> (text, [notes], [indices of the cloths to look at first])."""
+    objs = list(objects or [])
+    lab = board_lab(frame, grid)
+    if lab is None or not objs:
+        return text, [], []
+    picks = []
+    _GRIP_TRIAL.quiet = True
+    try:
+        enforce_gripper_targets(text, objs, task, seen=picks)
+    except Exception:
+        return text, [], []
+    finally:
+        _GRIP_TRIAL.quiet = False
+    soft = [i for i in dict.fromkeys(picks) if 0 <= i < len(objs) and is_soft_item(objs[i])]
+    notes = []
+    for i in soft:
+        try:
+            fill = fabric_fill(lab, objs[i], objs)
+        except Exception as e:
+            print(f"[fabric] {objs[i].get('name')}: the fabric past its outline could not be "
+                  f"measured ({e})")
+            fill = []
+        objs[i].pop("fabric_fill", None)
+        objs[i].pop("fabric_fill_of", None)
+        if fill:
+            objs[i]["fabric_fill"] = fill
+            objs[i]["fabric_fill_of"] = outline_key(objs[i])
+            area = sum(abs(cv2.contourArea(np.float32(q).reshape(-1, 1, 2))) for q in fill)
+            notes.append(f"{objs[i].get('name')}: the photo shows {area:.1f} cells of its fabric "
+                         f"past its outline (a fold Vision AI cut it at) - gripped from its "
+                         f"real edge")
+    patches = {}
+    for i in soft:
+        try:
+            got = fabric_patch(lab, objs[i], objs)
+        except Exception as e:
+            print(f"[fabric] {objs[i].get('name')}: its fabric could not be measured ({e})")
+            got = None
+        if got is not None:
+            patches[i] = got
+    groups = []
+    for i in soft:
+        if i not in patches:
+            continue
+        mates = {j for j in soft if j != i and j in patches
+                 and (j in patches[i]["members"] or i in patches[j]["members"])}
+        joined = [g for g in groups if mates & set(g)]
+        for g in joined:
+            groups.remove(g)
+        groups.append(sorted({i}.union(*[set(g) for g in joined]), key=soft.index))
+    reach = reachable_cells()
+    flagged = []
+    def picks_of(t):
+        got = []
+        _GRIP_TRIAL.quiet = True
+        try:
+            enforce_gripper_targets(t, objs, task, seen=got)
+        finally:
+            _GRIP_TRIAL.quiet = False
+        return got
+
+    for gid, g in enumerate(groups):
+        if len(g) == 1:
+            continue
+        order, left = [], list(g)
+        while len(left) > 1:
+            polys = [p for j in left for p in object_polygons(objs[j])]
+            pt = left_grip_point({"name": "", "polygon": polys[0], "components": [
+                {"name": "", "polygon": q, "components": []} for q in polys[1:]]},
+                reach, include_parts=True) if polys else None
+            if pt is None:
+                break
+            own = {j: geometric_grip(objs[j], reach) for j in left}
+            on = [j for j in left if grip_distance(objs[j], pt) <= FABRIC_ON] or left
+            nxt = min(on, key=lambda j: (math.hypot(own[j][0] - pt[0], own[j][1] - pt[1])
+                                         if own[j] is not None else 99.0, left.index(j)))
+            order.append(nxt)
+            left.remove(nxt)
+        order += left
+        before = [i for i in picks_of(text) if i in g]
+        for k, h in enumerate(order):
+            now = picks_of(text)
+            ahead = [i for i in now if i in order[k:]]
+            if not ahead or ahead[0] == h:
+                continue
+            moved = _move_block_first(text, objs, now, h, ahead[0], kin=set(g))
+            if moved is None or moved == text:
+                break
+            text = moved
+        after = [i for i in picks_of(text) if i in g]
+        if after and after != before:
+            notes.append("the pieces of one-colour fabric in order, each the one holding the "
+                         "middle of the left side of what is left of it: "
+                         + ", ".join(str(objs[i].get("name")) for i in after))
+        first = after[0] if after else g[0]
+        for i in g:
+            objs[i]["fabric_group"] = gid
+        rest = [i for i in g if i != first]
+        flagged += rest
+        notes.append(f"{', '.join(str(objs[i].get('name')) for i in rest)}: one colour with "
+                     f"{objs[first].get('name')} and no gap between them in the photo - "
+                     f"the robot looks before picking {'it' if len(rest) == 1 else 'them'} up "
+                     f"and leaves out any that came up with it")
+        for i in rest:
+            objs[i]["look_with"] = str(objs[first].get("name") or "")
+    return text, notes, flagged
+
+
+def look_first_specs(text, objects, flagged, frame, grid, pick_index):
+    """{grip cell name: what to look for}: before every pickup of a cloth
+    that fabric_pickups found one patch with others ("fabric_group") but
+    the first of them the plan -- as it is now, its pickups reordered --
+    picks up, the cell its pickup goes to, its outline, its colour and the
+    bare board's, for fabric_still_there on the run. `pick_index` is each
+    pickup's object (enforce_gripper_targets) -- the plan's cells are grip
+    cells by then, beside the outlines, so they cannot tell it."""
+    objs = list(objects or [])
+    lab = board_lab(frame, grid)
+    if lab is None or not flagged or not pick_index:
+        return {}
+    board = bare_board_lab(lab, objs)
+    cmds = parse_plan_commands(text)
+    at = [k for k, c in enumerate(cmds) if _bare_step(c) == "pickup"]
+    if len(at) != len(pick_index):
+        return {}
+    out, lead = {}, {}
+    for k, i in zip(at, pick_index):
+        if i is None or not 0 <= i < len(objs) or objs[i].get("fabric_group") is None:
+            continue
+        gid = objs[i]["fabric_group"]
+        if lead.setdefault(gid, i) == i:
+            continue
+        cell = _cell_before(cmds, k)
+        o = objs[i]
+        own = _fabric_mask(object_polygons(o), lab.shape)
+        if cell is None or not own.any():
+            continue
+        ref, spread = _fabric_ref(lab, own, board=board)
+        thr = max(FABRIC_DE_MIN, FABRIC_DE_SPREAD * spread)
+        out[cell.upper()] = {"name": str(o.get("name") or "object"),
+                             "with": str(objs[lead[gid]].get("name") or ""),
+                             "polygon": [tuple(p) for p in o.get("polygon") or ()],
+                             "lab": [float(v) for v in ref], "thr": thr,
+                             "board": [float(v) for v in board[0]] if board else None,
+                             "board_thr": max(FABRIC_DE_MIN, FABRIC_DE_SPREAD * board[1])
+                             if board else None}
+    return out
+
+
+def fabric_still_there(frame, grid, spec):
+    """On the run, before a pickup look_first_specs marked: True while the
+    cloth's spot still shows its fabric (FABRIC_THERE of it nearer its
+    colour than the bare board's), False when it is bare board (at most
+    FABRIC_GONE fabric, FABRIC_BARE board) -- it came up with the cloth
+    before it -- None when the photo cannot tell (the carriage over it, the
+    light changed): the pickup is then done."""
+    lab = board_lab(frame, grid)
+    if lab is None or not spec or not spec.get("polygon"):
+        return None
+    own = _fabric_mask([spec["polygon"]], lab.shape)
+    if not own.any():
+        return None
+    pix = lab[_fabric_core(own) > 0][None]
+    df = _lab_distance(pix, spec["lab"])[0]
+    if spec.get("board") is None:
+        return True if float((df <= spec["thr"]).mean()) >= FABRIC_THERE else None
+    db = _lab_distance(pix, spec["board"])[0]
+    fab = float(((df < db) & (df <= spec["thr"])).mean())
+    bare = float(((db <= df) & (db <= spec["board_thr"])).mean())
+    if fab >= FABRIC_THERE:
+        return True
+    if fab <= FABRIC_GONE and bare >= FABRIC_BARE:
+        return False
+    return None
 
 
 def grip_distance(o, pt) -> float:
@@ -26102,9 +27775,10 @@ def plan_sweeps(text) -> bool:
     return False
 
 
-def _picked_again(lows, goto_cell, i, box) -> bool:
-    """Whether the plan, after line i, picks up something from inside `box`
-    (left, right, top, bottom): what it puts down there it takes again."""
+def _picked_again(lows, goto_cell, i, box) -> int:
+    """The line after line i on which the plan picks up something from inside
+    `box` (left, right, top, bottom) -- what it puts down there it takes
+    again -- or 0."""
     cell = None
     for j in range(i + 1, len(lows)):
         if lows[j].startswith("goto_coordinate"):
@@ -26112,9 +27786,9 @@ def _picked_again(lows, goto_cell, i, box) -> bool:
         elif lows[j] == "pickup":
             if cell is not None and (box[0] - 0.5 <= cell[0] + 0.5 <= box[1] + 0.5
                                      and box[2] - 0.5 <= cell[1] + 0.5 <= box[3] + 0.5):
-                return True
+                return j
             cell = None
-    return False
+    return 0
 
 
 def _in_vessel(objs, moved, cell, held) -> bool:
@@ -26128,26 +27802,49 @@ def _in_vessel(objs, moved, cell, held) -> bool:
     return False
 
 
-def _free_drop(objs, boxes, moved, idx, box, want, room):
+def _free_drop(objs, boxes, moved, idx, box, want, room, later=()):
     """The whole-cell move nearest `want` within `room` (dx_lo, dx_hi, dy_lo,
-    dy_hi) that puts `box` on no other object, PICK_ROOM_CELLS of its left
-    side included (others where they are now); `want` when none does."""
-    others = [_shift_box(b, *moved[k]) for k, b in enumerate(boxes)
-              if k != idx and b is not None]
+    dy_hi) that puts `box` on no other object, neither where they are now
+    nor in `later`, [(object index, box)] where the plan puts things down
+    while it lies there, and leaves PICK_ROOM_CELLS on its left bare when it
+    is picked up again. With no such spot, one clear of where they are now;
+    `want` when none is."""
+    now = {k: _shift_box(b, *moved[k]) for k, b in enumerate(boxes)
+           if k != idx and b is not None}
 
-    def clear(dx, dy):
+    def meets(l, r, t, b, others):
+        return any(min(r, o[1]) - max(l, o[0]) > PLACE_TOL
+                   and min(b, o[3]) - max(t, o[2]) > PLACE_TOL for o in others)
+
+    def clear(dx, dy, lying, then):
         l, r, t, b = _shift_box(box, dx, dy)
-        l -= PICK_ROOM_CELLS
-        return not any(min(r, o[1]) - max(l, o[0]) > PLACE_TOL
-                       and min(b, o[3]) - max(t, o[2]) > PLACE_TOL for o in others)
+        return not meets(l, r, t, b, lying) and not meets(l - PICK_ROOM_CELLS, r, t, b, then)
 
-    if clear(*want):
-        return want
     lo_x, hi_x, lo_y, hi_y = room
-    spots = sorted(((abs(dx - want[0]) + abs(dy - want[1]), abs(dy - want[1]), dx, dy)
-                    for dx in range(int(lo_x), int(hi_x) + 1)
-                    for dy in range(int(lo_y), int(hi_y) + 1)))
-    return next(((dx, dy) for _d, _e, dx, dy in spots if clear(dx, dy)), want)
+    spots = [tuple(want)] + [(dx, dy) for _d, _e, dx, dy in sorted(
+        (abs(dx - want[0]) + abs(dy - want[1]), abs(dy - want[1]), dx, dy)
+        for dx in range(int(lo_x), int(hi_x) + 1)
+        for dy in range(int(lo_y), int(hi_y) + 1))]
+    here = list(now.values())
+    for lying, then in ((here + [b for _k, b in later], list({**now, **dict(later)}.values())),
+                        (here, here)):
+        got = next((d for d in spots if clear(*d, lying, then)), None)
+        if got is not None:
+            return got
+    return want
+
+
+def _put_down_boxes(lines, objs, boxes) -> list:
+    """[(keep line, object index, its box there)] for every put-down of a
+    plan, each kept on the reachable board as keep_moves_on_board keeps it."""
+    out, net = [], [(0, 0)] * len(objs)
+    for i, k, _gi, pick, to in _plan_walk(lines, objs):
+        net[k] = (net[k][0] + to[0] - pick[0], net[k][1] + to[1] - pick[1])
+        if boxes[k] is not None:
+            lo_x, hi_x, lo_y, hi_y = place_room(boxes[k])
+            out.append((i, k, _shift_box(boxes[k], max(lo_x, min(hi_x, net[k][0])),
+                                         max(lo_y, min(hi_y, net[k][1])))))
+    return out
 
 
 def keep_moves_on_board(text: str, objects, task=""):
@@ -26163,7 +27860,9 @@ def keep_moves_on_board(text: str, objects, task=""):
     really lies, so it still ends where the plan says -- and the object is
     put down where it lands on nothing with PICK_ROOM_CELLS of bare board on
     its left, so the claws can come down beside it (they came down on top
-    of a cloth set aside against the board's left edge). An object
+    of a cloth set aside against the board's left edge) -- and where the
+    plan puts nothing until it is picked up again (a cloth went down on the
+    sponge set aside for it). An object
     the plan has turned is measured as it is turned (turned_box): a pen
     stood up in a glass by the board's edge fits there, though lying flat
     it would not (user, 2026-12-06: "put it inside the basket so it drops
@@ -26181,6 +27880,7 @@ def keep_moves_on_board(text: str, objects, task=""):
     planned = [(0, 0)] * len(objs)
     laid = [0] * len(objs)
     changes = []
+    ahead = _put_down_boxes(list(lines), objs, boxes)
 
     def goto_cell(i):
         m = GRIP_SUBST_RE.search(bares[i])
@@ -26236,7 +27936,9 @@ def keep_moves_on_board(text: str, objects, task=""):
                     fx, fy = max(lo_x, min(hi_x, dx)), max(lo_y, min(hi_y, dy))
                     if again:
                         fx, fy = _free_drop(objs, boxes, moved, idx, box, (fx, fy),
-                                            (lo_x, hi_x, lo_y, hi_y))
+                                            (lo_x, hi_x, lo_y, hi_y),
+                                            [(k, b) for j, k, b in ahead
+                                             if i < j < again and k != idx])
                     new = (pick[0] + fx, pick[1] + fy)
                     if ((fx, fy) != (dx, dy) and 0 <= new[0] < CONFIG.n_cols
                             and 0 <= new[1] < CONFIG.n_rows):
@@ -26313,6 +28015,87 @@ def unmatched_surface(task, objects):
                 names.append(n)
         if names:
             return phrase, names[:4]
+    return None
+
+
+ASKED_COLOURS = {w: k for k, words in {
+    "purple": "purple violet lavender mauve lilac magenta plum", "pink": "pink magenta rose",
+    "red": "red maroon crimson scarlet burgundy", "orange": "orange peach",
+    "yellow": "yellow gold golden mustard", "green": "green olive lime teal mint",
+    "blue": "blue navy teal cyan turquoise indigo", "brown": "brown beige tan khaki bronze",
+    "gray": "gray grey silver", "black": "black charcoal", "white": "white cream ivory",
+}.items() for w in words.split()}
+ASKED_FAMILY = {}
+for _w, _k in (("magenta", "purple pink"), ("teal", "green blue"), ("charcoal", "black gray"),
+               ("silver", "gray"), ("beige", "brown white"), ("cream", "white yellow"),
+               ("peach", "orange pink"), ("plum", "purple red"), ("burgundy", "red purple")):
+    ASKED_FAMILY[_w] = set(_k.split())
+
+
+def colour_families(word) -> set:
+    """The basic colours a colour word may stand for ("teal": green, blue),
+    a typing slip allowed ("urple"); empty for any other word."""
+    w = str(word or "").lower()
+    if w not in ASKED_COLOURS and len(w) >= 4:
+        near = difflib.get_close_matches(w, [c for c in ASKED_COLOURS if len(c) >= 5], 1, 0.87)
+        w = near[0] if near else w
+    if w not in ASKED_COLOURS:
+        return set()
+    return ASKED_FAMILY.get(w) or {ASKED_COLOURS[w]}
+
+
+def unmatched_colour(task, objects):
+    """(words, [options]) when the task names things by a colour no listed
+    object has ("all the purple socks", every cloth listed gray or black),
+    else None: the planner then picked some cloth anyway (user, 2026-12-16:
+    "it started putting grey socks in there"). Not when a single listed
+    object has the noun's name: that is the one meant. The options are the
+    listed things it could be, without those the task puts things on or in;
+    for a plural also every colour several of them share."""
+    words = re.findall(r"[a-z]+|[,.;]", str(task or "").lower())
+    stem = lambda t: t[:-1] if t.endswith("s") and not t.endswith("ss") and len(t) > 3 else t
+    skip = {"and", "or", "on", "onto", "in", "into", "inside", "to", "from", "with", "at", "by",
+            "over", "under", "near", "next", "the", "a", "an", "then", "is", "are", "of", "it"}
+    listed = [o for o in objects or [] if o.get("polygon") and not is_surface_name(o.get("name"))
+              and not is_hand_name(o.get("name")) and not is_clutter_name(o.get("name"))]
+    places = [_ON_STOP_RE.split(m.group(1), maxsplit=1)[0].strip()
+              for m in _PLACE_WORDS_RE.finditer(str(task or "").lower())]
+
+    def looks(o):
+        out = set()
+        for w in re.findall(r"[a-z]+", " ".join(str(o.get(k) or "") for k in ("name", "color", "desc")).lower()):
+            if w in ASKED_COLOURS:
+                out |= ASKED_FAMILY.get(w) or {ASKED_COLOURS[w]}
+        return out
+    for i, w in enumerate(words[:-1]):
+        want = colour_families(w)
+        noun = words[i + 1]
+        if not want or not noun.isalpha() or noun in skip:
+            continue
+        if colour_families(noun) or any(want & looks(o) for o in listed):
+            continue
+        named = [o for o in listed if stem(noun) in {stem(t) for t in re.findall(
+            r"[a-z]+", str(o.get("name") or "").lower())}]
+        plural = noun.endswith("s") and not noun.endswith("ss") or noun == "clothes"
+        if len(named) == 1 and not plural:
+            continue
+        left = [o for o in listed if not any(p and _said_on(p, o.get("name"), o) for p in places)]
+        soft = [o for o in left if is_soft_item(o)]
+        if is_soft_item({"name": stem(noun)}) and soft:
+            left = soft
+        elif named:
+            left = [o for o in left if o in named] or left
+        left.sort(key=lambda o: -abs(_poly_area(o.get("polygon") or [])))
+        options, groups = [f"{o['name']} at {o.get('center')}" for o in left], {}
+        if plural:
+            for o in left:
+                groups.setdefault(str(o.get("color") or "").lower(), []).append(o)
+            both = [f"all the {c} ones ({', '.join(str(o.get('center')) for o in got)})"
+                    for c, got in groups.items() if c and len(got) > 1]
+            options = both[:2] + options
+        if options:
+            said = difflib.get_close_matches(w, list(ASKED_COLOURS), 1, 0.87)
+            return f"{w if w in ASKED_COLOURS else said[0]} {noun}", options[:6]
     return None
 
 
@@ -26482,10 +28265,23 @@ def _cells_by_depth(poly):
     return out
 
 
+def _base_by_shape(poly, inner) -> bool:
+    """Whether `inner` is a plate's base by its shape alone: a quarter to
+    0.85 of the plate, bulging nowhere in, round the same middle (user,
+    2026-12-16: the namer called the base "surface" and the wipe covered 9
+    of its 38 cells)."""
+    plate, area = _poly_area(poly), _poly_area(inner)
+    if plate <= 0 or not 0.25 <= area / plate <= 0.85:
+        return False
+    hull = cv2.contourArea(cv2.convexHull(np.float32(inner).reshape(-1, 1, 2)))
+    (ax, ay), (bx, by) = _poly_centroid(poly), _poly_centroid(inner)
+    return area >= 0.9 * hull and math.hypot(ax - bx, ay - by) <= 0.15 * math.sqrt(plate)
+
+
 def _plate_inner_part(o):
     """The plate's inner base as Vision AI outlined it: a component named for
-    it (centre, base, inner, well ...; never a rim or an edge), or an unnamed
-    part round the plate's middle well inside it. The innermost one when
+    it (centre, base, inner, well ...; never a rim or an edge), one with a
+    base's shape whatever its name (_base_by_shape), or an unnamed part round the plate's middle well inside it. The innermost one when
     there are several; None when there is none."""
     poly = o.get("polygon") or []
     if len(poly) < 3:
@@ -26504,7 +28300,8 @@ def _plate_inner_part(o):
         holds = _point_in_poly(cx, cy, cp)
         if not PLATE_INNER_RE.search(name):
             if not (name in ("", "part", "unidentified object") and holds
-                    and plate_area > 0 and 0.1 <= area / plate_area <= 0.9):
+                    and plate_area > 0 and 0.1 <= area / plate_area <= 0.9
+                    or holds and _base_by_shape(poly, cp)):
                 continue
         key = (0 if holds else 1, area)
         if best is None or key < best[0]:
@@ -27134,6 +28931,122 @@ def press_centre_cells(o, shift=(0, 0)):
     return [(c[0] + shift[0], c[1] + shift[1]) for c in out]
 
 
+DIP_RE = re.compile(
+    r"\b(?:dip|dips|dipped|dipping|dunk|dunked|dab|dabbed|immerse|soak|wet|moisten|load|coat)\b"
+    r"[^.;]*?\b(?:in|into|inside|on|onto|from|with)\s+(?:the |a |an |some |that |this )*"
+    r"([a-z][a-z ]*?)(?=\s+(?:and|then|once|twice|before|after|to|for|so|bar|bowl|tub|dish)\b|[,.;]|$)")
+DIP_WORD_RE = re.compile(r"\b(?:dip|dips|dipped|dipping|dunk|dunked|immerse)\b")
+DIP_SUBSTANCE_RE = re.compile(
+    r"\b(?:soap|detergent|shampoo|paint|butter|jam|glue|ink|polish|wax|oil|lotion|cream|sauce|"
+    r"frosting|icing|honey|grease|varnish)\b")
+
+
+def dip_once(text: str, objects, task=""):
+    """Loading a tool is one press, never a pass (user, 2026-12-16: "dip the
+    sponge in the soap and apply it on the plate" rubbed all 31 cells of the
+    soap first). A held tool's pass over the thing the task dips it in, or
+    over a soap, paint, butter..., when the same tool is then pressed on
+    something else, becomes one press on that thing's middle and a release.
+    When the task says dip and no listed thing has the word it uses (the soap
+    was listed as "sponge"), it is the first of the things the tool presses.
+    Returns (text, [change dicts])."""
+    objs = list(objects or [])
+    if not text or not objs:
+        return text, []
+    low_task = str(task or "").lower()
+    said = [m.group(1).strip() for m in DIP_RE.finditer(low_task)]
+    lines = text.splitlines()
+    lows = [(_bare_command(l) or "").lower() for l in lines]
+    holds, hold, run, last = [], None, None, None
+    moved, laid = [(0, 0)] * len(objs), [0] * len(objs)
+    for i, low in enumerate(lows):
+        word = low.split("(", 1)[0].strip()
+        if low.startswith("goto_coordinate"):
+            m = GRIP_SUBST_RE.search(_bare_command(lines[i]))
+            c = parse_coordinate(f"{m.group(2).upper()}{m.group(3)}") if m else None
+            if c is not None:
+                last = (i, c)
+                if run is not None:
+                    run["at"].append((i, c))
+        elif word == "pickup":
+            k = None if last is None else object_at_cell(objs, moved, last[1], GRIP_CELL_SLACK, laid)
+            hold, run = {"tool": k, "from": None if last is None else last[1], "runs": []}, None
+            holds.append(hold)
+        elif word == "keep":
+            if hold is not None and hold["tool"] is not None and last is not None:
+                k, pick = hold["tool"], hold["from"]
+                moved[k] = (moved[k][0] + last[1][0] - pick[0], moved[k][1] + last[1][1] - pick[1])
+                laid[k] = max(laid) + 1
+            hold, run = None, None
+        elif word == "press" and hold is not None and last is not None:
+            run = {"press": i, "start": last, "at": [], "moved": list(moved)}
+            hold["runs"].append(run)
+        elif word == "release":
+            run = None
+    replace, drop, changes = {}, set(), []
+    for hold in holds:
+        for r in hold["runs"]:
+            path, best = [r["start"][1]] + [c for _, c in r["at"]], None
+            for j, o in enumerate(objs):
+                if j == hold["tool"]:
+                    continue
+                own = _cells_of(o, r["moved"][j])
+                n = sum(1 for c in path if c in own)
+                if n and 2 * n >= len(path) and (best is None or (n, -len(own)) > best[0]):
+                    best = ((n, -len(own)), j)
+            r["on"] = None if best is None else best[1]
+        pressed = [r["on"] for r in hold["runs"]]
+
+        def called(j, words):
+            o = objs[j]
+            names = " ".join([str(o.get("name") or "")] + [str(a) for a in o.get("aka") or ()]).lower()
+            return any(re.search(rf"\b{re.escape(w)}s?\b", names) for w in words if len(w) > 2)
+        known = {j for j in pressed if j is not None and called(j, [w for p in said for w in p.split()])}
+        for n, r in enumerate(hold["runs"]):
+            j = r["on"]
+            if j is None or not r["at"] or not any(k not in (None, j) for k in pressed[n + 1:]):
+                continue
+            if is_plate(objs[j]) and j not in known:
+                continue
+            if not (j in known or DIP_SUBSTANCE_RE.search(str(objs[j].get("name") or "").lower())
+                    or (DIP_WORD_RE.search(low_task) and not known and n == 0)):
+                continue
+            mids = press_centre_cells(objs[j], r["moved"][j])
+            if not mids:
+                continue
+            li, was = r["start"]
+            mid = min(mids, key=lambda c: (c[0] - was[0]) ** 2 + (c[1] - was[1]) ** 2)
+            name = str(objs[j].get("name") or "object")
+            replace[li] = _with_note(_set_goto_cell(lines[li], *mid),
+                                     f"HOS X: one dip in the middle of the {name}")
+            drop |= {i for i, _ in r["at"]}
+            changes.append({"object": name, "cells": len(set(path_of(r))), "now": coordinate_name(*mid)})
+    if not changes:
+        return text, []
+    out, n = [], 0
+    for i, line in enumerate(lines):
+        if i in drop:
+            continue
+        line = replace.get(i, line)
+        mm = re.match(r"^(\s*)\d+\.(\s*)", line)
+        if mm:
+            n += 1
+            line = f"{mm.group(1)}{n}.{mm.group(2) or ' '}{line[mm.end():]}"
+        out.append(line)
+    return "\n".join(out), changes
+
+
+def path_of(run) -> list:
+    """The cells a pressed run goes over, its first one included."""
+    return [run["start"][1]] + [c for _, c in run["at"]]
+
+
+def dip_lines(changes) -> list:
+    """dip_once's changes as the chat's lines."""
+    return [f"one dip in the middle of the {c['object']}, {c['now']}, then up again "
+            f"(the plan rubbed {c['cells']} of its cells)" for c in changes or ()]
+
+
 def press_from_centre(text: str, objects, task=""):
     """Every press with something held goes down on the middle of what it
     presses onto (user, 2026-12-13: "make sure that the press is always
@@ -27440,6 +29353,209 @@ def spread_on_surface(text: str, objects, task=""):
     return "\n".join(lines), changes
 
 
+SPREAD_TASK_RE = re.compile(
+    r"\bapart\b"
+    r"|\b(?:far|away|distant)\s+(?:away\s+)?from\s+(?:each other|one another)\b"
+    r"|\bspread\w*\s+(?:[\w']+\s+){0,4}?(?:out|apart|around|across|evenly)\b"
+    r"|\bscatter\w*\b"
+    r"|\bspace\w*\s+(?:[\w']+\s+){0,3}?out\b"
+    r"|(?:\bnot|\bnever|n't|\bwithout|\bno longer)\s+(?:[\w']+\s+){0,3}?(?:touch\w*|overlap\w*)\s+"
+    r"(?:each other|one another)\b"
+    r"|\bseparat\w+\b(?!(?:\s+[\w']+){0,6}?\s+(?:from|by|into|in)\b)", re.I)
+SPREAD_ALL_RE = re.compile(
+    r"\b(?:everything|objects|things|items|them|(?:these|those)(?!\s+(?:\w+\s+)?\w+s\b))\b", re.I)
+SPREAD_ROUNDS = 8
+
+
+def spread_movers(task, objects) -> list:
+    """Indices of the objects a task that spreads things out or keeps them
+    apart (SPREAD_TASK_RE: "keep these clothes far away from each other")
+    is about: those its word for a kind or for many kinds covers
+    (task_kind_objects, task_family_objects, garment_word_objects,
+    plain_fabric_objects), else
+    the ones it names, else every object for "everything" or "them" (not for
+    "these gadgets", a kind no listed object is). [] for any other task, and
+    for fewer than two."""
+    task = task or ""
+    if not SPREAD_TASK_RE.search(task):
+        return []
+    objs = list(objects or [])
+    usable = [i for i, o in enumerate(objs)
+              if not o.get("robot") and not is_surface_name(o.get("name"))
+              and _object_box(o) is not None
+              and parse_coordinate(str(o.get("center") or "")) is not None]
+    names = set()
+    got = task_kind_objects(task, objs)
+    if got:
+        names.update(got[1])
+    for _word, found in task_family_objects(task, objs) + garment_word_objects(task, objs):
+        names.update(found)
+    names.update(plain_fabric_objects(task, objs))
+    picked = [i for i in usable if str(objs[i].get("name")) in names]
+    if len(picked) < 2:
+        picked = [i for i in mentioned_objects(task, objs) if i in usable]
+    if len(picked) < 2 and SPREAD_ALL_RE.search(task):
+        picked = list(usable)
+    return picked if len(picked) >= 2 else []
+
+
+def _box_gap(a, b) -> float:
+    """How far apart two boxes (left, right, top, bottom) lie, in cells: the
+    distance between their nearest edges or corners, or minus how deep they
+    overlap."""
+    gx = max(b[0] - a[1], a[0] - b[1])
+    gy = max(b[2] - a[3], a[2] - b[3])
+    if gx > 0 and gy > 0:
+        return math.hypot(gx, gy)
+    return max(gx, gy)
+
+
+def _box_overlap(a, b) -> float:
+    return (max(0.0, min(a[1], b[1]) - max(a[0], b[0]))
+            * max(0.0, min(a[3], b[3]) - max(a[2], b[2])))
+
+
+def spread_layout(objects, movers):
+    """({index: (dx, dy)}, gap): the whole-cell move of each of `movers`
+    that lays them as far apart as the reachable board allows -- the
+    smallest gap between any two (_box_gap) as big as it can be, each wholly
+    on the reachable board (place_room) and on no other object -- and then
+    the fewest and shortest moves that keep that gap; with that gap, in
+    cells (below 0: they cannot all lie apart). None for fewer than two."""
+    objs = list(objects or [])
+    movers = [i for i in movers if _object_box(objs[i]) is not None]
+    if len(movers) < 2:
+        return None
+    boxes = {i: _object_box(objs[i]) for i in movers}
+    fixed = [_object_box(o) for j, o in enumerate(objs)
+             if j not in boxes and _object_box(o) is not None and not o.get("robot")
+             and not is_surface_name(o.get("name"))]
+    rooms = {i: place_room(boxes[i]) for i in movers}
+    shift = {i: (0, 0) for i in movers}
+
+    def at(i, d=None):
+        return _shift_box(boxes[i], *(shift[i] if d is None else d))
+
+    def on_others(b):
+        return round(sum(_box_overlap(b, f) for f in fixed), 2)
+
+    def gaps(i, d):
+        b = at(i, d)
+        return sorted(_box_gap(b, at(j)) for j in movers if j != i)
+
+    def spots(i):
+        lo_x, hi_x, lo_y, hi_y = rooms[i]
+        return [(dx, dy) for dx in range(lo_x, hi_x + 1) for dy in range(lo_y, hi_y + 1)]
+
+    order = sorted(movers, key=lambda i: -((boxes[i][1] - boxes[i][0])
+                                           * (boxes[i][3] - boxes[i][2])))
+    for _ in range(SPREAD_ROUNDS):
+        changed = False
+        for i in order:
+            def score(d, _i=i):
+                g = gaps(_i, d)
+                return -on_others(at(_i, d)), g[0], sum(g), -(abs(d[0]) + abs(d[1]))
+            best = max(spots(i), key=lambda d: (score(d), d == shift[i]))
+            if score(best) > score(shift[i]):
+                shift[i], changed = best, True
+        if not changed:
+            break
+    least = min(_box_gap(at(i), at(j)) for i in movers for j in movers if i < j)
+    for i in sorted(movers, key=lambda i: (abs(shift[i][0]) + abs(shift[i][1]), i)):
+        cur = abs(shift[i][0]) + abs(shift[i][1])
+        here = on_others(at(i))
+        for d in sorted(spots(i), key=lambda d: (abs(d[0]) + abs(d[1]), abs(d[1]), d)):
+            if abs(d[0]) + abs(d[1]) >= cur:
+                break
+            if on_others(at(i, d)) <= here and gaps(i, d)[0] >= least - 1e-6:
+                shift[i] = d
+                break
+    return shift, least
+
+
+def spread_order(objects, shift) -> list:
+    """The order to move the objects spread_layout moves: one whose new
+    spot lies where another still is waits until that other has gone, and of
+    those that can go, one the claws reach without coming down on another
+    (claws_land_on) goes before one they cannot."""
+    objs = list(objects or [])
+    moving = [i for i in shift if shift[i] != (0, 0)]
+    boxes = {i: _object_box(objs[i]) for i in moving}
+    wait = {i: {j for j in moving if j != i
+                and _box_overlap(_shift_box(boxes[i], *shift[i]), boxes[j]) > PLACE_TOL}
+            for i in moving}
+    order, left, at = [], list(moving), [(0, 0)] * len(objs)
+    while left:
+        ready = [i for i in left if not (wait[i] & set(left))] or [
+            min(left, key=lambda i: len(wait[i] & set(left)))]
+        i = next((k for k in ready if not claws_land_on(k, objs, at)), ready[0])
+        order.append(i)
+        left.remove(i)
+        at[i] = shift[i]
+    return order
+
+
+def spread_recipe_text(objects, task) -> str:
+    """The SPREAD block for a task that spreads things out or keeps them
+    apart: each object's cell from spread_layout, in spread_order. "" for
+    any other task."""
+    objs = list(objects or [])
+    movers = spread_movers(task, objs)
+    got = spread_layout(objs, movers) if movers else None
+    if not got:
+        return ""
+    shift, least = got
+    lines = []
+    for i in spread_order(objs, shift):
+        c = parse_coordinate(str(objs[i].get("center")))
+        lines.append(f"- {objs[i].get('name')}: from {coordinate_name(*c)} to "
+                     f"{coordinate_name(c[0] + shift[i][0], c[1] + shift[i][1])}")
+    for i in movers:
+        if shift.get(i) == (0, 0):
+            lines.append(f"- {objs[i].get('name')}: stays at {str(objs[i].get('center')).upper()}")
+    gap = (f"at least {least:.1f} cells between the nearest two" if least >= 0 else
+           "they cannot all lie apart on the reachable board: this is where they overlap least")
+    return ("SPREAD (measured by HOS X from the outlines for this Task: where each of these "
+            "objects goes so that every two of them lie as far apart as the reachable board "
+            f"allows - {gap} - each wholly on the reachable board and on no other object, "
+            "with the fewest moves. Move them in this order, pickup at its CENTER and keep "
+            "at its cell; one that stays is already clear and is not moved):\n"
+            + "\n".join(lines))
+
+
+def follow_spread(text: str, objects, task=""):
+    """Rewrite a plan so every object the SPREAD block moves ends on the
+    block's cell: its last put-down moves there. One the plan does not move
+    is left alone, as are folds and sweeps. Returns (text, [change dicts])."""
+    objs = list(objects or [])
+    if not text or not objs or is_fold_task(task) or is_sweep_task(task):
+        return text, []
+    movers = spread_movers(task, objs)
+    got = spread_layout(objs, movers) if movers else None
+    if not got:
+        return text, []
+    shift = got[0]
+    lines = text.splitlines()
+    net, last = {}, {}
+    for _, idx, gi, pick, drop in _plan_walk(lines, objs):
+        dx, dy = net.get(idx, (0, 0))
+        net[idx] = (dx + drop[0] - pick[0], dy + drop[1] - pick[1])
+        last[idx] = (gi, drop)
+    changes = []
+    for idx, (gi, drop) in last.items():
+        want = shift.get(idx)
+        if want is None or want == (0, 0) or net[idx] == want:
+            continue
+        new = (drop[0] + want[0] - net[idx][0], drop[1] + want[1] - net[idx][1])
+        if not (0 <= new[0] < CONFIG.n_cols and 0 <= new[1] < CONFIG.n_rows):
+            continue
+        lines[gi] = _set_goto_cell(lines[gi], *new)
+        changes.append({"object": objs[idx].get("name"), "was": coordinate_name(*drop),
+                        "now": coordinate_name(*new), "dx": new[0] - drop[0],
+                        "dy": new[1] - drop[1], "why": "layout"})
+    return "\n".join(lines), changes
+
+
 KIND_SAME = (("insulation tape", "electrical tape", "electric tape", "vinyl tape",
               "pvc tape", "tape roll"),)
 KIND_NOT = {"tape": ("masking", "duct", "packing", "measure", "paper", "washi",
@@ -27576,7 +29692,8 @@ def task_family_objects(task, objects) -> list:
         for o in objects or ():
             if clothes:
                 fam = garment_family(o)
-                hit = bool(fam) and fam != "unknown" and (stem == "laundry" or fam != "flat")
+                hit = (bool(fam) and fam != "unknown" and (stem == "laundry" or fam != "flat")
+                       or said_clothes(o))
             else:
                 own = [_kind_stem(w) for w in re.findall(r"[a-z]+", str(o.get("name") or "").lower())]
                 hit = bool(own) and (own[-1] in family or " ".join(own[-2:]) in family)
@@ -27584,6 +29701,31 @@ def task_family_objects(task, objects) -> list:
                 names.append(str(o.get("name")))
         if names:
             out.append((word, names))
+    return out
+
+
+PLAIN_FABRIC_RE = re.compile(r"\b(?:cloths?|fabrics?|textiles?)\b", re.I)
+FABRIC_FOR_USE_RE = re.compile(
+    r"\b(?:clean\w*|wip\w*|dish|dust\w*|polish\w*|table|wash\w*|face|tea|kitchen|micro\w*|"
+    r"lens|screen|floor)\b", re.I)
+
+
+def plain_fabric_objects(task, objects) -> list:
+    """The names of the fabric objects vision calls only cloth or fabric --
+    its word for fabric it cannot place -- when the task says clothes: they
+    are clothes to it too. [] when the task names a cloth of its own ("wipe
+    the clothes with the cloth"); one named for a use ("dish cloth") is
+    never one."""
+    task = task or ""
+    stems = {_kind_stem(w) for w in re.findall(r"[a-z]+", task.lower())}
+    if not (stems & set(KIND_CLOTHES) or "laundry" in stems) or PLAIN_FABRIC_RE.search(task):
+        return []
+    out = []
+    for o in objects or ():
+        words = re.findall(r"[a-z]+", str(o.get("name") or "").lower())
+        if (words and PLAIN_FABRIC_RE.fullmatch(words[-1]) and not o.get("robot")
+                and not FABRIC_FOR_USE_RE.search(" ".join(words))):
+            out.append(str(o.get("name")))
     return out
 
 
@@ -27648,11 +29790,37 @@ def task_kind_note(task, objects) -> str:
                      + ". Any other listed object that is the same kind of thing under "
                      "another word - judge each by its name, color and description - is one "
                      "of them too. Objects of a different kind are not.")
+    plain = [n for n in plain_fabric_objects(task, objects)
+             if not any(n in names for _w, names in families)]
+    if plain:
+        lines.append("THE TASK'S CLOTHES ALSO MEAN (HOS X: vision calls these only cloth, its word "
+                     "for fabric it cannot place): " + ", ".join(plain) + ". Plan with them as "
+                     "with the other clothes; leave one out only when its description says it is "
+                     "for cleaning. Never write MISSING for the clothes.")
     for phrase, names in garment_word_objects(task, objects):
         lines.append(f"THE TASK'S \"{phrase.upper()}\" (HOS X: vision names fabric with "
                      "general words such as cloth; these listed fabric objects match it): "
                      + ", ".join(names) + ". Plan with them - never write MISSING for it.")
     return "\n".join(lines)
+
+
+def claws_land_on(i, objs, moved) -> list:
+    """The other objects the claws come down on when object i is picked up,
+    one cell left of its grip cell (clear_approach_grip), each object where
+    `moved` has put it."""
+    try:
+        g = geometric_grip(objs[i], reachable_cells())
+    except Exception:
+        g = None
+    if g is None:
+        return []
+    stuck, quiet = [], getattr(_GRIP_TRIAL, "quiet", False)
+    _GRIP_TRIAL.quiet = True
+    try:
+        clear_approach_grip(objs[i], i, g, objs, moved, report=stuck)
+    finally:
+        _GRIP_TRIAL.quiet = quiet
+    return [b for _i, hit, _c in stuck for b in hit if b is not objs[i] and b.get("name")]
 
 
 def hemmed_note(objects) -> str:
@@ -27661,34 +29829,18 @@ def hemmed_note(objects) -> str:
     down on: when the task leaves which one to it, it picks another. ""
     when there are none."""
     objs = list(objects or [])
-    reach = reachable_cells()
-    moved = [(0, 0)] * len(objs)
+    still = [(0, 0)] * len(objs)
     lines = []
-    _GRIP_TRIAL.quiet = True
-    try:
-        for i, o in enumerate(objs):
-            if o.get("robot"):
-                continue
-            try:
-                g = geometric_grip(o, reach)
-            except Exception:
-                g = None
-            if g is None:
-                continue
-            stuck = []
-            clear_approach_grip(o, i, g, objs, moved, report=stuck)
-            on = [str(b.get("name")) for _i, hit, _c in stuck for b in hit
-                  if b is not o and b.get("name")]
-            if on:
-                lines.append(f"{o.get('name')} (the claws would come down on the "
-                             + " or the ".join(dict.fromkeys(on)) + ")")
-    finally:
-        _GRIP_TRIAL.quiet = False
+    for i, o in enumerate(objs):
+        on = [] if o.get("robot") else [str(b["name"]) for b in claws_land_on(i, objs, still)]
+        if on:
+            lines.append(f"{o.get('name')} (the claws would come down on the "
+                         + " or the ".join(dict.fromkeys(on)) + ")")
     if not lines:
         return ""
     return ("HEMMED IN (measured by HOS X: the gripper comes down one cell left of the "
-            "middle of an object's left side, then closes on it; for these every row of "
-            "that side has another object there): " + "; ".join(lines) + ". When the Task "
+            "middle of an object's left side, then closes on it; for these another object "
+            "lies in that cell): " + "; ".join(lines) + ". When the Task "
             "leaves the choice of object to you (one, a, any, some of a kind), choose one "
             "that is not hemmed in. When the Task means a hemmed-in object, plan it as "
             "usual - HOS X moves first what hems it in when the plan moves that too.")
@@ -27701,6 +29853,10 @@ def placement_change_lines(changes: list) -> list:
         if c.get("why") == "count":
             out.append(f"the {c['object']} goes down at {c['now']}, {c['count']} from "
                        f"where it was, as the task says (the plan had {c['was']})")
+            continue
+        if c.get("why") == "layout":
+            out.append(f"the {c['object']} goes down at {c['now']}, its measured spot apart "
+                       f"from the others (the plan had {c['was']})")
             continue
         if c.get("why") in ("spread", "on"):
             out.append(f"the {c['object']} goes down at {c['now']}, on a spot of its own "
@@ -28230,9 +30386,12 @@ def turn_recipe_text(objects) -> str:
     """The TURNS block: for every long object, the measured turn lines that
     stand it up on one end (which end each one lifts), so the planner copies
     them rather than working axes out from a picture. "" with no long
-    object."""
+    object. Fabric (is_soft_item) has none: a cloth cannot stand on an
+    end."""
     lines = []
     for o in objects or ():
+        if is_soft_item(o):
+            continue
         try:
             got = turn_upright_lines(o)
         except Exception:
@@ -28786,8 +30945,8 @@ RUN_STALL_PROBE_S = 3.0
 
 class PlungeSequence:
     """Lower the gripper, wait for the board to say it is down, then raise it
-    for as long as the descent took -- a pickup's and a press's
-    AUTO_LIFT_EXTRA_S longer (full_lift_s).
+    for as long as the descent took -- a pickup's PICKUP_LIFT_EXTRA_S and a
+    press's AUTO_LIFT_EXTRA_S longer (full_lift_s).
 
     The Z axis has no sensor this program can read -- the only thing that
     knows when the gripper has finished descending is the board itself, which
@@ -28882,9 +31041,11 @@ class PlungeSequence:
     def lift_s(self) -> float:
         """A pickup's or a press's lift: all the way back up (full_lift_s);
         any other kind's: as long as it went down."""
-        if self.kind in ("pickup", "press"):
-            return full_lift_s(self.down_duration,
-                               AUTO_PICKUP_HU_SCALE if self.kind == "pickup" else 1.0)
+        if self.kind == "pickup":
+            return full_lift_s(self.down_duration, AUTO_PICKUP_HU_SCALE,
+                               extra=PICKUP_LIFT_EXTRA_S)
+        if self.kind == "press":
+            return full_lift_s(self.down_duration)
         return self.down_duration
 
     def tick(self):
@@ -28998,6 +31159,9 @@ class PlanRunner:
         self._auto_stop_until = 0.0
         self._release_hu_at = 0.0
         self.on_step_done = None
+        self.on_look = None
+        self.look_first = {}
+        self._looked = None
         self.step_wait = None
         self.await_step = False
         self._step_offered = False
@@ -29011,10 +31175,12 @@ class PlanRunner:
         else:
             self.plunge.abort()
 
-    def load(self, plan_text: str):
+    def load(self, plan_text: str, look_first=None):
         self.commands = parse_plan_commands(plan_text)
         if not has_plan_actions(self.commands):
             self.commands = []
+        self.look_first = dict(look_first or {})
+        self._looked = None
         self.index = -1
         self.active = False
         self.mode = "idle"
@@ -29362,9 +31528,56 @@ class PlanRunner:
             return
         self._dispatch(state, self.commands[self.index])
 
+    def _pickup_after(self, i):
+        """The index of the pickup the gotos from step i lead to, or None."""
+        j = i
+        while j < len(self.commands) and GOTO_RE.match(self.commands[j].strip()):
+            j += 1
+        if j > i and j < len(self.commands) and _bare_step(self.commands[j]) == "pickup":
+            return j
+        return None
+
+    def _keep_after(self, p):
+        """The index of the keep that ends the move whose pickup is step p --
+        only gotos and IF lines between -- or None."""
+        for j in range(p + 1, len(self.commands)):
+            c = self.commands[j]
+            if _bare_step(c) == "keep":
+                return j
+            if not (GOTO_RE.match(c.strip()) or is_check_line(c)):
+                return None
+        return None
+
+    def _look_skips(self, state) -> bool:
+        """Before the gotos that lead to a pickup, on_look (the camera, no
+        model: fabric_still_there) may say the thing is gone -- a piece that
+        came up with the cloth picked up before it -- and the whole move,
+        its pickup to its keep, is left out. True when it was."""
+        if self.on_look is None or not GOTO_RE.match(self.commands[self.index].strip()):
+            return False
+        p = self._pickup_after(self.index)
+        if p is None or self._looked == p:
+            return False
+        self._looked = p
+        try:
+            gone = bool(self.on_look(_cell_before(self.commands, p)))
+        except Exception as e:
+            print(f"[plan] the look before step {p + 1} failed ({e}) - doing it")
+            gone = False
+        end = self._keep_after(p) if gone else None
+        if end is None:
+            return False
+        print(f"[plan] steps {self.index + 1}-{end + 1} left out: nothing left to pick up there")
+        state.status_message = f"Steps {self.index + 1}-{end + 1} left out - it came up already."
+        self.index = end
+        self._advance(state)
+        return True
+
     def _dispatch(self, state, cmd: str):
         step = f"{self.index + 1}/{len(self.commands)}"
         self._step_offered = False
+        if self._look_skips(state):
+            return
         if is_check_line(cmd):
             self.label = "CHECK"
             state.action_label = None
@@ -32197,6 +34410,31 @@ def run_alpha_flux(argv=None, hook=None):
 
 
 
+def moved_track_ids(objects, picked, snap, grid):
+    """The tracker IDs of the outlines a plan's pickups move (`picked`, the
+    names it picks up): each picked object's own and every outline whose
+    middle lies inside it. After the run S1 may carry these names to where
+    the robot put them (ObjectNamer.unverified)."""
+    names = {str(p) for p in picked or () if p}
+    ids = list((snap or {}).get("ids") or [])
+    outs = list((snap or {}).get("objects") or [])
+    moved = set()
+    for o in objects or ():
+        if not isinstance(o, dict) or str(o.get("name")) not in names:
+            continue
+        if o.get("track_id") is not None:
+            moved.add(o["track_id"])
+        poly = o.get("polygon")
+        if not poly or len(poly) < 3 or grid is None:
+            continue
+        cnt = np.float32([grid.grid_to_pixel(float(x), float(y)) for x, y in poly]).reshape(-1, 1, 2)
+        for tid, c in zip(ids, outs):
+            cx, cy = object_centroid(c)
+            if cv2.pointPolygonTest(cnt, (float(cx), float(cy)), False) >= 0:
+                moved.add(tid)
+    return moved
+
+
 class AIJob:
     """Vision AI's view of the board, then planning, on a worker thread.
 
@@ -32259,7 +34497,13 @@ class AIJob:
         self._flat_answered = threading.Event()
         self.custom_checks = []
         self.picked = None
+        self.moved_ids = set()
         self.order_fixed = []
+        self.fabric_notes = []
+        self.look_first = {}
+        self.board_case = None
+        self.board_folder = None
+        self.plan_in = ""
         self.checks_added = []
         self.already_done = ""
         self.out_of_reach = []
@@ -32267,6 +34511,10 @@ class AIJob:
         self.known_info = {}
         self.skills_loaded = []
         self.skills_how = ""
+        self.split = None
+        self.parts = []
+        self.whole = ""
+        self.anchor = None
         self._answered = threading.Event()
         self._thread = threading.Thread(target=self._run, daemon=True)
 
@@ -32444,8 +34692,9 @@ class AIJob:
     def _objects_again(self, effective_task):
         """The object list rebuilt from this job's snapshot after a name
         changed (find_place_outline): the same steps as the first time."""
-        objects = planner_objects(self.snap, self.vision.namer, self.grid,
-                                  drop_riders=not self.resume)
+        objects = name_by_task(planner_objects(
+            self.snap, self.vision.namer, self.grid, drop_riders=not self.resume), effective_task,
+            self.vision.namer)
         hook = getattr(self, "name_hook", None)
         if hook is not None:
             try:
@@ -32504,6 +34753,7 @@ class AIJob:
                 s1_carried = {}
             if s1_carried:
                 carried.update(s1_carried)
+        namer.mark_pieces(carried, snap)
         hook = getattr(self, "doi_names", None)
         if hook is not None and namer.unanswered(snap["ids"]):
             try:
@@ -32515,8 +34765,10 @@ class AIJob:
                 print("[DOI] named without a call: " + ", ".join(
                     f"{v}" for v in given.values()))
         unnamed = namer.unanswered(snap["ids"])
+        doubt = (namer.unverified(snap)
+                 if self.task_index >= 2 and hasattr(namer, "unverified") else set())
         opening_done = bool(getattr(namer, "ahead_started", False))
-        if not unnamed:
+        if not unnamed and not doubt:
             self.nothing_new = True
             if s1_carried:
                 namer.say(f"S1 renamed {len(s1_carried)} object"
@@ -32529,12 +34781,17 @@ class AIJob:
             print(f"[vision] first task keeps the opening names; "
                   f"{len(unnamed)} outline(s) still unnamed")
         else:
+            if not unnamed:
+                print(f"[vision] nothing new on the board, but {len(doubt)} name(s) S1 "
+                      f"carried over are on things that moved without the robot ("
+                      + ", ".join(sorted({str(namer.names.get(t)) for t in doubt}))
+                      + ") - Vision AI looks again")
             tier = " priority" if PRIORITY_NAMING else ""
-            self._set_stage(f"Vision AI - naming {len(unnamed)} object(s) "
+            self._set_stage(f"Vision AI - naming {len(unnamed) or len(doubt)} object(s) "
                             f"({model_label(NAMER_MODEL)}{tier})...")
             t0 = time.time()
             problem = namer.name_now(snap["frame"], snap["objects"],
-                                     snap["ids"], snap["box"])
+                                     snap["ids"], snap["box"], doubt=doubt)
             if self.task_index <= 1:
                 namer.ahead_started = True
                 namer.ahead_closed = True
@@ -32544,10 +34801,16 @@ class AIJob:
                     raise ModelError(problem)
                 print(f"[vision] {problem} - planning with the names there are")
         namer.remember(snap, carried.values())
+        if hasattr(namer, "robot_moved"):
+            namer.robot_moved = set()
+            if self.task_index >= 2:
+                namer.carried -= {t for t in snap["ids"] if t not in doubt}
         self.snap = snap
         self.known_info = {tid: dict(namer.info.get(tid) or {})
                            for tid in snap["ids"]}
-        objects = planner_objects(snap, namer, self.grid, drop_riders=not self.resume)
+        self.board_case = board_case_of(snap, namer, self.grid, {"drop_riders": not self.resume})
+        objects = name_by_task(
+            planner_objects(snap, namer, self.grid, drop_riders=not self.resume), self.task, namer)
         hook = getattr(self, "name_hook", None)
         if hook is not None:
             try:
@@ -32614,6 +34877,7 @@ class AIJob:
         """HOS X's own corrections to the planner's plan (also run again on
         a plan revised for Alpha-Flux). IF lines are taken out first and put
         back, rebuilt, once the plan is final (interactive mode)."""
+        self.plan_in = self.plan
         self.plan, custom = strip_checks(self.plan)
         if custom and not self.custom_checks:
             self.custom_checks = custom
@@ -32633,6 +34897,12 @@ class AIJob:
         if self.followed:
             print("[placement] into the vessel where it is now:\n" + "\n".join(
                 f"  {ln}" for ln in follow_change_lines(self.followed)))
+        try:
+            self.plan, dipped = dip_once(self.plan, self.objects, effective_task)
+            if dipped:
+                print("[dip] one press:\n" + "\n".join(f"  {ln}" for ln in dip_lines(dipped)))
+        except Exception as e:
+            print(f"[dip] check skipped ({e})")
         self.plan, self.plate_fixed = keep_plate_contact_inside(
             self.plan, self.objects, effective_task)
         if self.plate_fixed:
@@ -32653,25 +34923,59 @@ class AIJob:
                 self.plan, self.objects, effective_task)
             self.plan, spread = spread_on_surface(
                 self.plan, self.objects, effective_task)
+            try:
+                self.plan, laid_out = follow_spread(self.plan, self.objects, effective_task)
+            except Exception as e:
+                laid_out = []
+                print(f"[placement] the spread layout was skipped ({e})")
             self.plan, self.placed = keep_moves_on_board(
                 self.plan, self.objects, effective_task)
-            self.placed = counted + spread + self.placed
+            self.placed = counted + spread + laid_out + self.placed
             if self.placed:
                 print("[placement] kept on the board:\n" + "\n".join(
                     f"  {ln}" for ln in placement_change_lines(self.placed)))
         if GRIPPER_AI:
+            frame = (self.snap or {}).get("frame")
+            flagged = []
+            try:
+                self.plan, self.fabric_notes, flagged = fabric_pickups(
+                    self.plan, self.objects, frame, self.grid, effective_task)
+            except Exception as e:
+                self.fabric_notes = []
+                print(f"[fabric] the photo check was skipped ({e})")
+            if self.fabric_notes:
+                print("[fabric] cloths checked against the photo:\n" + "\n".join(
+                    f"  {ln}" for ln in self.fabric_notes))
             grips = self._grips(client, effective_task)
             self.plan, self.order_fixed = order_for_clear_approach(
                 self.plan, self.objects, effective_task, grips)
             if self.order_fixed:
                 print("[gripper] pickup order:\n" + "\n".join(
                     f"  {ln}" for ln in self.order_fixed))
-            self.picked = []
+            self.picked, pick_index = [], []
             self.plan, self.grips_applied = enforce_gripper_targets(
-                self.plan, self.objects, effective_task, grips=grips, picked=self.picked)
+                self.plan, self.objects, effective_task, grips=grips, picked=self.picked,
+                pick_index=pick_index)
+            try:
+                self.moved_ids = moved_track_ids(self.objects, self.picked, self.snap, self.grid)
+            except Exception as e:
+                self.moved_ids = set()
+                print(f"[vision] the plan's moved outlines were not noted ({e})")
             if self.grips_applied:
                 print("[gripper] applied:\n" + "\n".join(
                     f"  {ln}" for ln in gripper_target_lines(self.grips_applied)))
+            if flagged:
+                try:
+                    self.look_first = look_first_specs(self.plan, self.objects, flagged,
+                                                       frame, self.grid, pick_index)
+                except Exception as e:
+                    self.look_first = {}
+                    print(f"[fabric] the looks before pickups were skipped ({e})")
+                for cell, spec in self.look_first.items():
+                    print(f"[fabric] before the pickup at {cell}: the robot looks whether the "
+                          f"{spec['name']} is still there (it may come up with the "
+                          f"{spec['with'] or 'cloth before it'})")
+        save_board_case(self, effective_task)
 
     def _depth_begin(self):
         """Alpha-Flux looks at this task's board photo, on its own thread.
@@ -32920,6 +35224,68 @@ class AIJob:
                                           or not is_fold_task(self.history)
                                           else f"{self.task} (fold, per: {self.history})")
                         print(f"[planner] the {words} is the {ans}")
+                miss = unmatched_colour(self.task, self.objects)
+                if miss is not None:
+                    words, names = miss
+                    verb = "ones are" if words.endswith("s") and not words.endswith("ss") else "one is"
+                    with self._lock:
+                        self._answered.clear()
+                        self.answers = []
+                        self.questions = [{"question": f"I see nothing {words.split()[0]} on the board. "
+                                                       f"Which {verb} the {words}?",
+                                           "options": names}]
+                        self.blocked = True
+                    if self.cancelled:
+                        return
+                    self._set_stage(f"Waiting for you: which {verb} the {words}?")
+                    print(f"[planner] waiting for you in the chat: which {verb} the {words}? "
+                          f"({', '.join(names)}) - or give a new task")
+                    self._answered.wait()
+                    with self._lock:
+                        self.blocked = False
+                    if self.cancelled:
+                        return
+                    ans = str((self.answers or [("", "")])[0][1]).strip()
+                    if ans:
+                        self.task = f"{self.task} (the {words}: {ans} - move no others)"
+                        effective_task = (self.task if is_fold_task(self.task)
+                                          or not is_fold_task(self.history)
+                                          else f"{self.task} (fold, per: {self.history})")
+                        print(f"[planner] the {words}: {ans}")
+            if self.anchor is not None and not self.resume:
+                try:
+                    now = self.anchor(self.task, self.objects)
+                except Exception as e:
+                    now = self.task
+                    print(f"[diffusion] could not find the prompt's object again ({e})")
+                if now != self.task:
+                    self.task = now
+                    effective_task = (self.task if is_fold_task(self.task)
+                                      or not is_fold_task(self.history)
+                                      else f"{self.task} (fold, per: {self.history})")
+            if self.split is not None and not self.resume:
+                self._set_stage(f"{DIFFUSION_NAME} (beta) - splitting the task "
+                                f"({model_label(PLANNER_MODEL)})...")
+                try:
+                    parts = list(self.split(client, self.task, self.objects) or ())
+                except Exception as e:
+                    parts = []
+                    print(f"[diffusion] could not split the task ({e}) - planning it whole")
+                if self.cancelled:
+                    return
+                if len(parts) > 1:
+                    self.whole, self.parts = self.task, parts
+                    self.task = parts[0]
+                    was_fold = is_fold_task(effective_task)
+                    effective_task = (self.task if is_fold_task(self.task)
+                                      or not is_fold_task(self.history)
+                                      else f"{self.task} (fold, per: {self.history})")
+                    if (is_fold_task(effective_task) != was_fold
+                            and self.snap is not None and self.vision is not None):
+                        objects = self._objects_again(effective_task)
+                    print(f"[diffusion] {len(parts)} prompts - planning the first: {self.task}")
+                else:
+                    print("[diffusion] one prompt - the task is planned whole")
             objects_text = object_list_text(self.objects)
             task = self.task
 
@@ -33020,6 +35386,13 @@ class AIJob:
                 if place:
                     recipes = (recipes + "\n\n" if recipes else "") + place
                 try:
+                    spread_note = spread_recipe_text(self.objects, effective_task)
+                except Exception as e:
+                    spread_note = ""
+                    print(f"[placement] the spread layout failed ({e}) - planner works from EDGES")
+                if spread_note:
+                    recipes = (recipes + "\n\n" if recipes else "") + spread_note
+                try:
                     turns = turn_recipe_text(self.objects)
                 except Exception as e:
                     turns = ""
@@ -33043,8 +35416,7 @@ class AIJob:
                 print(f"[gripper] hemmed-in check skipped ({e})")
             kind_note = "\n\n".join(n for n in (kind_note, hemmed) if n)
             kind_note = f"{kind_note}\n\n" if kind_note else ""
-            lessons = lesson_block(task, match=lambda it: it.get("source") == "operator"
-                                   or _lesson_related(it.get("task"), task))
+            lessons = lesson_block(task, match=lambda it: planner_lesson(it, task))
             user = (f"{history_note}"
                     f"OBJECT LIST:\n{objects_text}\n\n"
                     + reach_note + kind_note
@@ -33412,6 +35784,262 @@ ERR_HOME_COL = "A"
 
 ADJUST_AFTER_PICKUP_S = 0.0
 ADJUST_TAG_MOVED = 0.15
+
+DIFFUSION_ON = False
+DIFFUSION_NAME = "Diffusion model"
+DIFFUSION_LABEL = "Diffusion"
+DIFFUSION_SHORT = "Diff"
+DIFFUSION_TAG = "BETA"
+DIFFUSION_MAX_TASKS = 12
+DIFFUSION_MAX_TOKENS = 3000
+DIFFUSION_REASONING = "medium"
+DIFFUSION_QUIET_S = 3.0
+DIFFUSION_LINE_RE = re.compile(
+    r"^\s*(?:[-*\u2022]\s*)?(?:(?:prompt|task|step)\s*)?#?(\d{1,2})\s*[.):\-]\s*(.+?)\s*$", re.I)
+DIFFUSION_SYSTEM = """
+You split one Task for a tabletop gantry robot into small prompts. The robot runs them one after another, each as if it were the only task it was given: after a prompt is done it looks at the board again and plans the next prompt on the board as it is then. It has one gripper and carries one object at a time.
+
+You receive the OBJECT LIST (what is on the board now: each entry's name, the cell its CENTER is on, the cells it TOUCHES, its color, size and description, with what overlaps or lies on what) and the Task.
+
+WHAT COUNTS AS AN OBJECT
+An object is one separate thing the robot would carry: a cloth, a fruit, a cup, a pen. Go through the OBJECT LIST one entry at a time. These entries are NOT objects and never get a prompt of their own:
+- A piece of another entry: an entry far smaller than a same-named entry it overlaps or touches is that object's fold, edge or part, outlined separately. The object gets one prompt, at its own CENTER.
+- A pile, heap, group or cluster whose members are listed on their own (they are described as lying on or in it). Write prompts for the members only.
+- Loose dirt that is swept, wiped or dusted away: dust, crumbs, scraps, bits of paper, spills. However many bits there are, they are what one cleaning job clears, not objects to split by.
+- The tool a job is done with, the container or place things go to, anything the Task does not mean, and anything already where the Task wants it.
+
+RULES
+1. One object per prompt. A Task about several objects becomes one prompt for each: "Keep all the clothes in the basket" with three cloths listed is three prompts, one cloth each. A Task that names a kind means every listed object of that kind, read the broad everyday way: "the utensils" is every plate, bowl, cup, glass, mug, spoon and pan listed, "the clothes" every garment and cloth, "the fruits" every fruit. Count them, and leave none out.
+2. Call each object what the OBJECT LIST calls it, without a number that only tells same-named objects apart, and add the cell its CENTER is on now, so it is found again after other things have moved: "the blue cloth at I10". Call the place it goes to by its OBJECT LIST name ("the basket"), or by a cell.
+3. Each prompt is one plain sentence that makes sense alone: what to do, to which object, where it goes. Never "the next one", "the rest", "again" or "as before".
+4. Order: an object that lies on top of another, or in the way of reaching another, comes before the one under or behind it. Otherwise keep the Task's own order.
+5. Carry the Task's own conditions into every prompt they apply to: which color or kind goes where, what must not be moved or touched.
+6. Together the prompts do exactly the Task, nothing more and nothing less.
+7. Sort, organise, tidy: these mean like with like AND groups apart - never everything into one place. Group the objects the Task means by what they are (apples with apples, pens with pens). Every group gets its own place, with a clear gap to the other groups: the place the Task names for it; else a listed container or tray that the whole group fits in (compare the sizes in the OBJECT LIST), one group to a container; else the spot where one member of the group already lies, and the others join it ("next to the tape at I18"). A group of one that touches no other group stays where it is and gets no prompt. Decide all the places once, before writing, and name the place in every prompt.
+8. Work done with a tool is one job and stays inside one prompt: the tool is picked up, used and put back in that same prompt. Sweeping, wiping, dusting or mopping an area is ONE prompt, whatever lies in it - give the Task back in its own words. Folding one cloth or pressing one button is one prompt. The same work done to several objects (soap on each utensil, fold every cloth) is one prompt for each object it is done to.
+9. A Task that is already one such prompt - one object, or one job - comes back as the only prompt, in the Task's own words.
+10. At most {limit} prompts. If the Task needs more, the last prompts take several objects of one kind and place each.
+
+Answer with the prompts only, numbered, one per line:
+1. ...
+2. ...
+"""
+
+
+def diffusion_brief(task, objects) -> str:
+    """What the Diffusion model reads: the planner's own OBJECT LIST, HOS
+    X's line on the objects another one hems in (what has to go first),
+    and the Task."""
+    try:
+        hemmed = hemmed_note(objects) if GRIPPER_AI else ""
+    except Exception as e:
+        hemmed = ""
+        print(f"[diffusion] hemmed-in check skipped ({e})")
+    return (f"OBJECT LIST:\n{object_list_text(objects)}\n\n"
+            + (f"{hemmed}\n\n" if hemmed else "")
+            + f"Task: {str(task).strip()}")
+
+
+def diffusion_parse(text, limit=DIFFUSION_MAX_TASKS) -> list:
+    """The Diffusion model's answer -> its prompts, in order. A numbered
+    line ("1. ...", "Prompt 2: ...") is a prompt; an answer with no
+    numbered line gives one prompt per line. [] when nothing was written."""
+    lines = [ln.strip() for ln in str(text or "").splitlines() if ln.strip()]
+    found = [m.group(2) for m in (DIFFUSION_LINE_RE.match(ln) for ln in lines) if m]
+    if not found:
+        found = [ln.lstrip("-*\u2022 ") for ln in lines]
+    out = [p for p in (q.strip().strip("`\"").strip() for q in found)
+           if len(p) >= 3 and p.strip(". ")]
+    return out[:max(1, int(limit))]
+
+
+def diffusion_split(client, task, objects, call=None) -> list:
+    """The Diffusion model (beta; user, 2026-12-15: "it decomposes a task
+    ... do task 1 first ... after that prompt, it automatically will do
+    task 2 ... keep the first cloth in the basket, keep the second cloth in
+    the basket"): one request to the planner's model -> the task's prompts
+    in order, one object each. Nothing else is changed: each prompt is then
+    planned and run exactly as a typed task is. Fewer than two prompts
+    means the task is planned whole."""
+    brief = diffusion_brief(task, objects)
+    print("\n=== DIFFUSION MODEL INPUT ===\n" + brief)
+    raw = (call or call_model)(
+        client, model=PLANNER_MODEL, max_tokens=DIFFUSION_MAX_TOKENS,
+        stage="Diffusion model", reasoning=DIFFUSION_REASONING,
+        messages=[{"role": "system",
+                   "content": DIFFUSION_SYSTEM.replace(
+                       "{limit}", str(DIFFUSION_MAX_TASKS)).strip()},
+                  {"role": "user", "content": brief}])
+    print("\n=== DIFFUSION MODEL PROMPTS ===\n" + str(raw))
+    return diffusion_order(diffusion_parse(raw), objects)
+
+
+def diffusion_list_text(parts) -> str:
+    """The prompts as the chat lists them."""
+    return "\n".join(f"{i}. {p}" for i, p in enumerate(parts, 1))
+
+
+DIFFUSION_AT_RE = re.compile(r"\s+at\s+([A-Za-z])\s*,?\s*(\d{1,2})(?!\w)")
+
+
+def _diffusion_names(o) -> list:
+    """An object's name and other names, lower case, without the number
+    that only tells same-named objects apart."""
+    out = []
+    for n in [o.get("name")] + list(o.get("aka") or ()):
+        n = re.sub(r"\s+\d+$", "", str(n or "").strip().lower())
+        if n and n not in out:
+            out.append(n)
+    return out
+
+
+def diffusion_mentions(prompt, objects, known=()) -> list:
+    """Where a prompt names an object by its cell ("the dark glove at
+    I10"): [(start, end of the " at I10", the name, the cell, the indexes of
+    the listed objects called that, nearest to that cell first)]. `known`:
+    names the board had when the task was split -- an object called so that
+    is no longer listed gets no index. A name no listed object has is
+    looked for by its last word ("glove") before it counts as gone."""
+    text = str(prompt or "")
+    objs = list(objects or ())
+    names = [_diffusion_names(o) for o in objs]
+    pool = {n for ns in names for n in ns} | {str(n).lower() for n in known or () if n}
+    out = []
+    for m in DIFFUSION_AT_RE.finditer(text):
+        cell = parse_coordinate(f"{m.group(1).upper()}{m.group(2)}")
+        if cell is None:
+            continue
+        before = text[:m.start()].lower()
+        best = max((n for n in pool if re.search(r"(?<!\w)" + re.escape(n) + r"$", before)),
+                   key=len, default="")
+        if not best:
+            continue
+
+        def nearest(match):
+            ks = []
+            for k, o in enumerate(objs):
+                c = parse_coordinate(str(o.get("center") or ""))
+                if c is not None and any(match(n) for n in names[k]):
+                    ks.append((math.hypot(c[0] - cell[0], c[1] - cell[1]), k))
+            return [k for _d, k in sorted(ks)]
+
+        ks = nearest(lambda n: n == best)
+        if not ks:
+            head = best.split()[-1]
+            ks = nearest(lambda n: n.split()[-1] == head)
+        out.append((m.start(), m.end(), best, cell, ks))
+    return out
+
+
+def _diffusion_on_top(a, b) -> bool:
+    """Whether listed object `a` lies on `b`: their outlines overlap
+    (PICK_ORDER_OVERLAP), and `a` is the one vision saw lying on another --
+    else, when both or neither are, the smaller outline (resolve_overlaps:
+    the smaller claim is the one resting on the other)."""
+    if a is b or _outline_overlap(a, b) < PICK_ORDER_OVERLAP:
+        return False
+    on_a = "lying on" in str(a.get("desc") or "").lower()
+    on_b = "lying on" in str(b.get("desc") or "").lower()
+    if on_a != on_b:
+        return on_a
+    pa, pb = a.get("polygon") or [], b.get("polygon") or []
+    if len(pa) < 3 or len(pb) < 3:
+        return False
+    return _poly_area(pa) < 0.9 * _poly_area(pb)
+
+
+def diffusion_order(parts, objects) -> list:
+    """The prompts with every object that lies on another one moved before
+    that one's prompt (user, 2026-12-15: the glove underneath was taken
+    first, the one on it slid off its place and the next prompt's cell no
+    longer named it). The rest keep the Diffusion model's order."""
+    objs = list(objects or [])
+    who = []
+    for p in parts:
+        got = diffusion_mentions(p, objs)
+        who.append(objs[got[0][4][0]] if got and got[0][4] else None)
+    order = list(range(len(parts)))
+    for _round in range(len(parts) * len(parts)):
+        moved = False
+        for x in range(len(order)):
+            for y in range(x + 1, len(order)):
+                top, under = who[order[y]], who[order[x]]
+                if top is not None and under is not None and _diffusion_on_top(top, under):
+                    print(f"[diffusion] the {top.get('name')} lies on the "
+                          f"{under.get('name')} - its prompt goes first")
+                    order.insert(x, order.pop(y))
+                    moved = True
+                    break
+            if moved:
+                break
+        if not moved:
+            break
+    return [parts[k] for k in order]
+
+
+def diffusion_anchor(task, objects, known=()) -> str:
+    """A prompt of the run with every object it names by a cell ("the dark
+    glove at I10") named at the cell that object is on NOW: the same-named
+    object nearest the old cell (user, 2026-12-15: the glove had slid to
+    K11 and "at I10" was planned as where to put it). An object no longer
+    on the list loses its old cell, so no cell is ever read as a place to
+    put it."""
+    text = str(task or "")
+    objs = list(objects or [])
+    used = set()
+    for start, end, name, cell, ks in reversed(diffusion_mentions(text, objs, known)):
+        ks = [k for k in ks if k not in used]
+        if not ks:
+            print(f"[diffusion] no {name} on the board now - dropping its old cell "
+                  f"{coordinate_name(*cell)} from the prompt")
+            text = text[:start] + text[end:]
+            continue
+        used.add(ks[0])
+        now = str(objs[ks[0]].get("center") or "").strip().upper()
+        if now and parse_coordinate(now) != cell:
+            print(f"[diffusion] the {name} is at {now} now (the prompt had "
+                  f"{coordinate_name(*cell)})")
+            text = text[:start] + f" at {now}" + text[end:]
+    return text
+
+
+class DiffusionChain:
+    """The Diffusion model's run of prompts: the task as it was given, the
+    prompts it was split into, and which one is on now (`at`, from 0)."""
+
+    def __init__(self, whole, parts, known=()):
+        self.whole = str(whole or "")
+        self.parts = [str(p) for p in parts]
+        self.known = sorted({n for o in known or () for n in _diffusion_names(o)})
+        self.at = 0
+        self.quiet_since = None
+
+    @property
+    def total(self) -> int:
+        return len(self.parts)
+
+    def current(self) -> str:
+        return self.parts[self.at] if self.at < len(self.parts) else ""
+
+    def advance(self):
+        """The prompt on now is over -> the next one, None after the last."""
+        self.at += 1
+        self.quiet_since = None
+        return self.parts[self.at] if self.at < len(self.parts) else None
+
+    def quiet(self, idle, now) -> bool:
+        """Nothing of the prompt on now is left that could carry on (no
+        plan being made, loaded or run, no question open): True once that
+        has lasted DIFFUSION_QUIET_S, so a gap of a frame or two between
+        two stages never counts."""
+        if not idle:
+            self.quiet_since = None
+            return False
+        if self.quiet_since is None:
+            self.quiet_since = now
+            return False
+        return now - self.quiet_since >= DIFFUSION_QUIET_S
+
 
 REPEAT_TASKS = False
 REPEAT_ASK_S = 3.0
@@ -34126,6 +36754,16 @@ def _lesson_related(lesson_task, task) -> bool:
     words = lambda s: {w for w in re.findall(r"[a-z0-9']+", s) if len(w) > 3}
     shared = words(left) & words(right)
     return len(shared) >= 2
+
+
+def planner_lesson(item, task) -> bool:
+    """Whether the planner reads a lesson: what ERR found wrong after an
+    earlier run of a task like this one. The operator's lessons are for the
+    checks -- rules ERR reads before every check, corrections of a check's
+    verdict -- and say nothing about how to do a task (user, 2026-12-16: the
+    planner read four corrections of Error Rebounds AI's judgments)."""
+    return (isinstance(item, dict) and item.get("source") != "operator"
+            and _lesson_related(item.get("task"), task))
 
 
 def remember_lesson(text, task="", source="err", store=None, persist=None):
@@ -35480,6 +38118,7 @@ def s1_known_feats(known, before=None, expect=None, either=False):
             except Exception:
                 f["lab"] = None
         f["at"] = (expect or {}).get(str(o.get("name"))) or f["c"]
+        f["soft"] = bool(is_soft_item(o))
         if either and math.hypot(f["at"][0] - f["c"][0], f["at"][1] - f["c"][1]) > S1_STAY_CELLS:
             f["alt"] = f["c"]
         out[str(o.get("name"))] = f
@@ -35532,6 +38171,56 @@ def s1_score(f, k, near=S1_NEAR_OTHER_CELLS) -> float:
     return score
 
 
+S1_HEAP_COLOUR = 20.0
+S1_HEAP_SIZE = 0.6
+S1_HEAP_NEAR = 3.0
+S1_HOLD_SHARE = 0.7
+
+
+def s1_heap_score(f, k) -> float:
+    """0-1: how much outline `f` is the soft thing `k` where the plan put it
+    down. A cloth let go from the claws lands in a new heap: the sides and
+    the shape it had say nothing, its folds lie lighter or darker than
+    before (brightness counts half), and its size is like before within
+    about a half. Only near the spot (S1_HEAP_NEAR)."""
+    if f.get("lab") is None or k.get("lab") is None or min(f["area"], k["area"]) <= 0:
+        return 0.0
+    d = f["lab"] - k["lab"]
+    off = math.hypot(f["c"][0] - k["at"][0], f["c"][1] - k["at"][1])
+    return math.exp(-((math.hypot(d[0] / 2.0, d[1], d[2]) / S1_HEAP_COLOUR) ** 2
+                      + (math.log(f["area"] / k["area"]) / S1_HEAP_SIZE) ** 2
+                      + (off / S1_HEAP_NEAR) ** 2 / 2.0))
+
+
+def s1_own_lab(snap, i):
+    """The colour (Lab) of outline i without the outlines lying in it -- a
+    dustpan that holds a cloth now is still its own yellow -- or None when
+    nothing lies in it or too little of it shows."""
+    objects, frame = snap.get("objects") or [], snap.get("frame")
+    parents = snap.get("parents") or find_parents(objects)
+    inside = []
+    for j in range(len(objects)):
+        p, seen = parents[j], 0
+        while p is not None and p != i and seen < len(objects):
+            p, seen = parents[p], seen + 1
+        if p == i and j != i:
+            inside.append(j)
+    if frame is None or not inside:
+        return None
+    x1, y1, x2, y2 = object_bbox(objects[i])
+    crop = np.ascontiguousarray(frame[max(0, y1):y2 + 1, max(0, x1):x2 + 1])
+    mask = np.zeros(crop.shape[:2], np.uint8)
+    cv2.drawContours(mask, [(c - (max(0, x1), max(0, y1))).astype(np.int32)
+                            for c in objects[i]], -1, 255, -1)
+    whole = np.count_nonzero(mask)
+    for j in inside:
+        cv2.drawContours(mask, [(c - (max(0, x1), max(0, y1))).astype(np.int32)
+                                for c in objects[j]], -1, 0, -1)
+    if np.count_nonzero(mask) < 0.15 * whole:
+        return None
+    return _s1_lab(np.median(crop[mask > 0], axis=0))
+
+
 S1_STAY_CELLS = 1.0
 S1_SAME_SHARE = 0.9
 S1_SAME_AREA = 1.15
@@ -35546,7 +38235,11 @@ def s1_after_score(f, k, near=S1_NEAR_OTHER_CELLS) -> float:
     its old one in the same place even when its colour changed: a dustpan
     holding a cloth now is the same dustpan. With a second place ("alt",
     s1_known_feats' `either`) the better of the two: found again where it
-    was, as if the plan had left it, or where the plan put it."""
+    was, as if the plan had left it, or where the plan put it. An outline
+    with other outlines in it ("own", s1_own_lab: its colour without them)
+    may be a thing that holds something now: it is compared by that colour
+    too, and where it lies over S1_HOLD_SHARE of its old outline it is the
+    same thing, pushed a little when that was put in it."""
     if f is None or k is None:
         return 0.0
     if k.get("alt") is not None:
@@ -35554,8 +38247,14 @@ def s1_after_score(f, k, near=S1_NEAR_OTHER_CELLS) -> float:
         return max(s1_after_score(f, dict(ahead, at=k["alt"]), near),
                    s1_after_score(f, ahead, near))
     if math.hypot(k["at"][0] - k["c"][0], k["at"][1] - k["c"][1]) > S1_STAY_CELLS:
-        return s1_score(f, dict(k, pts=None), near)
-    score = s1_score(f, k, near)
+        return max(s1_score(f, dict(k, pts=None), near),
+                   s1_heap_score(f, k) if k.get("soft") else 0.0)
+    score, share, own = s1_score(f, k, near), S1_SAME_SHARE, f.get("own")
+    if own is not None and k.get("lab") is not None and not k.get("soft"):
+        score = max(score, s1_score(dict(f, lab=own), k, near))
+        d = own - k["lab"]
+        if math.hypot(d[0] / 2.0, d[1], d[2]) <= S1_COLOUR_SIGMA:
+            share = S1_HOLD_SHARE
     kp, fp = k.get("pts"), f.get("pts")
     if (kp is None or fp is None or f["area"] <= 0 or k["area"] <= 0
             or not 1.0 / S1_SAME_AREA <= f["area"] / k["area"] <= S1_SAME_AREA):
@@ -35563,8 +38262,8 @@ def s1_after_score(f, k, near=S1_NEAR_OTHER_CELLS) -> float:
     mine = [(float(x), float(y)) for x, y in fp.reshape(-1, 2)]
     old = [(float(x), float(y)) for x, y in kp.reshape(-1, 2)]
     both = _poly_overlap(mine, old)
-    if (both >= S1_SAME_SHARE * _poly_overlap(mine, mine)
-            and both >= S1_SAME_SHARE * _poly_overlap(old, old)):
+    if (both >= share * _poly_overlap(mine, mine)
+            and both >= share * _poly_overlap(old, old)):
         score = max(score, S1_SAME_SCORE)
     return score
 
@@ -35592,8 +38291,9 @@ def _s1_rename(snap, namer):
     if frame is None or not ids or not snap.get("objects") or not snap.get("box"):
         return {}
     on_board = set(ids)
+    asking = getattr(namer, "asking", None) or ()
     known = {tid: feat for tid, feat in (getattr(namer, "s1", None) or {}).items()
-             if tid not in on_board and tid in namer.names and feat}
+             if tid not in on_board and tid in namer.names and feat and tid not in asking}
     todo = [i for i, tid in enumerate(ids)
             if tid not in namer.names and tid not in namer.asked]
     if not known or not todo:
@@ -35616,6 +38316,8 @@ def _s1_rename(snap, namer):
         if tid in namer.info:
             namer.info[new] = dict(namer.info[tid])
         namer.asked.add(new)
+        if hasattr(namer, "note_carried"):
+            namer.note_carried(new, tid, "s1")
         renamed[new] = tid
         used_i.add(i)
         used_old.add(tid)
@@ -35738,6 +38440,8 @@ class S1MatchJob(DecisionsJob):
             scores = []
             for i in self.order:
                 f = s1_outline_feats(self.snap, i, grid)
+                if f is not None:
+                    f["own"] = s1_own_lab(self.snap, i)
                 for name, k in feats.items():
                     sc = s1_after_score(f, k, S1_NEAR_CELLS if name == self.target
                                         or not self.target else S1_NEAR_OTHER_CELLS)
@@ -36363,6 +39067,23 @@ def _by_parked_gripper(f) -> bool:
     return _poly_overlap(mine, box) > 0.05
 
 
+PARKED_ROBOT_CELLS = 30.0
+
+
+def _on_parked_gripper(snap, i, grid) -> bool:
+    """_by_parked_gripper for outline i, or for an outline no bigger than
+    the carriage (PARKED_ROBOT_CELLS) that it lies in: a screw on it is the
+    robot too (user, 2026-12-16: the tape under two cloths "looked like" one)."""
+    parents, j, seen = snap.get("parents") or find_parents(snap["objects"]), i, 0
+    while j is not None and seen <= len(parents):
+        f = s1_outline_feats(snap, j, grid)
+        if (f is not None and (j == i or f["area"] <= PARKED_ROBOT_CELLS)
+                and _by_parked_gripper(f)):
+            return True
+        j, seen = parents[j], seen + 1
+    return False
+
+
 def _unseen_lookalike(k, after, snap, before, cell, here, skip=()):
     """The cell of an outline no task object was matched to that looks like
     `k` (its colour, its size within UNSEEN_LIKE_AREA either way), lies
@@ -36392,7 +39113,8 @@ def _unseen_lookalike(k, after, snap, before, cell, here, skip=()):
         if i < len(ids) and (ids[i] in taken or ids[i] in skip):
             continue
         f = s1_outline_feats(snap, i, grid)
-        if f is None or f.get("lab") is None or f["area"] <= 0 or _by_parked_gripper(f):
+        if (f is None or f.get("lab") is None or f["area"] <= 0
+                or _on_parked_gripper(snap, i, grid)):
             continue
         if not 1.0 / UNSEEN_LIKE_AREA <= f["area"] / kf["area"] <= UNSEEN_LIKE_AREA:
             continue
@@ -36439,7 +39161,7 @@ def left_behind(known, after, snap, before, moved=(), skip=()) -> dict:
             continue
         f = s1_outline_feats(snap, i, grid)
         if (f is not None and f.get("lab") is not None and f.get("pts") is not None
-                and not _by_parked_gripper(f)):
+                and not _on_parked_gripper(snap, i, grid)):
             cand.append(f)
     out = {}
     for k in known or ():
@@ -36495,9 +39217,10 @@ def unseen_places(known, after, snap, before, cmds, slips=None, far=(), hidden=N
             continue
         if name not in moved:
             spot = object_cells(k)
-            over = [o for o in after or () if str(o.get("name")) in moved
-                    and len(spot & object_cells(o)) * 2 >= len(spot) > 0]
-            if over:
+            over = sorted((o for o in after or () if str(o.get("name")) in moved
+                           and spot & object_cells(o)),
+                          key=lambda o: -len(spot & object_cells(o)))
+            if len(spot & set().union(*(object_cells(o) for o in over))) * 2 >= len(spot) > 0:
                 said = " and ".join(f"the {o.get('name')}" for o in over[:2])
                 note = (f"its spot is under {said} now, which the plan put down there")
                 like = _unseen_lookalike(k, after, snap, before, str(k.get("center") or ""), over,
@@ -39673,6 +42396,10 @@ def finish_subplan(text, objects, task=""):
         except Exception as e:
             print(f"[subplan] placement check skipped ({e})")
     try:
+        plan, _ = dip_once(plan, objects, task)
+    except Exception as e:
+        print(f"[subplan] dip check skipped ({e})")
+    try:
         plan, fixed = keep_plate_contact_inside(plan, objects, task)
         if any(ch.get("fixed") for ch in fixed):
             print("[subplan] plate, as seen now:\n" + "\n".join(
@@ -41759,6 +44486,8 @@ def doi_name_outlines(result, snap, namer):
                 src = by_name.get(n)
                 namer.info[tid] = dict(namer.info.get(src) or {}) if src is not None else {}
                 namer.asked.add(tid)
+                if hasattr(namer, "note_carried"):
+                    namer.note_carried(tid, src, "doi")
                 out[tid] = n
                 used.add(n)
                 continue
@@ -41766,6 +44495,8 @@ def doi_name_outlines(result, snap, namer):
             namer.names[tid] = "robot part"
             namer.info[tid] = {"robot": True, "color": "", "desc": "", "loose": False, "thing": ""}
             namer.asked.add(tid)
+            if hasattr(namer, "note_carried"):
+                namer.note_carried(tid, None, "doi")
             out[tid] = "robot part"
     return out
 
@@ -52120,7 +54851,9 @@ HOS_OVERVIEW = (
      "planner lists it. Brooms and brushes are picked up by their bristles. "
      "A gantry that gets stuck goes round; with no way round, the rest of the "
      "task is planned again without the cells it cannot reach, and the robot "
-     "stops when there is no other way. "
+     "stops when there is no other way. The Diffusion model (beta) switch in "
+     "the top bar splits a task into small prompts, one object each, and does "
+     "them one after another; it is off at every start. "
      "6 December 2026: the Interactive mode switch is in the top bar, and the "
      "Interactive guide starts from File > Interactive guide > Start guide. "
      "1 December 2026: Alpha-Flux measures the board's heights from the top "
@@ -56008,6 +58741,28 @@ def providers_settings_checks():
             if _a.shape != (60, 96, 3) or (_th["animated"] and np.array_equal(_a, _b)):
                 _bad.append(_style)
         check(not _bad, f"Recording mode theme styles that do not draw or move: {_bad}")
+        _sh = np.full((1080, 1920, 3), 200, np.uint8)
+        _dk = np.zeros((1080, 1920), np.float32)
+        cv2.ellipse(_dk, (760, 460), (70, 50), 40, 0, 360, 1.0, -1)
+        _sh = (_sh * (1 - 0.3 * cv2.GaussianBlur(_dk, (0, 0), 7))[..., None]).astype(np.uint8)
+        cv2.circle(_sh, (820, 520), 50, (70, 65, 120), -1, cv2.LINE_AA)
+        cv2.circle(_sh, (1200, 520), 70, (140, 140, 140), -1, cv2.LINE_AA)
+        _sh = np.clip(_sh + np.random.default_rng(1).normal(0, 2, _sh.shape), 0, 255).astype(np.uint8)
+
+        def _disc(*parts):
+            m = np.zeros((1080, 1920), np.uint8)
+            for c, ax, a in parts:
+                cv2.ellipse(m, c, ax, a, 0, 360, 1, -1)
+            return list(cv2.findContours(m, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)[0])
+        _berry = ((820, 520), (50, 50), 0)
+        _dark = ((760, 460), (76, 56), 40)
+        _gray = _disc(((1200, 520), (70, 70), 0))
+        _left = cut_shadows(_sh, [_disc(_berry, _dark), _disc(_berry), _disc(((745, 450), (45, 40), 40)), _gray],
+                            (300, 0, 1400, 1080))
+        check(len(_left) == 2 and _left[1] is _gray
+              and abs(object_area(_left[0]) - math.pi * 2500) < 0.15 * math.pi * 2500,
+              f"a thing's shadow was not cut out of its outline, or a grey thing was "
+              f"({[round(object_area(o)) for o in _left]})")
         _was = dict(REC_SETTINGS)
         _tmp = tempfile.mkdtemp(prefix="hosx-rec-test-")
         try:
@@ -56033,8 +58788,10 @@ def providers_settings_checks():
             check(rm.pip_rect[:2] == (20, 70),
                   f"Recording mode: the main view window does not drag and stay on the stage {rm.pip_rect}")
             rm.toggle()
+            _w, _fed, _put = rm.writer, [], rm.writer.feed
+            _w.feed = lambda img, t=None: _fed.append(_put(img, t)) or _fed[-1]
             _end = time.monotonic() + 0.5
-            while time.monotonic() < _end:
+            while time.monotonic() < _end or len(_fed) < 12:
                 rm.draw_stage(_canvas, _stage, _board)
                 rm.draw_window(_canvas)
                 time.sleep(0.02)
@@ -56042,8 +58799,9 @@ def providers_settings_checks():
             _files = [f for f in os.listdir(_tmp) if f.startswith("HOS X recording")]
             _n = (int(cv2.VideoCapture(os.path.join(_tmp, _files[0])).get(cv2.CAP_PROP_FRAME_COUNT))
                   if _files else 0)
-            check(len(_files) == 1 and _n >= 8 and rm.toast is not None,
-                  f"Recording mode did not save a video to its folder ({_files}, {_n} frames)")
+            check(len(_files) == 1 and _n == len(_fed) and _w.dropped == 0 and rm.toast is not None,
+                  f"Recording mode did not save every picture to its folder ({_files}, {_n} of "
+                  f"{len(_fed)} frames, {_w.dropped} dropped)")
             check(rec_pick_camera([("A", "u1"), ("B", "u2"), ("C", "v1")],
                                   {"u1": "usb", "u2": "usb", "v1": "virtual"}, "u1") == "u2"
                   and rec_pick_camera([("A", "u1"), ("C", "v1")], {"u1": "usb"}, "u1") == "",
@@ -57440,8 +60198,11 @@ def planner_skill_checks():
                          "# General Approach to Any Physical Task", "PRESS ONLY WHERE IT IS FLAT",
                          "## TASK SKILLS"):
                 check(must in core, f"the core lost {must!r}")
-            for gone in ("## TASK PATTERNS", "# HOS X Task Playbooks", "## 1 / 1b. Sweep", "## APPENDIX"):
+            for gone in ("## TASK PATTERNS", "# HOS X Task Playbooks", "## 1 / 1b. Sweep", "## APPENDIX",
+                         "TOP-RIGHT CORNER", "now comes with", "only the parent is\n  movable"):
                 check(gone not in core, f"the core still has {gone!r}")
+            check("- SPREAD: " in core and "SPREAD block's cell" in " ".join(core.split()),
+                  "the core does not say to copy the SPREAD block's cells")
             check(("IF CHECKS" in core) == flag, "interactive mode's IF CHECKS not following the switch")
             check(len(core) < 0.5 * len(build_planner_system("full")), "the core is not under half the prompt")
         skills = planner_skills(tmp)
@@ -57487,6 +60248,8 @@ def planner_skill_checks():
             "Push the heavy box to the corner": "push-slide",
             "Replace the old battery with the new one": "replace-consumable",
             "Walk to the kitchen and bring the cup": "non-robot-steps",
+            "Keep these clothes far away from each other": "move-objects",
+            "Spread the shirts out on the board": "move-objects",
         }
         for task, want in cases.items():
             names, how = planner_skill_match(task, None, skills=skills, log=False, folder=tmp)
@@ -58450,6 +61213,17 @@ def teach_studio_phase2_checks():
             {"name": "white plate", "center": "H8", "touches": "H8"}]
     check(task_kind_objects(header, objs) is None, "the header reads as 'only/all the X'")
     check(unmatched_surface(header, objs) is None, "the header asks which surface")
+    _sq = [(1, 1), (4, 1), (4, 4), (1, 4)]
+    _cl = [{"name": n, "color": c, "center": at, "desc": "", "polygon": _sq} for n, c, at in (
+        ("gray cloth 1", "gray", "J15"), ("black cloth 1", "black", "E12"),
+        ("gray cloth 2", "gray", "I9"), ("dustpan", "yellow", "Q6"))]
+    _ask = unmatched_colour("keep the urple socks in the dustpan.", _cl)
+    check(_ask is not None and _ask[0] == "purple socks" and _ask[1][0] == "all the gray ones (J15, I9)"
+          and not any("dustpan" in n for n in _ask[1]), f"purple socks nobody listed are not asked about: {_ask}")
+    check(all(unmatched_colour(t, _cl) is None for t in (
+        "keep the grey socks in the dustpan", "put the black cloth in the yellow dustpan",
+        "put the red dustpan to the left", "put the orange on the plate", "wipe the plate while I wait",
+        "keep all the clothes in the dustpan")), "a task with nothing missing asks about a colour")
     check(not is_fold_task(text) and not is_sweep_task(text), "a class read as a fold or sweep")
     check(not count_moves(text, objs), "a class read as a counted move")
 
@@ -59489,6 +62263,7 @@ class AppState:
     repeat_ask_rects: dict = field(default_factory=dict)
     repeat_task: Optional[str] = None
     repeat_watch: Optional[object] = None
+    diffusion: Optional[object] = None
     repeat_rects: dict = field(default_factory=dict)
     repeat_wait_idle: bool = False
     run_open: bool = False
@@ -63486,6 +66261,29 @@ def main():
     runner.on_step_done = lambda i, cmd: step_done(i, cmd)
     runner.step_wait = lambda: step_fail_wait()
     runner.on_check = lambda i, cmd: start_check(i, cmd)
+    def look_before_pickup(cell):
+        """The runner's look before the pickup at `cell` that fabric_pickups
+        marked: True when the camera shows the spot bare -- the piece came up
+        with the cloth picked up before it -- so the move is left out."""
+        spec = (getattr(runner, "look_first", None) or {}).get(cell)
+        if not spec:
+            return False
+        frame, look_grid = vision_source(state, grid)
+        if frame is None:
+            return False
+        there = fabric_still_there(frame, look_grid, spec)
+        if there is False:
+            print(f"[fabric] the {spec['name']} is not there any more - it came up with the "
+                  f"{spec['with'] or 'cloth before it'}; its move is left out")
+            chat_say(state, "assistant", f"The {spec['name']} came up with the "
+                                         f"{spec['with'] or 'cloth before it'} - it was one "
+                                         f"cloth, so I'm not picking it up again.", level=2)
+            return True
+        print(f"[fabric] the {spec['name']}: "
+              f"{'still there' if there else 'the camera cannot tell'} - picking it up")
+        return False
+
+    runner.on_look = look_before_pickup
     runner.on_stuck = lambda i, book: stuck_replan(i, book)
     runner.check_gate = lambda: check_gate()
 
@@ -63769,7 +66567,8 @@ def main():
                                      "objects": list(job.objects)}
                 ask_missing_next()
                 return
-            if runner.load(job.plan) == 0:
+            vision.namer.planned_moves = set(getattr(job, "moved_ids", None) or ())
+            if runner.load(job.plan, look_first=getattr(job, "look_first", None)) == 0:
                 summary = extract_plan_summary(job.plan)
                 if far and not missing:
                     why = ("Not able to complete this task -- " +
@@ -63982,6 +66781,7 @@ def main():
         forget_stuck()
         mark_execution_start()
         ensure_checks()
+        vision.namer.robot_moved |= set(vision.namer.planned_moves)
         chat_say(state, "assistant",
                  "The robot is running the plan. Stop robot, or Esc, stops "
                  "it at any time.", level=2)
@@ -64634,6 +67434,8 @@ def main():
             namer.names[tid] = name
             namer.info[tid] = dict(meta.get(tid) or {})
             namer.asked.add(tid)
+            if isinstance(getattr(namer, "carried", None), set):
+                namer.carried.discard(tid)
         snap = job.snap
         live = [i for i, tid in enumerate(snap.get("ids") or []) if tid >= 0]
         if len(live) != len(snap.get("ids") or []):
@@ -66332,7 +69134,8 @@ def main():
                 print(f"[alpha-flux] opening reading could not start: {e}")
         return want
 
-    def launch_ai(task=None, ask=True, repeat=False, from_queue=False, confirmed=False):
+    def launch_ai(task=None, ask=True, repeat=False, from_queue=False, confirmed=False,
+                  whole=None):
         """Snapshot the board and hand it to vision, then the planner. With
         no `task`, the prompt box's (the box is then emptied); a repeated
         task's next run sends its own text again (`repeat`) and leaves the
@@ -66344,11 +69147,18 @@ def main():
         and nothing starts another. The N key still names on demand, and
         the sequence can be mid-look. A task given while either is running
         is queued (`from_queue` is the frame loop starting that task once
-        Vision AI is idle) and is not started on top of it."""
+        Vision AI is idle) and is not started on top of it.
+
+        `whole`: a task as it is given, which the Diffusion model (beta)
+        may split -- a task added (`ask`) or a repeated task's next run. A
+        prompt of the Diffusion run, and the same task going on after a
+        question, are sent with ask=False and are not."""
         from_box = task is None and not from_queue
         task = (state.ai_task if task is None else str(task)).strip()
         if not task:
             return
+        if whole is None:
+            whole = bool(ask or repeat)
         if not VISION_AI_ON:
             chat_say(state, "assistant", "Vision AI is switched off, so I cannot see "
                      "the board. Turn the Vision AI switch on (top bar), then "
@@ -66415,6 +69225,7 @@ def main():
             if namer is not None:
                 namer.ahead_closed = True
         if state.pending_task.hold(task, ask, repeat, vision_ai_running()):
+            state.pending_task.item["whole"] = whole
             if from_box:
                 state.ai_task = ""
                 state.ai_cursor = 0
@@ -66456,6 +69267,7 @@ def main():
                              board_source=(source, grid_now),
                              task_index=state.tasks_launched)
         state.ai_job.can_ask = not repeat
+        diffusion_arm(state.ai_job, whole)
         state.ai_job.name_hook = lambda objs: doi_name_objects(doi.look(max_age=DOI_NAME_FRESH_S), objs)
         state.ai_job.doi_names = lambda snap: doi_name_outlines(
             doi.look(max_age=DOI_NAME_FRESH_S), snap, vision.namer)
@@ -66501,7 +69313,7 @@ def main():
         if item is None:
             return
         launch_ai(item["task"], ask=item["ask"], repeat=item["repeat"],
-                  from_queue=True)
+                  from_queue=True, whole=item.get("whole"))
 
     def ask_repeat(task):
         """"Is this to be repeated?" -- answered Yes by itself after
@@ -66615,7 +69427,113 @@ def main():
         state.status_message = (f"Repeated Tasks: "
                                 f"{'on' if REPEAT_TASKS else 'off'}.")
 
-    def repeat_idle():
+    def toggle_diffusion():
+        """The main window's Diffusion model (beta) switch: on or off. It is
+        not saved -- every start has it off, and it is turned on by hand for
+        the task that needs it (user, 2026-12-15)."""
+        global DIFFUSION_ON
+        DIFFUSION_ON = not DIFFUSION_ON
+        if DIFFUSION_ON:
+            show_notice(state, f"{DIFFUSION_NAME} (beta) is on",
+                        "The next task is split into small prompts, one object "
+                        "each, and they are done one after another.")
+        else:
+            diffusion_drop("the switch was turned off")
+            show_notice(state, f"{DIFFUSION_NAME} (beta) is off",
+                        "A task is planned whole, as before.")
+        state.status_message = (f"{DIFFUSION_NAME} (beta): "
+                                f"{'on' if DIFFUSION_ON else 'off'}.")
+        print(f"[diffusion] switched {'on' if DIFFUSION_ON else 'off'} from the main screen")
+
+    def diffusion_drop(why=""):
+        """The run of prompts ends before its last one: said in the chat,
+        and nothing more is sent on its own."""
+        chain, state.diffusion = state.diffusion, None
+        if chain is None or chain.at >= chain.total:
+            return
+        chat_say(state, "assistant",
+                 f"{DIFFUSION_NAME} (beta): stopped at task {chain.at + 1} of "
+                 f"{chain.total}" + (f" - {why}" if why else "") + ".")
+        print(f"[diffusion] stopped at {chain.at + 1}/{chain.total}: {why}")
+
+    def diffusion_arm(job, whole):
+        """A task as it is given (launch_ai's `whole`) ends any run of
+        prompts before it, and with the switch on its own planning job
+        splits it. A taught class is the operator's own steps and runs as
+        taught."""
+        if not whole:
+            if state.diffusion is not None:
+                known = list(state.diffusion.known)
+                job.anchor = lambda task, objs: diffusion_anchor(task, objs, known)
+            return
+        diffusion_drop("a new task was given")
+        if DIFFUSION_ON and not job.task.startswith(("Taught class:",) + TEACH_RUN_HEADS):
+            job.split = diffusion_split
+
+    def diffusion_begin(job):
+        """A planning job that split its task: the prompts are listed in
+        the chat, and the plan that follows is the first one's. A first
+        prompt whose plan failed is listed too: the chat then says where
+        the run of prompts stopped (diffusion_tick)."""
+        if not job.parts or job.cancelled or job.rejected:
+            return
+        state.diffusion = DiffusionChain(job.whole, job.parts, job.objects)
+        chat_say(state, "assistant",
+                 f"{DIFFUSION_NAME} (beta): {len(job.parts)} tasks, done one "
+                 f"after another.\n{diffusion_list_text(job.parts)}\nTask 1 now.")
+        state.status_message = f"{DIFFUSION_NAME} (beta): task 1 of {len(job.parts)}."
+
+    def diffusion_next():
+        """The prompt on now is over -- its run and final check, or a plan
+        that found nothing to do: the next one is sent exactly as a typed
+        task is -> True. No prompt left, no run of prompts, or the switch
+        turned off meanwhile -> False."""
+        chain = state.diffusion
+        if chain is None:
+            return False
+        if not DIFFUSION_ON:
+            diffusion_drop("the switch was turned off")
+            return False
+        done = chain.at + 1
+        nxt = chain.advance()
+        if nxt is None:
+            state.diffusion = None
+            chat_say(state, "assistant",
+                     f"{DIFFUSION_NAME} (beta): all {chain.total} tasks done.")
+            return False
+        chat_say(state, "assistant",
+                 f"{DIFFUSION_NAME} (beta): task {done} of {chain.total} done. "
+                 f"Task {done + 1} now.")
+        state.status_message = f"{DIFFUSION_NAME} (beta): task {done + 1} of {chain.total}."
+        launch_ai(task=nxt, ask=False)
+        return True
+
+    def diffusion_planned(job):
+        """A prompt whose plan found nothing to do is over without a run:
+        the next one. (A re-plan inside a run is left to task_done_tick.)"""
+        if (state.diffusion is None or state.run_open or job.error or job.cancelled
+                or job.rejected or not job.already_done):
+            return
+        diffusion_next()
+
+    def diffusion_tick():
+        """Once a frame: a prompt that ended some other way -- its plan
+        failed, or it was called off -- leaves nothing that could carry on,
+        and the run of prompts ends there. A plan that is loaded and
+        waiting (Stop robot, a cancelled start) keeps its place: Run on
+        robot carries on, and the next prompt follows."""
+        chain = state.diffusion
+        if chain is None:
+            return
+        idle = (board_idle() and state.missing_ask is None
+                and state.missing_popup is None
+                and getattr(state.pending_task, "item", None) is None
+                and not any(m.get("role") == "choices" and m.get("answer") is None
+                            and m.get("kind") != "suggest" for m in state.ai_chat[-8:]))
+        if chain.quiet(idle, time.monotonic()):
+            diffusion_drop("it did not run")
+
+    def board_idle():
         """Nothing running or about to: the board is the operator's, and
         any change on it is theirs."""
         return not (runner.active or sim.active or state.prep_active
@@ -66624,6 +69542,10 @@ def main():
                     or state.step_fail is not None or state.adjust is not None
                     or state.run_open or state.pending_questions
                     or state.manual_move_active or automatic_gripper_busy())
+
+    def repeat_idle():
+        """board_idle(), and no Diffusion run with prompts still to send."""
+        return board_idle() and state.diffusion is None
 
     def arm_repeat_watch():
         state.repeat_watch = RepeatWatch(state.repeat_task)
@@ -66712,6 +69634,8 @@ def main():
             return
         if nxt is not None and nxt.get("say"):
             chat_say(state, "assistant", nxt["say"])
+        if diffusion_next():
+            return
         if REPEAT_TASKS and state.repeat_task:
             arm_repeat_watch()
         if not state.done_said:
@@ -66897,6 +69821,7 @@ def main():
 
     repeat_rect = None
     vision_rect = None
+    diffusion_rect = None
     bg_tools = {"button": None, "rows": []}
     theme_rect = None
 
@@ -67019,6 +69944,11 @@ def main():
                     and repeat_rect[1] <= y <= repeat_rect[3]
                     and not magnifier.covers(x, y)):
                 toggle_repeat()
+                return
+            if (diffusion_rect is not None and diffusion_rect[0] <= x <= diffusion_rect[2]
+                    and diffusion_rect[1] <= y <= diffusion_rect[3]
+                    and not magnifier.covers(x, y)):
+                toggle_diffusion()
                 return
             if (vision_rect is not None and vision_rect[0] <= x <= vision_rect[2]
                     and vision_rect[1] <= y <= vision_rect[3]
@@ -68261,7 +71191,10 @@ def main():
                                         or f"Naming objects ({model_label(NAMER_MODEL)})...")
         pump_questions()
         if state.ai_job is not None and state.ai_job.done:
+            _split_job = state.ai_job
+            diffusion_begin(_split_job)
             collect_ai_result()
+            diffusion_planned(_split_job)
         name_before_task()
         has_task = any(m.get("role") == "user" for m in state.ai_chat)
         if not state.camera_live and state.suggestions:
@@ -68327,6 +71260,7 @@ def main():
                   + ", ".join(c for _t, c in pretask.sent))
         task_done_tick()
         repeat_tick()
+        diffusion_tick()
         memory_guard_tick()
         over = teach.time_limit_hit()
         if over:
@@ -68523,7 +71457,7 @@ def main():
             more_menu.button = None
             more_rect = None
             repeat_rect = None
-            vision_rect = theme_rect = None
+            vision_rect = theme_rect = diffusion_rect = None
         else:
             camera_dd.x0 = 20
             camera_dd.x1_max = slots["camera_max"]
@@ -68547,6 +71481,10 @@ def main():
             draw_vision_toggle(canvas, vision_rect, VISION_AI_ON,
                                running=state.vision_retry, hover=(vision_rect[0] <= mx <= vision_rect[2]
                                       and vision_rect[1] <= my <= vision_rect[3]))
+            diffusion_rect = slots["diffusion"]
+            draw_diffusion_toggle(canvas, diffusion_rect, DIFFUSION_ON,
+                                  hover=(diffusion_rect[0] <= mx <= diffusion_rect[2]
+                                         and diffusion_rect[1] <= my <= diffusion_rect[3]))
             theme_rect = slots["theme"]
             draw_theme_toggle(canvas, theme_rect, (mx, my))
         bar_rect = (SIDE_PAD, total_h - STATUS_BAR_H + 8,
@@ -70801,6 +73739,42 @@ def draw_repeat_toggle(img, rect, on, hover=False):
     draw_switch(img, (x1 - 14 - 36, y0, x1 - 14, y1), on)
 
 
+def diffusion_toggle_width(label=DIFFUSION_LABEL, tag=DIFFUSION_TAG) -> int:
+    """The main window's Diffusion model switch: its label, the BETA tag
+    and a switch. A narrower top bar drops the tag, then shortens the label."""
+    tag_w = (int(round(text_advance(tag, 0.4, 1, weight=700,
+                                    spacing=BUTTON_SPACING))) + 12 + 8) if tag else 0
+    return int(round(text_advance(label, 0.56, 1, weight=600,
+                                  spacing=BUTTON_SPACING))) + 16 + tag_w + 10 + 36 + 14
+
+
+def draw_diffusion_toggle(img, rect, on, hover=False):
+    """The main window's Diffusion model (beta) switch (user, 2026-12-15:
+    "I can just manually turn it on from the main screen"): an outlined pill
+    with its name, a BETA tag and a switch showing whether it is on."""
+    x0, y0, x1, y1 = rect
+    css_rect(img, rect, (y1 - y0) / 2.0, C_GHOST_HOV if hover else C_GHOST,
+             C_OUTLINE)
+    wide = x1 - x0
+    label, tag = ((DIFFUSION_LABEL, DIFFUSION_TAG) if wide >= diffusion_toggle_width()
+                  else (DIFFUSION_LABEL, "") if wide >= diffusion_toggle_width(tag="")
+                  else (DIFFUSION_SHORT, ""))
+    _, th = text_size(label, 0.56, 1, weight=600)
+    draw_text(img, label, (x0 + 16, y0 + (y1 - y0 + th) / 2.0), 0.56,
+              C_TEXT, 1, weight=600, spacing=BUTTON_SPACING)
+    if tag:
+        tx0 = x0 + 16 + int(round(text_advance(label, 0.56, 1, weight=600,
+                                               spacing=BUTTON_SPACING))) + 8
+        gw = int(round(text_advance(tag, 0.4, 1, weight=700, spacing=BUTTON_SPACING))) + 12
+        cy = (y0 + y1) / 2.0
+        css_rect(img, (tx0, cy - 9, tx0 + gw, cy + 9), 9, C_GHOST_HOV if hover else C_GHOST,
+                 C_OUTLINE)
+        _, gh = text_size(tag, 0.4, 1, weight=700)
+        draw_text(img, tag, (tx0 + 6, cy + gh / 2.0), 0.4, C_TEXT_DIM, 1, weight=700,
+                  spacing=BUTTON_SPACING)
+    draw_switch(img, (x1 - 14 - 36, y0, x1 - 14, y1), on)
+
+
 THEME_TOGGLE_W = 84
 
 
@@ -70809,7 +73783,8 @@ def top_bar_slots(total_w):
     before it would cover the buttons after it.
 
     Left: the camera, Teach a Task, ERR Studio, More. Right: Retry Vision
-    AI, light/dark, Settings -- Interactive mode is a row in Settings (user,
+    AI, the Diffusion model (beta) switch, light/dark, Settings --
+    Interactive mode is a row in Settings (user,
     2026-12-15: "remove it from the main screen and put it in settings").
     The everyday controls only (user,
     2026-11-25: "much more easier to use"): running and re-running a plan is
@@ -70821,6 +73796,7 @@ def top_bar_slots(total_w):
     set_x0 = total_w - 20 - set_w
     theme_x0 = set_x0 - 12 - THEME_TOGGLE_W
     rep_w = -12
+    dif_w = diffusion_toggle_width()
     vis_w = vision_toggle_width()
     teach_label, err_label = "", ""
     camera_label = "Main view"
@@ -70832,12 +73808,16 @@ def top_bar_slots(total_w):
     floor = 20 + 12 + text_size("Main view", 0.52, 1)[0] + 8 + 130
 
     def room():
-        return (theme_x0 - 12 - rep_w - 12 - vis_w - 16 - more_w - 6
+        return (theme_x0 - 12 - dif_w - 12 - rep_w - 12 - vis_w - 16 - more_w - 6
                 - (width(err_label) + 6 if err_label else 0)
                 - width(teach_label) - 6)
 
     if room() < floor:
         err_label = ""
+    if room() < floor:
+        dif_w = diffusion_toggle_width(tag="")
+    if room() < floor:
+        dif_w = diffusion_toggle_width(DIFFUSION_SHORT, "")
     if room() < floor:
         vis_w = vision_toggle_width(VISION_SHORT)
     if room() < floor:
@@ -70847,12 +73827,14 @@ def top_bar_slots(total_w):
         teach_label = "Teach"
     if room() < floor:
         floor = 20 + 12 + 8 + 48
-    rep_x0 = theme_x0 - 12 - rep_w
+    dif_x0 = theme_x0 - 12 - dif_w
+    rep_x0 = dif_x0 - 12 - rep_w
     vis_x0 = rep_x0 - 12 - vis_w
     return {
         "settings": (set_x0, 6, total_w - 20, 50),
         "theme": (theme_x0, 6, theme_x0 + THEME_TOGGLE_W, 50),
-        "repeat": (rep_x0, 6, theme_x0 - 12, 50),
+        "diffusion": (dif_x0, 6, theme_x0 - 12, 50),
+        "repeat": (rep_x0, 6, dif_x0 - 12, 50),
         "vision": (vis_x0, 6, rep_x0 - 12, 50),
         "right_x0": vis_x0,
         "teach_w": width(teach_label), "teach_label": teach_label,
@@ -71350,13 +74332,95 @@ def rec_new_path(folder, now=None):
     return path
 
 
+class TimedVideo:
+    """An H.264 .mp4 through AVFoundation, every picture stored once at the
+    time it was made."""
+
+    def __init__(self, path, size, fps):
+        import AVFoundation as av
+        import CoreMedia
+        import Quartz
+        from Foundation import NSURL
+        self.cm, self.q, self.size = CoreMedia, Quartz, size
+        w, h = size
+        if os.path.exists(path):
+            os.remove(path)
+        self.out, err = av.AVAssetWriter.alloc().initWithURL_fileType_error_(
+            NSURL.fileURLWithPath_(path), av.AVFileTypeMPEG4, None)
+        if self.out is None:
+            raise RuntimeError(str(err))
+        self.track = av.AVAssetWriterInput.assetWriterInputWithMediaType_outputSettings_(
+            av.AVMediaTypeVideo, {
+                av.AVVideoCodecKey: av.AVVideoCodecTypeH264,
+                av.AVVideoWidthKey: w, av.AVVideoHeightKey: h,
+                av.AVVideoCompressionPropertiesKey: {
+                    av.AVVideoAverageBitRateKey: int(max(4e6, w * h * 30 * 0.2)),
+                    av.AVVideoExpectedSourceFrameRateKey: int(min(60, fps)),
+                    av.AVVideoMaxKeyFrameIntervalDurationKey: 2.0,
+                    av.AVVideoAllowFrameReorderingKey: False}})
+        self.track.setExpectsMediaDataInRealTime_(True)
+        self.feed = av.AVAssetWriterInputPixelBufferAdaptor.\
+            assetWriterInputPixelBufferAdaptorWithAssetWriterInput_sourcePixelBufferAttributes_(
+                self.track, {Quartz.kCVPixelBufferPixelFormatTypeKey: Quartz.kCVPixelFormatType_32BGRA,
+                             Quartz.kCVPixelBufferWidthKey: w, Quartz.kCVPixelBufferHeightKey: h})
+        self.out.addInput_(self.track)
+        self.out.setMovieFragmentInterval_(CoreMedia.CMTimeMake(20000, 10000))
+        if not self.out.startWriting():
+            raise RuntimeError(str(self.out.error()))
+        self.out.startSessionAtSourceTime_(CoreMedia.CMTimeMake(0, 10000))
+        self.last = -1
+
+    def write(self, img, at):
+        """`img` (BGR, the video's size) at `at` seconds from the start."""
+        q, (w, h) = self.q, self.size
+        end = time.monotonic() + 2.0
+        while not self.track.isReadyForMoreMediaData():
+            if self.out.status() != 1:
+                raise RuntimeError(str(self.out.error()))
+            if time.monotonic() > end:
+                return False
+            time.sleep(0.001)
+        rc, buf = q.CVPixelBufferPoolCreatePixelBuffer(None, self.feed.pixelBufferPool(), None)
+        if buf is None:
+            raise RuntimeError(f"no picture buffer ({rc})")
+        q.CVPixelBufferLockBaseAddress(buf, 0)
+        try:
+            step = q.CVPixelBufferGetBytesPerRow(buf)
+            mem = np.frombuffer(q.CVPixelBufferGetBaseAddress(buf).as_buffer(step * h), np.uint8)
+            mem.reshape(h, step)[:, :w * 4] = cv2.cvtColor(img, cv2.COLOR_BGR2BGRA).reshape(h, w * 4)
+        finally:
+            q.CVPixelBufferUnlockBaseAddress(buf, 0)
+        tick = max(self.last + 1, int(at * 10000))
+        if not self.feed.appendPixelBuffer_withPresentationTime_(
+                buf, self.cm.CMTimeMake(tick, 10000)):
+            raise RuntimeError(str(self.out.error()))
+        self.last = tick
+        return True
+
+    def release(self):
+        if self.out.status() != 1:
+            return
+        done = threading.Event()
+        self.track.markAsFinished()
+        self.out.finishWritingWithCompletionHandler_(lambda: done.set())
+        done.wait(20.0)
+
+
 class RecordingWriter:
     """A video file written on its own thread: the screen hands it a frame
-    and goes on. Frames are placed by the time they were made, so the video
-    plays at real speed whatever the screen's own rate (a missing moment
-    repeats the last picture, a burst is thinned)."""
+    and goes on. Every picture is stored once, at the time it was made
+    (TimedVideo). Without AVFoundation it is OpenCV's writer at 30 fps at
+    most, a missing moment repeating the last picture: at 120 fps those
+    repeats were more than the encoder could do, and the new pictures were
+    dropped (user, 2026-12-16: "why are they pictures?" -- 0.8 a second).
 
-    QUEUE = 6
+    An encoder that fails while recording is started again at once and the
+    video goes on: in the same file when under KEEP_S was lost, else in a
+    "part 2" beside it (`parts`). After RETRIES in a row it is OpenCV's."""
+
+    QUEUE = 30
+    KEEP_S = 1.0
+    RETRIES = 3
 
     def __init__(self, path, size, fps):
         self.path = path
@@ -71366,6 +74430,8 @@ class RecordingWriter:
         self.frames = 0
         self.dropped = 0
         self.error = ""
+        self.parts = []
+        self.failures = []
         self.t0 = None
         self.t_last = None
         self.on_done = None
@@ -71388,7 +74454,9 @@ class RecordingWriter:
             return False
 
     def seconds(self):
-        return self.frames / self.fps if self.fps else 0.0
+        if self.t0 is None or self.t_last is None:
+            return 0.0
+        return self.t_last - self.t0
 
     def close(self, on_done=None, wait=False):
         """Finish the file. on_done(writer) runs on the writer's thread once
@@ -71397,18 +74465,40 @@ class RecordingWriter:
             self.on_done = on_done
         if not self._closing:
             self._closing = True
-            while True:
-                try:
-                    self._q.put(None, timeout=0.5)
-                    break
-                except queue.Full:
-                    if self.done.is_set():
-                        break
         if wait:
             self.done.wait(10.0)
 
-    def _open(self):
+    def _restart(self, out, why, began):
+        """The encoder failed: (a new one, when its file begins)."""
+        self.failures.append(why)
+        print(f"[recording] the video encoder failed ({why}) - starting it again")
+        try:
+            out.release()
+        except Exception as e:
+            print(f"[recording] closing the failed file: {e}")
+        root = re.sub(r" \(part \d+\)$", "", os.path.splitext(self.path)[0])
+        if began is not None and self.t_last is not None and self.t_last - began >= self.KEEP_S:
+            self.parts.append(self.path)
+            self._short = 0
+        else:
+            self._short += 1
+        if self.parts:
+            self.path = f"{root} (part {len(self.parts) + 1}).mp4"
+        return self._open(self._short < self.RETRIES)
+
+    _short = 0
+
+    def _open(self, timed=True):
         root = os.path.splitext(self.path)[0]
+        try:
+            if not timed:
+                raise RuntimeError("it kept failing")
+            out = TimedVideo(root + ".mp4", self.size, self.fps)
+            self.path, self.codec = root + ".mp4", "h264"
+            return out
+        except Exception as e:
+            print(f"[recording] AVFoundation's writer did not open ({e}) - using OpenCV's")
+        self.fps = min(30.0, self.fps)
         for cc, ext in (("avc1", ".mp4"), ("mp4v", ".mp4"), ("MJPG", ".avi")):
             out = cv2.VideoWriter(root + ext, cv2.VideoWriter_fourcc(*cc), self.fps, self.size)
             if out.isOpened():
@@ -71418,30 +74508,54 @@ class RecordingWriter:
         return None
 
     def _run(self):
-        out = None
+        out = began = None
+        sent = 0
         try:
             out = self._open()
             if out is None:
                 self.error = "no video encoder would open"
             while True:
-                item = self._q.get()
-                if item is None:
-                    break
+                try:
+                    item = self._q.get(timeout=0.1)
+                except queue.Empty:
+                    if self._closing:
+                        break
+                    continue
                 if out is None:
                     continue
                 t, img = item
                 if self.t0 is None:
                     self.t0 = t
-                due = int((t - self.t0) * self.fps) + 1
-                n = due - self.frames
+                while isinstance(out, TimedVideo):
+                    if began is None:
+                        began = t
+                    try:
+                        if out.write(rec_fit_frame(img, self.size), t - began):
+                            self.frames += 1
+                            self.t_last = t
+                        else:
+                            self.dropped += 1
+                        break
+                    except Exception as e:
+                        out, began, sent = self._restart(out, str(e), began), None, 0
+                if out is None:
+                    self.error = "no video encoder would open"
+                    continue
+                if isinstance(out, TimedVideo):
+                    continue
+                if began is None:
+                    began = t
+                due = int((t - began) * self.fps) + 1
+                n = due - sent
                 if n <= 0:
                     continue
                 if n > int(self.fps * 2):
-                    self.frames = due - int(self.fps * 2)
+                    sent = due - int(self.fps * 2)
                     n = int(self.fps * 2)
                 frame = rec_fit_frame(img, self.size)
                 for _ in range(n):
                     out.write(frame)
+                sent += n
                 self.frames += n
                 self.t_last = t
         except Exception as e:
@@ -71822,11 +74936,17 @@ class RecordingMode:
         if w in self.saving:
             self.saving.remove(w)
         if w.frames and os.path.exists(w.path):
+            print(f"[recording] {w.frames} pictures in {w.seconds():.1f} s = "
+                  f"{w.frames / max(0.1, w.seconds()):.0f} a second, {w.dropped} dropped ({w.codec})")
             self.last_saved = w.path
             self.toast = {"path": w.path, "at": time.monotonic(),
                           "text": f"Saved {rec_clock(w.seconds())} to "
                                   f"{rec_short_folder(os.path.dirname(w.path))}"}
-            self.say(f"Recording saved: {w.path}")
+            if w.parts:
+                self.say(f"Recording saved in {len(w.parts) + 1} files (the video encoder "
+                         f"failed and was started again): {w.parts[0]} to {w.path}")
+            else:
+                self.say(f"Recording saved: {w.path}")
             if REC_SETTINGS["reveal"]:
                 try:
                     self.reveal(w.path)
@@ -75197,6 +78317,32 @@ def _run_single_file_self_test_impl():
               f"cup: {_vby['cup']}")
     check_top(_vby["unidentified object"].get("name_uncertain") is True,
               "an unnamed outline is not marked as an uncertain name")
+    _wmerged = [np.array([[[200, 200]], [[420, 200]], [[420, 380]], [[700, 380]], [[700, 700]],
+                          [[380, 700]], [[380, 420]], [[200, 420]]], np.int32)]
+    _wobjects = [_wmerged, _square(202, 202, 418, 418), _square(385, 385, 695, 695),
+                 _square(210, 380, 300, 410)]
+    _wnamer = ObjectNamer()
+    _wnamer.names = {31: "dustpan", 32: "cloth", 33: "tray", 34: "cloth"}
+    _wnamer.info = {
+        31: {"color": "yellow", "desc": "plastic pan", "robot": False, "loose": False, "thing": ""},
+        32: {"color": "blue", "desc": "bunched fabric", "robot": False, "loose": True,
+             "thing": "glove"},
+        33: {"color": "yellow", "desc": "scoop", "robot": False, "loose": False,
+             "thing": "dustpan"},
+        34: {"color": "blue", "desc": "ribbed cuff", "robot": False, "loose": True,
+             "thing": "glove"}}
+    _wsnap = {"frame": _vframe, "box": _board, "objects": _wobjects, "ids": [31, 32, 33, 34],
+              "parents": find_parents(_wobjects)}
+    _wlist = planner_objects(_wsnap, _wnamer, _vgrid)
+    _wby = {o["name"]: o for o in _wlist}
+    _wpan = [tuple(q) for q in (_wby.get("dustpan") or {}).get("polygon") or ()]
+    _wcl = [o for o in _wlist if o["name"] != "dustpan"]
+    check_top(_wsnap["parents"][1] == 0 and len(_wlist) == 2 and len(_wcl) == 1
+              and "cloth" in _wcl[0]["name"] and "lying on" not in _wcl[0]["desc"]
+              and len(_wcl[0]["components"]) == 1
+              and len(_wpan) >= 3 and min(q[0] for q in _wpan) > 5.5,
+              f"a cloth touching a dustpan's corner inside one outline round both was listed "
+              f"as lying in it: {[(o['name'], o['desc']) for o in _wlist]}")
     for _o in _vlist:
         check_top(parse_coordinate(_o["center"]) is not None
                   and _o["center"] in _touch_cells(_o)
@@ -75598,6 +78744,7 @@ def _run_single_file_self_test_impl():
                   == [_rn[t] for t in (2, 3, 4)],
                   "moved objects (or a part that moved with one) lost their names")
         _rd = _rshape(120, 740, 260, 880, (30, 200, 220))
+        _rv.namer.robot_moved = {6, 7, 8}
         _j4 = _rtask([_ra, _rb2, _rc2, _rl2, _rd], [5, 9, 10, 11, 12],
                      task_index=2)
         check_top(_rcalls == [4, 1] and not _j4.nothing_new
@@ -75644,6 +78791,33 @@ def _run_single_file_self_test_impl():
         check_top(_un2.recall(_rsnap([_ra2], [2])) == {2: 1}
                   and _un2.unanswered([2]) == [] and 2 not in _un2.names,
                   "a re-numbered 'unknown' outline was not left unknown")
+        _rf[:] = 200
+        _ac = _rshape(150, 150, 450, 450, (60, 90, 150))
+        _ah = _rshape(600, 600, 760, 720, (30, 200, 220))
+        _as = ObjectNamer()
+        _as.names, _as.asked = {10: "glove", 8: "handle"}, {10, 8}
+        _as.info = {10: {"thing": "glove"}, 8: {"thing": "dustpan"}}
+        _as.remember(_rsnap([_ac, _ah], [10, 8]))
+        _anew, _aseen = _rsnap([_ac], [18]), []
+
+        def _during(model, images, prompt, n, cache_key=None):
+            _as.live_recall(_anew)
+            _aseen.append(_as.names.get(18))
+            return {1: {"name": "cloth", "color": "", "desc": "", "robot": False, "loose": False}}
+
+        _gr["ask_for_names"] = _during
+        _as.start(_rf.copy(), [_ac], [10], _board, fresh=True)
+        _wait_until = time.time() + 3
+        while _as.busy and time.time() < _wait_until:
+            time.sleep(0.01)
+        _gr["ask_for_names"] = _fake_names
+        _as.live_recall(_anew)
+        _aback = dict(_as.recall(_rsnap([_ac, _ah], [18, 23])))
+        _aback.update(s1_rename(_rsnap([_ac, _ah], [18, 23]), _as))
+        check_top(_aseen == [None] and _as.names.get(18) == "cloth" and not _aback
+                  and 8 not in _as.names,
+                  f"an outline re-numbered while Retry Vision AI ran kept its old name, or a name "
+                  f"from before that came back: {_aseen} {_as.names} {_aback}")
         _big = _rsnap([_ra2], [3])
         _big["frame"] = np.zeros((720, 1280, 3), np.uint8)
         check_top(_un2.recall(_big) == {},
@@ -75720,8 +78894,19 @@ def _run_single_file_self_test_impl():
                   "recall renamed a block that had changed size")
         _n_s = len(_rcalls)
         _sv = _RVision()
+        _s1keep = (dict(_s1n.names), {k: dict(v) for k, v in _s1n.info.items()},
+                   set(_s1n.asked), dict(_s1n.s1), dict(_s1n.seen))
         _sv.namer = _s1n
-        _sv.snap = _ms
+        _sv.snap = dict(_ms)
+        _js = AIJob(None, "second", vision=_sv, task_index=2)
+        _js._read_board()
+        _s1hand = (_s1n.names.get(8), _rcalls[_n_s:])
+        _s1n.names, _s1n.info, _s1n.asked, _s1n.s1, _s1n.seen = (
+            dict(_s1keep[0]), {k: dict(v) for k, v in _s1keep[1].items()}, set(_s1keep[2]),
+            dict(_s1keep[3]), dict(_s1keep[4]))
+        _s1n.carried, _s1n.robot_moved = set(), {1}
+        _n_s = len(_rcalls)
+        _sv.snap = dict(_ms)
         _js = AIJob(None, "second", vision=_sv, task_index=2)
         _js._read_board()
         check_top(_s1n.names.get(8) == "red block"
@@ -75730,6 +78915,9 @@ def _run_single_file_self_test_impl():
                   and _js.task_index == 2,
                   f"the second task did not rename with S1 and name the "
                   f"rest: names={_s1n.names} calls={_rcalls[_n_s:]}")
+        check_top(str(_s1hand[0]).startswith("thing") and _s1hand[1] == [2],
+                  f"a block moved by hand kept S1's name without Vision AI looking again "
+                  f"in the same call: {_s1hand}")
         check_top("(nothing new, names kept)" in vision_report_text(
                       [{"name": "cup", "center": "C3"}], nothing_new=True)
                   and "nothing new" not in vision_report_text(
@@ -75829,8 +79017,9 @@ def _run_single_file_self_test_impl():
                              '"Hand Brush"}, {"n": 2, "name": "bristles"}]}', 2)
     check_top(_gt[1]["thing"] == "hand brush" and _gt[2]["thing"] == "",
               f"the naming reply's thing was not read: {_gt}")
-    check_top("A listed LIP" in _sys and "seen as N pieces" in _sys,
-              "the planner prompt lost the joined pieces or the listed lip")
+    check_top("A listed LIP" in _sys and "HOS X never joins outlines" in _sys
+              and "seen as N pieces" not in _sys,
+              "the planner prompt still says HOS X joins pieces, or lost the listed lip")
     _jf = np.full((1000, 1000, 3), 200, np.uint8)
     _jo = [_square(200, 300, 420, 340), _square(420, 280, 560, 380),
            _square(700, 700, 760, 760), _square(560, 300, 620, 360),
@@ -75862,21 +79051,11 @@ def _run_single_file_self_test_impl():
               and seam_share(_so[0], _so[2]) < THING_SEAM,
               f"seams measured wrong: {seam_share(_so[0], _so[1]):.3f} "
               f"{seam_share(_so[0], _so[2]):.3f}")
-    check_top(sorted(c["name"] for c in (_sl.get("brush") or {}).get("components", []))
-              == ["bristles", "handle"] and "neck" in _sl
-              and _sl["neck"].get("name_uncertain") is True
-              and next(c for c in _sl["brush"]["components"]
-                       if c["name"] == "bristles")["desc"].startswith(
-                           "dense short bristles")
-              and "only touches the brush" in _sl["neck"]["desc"],
-              f"a floor line crossing under the brush was joined or its metadata was lost: "
-              f"{sorted(_sl)} {_sl.get('brush', {}).get('components')}")
-    _dp = _sl.get("dustpan") or {}
-    check_top(sorted(c["name"] for c in _dp.get("components", []))
-              == ["body", "front lip", "wall"],
-              f"the dustpan's body did not join at its corner: {sorted(_sl)}")
-    check_top("opening (its front lip) faces up-left" in _dp.get("desc", ""),
-              f"the opening's direction was not measured: {_dp.get('desc')}")
+    check_top(set(_sl) == {"brush handle", "brush bristles", "brush neck", "dustpan",
+                           "dustpan wall", "dustpan front lip"}
+              and not any(o.get("components") for o in _sl.values())
+              and _sl["brush bristles"]["desc"].startswith("dense short bristles"),
+              f"pieces lying side by side were joined, or lost their metadata: {sorted(_sl)}")
     check_top(compass(0, 1) == "down" and compass(1, 0) == "right"
               and compass(-1, -1) == "up-left", "compass directions wrong")
     _rk = (CONFIG.n_rows, CONFIG.n_cols)
@@ -76101,6 +79280,41 @@ def _run_single_file_self_test_impl():
                   and not any("line up" in _l or "back to the" in _l for _l in _rec8["lines"]),
                   f"a brush with a thin handle was not picked up straight on its bristles' "
                   f"grip cell: {_rec8.get('lines', [])[:3]} pick {_rec8.get('pick')}")
+        _upan_pts = [(14.86, 6.55), (14.8, 6.61), (14.8, 12.28), (14.86, 13.65), (14.92, 13.95), (15.1,
+            14.07), (15.49, 14.1), (18.32, 14.07), (18.53, 13.98), (19.37, 13.8), (19.91, 13.52),
+            (19.97, 13.46), (20.0, 7.04), (19.19, 6.61), (19.07, 6.61), (18.8, 6.49), (18.5, 6.46),
+            (18.41, 6.4), (16.36, 6.4), (16.12, 6.46), (15.19, 6.46)]
+        _ubr_pts = [(8.94, 6.4), (8.24, 6.4), (6.62, 7.64), (6.62, 8.42), (7.14, 11.18), (7.28, 11.32),
+            (7.28, 12.72), (7.2, 12.94), (7.16, 15.08), (7.32, 15.08), (7.44, 11.8), (7.4, 11.34),
+            (7.82, 11.32), (7.92, 11.38), (7.96, 11.68), (8.22, 12.1), (8.22, 13.86), (8.16, 14.46),
+            (8.1, 14.56), (8.14, 15.08), (8.28, 15.04), (8.4, 12.16), (8.36, 11.98), (8.0, 11.34),
+            (9.24, 11.32), (9.68, 11.4), (9.96, 11.28), (9.92, 10.12), (9.72, 8.9), (9.12, 6.66)]
+        _ubri_pts = [(8.82, 6.58), (9.18, 7.76), (9.42, 8.7), (9.51, 9.07), (9.93, 11.1), (9.75, 11.19),
+            (9.33, 11.13), (8.85, 10.92), (8.61, 10.8), (7.5, 9.92), (7.41, 9.61), (7.26, 9.07),
+            (7.14, 8.61), (7.11, 7.58), (8.52, 6.58)]
+
+        def _real_obj(name, pts, parts=()):
+            cell, cells, pt = polygon_to_cells([list(q) for q in pts])
+            o = {"name": name, "aka": [], "desc": "", "polygon": [tuple(q) for q in pts],
+                 "center": coordinate_name(*cell),
+                 "touches": ",".join(coordinate_name(*c) for c in cells),
+                 "components": [_real_obj(n, q) for n, q in parts]}
+            set_center_pt(o, pt)
+            return o
+        _upan = _real_obj("dustpan", _upan_pts)
+        _ubr = _real_obj("brush", _ubr_pts, [("bristles", _ubri_pts)])
+        _um = guess_mouth(_upan["polygon"])
+        check_top(_um and _um["n"][0] < -0.9 and max(_um["a"][0], _um["b"][0]) < 15.5,
+                  f"a dustpan cut off by the board's right edge got no mouth facing back onto "
+                  f"the board: {_um}")
+        _ug = geometric_grip(_ubr, reachable_cells())
+        check_top(_ug is not None and _ug[0] < 7.11 and 8.11 < _ug[1] < 9.65
+                  and clear_approach_grip(_ubr, 0, _ug, [_ubr, _upan], [(0, 0), (0, 0)]) is _ug,
+                  f"a brush whose frame wraps its bristles was not gripped at the middle of its "
+                  f"left side: {_ug}")
+        _urec = sweep_recipe([_upan, _ubr])
+        check_top(_urec.get("lines") and _urec.get("axis") == "right",
+                  f"a dustpan cut off by the board's edge got no sweep: {_urec.get('note') or _urec}")
         check_top(is_sweep_task("sweep the dust into the dustpan")
                   and is_sweep_task("Broom the floor") and not is_sweep_task("fold the towel"),
                   "sweep tasks are not recognised")
@@ -76121,9 +79335,7 @@ def _run_single_file_self_test_impl():
            "parents": find_parents(_to)}
     _tl = {o["name"]: o for o in planner_objects(_ts, _tn, _vgrid)}
     _tp = _tl.get("dustpan") or {}
-    check_top("hand brush" in _tl and sorted(
-                  c["name"] for c in _tl["hand brush"].get("components", []))
-              == ["bristles", "handle"]
+    check_top({"hand brush handle", "hand brush bristles"} <= set(_tl)
               and not any(c["name"] in ("handle", "bristles")
                           for c in _tp.get("components", [])),
               f"a brush lying in a dustpan stayed part of it: {sorted(_tl)} "
@@ -76147,15 +79359,11 @@ def _run_single_file_self_test_impl():
               and ("faces down-right" in _rp.get("desc", "")
                    or "faces down" in _rp.get("desc", "")),
               f"a turned dustpan's mouth was not measured: {_rp.get('desc')}")
-    check_top(set(_jl) == {"hand brush", "dustpan lip", "brush tip"},
-              f"pieces were not joined into one thing: {sorted(_jl)}")
-    _hb = _jl.get("hand brush") or {}
-    check_top(sorted(c["name"] for c in _hb.get("components", []))
-              == ["body", "bristles", "handle"]
-              and set(_touch_cells(_hb)) >= set(_touch_cells(
-                  _hb["components"][0])) | set(_touch_cells(_hb["components"][1]))
-              and _hb.get("desc", "").startswith("seen as 3 pieces"),
-              f"the joined brush is not its pieces together: {_hb}")
+    check_top(set(_jl) == {"hand brush", "hand brush bristles", "handle", "dustpan lip",
+                           "brush tip"}
+              and not any(o.get("components") for o in _jl.values())
+              and not any(str(o.get("desc", "")).startswith("seen as") for o in _jl.values()),
+              f"HOS X joined outlines lying side by side into one object: {sorted(_jl)}")
     for _gone in ("lip/opening, tray and handle components",
                   "ask for a clearer view", "(aka: hatch/lid)",
                   "or bare name when no"):
@@ -77400,6 +80608,18 @@ def _run_single_file_self_test_impl():
     check_top(len(_bm_pw) == 2 and _bm_pw[0][4] == (2, 1) and _bm_pw[1][3] == (2, 1) and _bm_pw[1][4] == (4, 4),
               f"a thing parked off the edge was not brought back to its own cell, with room "
               f"left of it for the pickup that takes it back: {_bm_park!r}")
+    _bm_rug = _bm_bo("rug", _bm_box(9, 9, 14, 13))
+    _bm_under, _ = keep_moves_on_board(
+        "1. goto_coordinate = E, 5\n2. pickup\n3. goto_coordinate = C, 13\n4. keep\n"
+        "5. goto_coordinate = L, 11\n6. pickup\n7. goto_coordinate = D, 13\n8. keep\n"
+        "9. goto_coordinate = C, 13\n10. pickup\n11. goto_coordinate = E, 5\n12. keep\nTask_Completed",
+        [_bm_clock, _bm_rug], "put the rug in the corner")
+    _bm_uw = _plan_walk(_bm_under.splitlines(), [_bm_clock, _bm_rug])
+    _bm_at = [_shift_box(_object_box(o), w[4][0] - w[3][0], w[4][1] - w[3][1])
+              for o, w in zip((_bm_clock, _bm_rug), _bm_uw)]
+    check_top([w[1] for w in _bm_uw] == [0, 1, 0] and _bm_uw[2][4] == (4, 4)
+              and _box_overlap(*_bm_at) <= PLACE_TOL,
+              f"a thing was set aside where the plan then puts another down on it: {_bm_under!r}")
     _bm_kn = [_bm_bo("red block", _bm_box(1, 1, 2, 2), color="red"), _bm_bo("blue block", _bm_box(3, 1, 4, 2), color="blue"),
            _bm_bo("pen", _bm_box(5, 1, 8, 2)), _bm_bo("pencil", _bm_box(5, 4, 8, 5)),
            _bm_bo("box", _bm_box(10, 1, 14, 5), desc="open cardboard box"),
@@ -77507,6 +80727,10 @@ def _run_single_file_self_test_impl():
     _pl = _po("plate", _circ(10.5, 5.5, 4.3))
     _pl["components"] = [{"name": "center", "polygon": _circ(10.5, 5.5, 2.9)}]
     _pn = _po("plate", _circ(10.5, 5.5, 4.3))
+    check_top(_plate_inner_part(dict(_pl, components=[dict(_pl["components"][0], name="surface")])) is not None
+              and _plate_inner_part(dict(_pl, components=[
+                  {"name": "surface", "polygon": _circ(12.5, 5.5, 1.5)}])) is None,
+              "a plate's base called \"surface\" was not taken for its base, or an off-centre patch was")
     _sg = _po("sponge", [(3.0, 8.0), (5.0, 8.0), (5.0, 10.0), (3.0, 10.0)])
     _pa, _ph = plate_contact_area(_pl)
     _na, _nh = plate_contact_area(_pn)
@@ -77520,6 +80744,22 @@ def _run_single_file_self_test_impl():
     _pp = "\n".join(["1. goto_coordinate = D9", "2. pickup", f"3. {_goto_line(_all[0])}",
                       "4. press"] + [f"{5 + i}. {_goto_line(c)}" for i, c in enumerate(_all[1:])]
                      + ["90. release", "91. goto_coordinate = D9", "92. keep"])
+    _so = _po("soap", [(3.0, 13.0), (6.0, 13.0), (6.0, 16.0), (3.0, 16.0)])
+    _soc = [parse_coordinate(c) for c in _touch_cells(_so)]
+
+    def _dp(first, then):
+        seq = ["goto_coordinate = D9", "pickup"]
+        for cells in (first, then):
+            seq += [_goto_line(cells[0]), "press"] + [_goto_line(c) for c in cells[1:]] + ["release"]
+        return "\n".join(f"{i + 1}. {c}" for i, c in enumerate(seq + ["goto_coordinate = D9", "keep"]))
+    _dt = "dip the sponge in the soap and apply it on the plate"
+    _d1 = parse_plan_commands(dip_once(_dp(_soc, _pa), [_pl, _sg, _so], _dt)[0])
+    _d2 = parse_plan_commands(dip_once(_dp(_soc, _pa), [_pl, _sg, dict(_so, name="jar")], _dt)[0])
+    check_top(_d1[2:5] == ["goto_coordinate = E, " + str(CONFIG.rows[14]), "press", "release"]
+              and _d1 == _d2 and len(_d1) == 2 + 3 + len(_pa) + 2 + 2
+              and dip_once(_dp(_pa, _soc), [_pl, _sg, dict(_so, name="jar")], "wipe the plate and the jar")[1] == []
+              and dip_once(_dp(_soc, _pa), [_pl, _sg, dict(_so, name="mat")], "wipe the mat and the plate")[1] == [],
+              f"a dip is not one press on the soap's middle: {_d1[:8]}")
     _pk, _pc = keep_plate_contact_inside(_pp, [_pl, _sg], "apply soap to the plate")
     _pcm = parse_plan_commands(_pk)
     _pr = {parse_coordinate("".join(GOTO_RE.match(c).groups()))
@@ -77687,6 +80927,21 @@ def _run_single_file_self_test_impl():
               and ("its spot is under the blue cloth 2 now, which the plan put down there "
                    "-- COVERED WHERE IT LAY; the plan does not move it") in _ctx,
               f"a bystander covered by what the plan put down: {_cn} {_cs} | {_ctx}")
+    _ck3 = [_rk("red cloth", 1, 2, 4, 6), _rk("blue cloth", 1, 8, 4, 12), _rk("tray", 12, 4, 18, 10)]
+    _ca3 = [_rk("red cloth", 12, 4, 15, 10), _rk("blue cloth", 15, 4, 18, 10)]
+    for _co in _ck3 + _ca3:
+        _cx = [float(q[0]) for q in _co["polygon"]]
+        _cy = [float(q[1]) for q in _co["polygon"]]
+        _co["touches"] = ",".join(coordinate_name(c, r)
+                                  for r in range(int(min(_cy)), int(max(_cy)))
+                                  for c in range(int(min(_cx)), int(max(_cx))))
+    _cc3 = [x for o in _ck3[:2] for x in (f"goto_coordinate = {o['center']}", "pickup",
+                                          f"goto_coordinate = {_ck3[2]['center']}", "keep")]
+    _cs3 = set()
+    _cn3 = unseen_places(_ck3, _ca3, None, None, _cc3, hidden=_cs3)
+    check_top(_cs3 == {"tray"} and _cn3["tray"].startswith("its spot is under the ")
+              and "red cloth" in _cn3["tray"] and "blue cloth" in _cn3["tray"],
+              f"a tray two cloths cover together, neither half of it alone: {_cn3} {_cs3}")
     _hy = set()
     unseen_places(_uk, _hd, {"frame": _hz, "objects": [[_h1], [_hl]], "ids": [7, 8],
                              "box": [0, 0, 400, 340]}, (_hb, _ug), _uc, hidden=_hy, skip={8})
@@ -77726,6 +80981,29 @@ def _run_single_file_self_test_impl():
                   [[12, 2], [15, 2], [15, 5], [12, 5]]).reshape(-1, 1, 2)}),
               f"what stayed behind in a moved object's start spot: {_lw} | other colour {_ly} "
               f"| robot {_ls} | barely moved {_lz} | {_lt} | robot lookalike kept {_hy}")
+    import contextlib
+    _fk = [_rk("hat", 2, 5, 7, 10), _rk("dustpan", 11, 5, 17, 11)]
+    _fb = np.full((340, 400, 3), 235, np.uint8)
+    cv2.fillPoly(_fb, [_lpx(_fk[0]["polygon"])], (150, 110, 70))
+    cv2.fillPoly(_fb, [_lpx(_fk[1]["polygon"])], (60, 180, 220))
+    _fo = [[_lpx([(11.4, 4.5), (17.4, 4.7), (17.2, 10.7), (11.2, 10.5)])],
+           [_lpx([(11.8, 4.9), (15.4, 5), (16.6, 8.2), (15.4, 10.2), (11.8, 10)])],
+           [_lpx([(1, 13), (6, 13), (6, 16), (1, 16)])]]
+    _ff = np.full((340, 400, 3), 235, np.uint8)
+    for _fp, _fc in zip(_fo, ((58, 172, 212), (120, 88, 56), (225, 225, 225))):
+        cv2.fillPoly(_ff, _fp, _fc)
+    _fm = [f"goto_coordinate = {_fk[0]['center']}", "pickup",
+           f"goto_coordinate = {_fk[1]['center']}", "keep", "Task_Completed"]
+    _fs = {"frame": _ff, "objects": _fo, "ids": [1, 2, 3], "parents": find_parents(_fo),
+           "box": [0, 0, 400, 340]}
+    with contextlib.redirect_stdout(io.StringIO()):
+        _fj = S1MatchJob(_fs, _fk, before=(_fb, _ug, [0, 0, 400, 340]),
+                         expect=final_expected_centres(_fk, _fm), either=True)
+        _fj._run()
+    _fg = {str(o["name"]): o.get("track_id") for o in _fj.objects}
+    check_top(_fg == {"hat": 2, "dustpan": 1} and not _fj.error,
+              f"after the run a cloth in a new, darker heap and the dustpan that holds it were not "
+              f"found again: {_fg} {_fj.error} {_fj.raw}")
     _ol = ("OBJECT: gray clothes clothing  CENTER: F14  COLOR: gray  SIZE: medium  "
            "DESC: crumpled gray garment\n"
            "OBJECT: blue clothes clothing  CENTER: K11  COLOR: blue  SIZE: medium  "
@@ -78959,6 +82237,815 @@ def _run_single_file_self_test_impl():
               f"a replan job: error={_rj.error!r} rejected={_rj.rejected!r} "
               f"dexterity calls={len(_dex)} planner calls={len(_planner_in)}")
 
+    _dif_split_in, _dif_plan_in = [], []
+    _dif_reply = ["1. Put the sock at F8 in the cup.\n2. Put the bowl at G7 on A1.\n"]
+
+    def _dif_create(**kw):
+        if "You split one Task" in kw["messages"][0]["content"]:
+            _dif_split_in.append(kw["messages"][-1]["content"])
+            return _fake_resp(_dif_reply[0])
+        _dif_plan_in.append(kw["messages"][-1]["content"])
+        return _fake_resp("# put it there\n1. goto_coordinate = B, 1\n"
+                          "2. pickup\n3. goto_coordinate = A, 1\n4. keep\n"
+                          "Task_Completed")
+
+    def _dif_fail(*_a, **_k):
+        raise ModelError("no answer")
+
+    globals()["make_client"] = lambda: _Bag(chat=_Bag(completions=_Bag(
+        create=_dif_create)))
+    try:
+        _dj = AIJob(None, "put the sock and the bowl away", vision=_FakeVision())
+        _dj.split = diffusion_split
+        _dj._run()
+        _dif_reply[0] = "1. put the sock in the cup"
+        _dj1 = AIJob(None, "put the sock in the cup", vision=_FakeVision())
+        _dj1.split = diffusion_split
+        _dj1._run()
+        _dj2 = AIJob(None, "put the sock in the cup", vision=_FakeVision())
+        _dj2.split = _dif_fail
+        _dj2._run()
+        _dj3 = AIJob(None, "put the sock in the cup", vision=_FakeVision())
+        _dj3._run()
+    finally:
+        globals()["make_client"] = _mc2
+    check_top(not _dj.error and _dj.parts == ["Put the sock at F8 in the cup.",
+                                              "Put the bowl at G7 on A1."]
+              and _dj.whole == "put the sock and the bowl away"
+              and _dj.task == _dj.parts[0] and len(_dif_split_in) == 2
+              and _dif_split_in[0].startswith("OBJECT LIST:\n")
+              and _dif_split_in[0].rstrip().endswith("Task: put the sock and the bowl away")
+              and "Task: Put the sock at F8 in the cup." in _dif_plan_in[0]
+              and "sock and the bowl away" not in _dif_plan_in[0]
+              and "pickup" in parse_plan_commands(_dj.plan),
+              f"a split job: error={_dj.error!r} parts={_dj.parts} task={_dj.task!r} "
+              f"split calls={len(_dif_split_in)} planner calls={len(_dif_plan_in)}")
+    check_top(not _dj1.error and _dj1.parts == [] and _dj1.whole == ""
+              and _dj1.task == "put the sock in the cup"
+              and "Task: put the sock in the cup" in _dif_plan_in[1],
+              f"a task that is one prompt was not planned whole: {_dj1.parts} {_dj1.task!r}")
+    check_top(not _dj2.error and _dj2.parts == [] and _dj2.task == "put the sock in the cup"
+              and "pickup" in parse_plan_commands(_dj2.plan),
+              f"a split that failed stopped the task: {_dj2.error!r}")
+    check_top(not _dj3.error and len(_dif_split_in) == 2 and len(_dif_plan_in) == 4
+              and AIJob(None, "x").split is None,
+              f"a task was split with the Diffusion model off: {len(_dif_split_in)} "
+              f"split calls, {len(_dif_plan_in)} planner calls")
+    check_top(diffusion_parse("1. Keep the first cloth in the basket\n"
+                              "2) Keep the second cloth in the basket\n\n"
+                              "Prompt 3: keep the third cloth in the basket\n")
+              == ["Keep the first cloth in the basket", "Keep the second cloth in the basket",
+                  "keep the third cloth in the basket"]
+              and diffusion_parse("\u2022 Prompt 1: put the pen in the cup\n"
+                                  "\u2022 Prompt 2: put the cap in the cup")
+              == ["put the pen in the cup", "put the cap in the cup"]
+              and diffusion_parse("Put the pen in the cup.\n- Put the cap in the cup.")
+              == ["Put the pen in the cup.", "Put the cap in the cup."]
+              and diffusion_parse("") == [] and diffusion_parse("1. ...\n2. ...") == []
+              and len(diffusion_parse("\n".join(f"{i}. move thing {i}"
+                                                for i in range(1, 30)))) == DIFFUSION_MAX_TASKS,
+              "the Diffusion model's answer is not read as its prompts")
+    check_top(diffusion_list_text(["a b", "c d"]) == "1. a b\n2. c d"
+              and "{limit}" in DIFFUSION_SYSTEM and DIFFUSION_ON is False,
+              "the Diffusion model's list, limit or off-at-start changed")
+    _ch = DiffusionChain("all of it", ["a", "b", "c"])
+    check_top(_ch.total == 3 and _ch.current() == "a" and _ch.advance() == "b"
+              and _ch.at == 1 and _ch.current() == "b" and _ch.advance() == "c"
+              and _ch.advance() is None and _ch.current() == "" and _ch.whole == "all of it",
+              "the Diffusion run does not step through its prompts in order")
+    _cq = DiffusionChain("all", ["a", "b"])
+    check_top(not _cq.quiet(True, 10.0)
+              and not _cq.quiet(True, 10.0 + DIFFUSION_QUIET_S - 0.1)
+              and not _cq.quiet(False, 11.0) and not _cq.quiet(True, 20.0)
+              and _cq.quiet(True, 20.0 + DIFFUSION_QUIET_S),
+              "the Diffusion run ends on a short gap, or never ends when nothing is left")
+
+    def _dbox(name, l, r, t, b, desc=""):
+        return {"name": name, "aka": [], "desc": desc,
+                "center": coordinate_name(int((l + r) / 2), int((t + b) / 2)),
+                "polygon": [(l, t), (r, t), (r, b), (l, b)]}
+    _dg1 = _dbox("dark green glove", 6.9, 13.0, 5.2, 11.8)
+    _dg2 = _dbox("dark glove", 7.2, 10.3, 7.5, 12.8, "folded fabric object, lying on/in the glove")
+    _dpn = _dbox("dustpan", 14.1, 20.0, 9.1, 16.9)
+    _dmv = _dbox("dark glove", 7.0, 13.4, 7.1, 11.8)
+    _dp1 = f"Put the dark green glove at {_dg1['center']} in the dustpan."
+    _dp2 = f"Put the dark glove at {_dg2['center']} in the dustpan."
+    check_top(diffusion_order([_dp1, _dp2], [_dg1, _dg2, _dpn]) == [_dp2, _dp1]
+              and diffusion_order([_dp2, _dp1], [_dg1, _dg2, _dpn]) == [_dp2, _dp1]
+              and diffusion_order([_dp1, _dp2], [_dg1, _dbox("dark glove", 15, 18, 1, 4), _dpn])
+              == [_dp1, _dp2],
+              "a Diffusion prompt for a thing lying on another is not done before it")
+    check_top(diffusion_anchor(_dp2, [_dmv, _dpn])
+              == f"Put the dark glove at {_dmv['center']} in the dustpan."
+              and diffusion_anchor("Put the red sock at C4 in the dustpan.", [_dmv, _dpn],
+                                   ["red sock"]) == "Put the red sock in the dustpan."
+              and diffusion_anchor("Put the cloth in the corner at A1.", [_dmv, _dpn])
+              == "Put the cloth in the corner at A1.",
+              "a Diffusion prompt's cell was not moved to where its object lies now")
+    _dif_plan_in.clear()
+    globals()["make_client"] = lambda: _Bag(chat=_Bag(completions=_Bag(
+        create=_dif_create)))
+    try:
+        _dj4 = AIJob(None, "Put the sock at A20 in the cup.", vision=_FakeVision())
+        _dj4.anchor = lambda _t, _o: diffusion_anchor(_t, _o, ["sock"])
+        _dj4._run()
+    finally:
+        globals()["make_client"] = _mc2
+    check_top(not _dj4.error and _dj4.task == f"Put the sock at {_vby['sock']['center']} in the cup."
+              and _dif_plan_in and f"Task: {_dj4.task}" in _dif_plan_in[0],
+              f"a Diffusion prompt was planned with its old cell: {_dj4.task!r}")
+    _kf = np.full((1000, 1000, 3), 200, np.uint8)
+    _ko = [_square(300, 300, 560, 660), _square(304, 304, 556, 420), _square(304, 420, 430, 656),
+           _square(430, 420, 556, 656), _square(640, 300, 880, 640)]
+    _kn = ObjectNamer()
+    _kn.names = {1: "clothing", 2: "cloth", 3: "cloth", 4: "cloth", 5: "dustpan", 44: "clothing"}
+    _kn.info = {1: {"color": "blue", "desc": "crumpled dark fabric", "loose": False, "thing": ""},
+                2: {"color": "blue", "desc": "bunched blue fabric", "loose": True, "thing": ""},
+                3: {"color": "blue", "desc": "crumpled dark blue fabric", "loose": True, "thing": ""},
+                4: {"color": "blue", "desc": "folded fabric at top", "loose": True, "thing": ""},
+                5: {"color": "yellow", "desc": "plastic dustpan", "loose": False, "thing": ""}}
+    _ks = {"frame": _kf, "box": _board, "objects": _ko, "ids": [1, 2, 3, 4, 5],
+           "parents": find_parents(_ko)}
+    _kn.mark_pieces({2: 44, 3: 44, 4: 44, 5: 7})
+    _kl = [o for o in planner_objects(_ks, _kn, _vgrid) if o["name"] != "dustpan"]
+    _kg = geometric_grip(_kl[0], reachable_cells()) if len(_kl) == 1 else None
+    _kys = [q[1] for q in _kl[0]["polygon"]] if _kl else [0.0]
+    check_top(len(_kl) == 1 and _kg is not None
+              and abs(_kg[1] - (min(_kys) + max(_kys)) / 2) < 0.5
+              and _kn.info[5].get("piece_of") is None and _kn.info[2]["piece_of"] == "44",
+              f"one cloth the outlines cut in pieces was not kept one and gripped at the middle "
+              f"of its left side: {[(o['name'], o['center']) for o in _kl]} grip {_kg}")
+
+    import contextlib
+    check_top(same_thing_name("glove", "black glove") and same_thing_name("pants", "grey pants")
+              and same_thing_name("glove", "black section", {}, {"thing": "glove"})
+              and not same_thing_name("sponge", "grey shorts")
+              and not same_thing_name("paper", "bracket", {}, {"robot": True}),
+              "same_thing_name does not tell a carried name the model confirms from one it does not")
+    _pa = ObjectNamer()
+    _pa.names = {21: "sponge", 22: "sponge", 31: "sponge"}
+    _pa.info = {21: {"color": "beige"}, 22: {"color": "beige"}}
+    _pa.carried = {21, 22}
+    _pa.asked = {21, 22}
+    _pas = {"frame": _kf, "box": _board, "ids": [21, 22],
+            "objects": [_square(100, 100, 260, 300), _square(700, 650, 900, 900)]}
+    _pac = {21: 31, 22: 31}
+    _pa.mark_pieces(_pac, _pas)
+    check_top(_pac == {21: 31} and 22 not in _pa.names and 22 not in _pa.carried
+              and "piece_of" not in _pa.info[21],
+              f"one old sponge 'found again' as two outlines far apart was kept as one: {_pac}")
+
+    _rk = ObjectNamer()
+    _rko = [_square(200, 200, 400, 400), _square(500, 200, 700, 400), _square(200, 500, 400, 700)]
+    _rk.names = {41: "sponge", 42: "dustpan"}
+    _rk.info = {41: {"color": "beige", "piece_of": "9", "robot": False},
+                42: {"color": "yellow", "robot": False}}
+    _rk.asked = {41, 42}
+    _rk.carried = {41}
+    _rk_asked = []
+    _rk_said = {"sponge": "grey pants"}
+    _rk_was = (globals()["ask_for_names"], globals()["naming_key"])
+
+    def _rk_fake(model, images, prompt, n, cache_key=None):
+        _rk_asked.append(n)
+        return {1: {"name": _rk_said["sponge"], "color": "grey", "desc": "", "robot": False,
+                    "loose": False, "thing": ""},
+                2: {"name": "cup", "color": "white", "desc": "", "robot": False,
+                    "loose": False, "thing": ""}}
+
+    try:
+        globals()["ask_for_names"], globals()["naming_key"] = _rk_fake, (lambda: "test")
+        with contextlib.redirect_stdout(io.StringIO()):
+            _rk.name_now(_kf, _rko, [41, 42, 43], _board, doubt={41})
+        _rk1 = (list(_rk_asked), _rk.names.get(41), _rk.names.get(43), 41 in _rk.carried,
+                (_rk.info.get(41) or {}).get("piece_of"))
+        _rk.names[41], _rk.info[41] = "sponge", {"color": "beige", "piece_of": "9", "robot": False}
+        _rk.carried.add(41)
+        _rk.names.pop(43, None)
+        _rk.asked.discard(43)
+        _rk_asked.clear()
+        _rk_said["sponge"] = "sponge"
+        with contextlib.redirect_stdout(io.StringIO()):
+            _rk.name_now(_kf, _rko, [41, 42, 43], _board, doubt={41})
+        _rk2 = (list(_rk_asked), _rk.names.get(41), (_rk.info.get(41) or {}).get("piece_of"))
+    finally:
+        globals()["ask_for_names"], globals()["naming_key"] = _rk_was
+    check_top(_rk1 == ([2], "grey pants", "cup", False, None)
+              and _rk2 == ([2], "sponge", "9"),
+              f"a naming call did not look again at the names S1 carried over (the old sponge's "
+              f"name on a new cloth): {_rk1} / {_rk2}")
+
+    _uv = ObjectNamer()
+    for _uvn, _uvo, _uvh in ((51, 5, "place"), (52, 6, "look"), (53, 7, "look"),
+                             (54, 6, "part"), (55, 5, "part"), (56, 8, "s1")):
+        _uv.note_carried(_uvn, _uvo, _uvh)
+    _uv.robot_moved = {7}
+    _uvs = {"ids": [51, 52, 53, 54, 55, 56, 57], "objects": [],
+            "parents": [None, None, None, 1, 0, None, None]}
+    check_top(_uv.unverified(_uvs) == {52, 54, 56},
+              f"S1 vouched for names it carried onto things that moved without the robot "
+              f"(or doubted ones in place / moved by the robot): {_uv.unverified(_uvs)}")
+
+    _cl = [[np.array([[300, 300], [560, 300], [560, 400], [400, 400], [400, 660], [300, 660]],
+                     np.int32).reshape(-1, 1, 2)], _square(401, 401, 560, 660)]
+    _cl_lab = {0: ("grey", np.array([150.0, 128.0, 128.0])),
+               1: ("black", np.array([30.0, 128.0, 128.0]))}
+    _cl_same = {0: ("blue", np.array([90.0, 130.0, 100.0])),
+                1: ("dark blue", np.array([70.0, 130.0, 100.0]))}
+    _cl_mixed = {0: ("mixed", np.array([90.0, 119.0, 112.0])),
+                 1: ("grey", np.array([124.0, 127.0, 122.0]))}
+    check_top(len(pile_segments([0, 1], _cl)) == 1
+              and len(pile_segments([0, 1], _cl, _cl_lab.get)) == 2
+              and len(pile_segments([0, 1], _cl, _cl_same.get)) == 1
+              and len(pile_segments([0, 1], _cl, _cl_mixed.get)) == 2,
+              "a grey and a black cloth meeting along a long seam were joined as one cloth "
+              "(or one blue cloth's darker fold was split off)")
+
+    _hf = np.full((1000, 1000, 3), 200, np.uint8)
+    _hf[300:500, 300:500] = (150, 150, 150)
+    _hf[300:700, 500:700] = (25, 25, 25)
+    _hf[500:700, 300:500] = (160, 100, 40)
+    _ho = [_square(296, 296, 704, 704), _square(300, 300, 498, 498),
+           _square(502, 300, 700, 700), _square(300, 502, 498, 700)]
+    _hn = ObjectNamer()
+    _hn.names = {61: "glove", 62: "glove", 63: "glove", 64: "glove"}
+    _hn.info = {61: {"color": "black", "loose": True, "thing": ""},
+                62: {"color": "grey", "loose": True, "thing": ""},
+                63: {"color": "black", "loose": True, "thing": ""},
+                64: {"color": "blue", "loose": True, "thing": ""}}
+    _hs = {"frame": _hf, "box": _board, "objects": _ho, "ids": [61, 62, 63, 64],
+           "parents": find_parents(_ho)}
+    with contextlib.redirect_stdout(io.StringIO()):
+        _hl = planner_objects(_hs, _hn, _vgrid)
+    check_top(len(_hl) == 3 and all("glove" in str(o.get("name")) for o in _hl),
+              f"a heap of three gloves under one 'glove' outline was not listed as three gloves: "
+              f"{[(o['name'], o['center']) for o in _hl]}")
+
+    _dcf = np.full((1000, 1000, 3), 200, np.uint8)
+    _dcf[400:800, 500:900] = (60, 180, 220)
+    _dcf[200:500, 204:500] = (150, 90, 40)
+    _dco = [[np.int32([[200, 196], [504, 196], [504, 396], [904, 396], [904, 804], [496, 804],
+                       [496, 504], [200, 504]]).reshape(-1, 1, 2)],
+            _square(204, 200, 496, 500), _square(500, 400, 900, 800),
+            _square(650, 500, 800, 650)]
+    _dc_got = []
+    for _dch, _dct in (("dustpan", ""), ("mop", "mop")):
+        _dcn = ObjectNamer()
+        _dcn.names = {65: _dch, 66: "cloth", 67: _dch, 68: "cloth"}
+        _dcn.info = {65: {"loose": False, "thing": ""}, 66: {"loose": False, "thing": _dct},
+                     67: {"loose": False, "thing": ""}, 68: {"loose": False, "thing": _dct}}
+        with contextlib.redirect_stdout(io.StringIO()):
+            _dcl = planner_objects({"frame": _dcf, "box": _board, "objects": _dco,
+                                    "ids": [65, 66, 67, 68], "parents": find_parents(_dco)},
+                                   _dcn, _vgrid)
+        _dc_got.append([(o["name"], o["center"], "lying" in o["desc"],
+                         sorted(c["name"] for c in o["components"])) for o in _dcl])
+    check_top([g[0] for g in _dc_got[0]].count("cloth") == 2
+              and sorted(g[2] for g in _dc_got[0] if g[0] == "cloth") == [False, True]
+              and all("cloth" not in g[3] for g in _dc_got[0] if g[0] == "dustpan")
+              and [g[0] for g in _dc_got[1]] == ["mop"],
+              f"a cloth touching a dustpan, inside one outline with it, or lying in it was listed "
+              f"as its part where the namer had not flagged it loose, or a mop's cloth was not: "
+              f"{_dc_got}")
+
+    _og = []
+    for _ogb, _ogd in (((135, 99, 63), "crumpled fabric cap"), ((70, 99, 120), "crumpled fabric cap"),
+                       ((135, 99, 63), "pile of two garments")):
+        _ogf = np.full((1000, 1000, 3), 200, np.uint8)
+        _ogf[300:600, 300:700] = (150, 110, 70)
+        _ogf[600:800, 300:700] = _ogb
+        _ogo = [_square(296, 296, 704, 804), _square(300, 300, 700, 598), _square(300, 602, 700, 800)]
+        _ogn = ObjectNamer()
+        _ogn.names = {51: "hat", 52: "glove", 53: "hat"}
+        _ogn.info = {51: {"loose": False, "thing": "", "desc": _ogd},
+                     52: {"loose": True, "thing": "glove"}, 53: {"loose": False, "thing": "hat"}}
+        _ogs = {"frame": _ogf, "box": _board, "objects": _ogo, "ids": [51, 52, 53],
+                "parents": find_parents(_ogo)}
+        with contextlib.redirect_stdout(io.StringIO()):
+            _ogl = planner_objects(_ogs, _ogn, _vgrid)
+            _ogt = name_by_task([dict(o) for o in _ogl], "keep the cloth in the dustpan", _ogn)
+            _ogl2 = planner_objects(_ogs, _ogn, _vgrid)
+        _og.append((len(_ogl), [(o["name"], o["aka"]) for o in _ogt],
+                    [(o["name"], o["aka"]) for o in _ogl2], _ogn.names[51]))
+    check_top(_og[0] == (1, [("cloth", ["hat"])], [("cloth", ["hat"])], "cloth")
+              and [g[0] for g in _og[1:]] == [2, 2] and all(g[3] == "hat" for g in _og[1:])
+              and name_by_task([{"name": "hat"}], "put the hat in the box")[0]["name"] == "hat",
+              f"one garment cut in two pieces of the same fabric was listed as two things, two "
+              f"fabrics or a pile as one, or the operator's word did not go onto the one cloth: {_og}")
+
+    _sf = np.full((1000, 1000, 3), 200, np.uint8)
+    _sf[300:500, 300:500] = (150, 150, 150)
+    _sf[300:700, 500:700] = (25, 25, 25)
+    _sf[500:700, 300:500] = (160, 100, 40)
+    _sp_got = []
+    for _spb, _spl, _spt in (((704, 400, 804, 610), True, "clothes"),
+                             ((560, 400, 660, 610), True, "clothes"),
+                             ((704, 400, 804, 610), False, "")):
+        _sf2 = _sf.copy()
+        _sf2[_spb[1]:_spb[3], _spb[0]:_spb[2]] = (120, 190, 210)
+        _so = [_square(296, 296, 808, 704), _square(300, 300, 498, 498),
+               _square(502, 300, 700, 700), _square(300, 502, 498, 700), _square(*_spb)]
+        _sn = ObjectNamer()
+        _sn.names = {71: "clothes", 72: "shirt", 73: "pants", 74: "shirt", 75: "sponge"}
+        _sn.info = {71: {"color": "mixed", "loose": False, "thing": "clothes"},
+                    72: {"color": "grey", "loose": True, "thing": "clothes"},
+                    73: {"color": "black", "loose": True, "thing": "clothes"},
+                    74: {"color": "blue", "loose": True, "thing": "clothes"},
+                    75: {"color": "tan", "loose": _spl, "thing": _spt}}
+        with contextlib.redirect_stdout(io.StringIO()):
+            _sl = planner_objects({"frame": _sf2, "box": _board, "objects": _so,
+                                   "ids": [71, 72, 73, 74, 75], "parents": find_parents(_so)},
+                                  _sn, _vgrid)
+        _sp_got.append(sorted(str(o.get("name")) for o in _sl))
+    check_top(all(len(g) == 4 and "sponge" in g and sum("shirt" in n or "pants" in n
+                                                        for n in g) == 3 for g in _sp_got),
+              f"a sponge the namer put in a heap of clothes (beside it, lying on a cloth, or "
+              f"as a part of the heap's outline) kept the three cloths one, or was lost or "
+              f"renamed: {_sp_got}")
+    _wf = np.full((1000, 1000, 3), 200, np.uint8)
+    _wf[312:896, 104:497] = (150, 80, 30)
+    _wf[312:896, 503:896] = (140, 120, 40)
+    _wf[104:304, 104:404] = (25, 25, 25)
+    _wf[104:304, 420:720] = (120, 190, 210)
+    _wo = [_square(100, 100, 900, 900), _square(102, 310, 898, 898),
+           _square(104, 312, 497, 896), _square(503, 312, 896, 896),
+           _square(104, 104, 404, 304), _square(420, 104, 720, 304)]
+    _wn = ObjectNamer()
+    _wn.names = {81: "shirt", 82: "shirt", 83: "shirt", 84: "shirt", 85: "shirt", 86: "sponge"}
+    _wn.info = {81: {"loose": False, "thing": ""}, 82: {"loose": True, "thing": ""},
+                83: {"loose": False, "thing": ""}, 84: {"loose": False, "thing": ""},
+                85: {"loose": False, "thing": "", "color": "black"},
+                86: {"loose": True, "thing": ""}}
+    with contextlib.redirect_stdout(io.StringIO()):
+        _wl = planner_objects({"frame": _wf, "box": _board, "objects": _wo,
+                               "ids": [81, 82, 83, 84, 85, 86], "parents": find_parents(_wo)},
+                              _wn, _vgrid)
+    check_top(sorted(o["name"] for o in _wl) == ["shirt", "shirt", "shirt", "sponge"]
+              and any(o["color"] == "black" for o in _wl),
+              f"a cloth the namer took for part of the outline round two shirts was lost "
+              f"with that outline: {sorted((o['name'], o['center']) for o in _wl)}")
+    _hf = np.full((1000, 1000, 3), 200, np.uint8)
+    _hf[312:896, 104:497] = (150, 80, 30)
+    _hf[312:896, 503:896] = (40, 60, 160)
+    _ho = [_square(100, 300, 900, 900), _square(104, 312, 497, 896),
+           _square(503, 312, 896, 896), _square(600, 100, 700, 200)]
+    _hn = ObjectNamer()
+    _hn.names = {91: "clothing", 92: "cloth", 93: "shirt", 94: "cuff"}
+    _hn.info = {91: {"loose": False, "thing": ""}, 92: {"loose": True, "thing": "clothing"},
+                93: {"loose": True, "thing": "clothing"}, 94: {"loose": False, "thing": "clothing"}}
+    with contextlib.redirect_stdout(io.StringIO()):
+        _hl = planner_objects({"frame": _hf, "box": _board, "objects": _ho,
+                               "ids": [91, 92, 93, 94], "parents": find_parents(_ho)},
+                              _hn, _vgrid)
+    _hb = {o["name"]: o for o in _hl}
+    _hc = {_hl[i]["name"] for i in spread_movers("keep these clothes apart", _hl)}
+    check_top(set(_hb) == {"cloth", "shirt", "clothing cuff"}
+              and "cannot place): cloth." in task_kind_note("put the clothes in the box", _hl)
+              and not any("lying on" in str(o.get("desc")) for o in _hl)
+              and _hc == {"cloth", "shirt"},
+              f"a heap's pieces the namer put in 'clothing' were named after it, said to lie "
+              f"on its dropped outline, or left out of the clothes: "
+              f"{[(o['name'], o.get('aka'), o.get('desc')) for o in _hl]}, clothes {_hc}")
+    _nf = np.full((1000, 1000, 3), 200, np.uint8)
+    _no = [_square(100, 100, 900, 900), _square(104, 104, 497, 497), _square(503, 104, 896, 497),
+           _square(104, 503, 497, 896), _square(540, 540, 860, 860), _square(150, 150, 200, 230)]
+    for _q, _qc in ((1, (150, 80, 30)), (2, (40, 60, 160)), (3, (60, 150, 60)), (4, (150, 190, 210))):
+        cv2.drawContours(_nf, _no[_q], -1, _qc, -1)
+    _nn = ObjectNamer()
+    _nn.names = {81: "clothes", 82: "cloth", 83: "shirt", 84: "pants", 85: "sponge", 86: "cloth"}
+    _nn.info = {t: {"loose": False, "thing": ""} for t in _nn.names}
+    _nn.info[86] = {"loose": True, "thing": "", "desc": "small dark fabric edge"}
+    with contextlib.redirect_stdout(io.StringIO()):
+        _nl = planner_objects({"frame": _nf, "box": _board, "objects": _no,
+                               "ids": [81, 82, 83, 84, 85, 86], "parents": find_parents(_no)},
+                              _nn, _vgrid)
+    check_top(sorted(o["name"] for o in _nl) == ["cloth", "pants", "shirt", "sponge"],
+              f"a heap whose pieces the namer put in no group was not split into its clothes and "
+              f"the sponge on it, or a fabric edge was listed as a cloth: {[o['name'] for o in _nl]}")
+    _tf = _nf.copy()
+    _to = _no[:5] + [_square(150, 150, 200, 230), _square(560, 560, 700, 700), _square(310, 600, 480, 700)]
+    _tf[150:230, 150:200] = (30, 30, 30)
+    _tn = ObjectNamer()
+    _tn.names = dict(zip(range(81, 89), ("clothes", "cloth", "shirt", "pants", "cloth", "cloth",
+                                         "sponge", "sock")))
+    _tn.info = {t: {"loose": t != 81, "thing": "shirt" if t == 86 else "",
+                    "color": "black" if t == 86 else "blue",
+                    "desc": "small dark fabric piece"} for t in _tn.names}
+    with contextlib.redirect_stdout(io.StringIO()):
+        _tl = planner_objects({"frame": _tf, "box": _board, "objects": _to,
+                               "ids": list(range(81, 89)), "parents": find_parents(_to)},
+                              _tn, _vgrid)
+    check_top(sorted(o["name"] for o in _tl) == ["cloth", "cloth", "pants", "shirt", "sock", "sponge"],
+              f"a 2 in bit of fabric on a cloth was listed as a cloth of its own, kept its heap one "
+              f"thing, or a 4 in sock or a sponge on a cloth was lost: {[o['name'] for o in _tl]}")
+    _sf3 = np.full((1000, 1000, 3), 200, np.uint8)
+    _so3 = [_square(200, 200, 500, 600), _square(502, 300, 520, 360)]
+    _sn3 = ObjectNamer()
+    _sn3.names = {71: "sponge", 72: "sponge"}
+    _sn3.info = {71: {"loose": False, "thing": ""}, 72: {"loose": True, "thing": "sponge"}}
+    with contextlib.redirect_stdout(io.StringIO()):
+        _sl3 = planner_objects({"frame": _sf3, "box": _board, "objects": _so3, "ids": [71, 72],
+                                "parents": [None, None]}, _sn3, _vgrid)
+    check_top(len(_sl3) == 1, f"a sliver at a sponge's edge was listed as a second sponge: {len(_sl3)}")
+    _grain = np.random.RandomState(7).normal(0, 2.0, (1000, 1000, 1))
+    _bb = np.clip(cv2.GaussianBlur(190 + _grain, (0, 0), 0.8)[..., None].repeat(3, 2), 0, 255)
+    cv2.rectangle(_bb, (200, 200), (400, 400), (60, 60, 60), -1)
+    cv2.rectangle(_bb, (600, 200), (800, 400), (196, 196, 196), -1)
+    cv2.rectangle(_bb, (600, 200), (800, 400), (150, 150, 150), 3)
+    _bb = _bb.astype(np.uint8)
+    _bo = [_square(200, 200, 400, 400), _square(404, 200, 560, 400), _square(600, 200, 800, 400)]
+    _bn = ObjectNamer()
+    _bn.names = {61: "cloth", 62: "cloth", 63: "paper"}
+    _bn.info = {t: {"robot": False, "thing": ""} for t in _bn.names}
+    _bs = {"frame": _bb, "box": _board, "objects": _bo, "ids": [61, 62, 63],
+           "parents": [None, None, None]}
+    check_top([bare_board(_bb, _bo, i, _board) for i in range(3)] == [False, True, False]
+              and bare_outlines(_bs, _bn, [None, None, None]) == {1}
+              and not bare_board(np.full((1000, 1000, 3), 190, np.uint8), _bo, 1, _board),
+              f"bare board beside a cloth was kept, or a cloth or white paper was taken for it: "
+              f"{[bare_board(_bb, _bo, i, _board) for i in range(3)]}")
+    with contextlib.redirect_stdout(io.StringIO()):
+        _bl = planner_objects(_bs, _bn, _vgrid)
+    check_top(sorted(o["name"] for o in _bl) == ["cloth", "paper"],
+              f"bare board the namer called a cloth was listed: {[o['name'] for o in _bl]}")
+    _tr = _square(500, 500, 900, 900)
+    check_top(robot_by_place(_square(0, 500, 50, 550), "knob", [], (0, 0, 1000, 1000), 50.0)
+              and robot_by_place(_square(400, 400, 450, 450), "clip", [_square(452, 400, 600, 600)],
+                                 (0, 0, 1000, 1000), 50.0)
+              and not robot_by_place(_square(400, 400, 450, 450), "clip", [], (0, 0, 1000, 1000), 50.0)
+              and not robot_by_place(_square(600, 500, 1000, 900), "dustpan", [_tr],
+                                     (0, 0, 1000, 1000), 50.0)
+              and not robot_by_place(_square(0, 500, 50, 550), "cloth", [], (0, 0, 1000, 1000), 50.0),
+              "a robot flag on a knob at the edge, a loose clip, a dustpan or a cloth was settled wrong")
+    with contextlib.redirect_stdout(io.StringIO()):
+        _dp = name_the_dustpan([{"name": "tray", "center": "N10"}, {"name": "cloth"}],
+                               "put the clothes in the dustpan")
+        _d2 = name_the_dustpan([{"name": "tray", "center": "N10"}], "put the clothes in the tray")
+        _d3 = name_the_dustpan([{"name": "tray"}, {"name": "scoop"}], "put it in the dustpan")
+        _d4 = name_the_dustpan([{"name": "tray"}, {"name": "dustpan"}], "put it in the dustpan")
+    check_top(_dp[0]["name"] == "dustpan" and _dp[0]["aka"] == ["tray"] and _d2[0]["name"] == "tray"
+              and [o["name"] for o in _d3] == ["tray", "scoop"]
+              and [o["name"] for o in _d4] == ["tray", "dustpan"],
+              "the task's dustpan was not the one tray on the board, or another tray was renamed")
+    _pn = parse_naming_reply("1|gripper|small white metal claw|R|-\n2|cloth|blue fabric folds|L|\n"
+                             "3|dustpan|yellow|curved plastic scoop|robot|-\n"
+                             "4|motor|black|boxy motor|robot|-\n5|sock|grey|soft sock|loose|-\n"
+                             "6|gripper|R|-", 6)
+    check_top(_pn[1]["robot"] and _pn[1]["color"] == "white"
+              and _pn[1]["desc"] == "small white metal claw"
+              and _pn[2]["loose"] and _pn[2]["color"] == "blue"
+              and _pn[2]["desc"] == "blue fabric folds"
+              and not _pn[3]["robot"] and _pn[4]["robot"]
+              and _pn[5]["loose"] and not _pn[5]["robot"]
+              and _pn[6]["robot"] and not _pn[6]["color"] and not _pn[6]["desc"],
+              f"a naming line with its colour left out, a flag written out, or the robot's "
+              f"flag on a dustpan was misread: {_pn}")
+    _npf = naming_prompt_fast(3, [None, "1", None], VISION_SCENE_HINT)
+    check_top("never its tray" in _npf and "one piece of a larger thing" in _npf
+              and "robot = " in _npf and "loose = " in _npf,
+              "the naming prompt lost its dustpan, thing or flag words")
+    check_top(planner_lesson({"source": "err", "task": "put the cup on the plate",
+                              "text": 'ERR on "put the cup on the plate": done wrongly.'},
+                             "Put the cup on the plate")
+              and not planner_lesson({"source": "operator", "task": "put the cup on the plate",
+                                      "text": "The operator said ERR's judgment was wrong "
+                                              "(verdict: done wrongly). Why: it was fine."},
+                                     "put the cup on the plate")
+              and not planner_lesson({"source": "err", "task": "water the plant",
+                                      "text": 'ERR on "water the plant": done wrongly.'},
+                                     "put the cup on the plate"),
+              "the planner read a lesson about the checks, or about another kind of task")
+    for _t in ("Keep these clothes far away from each other", "spread the clothes out on the board",
+               "keep the cups apart", "separate the blocks", "scatter the toys",
+               "move them so they don't touch each other", "spread out the shirts"):
+        check_top(SPREAD_TASK_RE.search(_t), f"not read as spreading things out: {_t!r}")
+    for _t in ("spread butter on the bread", "separate the red blocks from the blue ones",
+               "put the cup next to the plate", "make them touch each other",
+               "spread the cloth on the table"):
+        check_top(not SPREAD_TASK_RE.search(_t), f"read as spreading things out: {_t!r}")
+
+    def _sqo(name, c, r, w=4.0, h=4.0):
+        return {"name": name, "center": coordinate_name(int(c), int(r)), "touches": "",
+                "polygon": [(c - w / 2, r - h / 2), (c + w / 2, r - h / 2),
+                            (c + w / 2, r + h / 2), (c - w / 2, r + h / 2)]}
+
+    _so = [_sqo("shirt", 10.5, 9.5), _sqo("pants", 11.5, 10.5), _sqo("sock", 9.5, 10.5, 3, 3),
+           _sqo("sponge", 3.5, 12.5, 3, 3)]
+    _smv = spread_movers("Keep these clothes far away from each other", _so)
+    _slay = spread_layout(_so, _smv)
+    check_top(sorted(_smv) == [0, 1, 2] and _slay is not None,
+              f"the clothes to keep apart were not found: {_smv}")
+    _ssh, _sleast = _slay
+    _sbx = {i: _shift_box(_object_box(_so[i]), *_ssh[i]) for i in _smv}
+    _pa = _place_area()
+    check_top(_sleast > 2.0
+              and all(_pa[0] - PLACE_TOL <= b[0] and b[1] <= _pa[2] + PLACE_TOL
+                      and _pa[1] - PLACE_TOL <= b[2] and b[3] <= _pa[3] + PLACE_TOL
+                      for b in _sbx.values())
+              and all(_box_gap(_sbx[i], _sbx[j]) >= _sleast - 1e-6
+                      for i in _smv for j in _smv if i < j)
+              and all(_box_overlap(b, _object_box(_so[3])) == 0 for b in _sbx.values()),
+              f"the clothes were not laid out apart, on the reachable board and off the "
+              f"sponge: {_ssh}, gap {_sleast}")
+    _splan = "\n".join(f"goto_coordinate = {o['center']}\npickup\ngoto_coordinate = K10\nkeep"
+                       for o in _so[:3]) + "\nTask_Completed"
+    _sfix, _schg = follow_spread(_splan, _so, "Keep these clothes far away from each other")
+    _skeeps = [ln.split("=")[1].replace(" ", "").replace(",", "") for k, ln in
+               enumerate(_sfix.splitlines()) if k % 4 == 2 and "=" in ln]
+    _swant = []
+    for i in range(3):
+        _c = parse_coordinate(_so[i]["center"])
+        _swant.append(coordinate_name(_c[0] + _ssh[i][0], _c[1] + _ssh[i][1])
+                      if _ssh[i] != (0, 0) else "K10")
+    check_top(_skeeps == _swant and "SPREAD (measured by HOS X" in spread_recipe_text(
+                  _so, "Keep these clothes far away from each other"),
+              f"a plan that keeps the clothes apart did not put them on the measured "
+              f"cells: {_skeeps} != {_swant}")
+
+    _cw = [_sqo("pants", 11.0, 9.5), _sqo("shirt", 7.2, 9.5)]
+    check_top([o["name"] for o in claws_land_on(0, _cw, [(0, 0), (0, 0)])] == ["shirt"]
+              and claws_land_on(1, _cw, [(0, 0), (0, 0)]) == []
+              and spread_order(_cw, {0: (5, 0), 1: (-4, 0)}) == [1, 0]
+              and spread_order(_cw, {0: (5, 0), 1: (0, 0)}) == [0]
+              and "pants (the claws would come down on the shirt)" in hemmed_note(_cw),
+              f"two cloths side by side were not spread in the order the claws can reach them: "
+              f"{spread_order(_cw, {0: (5, 0), 1: (-4, 0)})}, {hemmed_note(_cw)!r}")
+    _tg = [_square(100, 100, 700, 500), _square(120, 120, 300, 480), _square(310, 110, 690, 490),
+           _square(100, 700, 108, 708), _square(112, 700, 120, 708), _square(106, 712, 114, 720),
+           _square(900, 0, 940, 12)]
+    _tgp = [None] * 7
+    _tgs = label_points(_tg, _tgp, [(60, 44)] * 7, (0, 0, 1000, 1000))
+    _tgb = [(x - 30, x + 30, y - 22, y + 22) for x, y, _a in _tgs]
+    check_top(all(_box_overlap(_tgb[i], _tgb[j]) <= 60.0 for i in range(7) for j in range(i))
+              and all(b[0] >= -1 and b[1] <= 1001 and b[2] >= -1 and b[3] <= 1001 for b in _tgb)
+              and all(_tg[i][0][:, 0].min(0)[0] <= _tgs[i][0] <= _tg[i][0][:, 0].max(0)[0]
+                      and _tgs[i][2] is None for i in (0, 1, 2))
+              and abs(_tgs[2][0] - 500) < 160 and abs(_tgs[1][0] - 210) < 60
+              and sum(q[2] is not None for q in _tgs[3:6]) >= 2 and _tgs[6][1] >= 21,
+              f"a number on the naming photo was drawn over another one, off its outline without "
+              f"a line to it, or out of the picture: {_tgs}")
+
+    _sc = [_sqo("gray cloth", 5.5, 5.5), _sqo("blue cloth 1", 10.5, 5.5), _sqo("shirt", 10.5, 12.5),
+           _sqo("sponge", 3.5, 12.5, 3, 3), _sqo("dish cloth", 16.5, 5.5)]
+    _far = "Keep these clothes far away from each other"
+    check_top(spread_movers(_far, _sc) == [0, 1, 2] and spread_movers(_far, _sc[:2] + _sc[3:]) == [0, 1]
+              and spread_movers("keep these gadgets apart", _sc) == []
+              and spread_movers("keep these apart", _sc) == [0, 1, 2, 3, 4]
+              and plain_fabric_objects("wipe the clothes with the cloth", _sc) == []
+              and plain_fabric_objects("put the sponge in the dustpan", _sc) == []
+              and "gray cloth, blue cloth 1" in task_kind_note("put all the clothes in the box", _sc)
+              and "dish cloth" not in task_kind_note("put all the clothes in the box", _sc),
+              f"fabric named only cloth was left out of the clothes, or other things were taken "
+              f"for clothes: {spread_movers(_far, _sc)}")
+
+    check_top(same_thing_name("dustpan", "tray") and same_thing_name("tray", "dust pan")
+              and not same_thing_name("dustpan", "sponge"),
+              "a dustpan S1 carried over and Vision AI's 'tray' for it were not one kind")
+    check_top(robot_by_own_words("motor", "small cylindrical housing at upper carriage", False)
+              and robot_by_own_words("pulleys", "black pulley mounted on the gantry", False)
+              and not robot_by_own_words("motor", "toy motor lying left of the gantry", False)
+              and not robot_by_own_words("sock", "grey sock at the carriage", False)
+              and not robot_by_own_words("motor", "motor at the carriage", True)
+              and parse_naming_reply('{"objects": [{"n": 1, "name": "motor", "desc": '
+                                     '"housing at upper carriage", "robot": false}]}',
+                                     1)[1]["robot"],
+              "a motor the namer itself placed at the carriage was not taken as the robot's")
+    check_top(robot_by_own_words("screw", "small round head on bracket", True, "gantry")
+              and parse_naming_reply('{"objects": [{"n": 1, "name": "screw", "thing": "gantry",'
+                                     ' "loose": true, "robot": false}]}', 1)[1]["robot"]
+              and not robot_by_own_words("sponge", "", True, "gripper")
+              and not robot_by_own_words("screw", "tiny dark fastener", True, "clothing"),
+              "a screw the namer called a piece of the gantry was not taken as the robot's")
+    _rbf = np.full((1000, 1000, 3), 200, np.uint8)
+    _rbo = [_square(100, 100, 300, 300), _square(286, 150, 310, 180),
+            _square(302, 200, 400, 280)]
+    _rbn = ObjectNamer()
+    _rbn.names = {61: "carriage", 62: "screw", 63: "sponge"}
+    _rbn.info = {61: {"robot": True, "loose": False, "thing": ""},
+                 62: {"loose": True, "thing": ""}, 63: {"loose": True, "thing": ""}}
+    with contextlib.redirect_stdout(io.StringIO()):
+        _rbl = planner_objects({"frame": _rbf, "box": _board, "objects": _rbo,
+                                "ids": [61, 62, 63], "parents": find_parents(_rbo)},
+                               _rbn, _vgrid, drop_riders=True)
+    check_top(sorted(o["name"] for o in _rbl) == ["sponge"],
+              f"a screw lying against the robot's outline was planned with, or a sponge "
+              f"beside the robot was not: {sorted(o['name'] for o in _rbl)}")
+    _ub = [np.array([[105, 105], [895, 105], [895, 340], [340, 340], [340, 660], [895, 660],
+                     [895, 895], [105, 895]], np.int32).reshape(-1, 1, 2)]
+    check_top(len(keep_on_board([_ub, _square(150, 150, 600, 600)], _board)) == 1
+              and keep_on_board([_ub, _square(150, 150, 600, 600)], _board)[0][0][0][0][0] == 150,
+              "the board's surface with many things cut out of it was kept as an object")
+
+    _fbb = (224, 222, 220)
+    _fbf = np.full((1000, 1000, 3), _fbb, np.uint8)
+
+    def _fbpx(x0, y0, x1, y1):
+        return (int(100 + x0 * 40), int(100 + y0 * 40)), (int(100 + x1 * 40), int(100 + y1 * 40))
+
+    def _fbrect(x0, y0, x1, y1):
+        return [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
+
+    cv2.rectangle(_fbf, *_fbpx(11, 3, 15, 7), (105, 105, 105), -1)
+    cv2.rectangle(_fbf, *_fbpx(3, 8, 8, 13), (140, 90, 35), -1)
+    cv2.rectangle(_fbf, *_fbpx(8, 9, 11, 14), (140, 90, 35), -1)
+    _fbo = [{"name": n, "polygon": _fbrect(*r), "components": [], "color": c,
+             "center": coordinate_name(int((r[0] + r[2]) / 2), int((r[1] + r[3]) / 2))}
+            for n, r, c in (("gray cloth", (11, 3, 15, 7), "gray"),
+                            ("blue cloth 1", (3, 8, 8, 13), "blue"),
+                            ("blue cloth 2", (8, 9, 11, 14), "blue"))]
+    _fbl = []
+    for _k in (2, 1, 0):
+        _cl, _rw = re.match(r"([A-Z]+)(\d+)", _fbo[_k]["center"]).groups()
+        _fbl += [f"goto_coordinate = {_cl}, {_rw}", "pickup", "goto_coordinate = S, 3", "keep"]
+    _fbplan = "\n".join(f"{n + 1}. {ln}" for n, ln in enumerate(_fbl + ["task_completed"]))
+    _fbt = "put the clothes in the basket"
+    _fbp, _fbnotes, _fbflag = fabric_pickups(_fbplan, _fbo, _fbf, _vgrid, _fbt)
+    _fbpi = []
+    _GRIP_TRIAL.quiet = True
+    try:
+        _fbp2, _ = enforce_gripper_targets(_fbp, _fbo, _fbt, pick_index=_fbpi)
+    finally:
+        _GRIP_TRIAL.quiet = False
+    _fbspec = look_first_specs(_fbp2, _fbo, _fbflag, _fbf, _vgrid, _fbpi)
+    _fbc = parse_plan_commands(_fbp2)
+    _fbat = [k for k, c in enumerate(_fbc) if _bare_step(c) == "pickup"]
+    _fbcell = _cell_before(_fbc, _fbat[1]) if len(_fbat) == 3 else None
+    check_top(_fbflag == [2] and _fbpi == [1, 2, 0]
+              and _fbo[0].get("fabric_group") is None
+              and _fbo[1].get("fabric_group") is not None
+              and _fbo[1].get("fabric_group") == _fbo[2].get("fabric_group")
+              and list(_fbspec) == [_fbcell] and _fbspec[_fbcell]["name"] == "blue cloth 2"
+              and _fbspec[_fbcell]["with"] == "blue cloth 1",
+              f"two touching blue cloths: the one holding their fabric's middle-left was not "
+              f"picked up first with the other looked at first: flagged {_fbflag}, order "
+              f"{_fbpi}, looks {list(_fbspec)}, notes {_fbnotes}")
+    def _fbland(col, row):
+        lx, ly = micro_land_cells()
+        return _seen_from_true(col + 0.5 + lx, row + 0.5 + ly)
+
+    def _fbnear(a, b):
+        return a is not None and math.hypot(a[0] - b[0], a[1] - b[1]) <= 0.02
+
+    _fbg = [geometric_grip(o, reachable_cells()) for o in _fbo]
+    check_top(_fbnear(_fbg[1], _fbland(3, 10)) and _fbnear(_fbg[2], _fbland(8, 11)),
+              f"two touching cloths of one colour were not each gripped at the leftmost of "
+              f"their own middle row: {_fbg}")
+    _fbshape = {
+        "a flap reaching left at the top": [(6, 8), (12, 8), (12, 15), (6, 15), (6, 9.5),
+                                            (3, 9.5), (3, 8)],
+        "a flap reaching left at the bottom": [(6, 8), (12, 8), (12, 15), (3, 15), (3, 13.5),
+                                               (6, 13.5)],
+        "a left side leaning out to the bottom-left corner": [(7, 8), (12, 8), (12, 15),
+                                                              (3, 15)],
+        "a lump on the top-left of a crumpled cloth": [(5, 8), (7, 7.6), (8, 8.4), (12, 8),
+                                                       (12, 15), (6, 15), (6.2, 12),
+                                                       (6, 9.6), (4.5, 9.2)]}
+    _fbwant = {"a flap reaching left at the top": 6,
+               "a flap reaching left at the bottom": 6,
+               "a left side leaning out to the bottom-left corner": 5,
+               "a lump on the top-left of a crumpled cloth": 6}
+    _fbgot = {}
+    for _n, _poly in _fbshape.items():
+        _g = geometric_grip({"name": "cloth", "polygon": _poly, "components": [],
+                             "center": "H8"}, reachable_cells())
+        _ys = [q[1] for q in _poly]
+        _fbgot[_n] = _g
+        _row = math.floor((min(_ys) + max(_ys)) / 2)
+        check_top(_fbnear(_g, _fbland(_fbwant[_n], _row)),
+                  f"{_n}: not gripped at the leftmost of its middle row (row {_row}, "
+                  f"column {_fbwant[_n]}): {_g}")
+    _ffr = np.full((1000, 1000, 3), _fbb, np.uint8)
+    cv2.rectangle(_ffr, *_fbpx(4, 8, 9, 13), (140, 90, 35), -1)
+    cv2.rectangle(_ffr, *_fbpx(4.85, 8, 5.15, 13), (70, 45, 18), -1)
+    _ffo = {"name": "blue cloth", "polygon": _fbrect(5.2, 8, 9, 13), "components": [],
+            "center": "H11"}
+    _ffl = [_ffo, {"name": "dustpan", "polygon": _fbrect(13, 3, 18, 8), "components": [],
+                   "center": "P6"}]
+    _fffill = fabric_fill(board_lab(_ffr, _vgrid), _ffo, _ffl)
+    _ffxs = [q[0] for poly in _fffill for q in poly]
+    _ffown = geometric_grip(_ffo, reachable_cells())
+    _ffg = geometric_grip(dict(_ffo, fabric_fill=_fffill, fabric_fill_of=outline_key(_ffo)),
+                          reachable_cells())
+    _ffstale = geometric_grip(dict(_ffo, polygon=_fbrect(5.25, 8, 9, 13), fabric_fill=_fffill,
+                                   fabric_fill_of=outline_key(_ffo)), reachable_cells())
+    check_top(bool(_fffill) and min(_ffxs) < 4.15 and max(_ffxs) <= 5.4
+              and _ffg is not None and _ffown is not None and abs(_ffg[1] - _ffown[1]) < 1e-6
+              and _ffown[0] - 1.5 < _ffg[0] <= _ffown[0] - 0.9
+              and _ffg[0] >= 4.0 - GRIP_LAND_OFF - 0.05
+              and _ffstale is not None and abs(_ffstale[0] - _ffown[0]) < 0.1,
+              f"a cloth whose outline stops at a dark fold was not gripped at its fabric's real "
+              f"left edge on its middle row: fill x {min(_ffxs or [0]):.2f}-"
+              f"{max(_ffxs or [0]):.2f}, grip {_ffg}, outline only {_ffown}, moved outline "
+              f"{_ffstale}")
+    _ffnb = [_ffo, {"name": "blue cloth 2", "polygon": _fbrect(4, 8, 5.2, 13), "components": [],
+                    "center": "E11"}]
+    _fftint = _ffr.copy()
+    cv2.rectangle(_fftint, *_fbpx(4, 8, 5.2, 13), (40, 150, 190), -1)
+    check_top(not fabric_fill(board_lab(_ffr, _vgrid), _ffo, _ffnb)
+              and not fabric_fill(board_lab(_fftint, _vgrid), _ffo, _ffl)
+              and not fabric_fill(board_lab(_fbf, _vgrid), _fbo[1], _fbo),
+              "a cloth's outline was filled with another cloth's fabric, another tint, or "
+              "fabric its outline already holds")
+    _ffplan = ("1. goto_coordinate = H, 11\n2. pickup\n3. goto_coordinate = P, 6\n4. keep\n"
+               "5. Task_Completed")
+    _ffobjs = [dict(_ffo), dict(_ffl[1])]
+    fabric_pickups(_ffplan, _ffobjs, _ffr, _vgrid, "put the cloth in the dustpan")
+    check_top(bool(_ffobjs[0].get("fabric_fill"))
+              and _fbnear(geometric_grip(_ffobjs[0], reachable_cells()), _ffg),
+              f"the photo check did not give the picked cloth its fabric past the fold: "
+              f"{geometric_grip(_ffobjs[0], reachable_cells())}")
+    _fbgone = _fbf.copy()
+    cv2.rectangle(_fbgone, *_fbpx(3, 8, 11, 14), _fbb, -1)
+    _fbhalf = _fbf.copy()
+    cv2.rectangle(_fbhalf, *_fbpx(3, 8, 8, 13), _fbb, -1)
+    _fbseen = ([fabric_still_there(x, _vgrid, _fbspec[_fbcell]) for x in (_fbf, _fbhalf, _fbgone)]
+               if _fbcell in _fbspec else [])
+    check_top(_fbseen == [True, True, False],
+              f"the look before a pickup did not tell there / still there / bare: {_fbseen}")
+    _fbrun = PlanRunner()
+    _fbrun.load(_fbp2, look_first=_fbspec)
+    _fbrun.on_look = lambda cell: cell in _fbspec
+    _fbrun._advance = lambda state: None
+    _fbskip = []
+    for _k in _fbat:
+        _fbrun.index = _k - 1
+        _fbskip.append(_fbrun._look_skips(AppState()))
+    check_top(_fbskip == [False, True, False] and _fbrun.index == _fbat[2] - 1
+              and _fbrun._look_skips(AppState()) is False,
+              f"the run did not leave out just the move of a cloth that came up already: "
+              f"{_fbskip}")
+    _fbrun.index = _fbat[1] - 1
+    _fbrun._looked = None
+    _fbrun._look_skips(AppState())
+    check_top(_bare_step(_fbrun.commands[_fbrun.index]) == "keep"
+              and _fbrun.index == _fbat[1] + 2,
+              f"a left-out move did not end at its keep: step {_fbrun.index}")
+    _fbrun.load(_fbp2)
+    check_top(_fbrun.look_first == {},
+              "a plan loaded without looks kept the last plan's looks before its pickups")
+    _fbrng = np.random.default_rng(5)
+    _fbbad, _fbblocked = [], []
+    _GRIP_TRIAL.quiet = True
+    try:
+        for _t in range(60):
+            _w, _h = _fbrng.uniform(2.0, 6.0), _fbrng.uniform(5.0, 9.0)
+            _cx = _fbrng.uniform(8.0 + _w / 2, 19.0 - _w / 2)
+            _cy = _fbrng.uniform(1.0 + _h / 2, 16.0 - _h / 2)
+            _l, _t0, _b0 = _cx - _w / 2, _cy - _h / 2, _cy + _h / 2
+            _fl = _fbrng.uniform(1.0, 2.5)
+            _poly = {0: _fbrect(_l, _t0, _cx + _w / 2, _b0),
+                     1: [(_l, _t0), (_cx + _w / 2, _t0), (_cx + _w / 2, _b0), (_l, _b0),
+                         (_l, _t0 + _h / 4), (_l - _fl, _t0 + _h / 4), (_l - _fl, _t0)],
+                     2: [(_l, _t0), (_cx + _w / 2, _t0), (_cx + _w / 2, _b0), (_l - _fl, _b0),
+                         (_l - _fl, _b0 - _h / 4), (_l, _b0 - _h / 4)]}[_t % 3]
+            _ob = {"name": "cloth", "components": [], "center": coordinate_name(int(_cx), int(_cy)),
+                   "polygon": _poly}
+            _bl = []
+            for _b in range(int(_fbrng.integers(1, 4))):
+                _by = _fbrng.uniform(_cy - _h / 2, _cy + _h / 2)
+                _bx = _cx - _w / 2 - _fbrng.uniform(0.3, 1.5)
+                _bl.append({"name": f"box {_b}", "components": [],
+                            "center": coordinate_name(max(0, int(_bx)), int(_by)),
+                            "polygon": _fbrect(_bx - 0.6, _by - 0.7, _bx + 0.6, _by + 0.7)})
+            _g0 = geometric_grip(_ob, reachable_cells())
+            if _g0 is None:
+                continue
+            _g1 = clear_approach_grip(_ob, 0, _g0, [_ob] + _bl, [(0, 0)] * (1 + len(_bl)),
+                                      report=_fbblocked)
+            _row = micro_macro_cell(micro_true_point(_l + GRIP_EDGE_IN, _cy))[1]
+            if (_g1 is not _g0 or micro_macro_cell(micro_true_point(*_g1))[1] != _row
+                    or not (_l - GRIP_LAND_OFF - 0.01 <= _g1[0] <= _l + 1.0)):
+                _fbbad.append((_t % 3, round(_l, 2), round(_cy, 2), round(_h, 2), _g1, _row))
+    finally:
+        _GRIP_TRIAL.quiet = False
+    check_top(not _fbbad and len(_fbblocked) >= 5,
+              f"a grip was not the leftmost of the middle row, or was moved off it: "
+              f"{_fbbad[:3]} ({len(_fbblocked)} blocked ways down reported)")
+    _fbdir = tempfile.mkdtemp()
+    _fbkeep = globals()["BOARDS_DIR"]
+    globals()["BOARDS_DIR"] = _fbdir
+    _fbsaved, _fbrep = [], []
+    try:
+        _fbjob = type("_FBJob", (), {})()
+        _fbjob.board_case = board_case_of(_ks, _kn, _vgrid, {})
+        _fbjob.objects, _fbjob.plan = planner_objects(_ks, _kn, _vgrid), _fbplan
+        _fbjob.look_first, _fbjob.fabric_notes = {}, []
+        save_board_case(_fbjob, _fbt)
+        _fbt0 = time.time()
+        while time.time() - _fbt0 < 5 and not _fbsaved:
+            time.sleep(0.05)
+            _fbsaved = [d for d in os.listdir(_fbdir)
+                        if os.path.isfile(os.path.join(_fbdir, d, "board.pkl"))]
+        if _fbsaved:
+            _fbrep = board_replay_one(os.path.join(_fbdir, _fbsaved[0], "board.pkl"))
+    finally:
+        globals()["BOARDS_DIR"] = _fbkeep
+        shutil.rmtree(_fbdir, ignore_errors=True)
+    check_top(len(_fbsaved) == 1 and [r[:2] for r in (_fbrep or {}).get("objects", ())]
+              == [[str(o["name"]), str(o["center"])] for o in _fbjob.objects],
+              f"a task's board was not kept as a test case that runs again the same: "
+              f"{_fbsaved} {_fbrep}")
+
     _saved_settings = copy.deepcopy(HOSX_EMBEDDED_STATE.get("settings") or {})
     _saved_auto = globals()["ERR_AUTO"]
     _saved_im = globals()["INTERACTIVE_MODE"]
@@ -79142,6 +83229,26 @@ def _run_single_file_self_test_impl():
     _sw = _pc[28, 20 + _tw - 14 - 30].astype(int)
     check_top(abs(_sw[0] - _sw[2]) < 30,
               f"the Repeated Tasks button's switch is not off ({_sw})")
+    _dw = diffusion_toggle_width()
+    draw_diffusion_toggle(_pc, (20, 6, 20 + _dw, 50), True)
+    _sw = _pc[28, 20 + _dw - 14 - 30].astype(int)
+    check_top(100 < _dw < 400 and _sw[0] > _sw[2] + 100,
+              f"the Diffusion model switch is not on ({_dw} px, {_sw})")
+    draw_diffusion_toggle(_pc, (20, 6, 20 + _dw, 50), False)
+    _sw = _pc[28, 20 + _dw - 14 - 30].astype(int)
+    check_top(abs(_sw[0] - _sw[2]) < 30,
+              f"the Diffusion model switch is not off ({_sw})")
+    for _bw in (960, 1100, 1280, 1600):
+        _sl = top_bar_slots(_bw)
+        _sd, _sv, _st = _sl["diffusion"], _sl["vision"], _sl["theme"]
+        check_top(_sv[2] < _sd[0] and _sd[2] < _st[0] and _sl["right_x0"] == _sv[0]
+                  and _sd[2] - _sd[0] >= diffusion_toggle_width(DIFFUSION_SHORT, "")
+                  and _sl["camera_max"] >= _sl["camera_floor"],
+                  f"the Diffusion model switch in the top bar at {_bw}: {_sl}")
+    _sd = top_bar_slots(1280)["diffusion"]
+    check_top(_sd[2] - _sd[0] == _dw and top_bar_slots(960)["camera_label"] == "Main view",
+              "the Diffusion model switch lost its BETA tag on a wide window, or "
+              "took the camera's label at 960")
 
     print(f"[blur_band] {checks_top} checks passed")
 
@@ -79258,9 +83365,10 @@ def _run_single_file_self_test_impl():
                                                  "lift_extra_s": 3.5}}, settings_file)
             load_auto_gripper_timing_settings(AUTO_GRIPPER_SETTINGS_PATH)
             check(AUTO_PICKUP_HU_SCALE == 1.0 and AUTO_LIFT_EXTRA_S == 3.5
-                  and defaults["lift_extra_s"] == 3.0,
+                  and defaults["lift_extra_s"] == 3.0 and PICKUP_LIFT_EXTRA_S == 7.0
+                  and defaults["pickup_lift_extra_s"] == 7.0,
                   f"the lift settings: scale {AUTO_PICKUP_HU_SCALE}, extra "
-                  f"{AUTO_LIFT_EXTRA_S}")
+                  f"{AUTO_LIFT_EXTRA_S}, a pickup's {PICKUP_LIFT_EXTRA_S}")
     finally:
         AUTO_GRIPPER_SETTINGS_PATH = original_auto_gripper_path
         for name, value in original_auto_timing_values.items():
@@ -79309,9 +83417,10 @@ def _run_single_file_self_test_impl():
         hu_sent_at = clock.now
         check(fake.commands[-1][1] == "hu", "hu was not sent after g90")
         planned_raise = panel.auto_grip_up_until - hu_sent_at
-        check(abs(planned_raise - (descent * AUTO_PICKUP_HU_SCALE + AUTO_LIFT_EXTRA_S)) < 1e-6,
+        check(abs(planned_raise - (descent * AUTO_PICKUP_HU_SCALE + PICKUP_LIFT_EXTRA_S)) < 1e-6
+              and PICKUP_LIFT_EXTRA_S == 7.0,
               f"hu was scheduled for {planned_raise:.3f}s, not the {descent:.3f}s "
-              f"hd and {AUTO_LIFT_EXTRA_S:g} s more")
+              f"hd and {PICKUP_LIFT_EXTRA_S:g} s more")
         advance(planned_raise + 0.05)
         advance(AUTO_ACTION_GAP_S)
         commands = [command for _, command in fake.commands]
@@ -79431,7 +83540,7 @@ def _run_single_file_self_test_impl():
         check(commands == ["g0", "hd", "s", "hu"] and not panel.offset_failed
               and panel.offset_phase == "safety_lift",
               f"a descent without BELOW did not stop, then lift the head: {commands}")
-        for _ in range(int(HEAD.lift_time() / 0.5) + 4):
+        for _ in range(int(HEAD.lift_time(extra=PICKUP_LIFT_EXTRA_S) / 0.5) + 4):
             advance(0.5)
         commands = [command for _, command in fake.commands]
         check(commands == ["g0", "hd", "s", "hu", "s"] and HEAD.is_up(clock.now),
@@ -79550,12 +83659,12 @@ def _run_single_file_self_test_impl():
             _plan = panel.auto_grip_up_until - clock.now
             if released:
                 panel.note_rx(b"LIMIT_CHANGED:RELEASED | POSITION:ABOVE\n")
-            for _ in range(100):
+            for _ in range(int((_plan + 2.0) / 0.1)):
                 advance(0.1)
             _sent = [c for _, c in fake.commands]
             if released:
                 check(abs(_jd - 5.0) < 1e-6 and _sent == ["hd", "g90", "hu", "s"]
-                      and abs(_plan - (5.0 + AUTO_LIFT_EXTRA_S)) < 1e-6 and not panel.offset_failed
+                      and abs(_plan - (5.0 + PICKUP_LIFT_EXTRA_S)) < 1e-6 and not panel.offset_failed
                       and HEAD.is_up(clock.now),
                       f"a pickup the joystick had already taken down: {_jd:.2f}s "
                       f"down, {_sent}, hu {_plan:.2f}s, {panel.last_msg}")
@@ -79660,17 +83769,17 @@ def _run_single_file_self_test_impl():
         clock.now += 2.0
         plunge.tick()
         plunge.note_rx(b"A_DONE:POS_DEG:90.0\n")
-        for _ in range(300):
+        for _ in range(int((PICKUP_AFTER_G90_S + PICKUP_LIFT_EXTRA_S + 5.0) / 0.05)):
             clock.now += 0.05
             plunge.tick()
         commands = [c for _, c in fake.commands]
         check(commands == ["hd", "g90", "hu", "s"],
               f"the runner's pickup ran {commands}")
         times = [at for at, _ in fake.commands]
-        check(abs((times[3] - times[2]) - (0.7 * AUTO_PICKUP_HU_SCALE + AUTO_LIFT_EXTRA_S)) < 0.06
+        check(abs((times[3] - times[2]) - (0.7 * AUTO_PICKUP_HU_SCALE + PICKUP_LIFT_EXTRA_S)) < 0.06
               and abs((times[2] - times[1]) - (2.0 + PICKUP_AFTER_G90_S)) < 0.06,
-              f"the runner's pickup did not wait 5 s after g90 and lift 3 s more: "
-              f"{fake.commands}")
+              f"the runner's pickup did not wait 5 s after g90 and lift "
+              f"{PICKUP_LIFT_EXTRA_S:g} s more: {fake.commands}")
 
         clock.now = 700.0
         fake.commands = []
@@ -80971,8 +85080,9 @@ def _run_single_file_self_test_impl():
         _brush = _ob("brush", [(2, 2), (6, 2), (6, 5), (4.6, 5), (4.6, 9),
                                (3.4, 9), (3.4, 5), (2, 5)])
         _g = geometric_grip(_brush, near=(4.55, 7.0))
-        check(_g is not None and abs(_g[0] - 2.4) < 0.2 and abs(_g[1] - 3.5) < 0.3,
-              f"a one-piece brush is not gripped on its left side: {_g}")
+        check(_g is not None and 5.0 <= _g[1] <= 6.0
+              and 3.4 - GRIP_LAND_OFF <= _g[0] <= 4.4 and grip_distance(_brush, _g) == 0.0,
+              f"a one-piece brush is not gripped at the leftmost of its middle row: {_g}")
         _far = geometric_grip(_brush, near=(9.0, 9.0))
         check(_far is not None and abs(_far[0] - _g[0]) < 0.2,
               f"a point off the object moved the grip: {_far}")
@@ -80982,8 +85092,9 @@ def _run_single_file_self_test_impl():
                    "polygon": [(3.4, 5), (4.6, 5), (4.6, 9), (3.4, 9)]}
         _parts = _ob("brush", _brush["polygon"], comps=[_head, _handle])
         _gh = geometric_grip(_parts, part="handle")
-        check(_gh is not None and abs(_gh[0] - 3.8) < 0.2 and abs(_gh[1] - 7.0) < 0.3,
-              f"a named handle is not gripped on its left side: {_gh}")
+        check(_gh is not None and 6.0 <= _gh[1] <= 8.0
+              and 3.4 - GRIP_LAND_OFF <= _gh[0] <= 4.0 and grip_distance(_handle, _gh) == 0.0,
+              f"a named handle is not gripped at the leftmost of its middle row: {_gh}")
         _gp = geometric_grip(_parts)
         check(_gp is not None and abs(_gp[0] - 2.4) < 0.2 and abs(_gp[1] - 3.5) < 0.3,
               f"a brush with a handle part is not gripped by its bristles: {_gp}")
@@ -81435,6 +85546,8 @@ def turn_checks():
           and "glass" not in block and "book" not in block
           and turn_recipe_text([glass, book]) == "",
           f"the TURNS block: {block!r}")
+    check(turn_recipe_text([dict(pen, name="blue cloth"), dict(ruler, name="shirt")]) == "",
+          "a cloth or a garment was given turn lines")
 
     _rc = parse_coordinate(ruler["center"])
     _at = coordinate_name(*_rc)
@@ -81679,8 +85792,9 @@ def turn_checks():
 def run_single_file_self_test():
     """Run tests with settings writes isolated from the application folder."""
     global AUTO_GRIPPER_SETTINGS_PATH, ERR_SAVE_CHECKS, PLANNER_SKILLS_DIR, PLANNER_SKILLS_LOG
-    global TAG_SHAPE_PATH
+    global TAG_SHAPE_PATH, BOARDS_DIR
     tag_path = TAG_SHAPE_PATH
+    boards_dir = BOARDS_DIR
     original_path = AUTO_GRIPPER_SETTINGS_PATH
     skill_paths = (PLANNER_SKILLS_DIR, PLANNER_SKILLS_LOG)
     ERR_SAVE_CHECKS = False
@@ -81689,12 +85803,198 @@ def run_single_file_self_test():
         PLANNER_SKILLS_DIR = os.path.join(temp_dir, "planner-skills")
         PLANNER_SKILLS_LOG = os.path.join(temp_dir, "planner-skills.log")
         TAG_SHAPE_PATH = os.path.join(temp_dir, "tag-shape.json")
+        BOARDS_DIR = os.path.join(temp_dir, "boards")
         try:
             _run_single_file_self_test_impl()
         finally:
             AUTO_GRIPPER_SETTINGS_PATH = original_path
             PLANNER_SKILLS_DIR, PLANNER_SKILLS_LOG = skill_paths
             TAG_SHAPE_PATH = tag_path
+            BOARDS_DIR = boards_dir
+
+
+BOARDS_DIR = os.path.join(DATA_DIR, "boards")
+BOARDS_KEEP = 200
+
+
+def board_case_of(snap, namer, grid, kw=None):
+    """What planner_objects was given for a task -- outlines, tracker IDs,
+    nesting, names and the namer's notes -- to save with the board's photo
+    (save_board_case) and run again later (--board-replay)."""
+    try:
+        return {"objects": [[np.asarray(c, np.int32) for c in o] for o in snap["objects"]],
+                "ids": list(snap["ids"]), "parents": list(snap["parents"]),
+                "box": list(snap.get("box") or grid.box),
+                "grid": (grid.frame_width, grid.frame_height, list(grid.box)),
+                "names": {t: namer.names.get(t) for t in snap["ids"] if t in namer.names},
+                "info": {t: dict(namer.info.get(t) or {}) for t in snap["ids"]},
+                "kw": dict(kw or {}), "frame": snap.get("frame")}
+    except Exception as e:
+        print(f"[boards] the board could not be kept ({e})")
+        return None
+
+
+def save_board_case(job, task=""):
+    """Every planned task's board kept as a test case in BOARDS_DIR (user,
+    2026-12-15: a fix tested on real boards, not only made-up ones): the
+    photo (board.png), what planner_objects was given and what HOS X made
+    of it -- the object list, the plan, each pickup's grip -- in board.pkl.
+    The newest BOARDS_KEEP are kept. Run them again with --board-replay."""
+    case = getattr(job, "board_case", None)
+    if not case or case.get("frame") is None:
+        return
+    try:
+        case = dict(case)
+        frame = case.pop("frame")
+        objs = [o for o in job.objects or () if isinstance(o, dict)]
+        reach = reachable_cells()
+        case.update({"task": str(task or ""), "plan": str(job.plan or ""),
+                     "plan_in": str(getattr(job, "plan_in", "") or ""),
+                     "rows_bottom_up": bool(ROW_BOTTOM_UP),
+                     "list": [{k: v for k, v in o.items() if k in (
+                         "name", "center", "touches", "polygon", "color", "desc",
+                         "components", "fabric_group", "look_with")}
+                              for o in objs],
+                     "grips": [[str(o.get("name")), list(geometric_grip(o, reach) or ())]
+                               for o in objs],
+                     "look_first": dict(job.look_first or {}),
+                     "fabric_notes": list(job.fabric_notes or []),
+                     "saved": time.strftime("%Y-%m-%d %H:%M:%S")})
+    except Exception as e:
+        print(f"[boards] the board could not be kept ({e})")
+        return
+
+    folder = getattr(job, "board_folder", None)
+    if not folder:
+        now = time.time()
+        folder = os.path.join(BOARDS_DIR, time.strftime("%Y%m%d-%H%M%S", time.localtime(now))
+                              + f"-{int(now * 1000) % 1000:03d}")
+        job.board_folder = folder
+
+    def write():
+        import pickle
+        try:
+            os.makedirs(folder, exist_ok=True)
+            cv2.imwrite(os.path.join(folder, "board.png"), frame)
+            with open(os.path.join(folder, "board.pkl"), "wb") as f:
+                pickle.dump(case, f)
+            kept = sorted(d for d in os.listdir(BOARDS_DIR)
+                          if os.path.isfile(os.path.join(BOARDS_DIR, d, "board.pkl")))
+            for old in kept[:-BOARDS_KEEP]:
+                shutil.rmtree(os.path.join(BOARDS_DIR, old), ignore_errors=True)
+            print(f"[boards] this board is kept as a test case: {folder}")
+        except Exception as e:
+            print(f"[boards] the board could not be saved ({e})")
+
+    threading.Thread(target=write, daemon=True).start()
+
+
+def board_replay_one(path):
+    """One saved board (board.pkl beside its board.png) through HOS X
+    again, no model call: the object list from the same outlines and names,
+    then HOS X's own fixes to the plan the planner wrote for it
+    (AIJob._fix_plan: placements, the photo check of the cloths, grips,
+    pickup order, the looks before pickups). -> {"objects": [[name, centre,
+    grip cell]], "pickups": [[object, cell, looked at first]]}."""
+    import pickle
+    with open(path, "rb") as f:
+        case = pickle.load(f)
+    frame = cv2.imread(os.path.join(os.path.dirname(path), "board.png"))
+    w, h, box = case["grid"]
+    grid = Grid(w, h, list(box), square_cells=False)
+    snap = {"frame": frame, "objects": case["objects"], "ids": case["ids"],
+            "parents": case["parents"], "box": case["box"]}
+    namer = ObjectNamer()
+    namer.names = {t: n for t, n in case["names"].items() if n}
+    namer.info = {t: dict(v) for t, v in case["info"].items()}
+    job = AIJob(None, case.get("task") or "", "")
+    was = ROW_BOTTOM_UP
+    set_row_origin(case.get("rows_bottom_up", True))
+    try:
+        return _board_replay_run(case, frame, grid, snap, namer, job)
+    finally:
+        set_row_origin(was)
+
+
+def _board_replay_run(case, frame, grid, snap, namer, job):
+    """board_replay_one's run, with the board's own row names."""
+    import contextlib
+    task = case.get("task") or ""
+    with contextlib.redirect_stdout(io.StringIO()):
+        objs = name_by_task(planner_objects(snap, namer, grid, **case.get("kw", {})), task)
+        resolve_overlaps(objs)
+        disambiguate_names(objs)
+        if is_fold_task(task):
+            objs = add_cloth_corners(objs)
+        objs = add_derived_parts(objs, fold=is_fold_task(task))
+        add_contact_notes(objs)
+        job.objects, job.snap, job.grid = objs, {"frame": frame}, grid
+        job.plan = case.get("plan_in") or case.get("plan") or ""
+        job._fix_plan(None, case.get("task") or "")
+    reach = reachable_cells()
+    out = {"objects": [], "pickups": []}
+    for o in objs:
+        g = geometric_grip(o, reach)
+        cell = micro_macro_cell(micro_true_point(*g), reach) if g is not None else None
+        out["objects"].append([str(o.get("name")), str(o.get("center")),
+                               coordinate_name(*cell) if cell else ""])
+    cmds = parse_plan_commands(job.plan)
+    for n, k in enumerate(k for k, c in enumerate(cmds) if _bare_step(c) == "pickup"):
+        cell = _cell_before(cmds, k) or ""
+        what = job.picked[n] if n < len(job.picked or ()) else None
+        out["pickups"].append([str(what or "?"), cell, cell in (job.look_first or {})])
+    return out
+
+
+def run_board_replay(argv):
+    """--board-replay [folder ...] [--save out.json] [--compare old.json]:
+    every saved board (save_board_case; none given is every one in
+    BOARDS_DIR) through the object list and grips again, no model call --
+    one line per board, and with --compare the boards whose list or grips
+    changed since that saved run."""
+    args = list(argv[argv.index("--board-replay") + 1:])
+    opts = {}
+    for flag in ("--save", "--compare"):
+        if flag in args:
+            k = args.index(flag)
+            opts[flag] = args[k + 1] if k + 1 < len(args) else ""
+            del args[k:k + 2]
+    files = []
+    for root in args or [BOARDS_DIR]:
+        if os.path.isfile(os.path.join(root, "board.pkl")):
+            files.append(os.path.join(root, "board.pkl"))
+        elif os.path.isdir(root):
+            files += sorted(os.path.join(root, d, "board.pkl") for d in os.listdir(root)
+                            if os.path.isfile(os.path.join(root, d, "board.pkl")))
+    if not files:
+        print(f"No saved boards in {', '.join(args or [BOARDS_DIR])}.")
+        return
+    got, failed = {}, 0
+    for path in files:
+        key = os.path.basename(os.path.dirname(path))
+        try:
+            got[key] = board_replay_one(path)
+        except Exception as e:
+            failed += 1
+            print(f"{key}: could not be run again ({e})")
+            continue
+        print(f"{key}: " + "; ".join(f"{n} at {c}, grip {g or '-'}"
+                                     for n, c, g in got[key]["objects"]))
+        if got[key]["pickups"]:
+            print("  pickups: " + "; ".join(f"{n} at {c}{' (looked at first)' if lf else ''}"
+                                             for n, c, lf in got[key]["pickups"]))
+    if opts.get("--save"):
+        with open(opts["--save"], "w") as f:
+            json.dump(got, f, indent=1)
+        print(f"Saved to {opts['--save']}.")
+    if opts.get("--compare"):
+        with open(opts["--compare"]) as f:
+            old = json.load(f)
+        diff = [k for k in got if k in old and old[k] != got[k]]
+        for k in diff:
+            print(f"CHANGED {k}:\n  was {old[k]}\n  now {got[k]}")
+        print(f"{len(diff)} of {len([k for k in got if k in old])} boards changed.")
+    print(f"{len(got)} board(s) run again, {failed} failed.")
 
 
 def run_err_replay(argv):
@@ -82076,6 +86376,8 @@ if __name__ == "__main__":
         run_single_file_self_test()
     elif "--err-replay" in sys.argv:
         run_err_replay(sys.argv)
+    elif "--board-replay" in sys.argv:
+        run_board_replay(sys.argv)
     elif "--alpha-flux" in sys.argv:
         run_alpha_flux(sys.argv)
     elif "--initials" in sys.argv:

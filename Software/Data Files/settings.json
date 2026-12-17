@@ -1,0 +1,23 @@
+{
+  "automatic_gripper": {
+    "action_gap_s": 1.0,
+    "action_timeout_s": 90.0,
+    "command_delay_s": 1.0,
+    "g90_settle_s": 0.5,
+    "height_pulse_s": 0.1,
+    "lift_extra_s": 3.0,
+    "p3_timeout_s": 8.0,
+    "pickup_coil_s": 0.5,
+    "pickup_hd_timeout_s": 25.0,
+    "pickup_hu_scale": 1.0,
+    "pickup_hx_duration_s": 1.0,
+    "pickup_lift_extra_s": 7.0,
+    "press_duration_s": 3.0,
+    "press_hu_backoff_s": 0.2,
+    "pretask_hu_s": 5.0,
+    "pretask_open_s": 3.0,
+    "release_hu_duration_s": 3.0,
+    "retry_delay_s": 1.0,
+    "tof_same_mm": 5.0
+  }
+}

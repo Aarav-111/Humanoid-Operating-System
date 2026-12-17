@@ -9,7 +9,7 @@
 ### 14 December: HOS X launch is coming
 - HOS X is getting ready for launch: our biggest launch yet.
 - HOS X adds **3D manipulation**.
-- HOS X scores **59%** on HOS-BT (L2, real hardware), about double HOS 1.5 (29.8%).
+- HOS X scores **59%** on HOS-BT (L2, real hardware), more than double HOS 1.5 (25.4%).
 - Team: Aarav J. (Lead), Siyona C. (Co-Lead), Mathew T. (Systems Engineer).
 
 ### 6 December: Independent re-run, newsletter moves to Substack
@@ -55,7 +55,7 @@
 - Hardware guide v2.5 written for OSHWA certification (CC BY-SA 4.0 docs, CERN-OHL-S-2.0 hardware).
 
 ### 21 October: HOS 1.5 benchmarked on HOS-BT
-- HOS 1.5 scored **29.8%** on HOS-BT L2 (real hardware).
+- HOS 1.5 scored **25.4%** on HOS-BT L2 (real hardware).
 
 ### 17 to 19 October: MIT License, HOS X preview
 - HOS is now under the standard **MIT License**.

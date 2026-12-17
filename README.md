@@ -30,7 +30,7 @@
 | --- | --- | --- |
 | **LIBERO-PRO** | **93.8%** for K9D-v2: all 10,000 official episodes, every task counted. Rank 1 under the full official protocol | [Write-up](Benchmarks/LIBERO-PRO/K9D-v2/README.md) · [Data](https://huggingface.co/datasets/Aarav111/HOS-LIBERO-Pro-Results) |
 | **MMRO** | **99%** for K5D (a self-administered run in the K5D simulator) | [Questions](Benchmarks/MMRO/Dataset/MMRO_Questions.json) · [Answers](Benchmarks/MMRO/Dataset/K5D_Answers.json) |
-| **HOS-BT** | **59%** for HOS X and **29.8%** for HOS 1.5, on our own physical benchmark | [Score files](Benchmarks/HOS-BT/Score-Justification-and-Calculation) |
+| **HOS-BT** | **59%** for HOS X and **25.4%** for HOS 1.5, on our own physical benchmark | [Score files](Benchmarks/HOS-BT/Score-Justification-and-Calculation) |
 | **Cost** | A laptop and the robot assembly, which costs under ₹3,000 (about US$31). No GPU | [Hardware docs](Hardware/HOS-Documentation-v3.0.pdf) |
 
 ---
@@ -163,7 +163,7 @@ timeline
 | --- | --- | --- | --- |
 | HOS 0.9 | 21 Sep 2026 | Retired 30 Nov 2026 | First public launch |
 | HOS 1.0 | 2026 | Retired 30 Nov 2026 | No more fixes or support |
-| **HOS 1.5** | 11 Oct 2026 | **Current** | Task compilation, S1.5-SRC, Re-execute. HOS-BT: 29.8% |
+| **HOS 1.5** | 11 Oct 2026 | **Current** | Task compilation, S1.5-SRC, Re-execute. HOS-BT: 25.4% |
 | **HOS X** | Dec 2026 | **Launching** | Real-world applications, S(x)-Src. HOS-BT: 59% |
 | **K9D-v2** | 5 Dec 2026 | **Released** | The planner and skill system: 93.8% on LIBERO-PRO |
 | HOS-BT benchmark | 24 Nov 2026 | Released | Our own benchmark to compare HOS models |
@@ -318,7 +318,7 @@ HOS scored 99% on MMRO, the best benchmark for a robot's thinking. But MMRO does
 
 | Model | HOS-BT score (L2, real hardware) |
 | --- | :-: |
-| HOS 1.5 | **29.8%** |
+| HOS 1.5 | **25.4%** |
 | HOS X | **59%** |
 | HOS 2.0 | Not yet run |
 

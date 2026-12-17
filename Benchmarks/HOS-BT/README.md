@@ -586,7 +586,7 @@ Results will be added here as each run is finished. Only real, logged runs are a
 
 | Model | Composite score | Near-impossible | Hard (avg) | Super hard |
 | --- | --- | --- | --- | --- |
-| HOS 1.5 | **28.8%** | **3%** | **40%** | **21%** |
+| HOS 1.5 | **25.4%** | **4.7%** | **33.6%** | **21.7%** |
 | pi0.6 | 7.4% | 0% | 10% | 7% |
 | GR00T VLA | 3.4% | 0% | 5% | 2% |
 | OpenVLA | 2.0% | 0% | 3% | 1% |

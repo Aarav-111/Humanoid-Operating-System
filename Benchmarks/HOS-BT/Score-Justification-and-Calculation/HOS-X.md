@@ -4,7 +4,7 @@
 
 # HOS X: HOS-BT Results
 
-> **Final score: 59%.** The score to beat was **29.8%**, set by HOS 1.5.
+> **Final score: 59%.** The score to beat was **25.4%**, set by HOS 1.5.
 
 | | |
 | --- | --- |
@@ -13,7 +13,7 @@
 | **Level** | L2 Tabletop, real hardware |
 | **HOS-BT version** | 1.0 |
 | **Final score** | **59%** |
-| **Score to beat** | **29.8%** (HOS 1.5) |
+| **Score to beat** | **25.4%** (HOS 1.5) |
 
 ---
 
@@ -21,17 +21,17 @@
 
 | # | Task | Difficulty | HOS 1.5 | HOS X |
 | :-: | --- | :-: | :-: | :-: |
-| T1 | Sweeping | Hard | 53.3% | Details coming soon |
-| T2 | Mopping | Hard | 20% | Details coming soon |
+| T1 | Sweeping | Hard | 20% | Details coming soon |
+| T2 | Mopping | Hard | 15% | Details coming soon |
 | T3 | Washing utensils | Super hard | 16.7% | Details coming soon |
 | T4 | Cooking | Near-impossible | 1.3% | Details coming soon |
 | T5 | Washing clothes by machine | Hard | 40% | Details coming soon |
-| T6 | Folding and ironing clothes | Near-impossible | 13.3% | Details coming soon |
+| T6 | Folding and ironing clothes | Near-impossible | 8% | Details coming soon |
 | T7 | Sorting clothes into black and white | Hard | 66.7% | Details coming soon |
 | T8 | Cleaning the bathroom and toilet | Super hard | 26.7% | Details coming soon |
 | T9 | Dusting furniture and surfaces | Hard | 46.7% | Details coming soon |
 | T10 | Tidying up the board | Hard | 13.3% | Details coming soon |
-| | **HOS-BT score** | | **29.8%** | **59%** |
+| | **HOS-BT score** | | **25.4%** | **59%** |
 
 Per-task breakdown and full trial evidence coming soon.
 

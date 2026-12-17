@@ -15,7 +15,7 @@ The major and minor changes in HOS, from the first commit (22 December 2025) to 
 | A-series physical sims | Jun to Aug 2026 | A3-Terra kept | A1, A2, A2.6-Sol, A3-Terra |
 | HOS 0.9 | 21 Sep 2026 | Retired 30 Nov 2026 | First public launch |
 | HOS 1.0 | 26 Sep 2026 | Retired 30 Nov 2026 | First full release |
-| HOS 1.5 | 11 Oct 2026 | Current | Task compilation, S1.5-SRC. HOS-BT: 29.8% |
+| HOS 1.5 | 11 Oct 2026 | Current | Task compilation, S1.5-SRC. HOS-BT: 25.4% |
 | HOS X | Dec 2026 | Launching | Real-world applications, S(x)-Src. HOS-BT: 59% |
 | K9D-v1 | 30 Nov 2026 | Replaced | Planner and skill system: 88.3% on LIBERO-PRO |
 | K9D-v2 | 5 Dec 2026 | Current | 93.8% on LIBERO-PRO, rank 1 |
@@ -97,7 +97,7 @@ The major and minor changes in HOS, from the first commit (22 December 2025) to 
 - **Minor: Shell x with TMC2209 (14 Nov).** Sensorless Z contact detection. Passed 26 of 26 host tests but was not reliable on real hardware, so it was dropped.
 - **Major: Shell-x hardware (22 Nov).** New platform: Arduino Uno, CNC Shield V3, A4988 drivers on X, Y and Z. Firmware v0.20 and hardware docs v3.0.
 - **Minor: Precision gripper and Makers Asylum (23 Nov).** Back EMF positioning with 15 times fewer errors in physical accuracy. HOS backed by Makers Asylum. HOS 1.0 and earlier get a 7-day sunset.
-- **Major: HOS-BT benchmark (24 Nov).** Our own benchmark: 10 real household tasks, L2 tabletop. HOS 1.5 scores 29.8%. Robobench removed. HOS X moves to December 2026.
+- **Major: HOS-BT benchmark (24 Nov).** Our own benchmark: 10 real household tasks, L2 tabletop. HOS 1.5 scores 25.4%. Robobench removed. HOS X moves to December 2026.
 - **Minor: S(x) Preview 4 (25 Nov).** Limit switch, one-line serial commands, Vision AI once per task, simpler main UI.
 - **Minor: Shell-x firmware v0.46 to v0.48 (25 to 30 Nov).** Stepper gripper on the A axis, limit switch, joystick, G+ and G- gripper jog, GZ zero.
 - **Minor: External VLA baselines (30 Nov).** HOS-BT compared with pi0.6, GR00T and OpenVLA.
@@ -109,7 +109,7 @@ The major and minor changes in HOS, from the first commit (22 December 2025) to 
 
 - **Major: K9D-v2 on LIBERO-PRO (5 Dec).** 93.80% under the full official protocol, 10,000 episodes, rank 1. Videos of every episode, K9D-Sim, the paper "One Look Is All You Need", and the full dataset on Hugging Face.
 - **Minor: Paper submitted (5 Dec).** arXiv (cs.RO, cross-listed in cs.AI) and SSRN.
-- **Minor: HOS X final HOS-BT score (5 Dec).** 59%, about double HOS 1.5.
+- **Minor: HOS X final HOS-BT score (5 Dec).** 59%, more than double HOS 1.5.
 - **Minor: Docs and Community folders (5 Dec).**
 - **Minor: Alpha-Flux (6 Dec).** Live per-pixel flatness map: flat, slightly not flat, not flat.
 - **Minor: S(x) Preview 6 (6 Dec).** Initials menu, Alpha-Flux grades, Yes/No pop-up for a not-flat surface.

@@ -11,6 +11,6 @@
   <text x="80" y="395" font-size="24" fill="#a8a29e">L2 tabletop run on real hardware. Task details coming soon.</text>
   <rect x="1080" y="120" width="440" height="220" rx="28" fill="#1c1917" stroke="#fb923c" stroke-width="3"/>
   <text x="1300" y="185" text-anchor="middle" font-size="24" font-weight="800" letter-spacing="4" fill="#fb923c">SCORE TO BEAT</text>
-  <text x="1300" y="275" text-anchor="middle" font-size="96" font-weight="900" fill="#f8fafc">29.8%</text>
+  <text x="1300" y="275" text-anchor="middle" font-size="96" font-weight="900" fill="#f8fafc">25.4%</text>
   <text x="1300" y="318" text-anchor="middle" font-size="22" fill="#a8a29e">set by HOS 1.5</text>
 </svg>

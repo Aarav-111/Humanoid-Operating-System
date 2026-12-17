@@ -29,7 +29,7 @@
 - **Zero-shot demos:** every task in the launch videos ran on the first try, with no retakes and no one at the robot.
 - **Built-in check:** it checks its own result before it reports a task as done.
 - **Same low cost:** a laptop (no GPU) and a robot under ₹3,000.
-- **Download the S(x)-SRC app:** from the [Apps](Apps) folder. The app files are being uploaded now.
+- **Download the S(x)-SRC app:** [HOS X for Mac](Apps/Sx-SRC-MacOS.md) (Apple Silicon, macOS 14 or newer).
 
 <table>
 <tr>
@@ -363,7 +363,7 @@ cd Humanoid-Operating-System
 git sparse-checkout set "Hardware/3D Models"
 ```
 
-**Get the HOS X app (S(x)-SRC).** Download it from the [Apps](Apps) folder. The app files are being uploaded now.
+**Get the HOS X app (S(x)-SRC).** Follow the steps for [HOS X for Mac](Apps/Sx-SRC-MacOS.md). You need an Apple Silicon Mac with macOS 14 or newer and your own OpenAI API key. The script itself is [Software/Sx-SRC.py](Software/Sx-SRC.py).
 
 **Run the HOS software (S1.5-SRC).** It needs an Apple Mac running macOS (Apple Silicon recommended); Windows and Linux are not supported in this version. See section 16 of the [hardware documentation v3.0](Hardware/HOS-Documentation-v3.0.pdf) for the full list. Install the packages imported at the top of the file, then start it:
 
@@ -438,7 +438,7 @@ A typical task costs about **$0.006 (about Rs 0.59)** in API calls: about $0.60 
 | Folder | What you will find |
 | --- | --- |
 | [Apps](Apps) | S(x)-SRC app downloads for HOS X |
-| [Software](Software) | S1.5-SRC (HOS 1.5), the HOS X data files and the models |
+| [Software](Software) | S1.5-SRC (HOS 1.5), Sx-SRC (HOS X), the HOS X data files and the models |
 | [Hardware](Hardware) | Firmware, the hardware documentation and 3D models |
 | [Simulation/Virtual](Simulation/Virtual) | K5D (the MMRO version), K9D-v1.py (type your own task), K9D-v2 (the code that ran on LIBERO-PRO) and K9D-Sim (K9D-v2 in large cluttered scenes) |
 | [Simulation/Physical](Simulation/Physical) | A3-Terra |
@@ -453,7 +453,7 @@ A typical task costs about **$0.006 (about Rs 0.59)** in API calls: about $0.60 
 
 | Folder | Files |
 | --- | --- |
-| Software | [S1.5-SRC.py](Software/S1.5-SRC.py) · [HOS X data files](Software/Data%20Files/Sx-SRC_data) |
+| Software | [S1.5-SRC.py](Software/S1.5-SRC.py) · [Sx-SRC.py](Software/Sx-SRC.py) · [HOS X data files](Software/Data%20Files/Sx-SRC_data) |
 | Hardware/Firmware | [Shell_x.ino](Hardware/Firmware/Shell_x.ino) · [Shell_1.5.ino](Hardware/Firmware/Shell_1.5.ino) |
 | Hardware (docs) | [HOS Documentation v3.0, Shell-x (PDF)](Hardware/HOS-Documentation-v3.0.pdf) |
 | Hardware/3D Models | [apriltag-connector](Hardware/3D%20Models/apriltag-connector.stl) · [basic-robot](Hardware/3D%20Models/basic-robot.stl) · [gripper-part-1](Hardware/3D%20Models/gripper-part-1.stl) · [gripper-part-2-sponge](Hardware/3D%20Models/gripper-part-2-sponge.stl) · [hub](Hardware/3D%20Models/hub.stl) · [l-bracket](Hardware/3D%20Models/l-bracket.stl) · [legs](Hardware/3D%20Models/legs.stl) · [pulley-mount](Hardware/3D%20Models/pulley-mount.stl) · [xy-interaxis-connector](Hardware/3D%20Models/xy-interaxis-connector.stl) · [y-axis-holder](Hardware/3D%20Models/y-axis-holder.stl) · [z-axis-mounter](Hardware/3D%20Models/z-axis-mounter.stl) |

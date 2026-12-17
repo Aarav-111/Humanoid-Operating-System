@@ -1,6 +1,6 @@
 # HOS X data files
 
-HOS X, the S(x) script, reads these files from a folder named `S1-data`. Copy this folder next to the script and rename the copy to `S1-data`. Include the hidden folder `.coreml_cache`.
+HOS X, [Sx-SRC.py](../../Sx-SRC.py), finds this folder by itself when you download the whole `Software` folder. Include the hidden folder `.coreml_cache`.
 
 | File or folder | What it is |
 |---|---|

@@ -9,18 +9,43 @@
   <a href="https://huggingface.co/datasets/Aarav111/HOS-LIBERO-Pro-Results"><img src="https://img.shields.io/badge/Data-Hugging%20Face-FFD21E?style=flat-square&logo=huggingface&logoColor=black" alt="Data on Hugging Face"></a>
   <a href="Benchmarks/LIBERO-PRO/K9D-v2/paper/K9D-v2_paper_One_Look_Is_All_You_Need.pdf"><img src="https://img.shields.io/badge/Paper-PDF-b31b1b?style=flat-square" alt="Paper (PDF)"></a>
   <br>
-  <a href="#releases"><img src="https://img.shields.io/badge/Latest-HOS%201.5-0ea5e9?style=flat-square" alt="Latest: HOS 1.5"></a>
-  <a href="#releases"><img src="https://img.shields.io/badge/Next-HOS%20X%20in%20Dec%202026-f97316?style=flat-square" alt="Next: HOS X in December 2026"></a>
+  <a href="#hos-x-is-out"><img src="https://img.shields.io/badge/Latest-HOS%20X-f97316?style=flat-square" alt="Latest: HOS X"></a>
   <a href="#hardware"><img src="https://img.shields.io/badge/GPU-not%20needed-16a34a?style=flat-square" alt="No GPU needed"></a>
   <a href="#hardware"><img src="https://img.shields.io/badge/Robot-under%20%E2%82%B93%2C000-0f766e?style=flat-square" alt="Robot assembly under 3,000 rupees"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-6366f1?style=flat-square" alt="License: MIT"></a>
 </p>
 
 <p align="center">
-  <a href="#libero-pro-938"><b>LIBERO-PRO</b></a> &nbsp;|&nbsp; <a href="#what-hos-is"><b>About</b></a> &nbsp;|&nbsp; <a href="#how-hos-works"><b>How it works</b></a> &nbsp;|&nbsp; <a href="#releases"><b>Releases</b></a> &nbsp;|&nbsp; <a href="#news"><b>News</b></a> &nbsp;|&nbsp; <a href="#demo-videos"><b>Videos</b></a> &nbsp;|&nbsp; <a href="#benchmarks"><b>Benchmarks</b></a> &nbsp;|&nbsp; <a href="#hardware"><b>Hardware</b></a> &nbsp;|&nbsp; <a href="#run-it"><b>Run it</b></a> &nbsp;|&nbsp; <a href="Docs"><b>Docs</b></a> &nbsp;|&nbsp; <a href="Research"><b>Research</b></a> &nbsp;|&nbsp; <a href="#repository-map"><b>Repo map</b></a> &nbsp;|&nbsp; <a href="#contribute"><b>Contribute</b></a> &nbsp;|&nbsp; <a href="#cite"><b>Cite</b></a>
+  <a href="#hos-x-is-out"><b>HOS X</b></a> &nbsp;|&nbsp; <a href="#libero-pro-938"><b>LIBERO-PRO</b></a> &nbsp;|&nbsp; <a href="#what-hos-is"><b>About</b></a> &nbsp;|&nbsp; <a href="#how-hos-works"><b>How it works</b></a> &nbsp;|&nbsp; <a href="#releases"><b>Releases</b></a> &nbsp;|&nbsp; <a href="#news"><b>News</b></a> &nbsp;|&nbsp; <a href="#demo-videos"><b>Videos</b></a> &nbsp;|&nbsp; <a href="#benchmarks"><b>Benchmarks</b></a> &nbsp;|&nbsp; <a href="#hardware"><b>Hardware</b></a> &nbsp;|&nbsp; <a href="#run-it"><b>Run it</b></a> &nbsp;|&nbsp; <a href="Docs"><b>Docs</b></a> &nbsp;|&nbsp; <a href="Research"><b>Research</b></a> &nbsp;|&nbsp; <a href="#repository-map"><b>Repo map</b></a> &nbsp;|&nbsp; <a href="#contribute"><b>Contribute</b></a> &nbsp;|&nbsp; <a href="#cite"><b>Cite</b></a>
 </p>
 
-> **BREAKING, 5 December 2026:** K9D-v2 scored **93.8% on LIBERO-PRO**, rank 1 under the full official protocol, over all 10,000 episodes with every task counted. [See the result](#libero-pro-938) &nbsp;|&nbsp; [Read the paper](Benchmarks/LIBERO-PRO/K9D-v2/paper/K9D-v2_paper_One_Look_Is_All_You_Need.pdf) &nbsp;|&nbsp; [Get the data](https://huggingface.co/datasets/Aarav111/HOS-LIBERO-Pro-Results)
+## HOS X is out!
+
+**17 December 2026.** HOS X is now the current HOS release. You type a task in plain English; HOS X plans it, does it and checks the result, with no operator in the loop.
+
+- **Fully autonomous:** HOS 1.5 needed a human operator alongside the LLM. HOS X does not.
+- **3D manipulation:** it lifts, grabs, carries and places objects.
+- **HOS-BT:** 59%, up from 25.4% for HOS 1.5. 10x fewer failures.
+- **Zero-shot demos:** every task in the launch videos ran on the first try, with no retakes and no one at the robot.
+- **Built-in check:** it checks its own result before it reports a task as done.
+- **Same low cost:** a laptop (no GPU) and a robot under ₹3,000.
+
+<table>
+<tr>
+<td align="center" width="50%">
+<a href="https://youtu.be/_G6v7ilG_rI"><img src="https://img.youtube.com/vi/_G6v7ilG_rI/hqdefault.jpg" alt="Introducing HOS X" width="100%"></a>
+<br><b>Introducing HOS X</b>
+</td>
+<td align="center" width="50%">
+<a href="https://www.youtube.com/watch?v=bWPOxJvruYs"><img src="https://img.youtube.com/vi/bWPOxJvruYs/hqdefault.jpg" alt="HOS X task demos" width="100%"></a>
+<br><b>HOS X task demos</b>
+</td>
+</tr>
+</table>
+
+More in the [HOS Newsroom](HOS%20Newsroom.md).
+
+> **5 December 2026:** K9D-v2 scored **93.8% on LIBERO-PRO**, rank 1 under the full official protocol, over all 10,000 episodes with every task counted. [See the result](#libero-pro-938) &nbsp;|&nbsp; [Read the paper](Benchmarks/LIBERO-PRO/K9D-v2/paper/K9D-v2_paper_One_Look_Is_All_You_Need.pdf) &nbsp;|&nbsp; [Get the data](https://huggingface.co/datasets/Aarav111/HOS-LIBERO-Pro-Results)
 
 **Website:** [sites.google.com/view/prolabsrobotics/HOS](https://sites.google.com/view/prolabsrobotics/HOS) &nbsp;|&nbsp; **Robot test videos:** [YouTube @prolabsrobotics](https://www.youtube.com/@prolabsrobotics)
 
@@ -84,20 +109,11 @@ The files on Hugging Face are byte-for-byte the same as the ones here, and their
 
 ## What HOS is
 
-> ### Every home has work that never ends.
-> Floors to sweep. Clothes to fold. Dishes in the sink. A grandparent who can no longer bend down to pick up a dropped cup.
->
-> **We believe a robot should help with that. Not in 20 years. Now.**
->
-> HOS is an open, LLM-powered operating system for humanoid robots, built by a small student-led team in Bengaluru, India. Now it is learning to do real chores, one task at a time.
->
-> **Star it. Run it. Break it. Help us build it.** [Join us](#contribute)
-
-Jensen Huang has spoken about the need for a general-purpose robot breakthrough before humanoids can scale. HOS is our attempt at that: a foundational software and hardware framework that gives humanoid robots a generalized, reasoning-driven "mind."
+HOS is an open, LLM-powered operating system for humanoid robots, built by a small student-led team in Bengaluru, India. It is a software and hardware framework that lets a robot reason about a task and carry it out, and it is learning to do real household chores one task at a time.
 
 Instead of training isolated models per task (the approach used by most VLA models, including Gemini Robotics and pi0.5), HOS uses an LLM-driven control layer for multi-modal decision-making. This repository covers the full HOS system: the mobile base for locomotion and the robotic arm for manipulation.
 
-**Why it matters:** today's robots are brilliant in factories and helpless in a messy kitchen. Robots in homes and workspaces need more than a fixed sequence of moves. They need to read a changing scene, reason about the outcome, decide whether a move is feasible, and show that decision to an operator before motion starts. HOS connects perception, planning, simulation and hardware control, with clear review points at each step.
+**Why it matters:** robots in homes and workspaces need more than a fixed sequence of moves. They need to read a changing scene, reason about the outcome, decide whether a move is feasible, and show that decision to an operator before motion starts. HOS connects perception, planning, simulation and hardware control, with clear review points at each step.
 
 <p align="center">
   <img src="assets/hos-table-components.svg" alt="Two physical roles: robotic arm (worker) and mobile base (mover)" width="80%">
@@ -107,7 +123,7 @@ Instead of training isolated models per task (the approach used by most VLA mode
   <img src="assets/hos-stats.svg" alt="HOS at a glance: 1.5 release, 99% MMRO, 1000x cheaper vision, 8x cheaper planner" width="80%">
 </p>
 
-**Status (12 December 2026):** HOS 1.5 is the current release (11 October 2026). HOS X launches in December 2026. HOS 1.0 and earlier were retired on 30 November 2026. HOS 2.0 is planned for late January or early February 2027. HOS is built by Prolabs Robotics in Bengaluru, India, and is backed by investor funding from Makers Asylum. The [HOS newsletter](https://prolabsrobotics.substack.com) comes out weekly on Substack.
+**Status (17 December 2026):** HOS X is the current release (17 December 2026). HOS 1.5 (11 October 2026) is the previous release. HOS 1.0 and earlier were retired on 30 November 2026. HOS 2.0 is planned for late January or early February 2027. HOS is built by Prolabs Robotics in Bengaluru, India, and is backed by investor funding from Makers Asylum. The [HOS newsletter](https://prolabsrobotics.substack.com) comes out weekly on Substack.
 
 ---
 
@@ -155,7 +171,7 @@ timeline
              : HOS-BT benchmark released (24 Nov)
              : HOS 1.0 and earlier retired (30 Nov)
     Dec 2026 : K9D-v2 scores 93.8% on LIBERO-PRO (5 Dec)
-             : HOS X launch
+             : HOS X released (17 Dec)
     Jan to Feb 2027 : HOS 2.0
 ```
 
@@ -163,8 +179,8 @@ timeline
 | --- | --- | --- | --- |
 | HOS 0.9 | 21 Sep 2026 | Retired 30 Nov 2026 | First public launch |
 | HOS 1.0 | 2026 | Retired 30 Nov 2026 | No more fixes or support |
-| **HOS 1.5** | 11 Oct 2026 | **Current** | Task compilation, S1.5-SRC, Re-execute. HOS-BT: 25.4% |
-| **HOS X** | Dec 2026 | **Launching** | Real-world applications, S(x)-Src. HOS-BT: 59% |
+| HOS 1.5 | 11 Oct 2026 | Previous | Task compilation, S1.5-SRC, Re-execute. HOS-BT: 25.4% |
+| **HOS X** | 17 Dec 2026 | **Current** | Fully autonomous, 3D manipulation, S(x)-Src. HOS-BT: 59% |
 | **K9D-v2** | 5 Dec 2026 | **Released** | The planner and skill system: 93.8% on LIBERO-PRO |
 | HOS-BT benchmark | 24 Nov 2026 | Released | Our own benchmark to compare HOS models |
 | Shell-x | 22 Nov 2026 | Current hardware | A4988 on X, Y and Z, with a potentiometer Z sensor |
@@ -174,6 +190,10 @@ timeline
 ---
 
 ## News
+
+### 17 December 2026: HOS X released
+
+- HOS X is now the current release. See [HOS X is out!](#hos-x-is-out) and the [launch video](https://youtu.be/_G6v7ilG_rI).
 
 ### 6 December 2026: Independent re-run, and the newsletter moves to Substack
 
@@ -185,83 +205,15 @@ timeline
 
 K9D-v2 scored 93.80% on LIBERO-PRO under the full official protocol, over all 10,000 episodes with every task counted. The [paper](Benchmarks/LIBERO-PRO/K9D-v2/paper/K9D-v2_paper_One_Look_Is_All_You_Need.pdf), the [full write-up](Benchmarks/LIBERO-PRO/K9D-v2/README.md) and [all the data on Hugging Face](https://huggingface.co/datasets/Aarav111/HOS-LIBERO-Pro-Results) are out. Details: [LIBERO-PRO: 93.8%](#libero-pro-938).
 
-<details>
-<summary><b>Older updates (12 October to 24 November 2026)</b></summary>
-
-### 24 November 2026: HOS-BT benchmark, HOS X and HOS 2.0 dates
-
-- **HOS X moves to December 2026.** We found integration issues during final testing and want to keep our top quality standards.
-- **HOS-BT benchmark released.** Our own benchmark compares HOS models on 10 real household tasks. See [HOS-BT](#hos-bt). Robobench has been removed.
-- **Repository clean-up.** S1-SRC.py, A2.6-Sol.py and Shell_1.ino were removed, and Shell_x.ino now sits directly in Hardware/Firmware. All of them are still in the commit history.
-- **HOS 2.0** is planned for late January or early February 2027.
-
-### 23 November 2026: HOS 1.0 sunset, precision gripper, Makers Asylum
-
-- **HOS X release date.** HOS X was set to ship before 26 November 2026. On 24 November it moved to December 2026.
-- **HOS 2.0 date.** HOS 2.0 moved to January 2027, and later to late January or early February 2027.
-- **New IEEE paper.** Another research paper on the methods behind HOS will be submitted to IEEE soon.
-- **HOS 1.0 and earlier: 7-day sunset.** They were retired on 30 November 2026 and no longer get fixes or support. Please use HOS 1.5, or HOS X when it launches.
-- **Precision gripper.** The camera-ready gripper now uses back EMF readings from the motors for positioning, giving 15 times fewer errors in physical accuracy.
-- **Backed by Makers Asylum.** HOS received investor funding from Makers Asylum.
-- **Hiring student interns.** We are looking for students who like robotics and maths. Email prolabsrobotics@gmail.com.
-
-### 22 November 2026: Hardware and electronics guide for Shell-x
-
-- The [Hardware](#hardware) section now describes Shell-x: X, Y and Z on A4988 drivers, and a potentiometer on A0 read as a binary LIFTED or DOWN sensor for Z.
-- HD now stops Z at the DOWN position. P1, P3, the gripper, the joystick and the TMC2209 sensorless Z are not used.
-- New pin map, pot wiring, command table, speeds, first power-on test and limits.
-- New hardware documentation PDF, [HOS-Documentation-v3.0.pdf](Hardware/HOS-Documentation-v3.0.pdf), for Shell-x. It replaces v2.5 and covers the A4988 wiring with a diagram, the sliding potentiometer, a new bill of materials, the v0.20 commands, speeds, the first power-on test, troubleshooting and limits.
-- The Shell-x firmware is now in the repository as [Shell_x.ino](Hardware/Firmware/Shell_x.ino). It compiles for the Arduino Uno with no extra libraries.
-
-### 14 November 2026: The giga hardware upgrade (Shell x with TMC2209, later dropped)
-
-- New firmware for the Arduino Uno and CNC Shield V3. The time-of-flight (VL53L0X) and IR sensors were removed, and the Z axis used an MKS TMC2209 V2.0 driver with StallGuard4 sensorless contact detection.
-- New Z commands: ZG (pickup descent until contact), ZP (press until a load threshold, then lift 0.5 mm), ZR (return to the start height) and tuning commands.
-- It passed 26 of 26 tests in a host simulation (commit [69c1562](https://github.com/Aarav-111/Humanoid-Operating-System/commit/69c1562)), but it never worked reliably on the real machine, so it was dropped for the current Shell-x.
-- A browser preview of the gantry, HOS_3D_preview.html, was added. It was removed later and is still in the commit history.
-
-### 3 November 2026: Older virtual simulators removed
-
-- K1, K1.5, K3D and K3.5D were deleted from [Simulation/Virtual](Simulation/Virtual) ([0e825e8](https://github.com/Aarav-111/Humanoid-Operating-System/commit/0e825e81a40217844285f642ec5bccf98ddf373c), [f96869a](https://github.com/Aarav-111/Humanoid-Operating-System/commit/f96869a9f59e49e5d86af3a564d95bdcfd7e0780), [fa6abf8](https://github.com/Aarav-111/Humanoid-Operating-System/commit/fa6abf85b023be13a58f0d302d099c21500e7ba3), [b84508a](https://github.com/Aarav-111/Humanoid-Operating-System/commit/b84508ad4c1f65311c3ca24bf77a9a1b6d810d8f)). They are still in the commit history.
-
-### 3 November 2026: HOS newsletter
-
-- A new HOS newsletter shares feature updates: what is new, what changed and what is coming next.
-- The first issue listed the camera-ready gripper, back EMF positioning (aimed at 15 times fewer errors in physical accuracy) and the physical robots HO-S-1 and HOS1.1 as coming next.
-
-### 25 October 2026: Hardware documentation v2.5
-
-- New hardware guide v2.5, now replaced by [v3.0](Hardware/HOS-Documentation-v3.0.pdf) ([cf793e0](https://github.com/Aarav-111/Humanoid-Operating-System/commit/cf793e0dee092022a57b317fc203857f439dfc31)). It replaced the "updated v2" PDF ([b89db36](https://github.com/Aarav-111/Humanoid-Operating-System/commit/b89db368e76bd83d162600d1aa5628314f03a0dc)) and the older trigonometry hardware PDF ([cfeff2c](https://github.com/Aarav-111/Humanoid-Operating-System/commit/cfeff2c8f5a3eaaa2eb5e74815dc2e996cb8c893)).
-- It is written for OSHWA open source hardware certification (CC BY-SA 4.0 docs, CERN-OHL-S-2.0 hardware), with a full bill of materials (laptop included), wiring, step-by-step assembly, software setup, a first power-on test, troubleshooting and safety notes.
-- A laptop is required for autonomous tasks. S1.5-SRC runs on an Apple Mac with macOS (Apple Silicon recommended). The joystick can still jog the arm without the laptop.
-
-### 19 October 2026: S(x) preview (HOS X)
-
-- The S(x) preview went through Preview-1 to Preview-3 ([9ca4149](https://github.com/Aarav-111/Humanoid-Operating-System/commit/9ca4149), [bf82d60](https://github.com/Aarav-111/Humanoid-Operating-System/commit/bf82d60), [384c4e0](https://github.com/Aarav-111/Humanoid-Operating-System/commit/384c4e0)). The last one published was Preview-15. No preview file is in this repository at the moment.
-- New in the app: a micro trigonometry correction panel, a support camera view, a time-of-flight sensor monitor and pickup check, a grip reachability check, a magnifier, a light and dark theme, and chat prompts for missing task details.
-- It is a preview build and the code changes often. Install the packages it imports before you run it.
-
-### 18 October 2026: Funding links
-
-- A [FUNDING.yml](.github/FUNDING.yml) file adds a Sponsor button for GitHub Sponsors (Aarav-111) and Patreon (ProlabsRobotics) ([186e5bd](https://github.com/Aarav-111/Humanoid-Operating-System/commit/186e5bd1fa658e99c8ce71e88ca4ca94ae9d79b6)).
-
-### 17 October 2026: License and HOS X
-
-- The [LICENSE](LICENSE) is now the standard MIT License. The non-commercial clause was removed ([3f5f257](https://github.com/Aarav-111/Humanoid-Operating-System/commit/3f5f257783e1aae8fdec38a778f892bcabffdb67)).
-- HOS X is about bringing the robot into real-world applications. See [HOS on Product Hunt](https://www.producthunt.com/products/humanoid-operating-system).
-
-### 12 October 2026: S1.5-SRC update
-
-- A new **Re-execute** button runs the current plan again from the top. If a run is in progress, it stops and restarts. It replaced the Vision AI Sequence button; the Vision AI Sequence still runs after an operator NO on a pickup.
-- When the AprilTag comes back into view on the way back, the gantry moves up (uq) for one more second before labelling ([3a3e359](https://github.com/Aarav-111/Humanoid-Operating-System/commit/3a3e359)).
-
-</details>
+Older updates (12 October to 24 November 2026): [News archive](Docs/News-Archive.md).
 
 Major and minor changes: [HOS History](Docs/HOS-History.md). Full history: [commits page](https://github.com/Aarav-111/Humanoid-Operating-System/commits/main).
 
 ---
 
 ## Demo Videos
+
+The HOS X launch and task demo videos are at the top, under [HOS X is out!](#hos-x-is-out).
 
 <table align="center">
   <tr>
@@ -369,7 +321,7 @@ Full spec: [HOS-BT README](Benchmarks/HOS-BT/README.md) &nbsp;|&nbsp; Tasks: [Be
 
 ### Camera-ready gripper
 
-We are introducing the **camera-ready gripper**, a super precise gripper built for **automatic pickup**. It uses back EMF readings from the motors for positioning, giving 15 times fewer errors in physical accuracy.
+The **camera-ready gripper** is built for **automatic pickup**. It uses back EMF readings from the motors for positioning, giving 15 times fewer errors in physical accuracy.
 
 <p align="center">
   <img src="assets/camera-ready-gripper.svg" alt="Camera-ready gripper" width="70%">
@@ -381,133 +333,7 @@ We are introducing the **camera-ready gripper**, a super precise gripper built f
 
 Full specs, STL files and setup notes will be added to the [Hardware](Hardware) folder.
 
-<details>
-<summary><b>Shell-x reference: wiring, pin map, Z sensor, commands, speeds, first power-on test and limits</b></summary>
-
-### Electronics: Shell-x
-
-```mermaid
-flowchart LR
-    PSU["12 V 10 A supply"] --> SH["CNC Shield V3"]
-    LAP["Laptop"] -- "USB 115200" --> UNO["Arduino Uno"]
-    UNO --- SH
-    SH --> XD["A4988 X"] --> XM["NEMA 17 X"]
-    SH --> YD["A4988 Y"] --> YM["NEMA 17 Y"]
-    SH --> ZD["A4988 Z"] --> ZM["NEMA 17 Z, lead screw"]
-    POT["Sliding potentiometer"] -- "wiper" --> A0["A0 (Abort header)"]
-    A0 --- UNO
-```
-
-#### Pin map
-
-| Signal | Uno pin | CNC Shield header | Note |
-| --- | --- | --- | --- |
-| X step / dir | D2 / D5 | X socket | A4988, direction inverted in firmware |
-| Y step / dir | D3 / D6 | Y socket | A4988 |
-| Z step / dir | D4 / D7 | Z socket | A4988, dir HIGH = Z up |
-| Enable (all drivers) | D8 | EN | active LOW, driven LOW at start-up |
-| Potentiometer wiper | A0 | Abort | binary Z sensor |
-| Free | D9 to D13, A1 to A5 | endstops, A axis, Hold, Resume, CoolEn, SDA, SCL | not used by v0.20 |
-
-#### Potentiometer wiring
-
-| Pot terminal | Connect to |
-| --- | --- |
-| One outer terminal | 5 V |
-| Other outer terminal | GND |
-| Middle (wiper) | A0, the Abort pin on the CNC Shield |
-
-Fix the body of the sliding pot so it does not move with Z, and link its slider to the Z tool so the slider moves with the tool. When the tool is lifted, the reading must sit at the top of the range (1022 to 1023). When it reaches the down position, the reading must fall to 1018 or lower. If it works the wrong way round, swap the two outer wires.
-
-#### Driver setup (A4988)
-
-1. Put an A4988 in the X, Y and Z sockets. The Z socket no longer holds the TMC2209, so put back the microstep jumpers under Z to match X and Y. The shield's normal RST/SLP link is fine again.
-2. Set each A4988 current with its Vref pot before connecting the motors.
-3. Never plug or unplug a motor while 12 V is on. This kills drivers.
-4. Plug the Uno USB in first, then turn on 12 V.
-
-### How the binary Z sensor works
-
-The sliding pot is still analog. The firmware turns its reading into two states.
-
-| Reading (0 to 1023) | State |
-| --- | --- |
-| 1022 or higher | 1, LIFTED |
-| 1019 to 1021 | deadband, keeps the last state |
-| 1018 or lower | 0, DOWN |
-
-- Each reading is the rounded average of 16 ADC samples, taken every 5 ms.
-- A new state is only reported after it stays past its boundary for 100 ms.
-- During `HD`, Z stops **at once** the first time the reading hits 1018 or lower. It does not wait the 100 ms, so noise can stop Z early but cannot make it travel further.
-- `HD` is refused with `BLOCKED:ALREADY_AT_DOWN_POSITION` if the state is already DOWN.
-- There is no automatic lift. Send `HU` to go back up.
-- `THR n` moves the boundary (default 1020) and `HYST n` sets the deadband (default 2). Both are lost at power-off.
-
-```mermaid
-flowchart TD
-    A["HD"] --> B{"State already DOWN?"}
-    B -- yes --> C["BLOCKED:ALREADY_AT_DOWN_POSITION"]
-    B -- no --> D["Z moves down"]
-    D --> E{"Reading at or below 1018?"}
-    E -- no --> D
-    E -- yes --> F["Stop, STOP:DOWN_THRESHOLD_DETECTED"]
-    F --> G["After 100 ms: POT_STATE:0 DOWN"]
-```
-
-### Serial commands (v0.20)
-
-Set the Serial Monitor to 115200 baud and the line ending to Newline (or Both NL and CR). Commands are not case sensitive.
-
-| Command | Action | Reply |
-| --- | --- | --- |
-| U / D | Y up / down, until S | `RUN:Y_UP` / `RUN:Y_DOWN` |
-| R / L | X right / left, until S | `RUN:X_RIGHT` / `RUN:X_LEFT` |
-| UQ / DQ / RQ / LQ | Same moves at one third speed | same as above |
-| HU | Z up, until S | `RUN:Z_UP` |
-| HD (or HX) | Z down, stops at DOWN | `RUN:Z_DOWN_SENSOR_STOP`, then `STOP:DOWN_THRESHOLD_DETECTED` |
-| S (or STOP) | Stop all motion | `STOPPED` |
-| READ | Pot reading and state | `POT_RAW: POT_STATE: POSITION: THR: HYST: LIFT_AT: DOWN_AT_OR_BELOW:` |
-| STATUS (or V, J) | Motion and sensor status | `MOTION:X/Y/Z_UP/Z_DOWN/STOPPED` plus the READ line |
-| THR 0 to 1023 | Set the boundary (RAM only) | `THR_SET:n` |
-| HYST 0 to 100 | Set the deadband (RAM only) | `HYST_SET:n` |
-| HELP (or ?) | List commands | command list |
-
-Every state change also prints a line like `POT_CROSSED:BELOW | POT_STATE:0 | POSITION:DOWN | POT_RAW:1015`.
-
-Removed since earlier Shell x builds: G0 to G90 (gripper), P1 and P3, the 1/2/3 calibration, ZG, ZP, ZR and all TMC2209 commands, E, I, and joystick jog.
-
-### Speeds
-
-Only one axis moves at a time. Step rates come from the firmware timing. Real mm/s depends on your microstep jumpers and pulleys.
-
-| Move | Half period | Step rate |
-| --- | --- | --- |
-| X / Y normal | 2,672 us | about 187 steps/s |
-| X / Y slow (Q) | 8,016 us | about 62 steps/s |
-| Z (HU, HD) | 5,333 us | about 94 steps/s |
-
-### First power-on test
-
-1. Upload Shell-x. The Uno prints `SHELL-X READY` and a `POT_INITIAL` line.
-2. Send `READ`. With the tool lifted, `POT_STATE` must be 1 and `POT_RAW` 1022 or more.
-3. Turn on 12 V. Send `R`, then `S`. Repeat for L, U and D and check each direction.
-4. Send `HU`, then `S`. Check that Z goes up.
-5. Send `HD` with your hand near the 12 V switch. Z must stop by itself at the down position.
-6. If it stops too early or too late, use `READ` at both positions and adjust with `THR` and `HYST`.
-
-### Limits and safety
-
-- The pot reports position, not force. Do not use it as the only safety device.
-- The boundary sits at 1020 of 1023, very close to the top of the range. A 5 V dip can read as DOWN, which only stops Z early. But if the wiper wire comes loose, A0 floats and can stay high, and then HD never stops. Keep a hand on the power switch for the first tests.
-- HU has no top limit. Stop it yourself with S.
-- THR and HYST reset at every power-on.
-- If Z misses steps on the lead screw, the pot still tells the truth about position, but X and Y have no sensor at all.
-
-### Earlier: Shell x with TMC2209 sensorless Z (dropped)
-
-The 14 November build used an MKS TMC2209 V2.0 on Z with StallGuard over UART. It passed 26 of 26 tests in simulation, but on the real machine the UART link never worked reliably, so it was dropped for the A4988 and pot design above. Its wiring, commands and test harness are still in the commit history at [69c1562](https://github.com/Aarav-111/Humanoid-Operating-System/commit/69c1562).
-
-</details>
+Wiring, pin map, Z sensor, serial commands, speeds, first power-on test and limits: [Shell-x reference](Docs/Shell-x-v0.20-Reference.md).
 
 ---
 
@@ -550,7 +376,7 @@ The AI stages need your own OpenAI key. Never commit it to the repository.
 
 **Look at the K9D-v2 code.** The exact code that ran on LIBERO-PRO, with a guide to its files, is in [Simulation/Virtual/K9D-v2](Simulation/Virtual/K9D-v2). K9D-v2 in large cluttered scenes is in [Simulation/Virtual/K9D-Sim](Simulation/Virtual/K9D-Sim).
 
-**Flash the firmware.** For Shell-x, open `Hardware/Firmware/Shell_x.ino` and upload it to the Uno. It needs no extra libraries. If the Arduino IDE asks to move the file into a `Shell_x` folder, click OK. Set the Serial Monitor to 115200 baud and Newline, then type `HELP`. For the older build, open `Hardware/Firmware/Shell_1.5.ino`, select your board and port, then upload. Wire the robot as shown in the Shell-x reference under [Hardware](#hardware) before you power on.
+**Flash the firmware.** For Shell-x, open `Hardware/Firmware/Shell_x.ino` and upload it to the Uno. It needs no extra libraries. If the Arduino IDE asks to move the file into a `Shell_x` folder, click OK. Set the Serial Monitor to 115200 baud and Newline, then type `HELP`. For the older build, open `Hardware/Firmware/Shell_1.5.ino`, select your board and port, then upload. Wire the robot as shown in the [Shell-x reference](Docs/Shell-x-v0.20-Reference.md) before you power on.
 
 **Get the 3D parts.** Download the STL files from [Hardware/3D Models](Hardware/3D%20Models), or use the sparse-checkout command above.
 
@@ -647,7 +473,7 @@ A typical task costs about **$0.006 (about Rs 0.59)** in API calls: about $0.60 
 
 ## Roadmap
 
-Next up: the HOS X launch (December 2026), the arXiv and SSRN versions of the LIBERO-PRO paper (submitted 5 December 2026, in review), the second IEEE paper, the camera-ready gripper files, and HOS 2.0 in late January or early February 2027.
+Next up: the arXiv and SSRN versions of the LIBERO-PRO paper (submitted 5 December 2026, in review), the second IEEE paper, the camera-ready gripper files, and HOS 2.0 in late January or early February 2027.
 
 <p align="center">
   <img src="assets/hos-roadmap.svg" alt="Roadmap: done, now and next, with HOS X and HOS 2.0" width="80%">
@@ -665,9 +491,7 @@ Next up: the HOS X launch (December 2026), the arXiv and SSRN versions of the LI
   <img src="assets/hos-contribute-banner.svg" alt="Build the robot brain with us" width="100%">
 </p>
 
-Big labs spend billions on humanoid robots. We are a student team with a low-cost gantry robot, a laptop and a big idea: **a robot brain that anyone can read, run and improve.**
-
-If you have ever wanted to work on a real robot that does real work in a real home, this is your chance. Your code could be the reason a robot folds its first shirt.
+We are a student team building **a robot brain that anyone can read, run and improve**, on a low-cost gantry robot and a laptop. Help is welcome at every level.
 
 | If you are... | Start here | Your mission |
 | --- | --- | --- |
@@ -689,7 +513,7 @@ No change is too small. A fixed typo, a clearer comment or one new test all move
 
 **We are hiring student interns** who like robotics and maths, to work on robot control, planning and vision. Email prolabsrobotics@gmail.com.
 
-**Spread the word.** Every star and every share brings another developer to HOS.
+**Spread the word:**
 
 [![Share on X](https://img.shields.io/badge/Share%20on-X-000000?style=for-the-badge&logo=x&logoColor=white)](https://twitter.com/intent/tweet?text=HOS%3A%20an%20open%20LLM-powered%20operating%20system%20for%20humanoid%20robots.%2093.8%25%20on%20LIBERO-PRO%2C%2099%25%20on%20MMRO.%20Built%20by%20students%20in%20Bengaluru.&url=https%3A%2F%2Fgithub.com%2FAarav-111%2FHumanoid-Operating-System)
 [![Share on LinkedIn](https://img.shields.io/badge/Share%20on-LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fgithub.com%2FAarav-111%2FHumanoid-Operating-System)

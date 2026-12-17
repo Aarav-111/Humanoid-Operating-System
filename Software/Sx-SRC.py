@@ -1434,6 +1434,17 @@ TEXT_GAMMA_LIGHT = 0.6
 TEXT_GAMMA_UI = 0.9
 TEXT_GAMMA_UI_LIGHT = 1.0
 UI_FONT_FILE = "/System/Library/Fonts/SFNS.ttf"
+UI_BOLD_FILE = ""
+if sys.platform != "darwin":
+    UI_FONT_FILE, UI_BOLD_FILE = next(
+        (pair for pair in (("C:/Windows/Fonts/segoeui.ttf", "C:/Windows/Fonts/seguisb.ttf"),
+                           ("/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
+                            "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf"),
+                           ("/usr/share/fonts/truetype/noto/NotoSans-Regular.ttf",
+                            "/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf"),
+                           ("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+                            "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"))
+         if os.path.exists(pair[0])), (UI_FONT_FILE, ""))
 FONT_FACES = {
     "a3": {400: ("/System/Library/Fonts/Avenir Next.ttc", 7),
            500: ("/System/Library/Fonts/Avenir Next.ttc", 5),
@@ -1477,7 +1488,8 @@ def _face(px, weight, family, ss=1):
             return _face(px, weight, "ui", ss)
         f = ImageFont.truetype(path, px * ss, index=index)
     else:
-        f = ImageFont.truetype(UI_FONT_FILE, px * ss)
+        f = ImageFont.truetype(UI_BOLD_FILE if weight >= 600 and os.path.exists(UI_BOLD_FILE)
+                               else UI_FONT_FILE, px * ss)
         try:
             f.set_variation_by_axes([100, max(17, min(96, px)), 400,
                                      max(1, min(1000, weight))])
@@ -2085,6 +2097,47 @@ class CameraSettings:
 
 
 _CAMERA_DEVICES = None
+OTHER_CAMERAS = 6
+
+
+def open_path(path, reveal=False):
+    """Show a file or folder in Finder, Explorer or the Linux file manager."""
+    try:
+        if sys.platform == "darwin":
+            subprocess.Popen(["open", "-R", path] if reveal else ["open", path])
+        elif sys.platform == "win32":
+            subprocess.Popen(f'explorer /select,"{os.path.normpath(path)}"' if reveal
+                             else ["explorer", os.path.normpath(path)])
+        else:
+            subprocess.Popen(["xdg-open", os.path.dirname(path) if reveal else path])
+    except OSError as e:
+        print(f"[app] could not open {path}: {e}")
+
+
+def clipboard_text() -> str:
+    """What was copied last, as text ("" when nothing can be read)."""
+    asked = {"darwin": ["pbpaste"],
+             "win32": ["powershell", "-NoProfile", "-Command", "Get-Clipboard -Raw"]}.get(
+                 sys.platform, ["xclip", "-selection", "clipboard", "-o"])
+    flags = {"creationflags": 0x08000000} if sys.platform == "win32" else {}
+    try:
+        return subprocess.run(asked, capture_output=True, text=True, timeout=6, **flags).stdout
+    except Exception:
+        return ""
+
+
+def portable_key(key):
+    """(key, modifiers) of one cv2.waitKeyEx answer off macOS, in the codes the
+    app knows from the Mac: the arrows, and Ctrl with a letter as Cmd."""
+    arrows = {2490368: 63232, 2621440: 63233, 2424832: 63234, 2555904: 63235}
+    if key in arrows:
+        return arrows[key], 0
+    ctrl, low = bool(key & 0x40000), key & 0xFFFF
+    if low in (65288, 65293, 65307, 65421):
+        return {65288: 8, 65293: 13, 65307: 27, 65421: 13}[low], 0
+    if 1 <= low <= 26 and low not in (8, 9, 10, 13):
+        return low + 96, CHAT_CMD_MASK
+    return low, CHAT_CMD_MASK if ctrl else 0
 
 
 def camera_devices(refresh=False, slow_ok=True) -> list:
@@ -2124,6 +2177,14 @@ def camera_devices(refresh=False, slow_ok=True) -> list:
                     name = None
         except Exception:
             found = []
+    if not found and slow_ok and sys.platform != "darwin":
+        for k in range(OTHER_CAMERAS):
+            cap = cv2.VideoCapture(k)
+            if not cap.isOpened():
+                cap.release()
+                break
+            cap.release()
+            found.append((f"Camera {k + 1}", f"camera-{k}"))
     found.sort(key=lambda d: d[1])
     if found != _CAMERA_DEVICES:
         global CAMERA_LIST_VERSION
@@ -15183,7 +15244,9 @@ def fastsam_files(model):
     """(weights, the model built from them) of one FastSAM size."""
     name = FASTSAM_MODELS.get(model, FASTSAM_MODELS["small"])
     return (os.path.join(VISION_AI_DIR, name + ".pt"),
-            os.path.join(VISION_AI_DIR, ".coreml_cache", f"{name}_{FASTSAM_IMGSZ}.mlmodelc"))
+            os.path.join(VISION_AI_DIR, ".coreml_cache", f"{name}_{FASTSAM_IMGSZ}.mlmodelc")
+            if sys.platform == "darwin" else
+            os.path.join(VISION_AI_DIR, f"{name}_{FASTSAM_IMGSZ}.onnx"))
 
 
 def fastsam_model(model=None):
@@ -15428,12 +15491,33 @@ def fill_gaps(unsure, drawn, rgb, photo):
     return out
 
 
+class OnnxOutliner:
+    """FastSAM off macOS: the same network as an ONNX file, run on the
+    processor, with Core ML's predict()."""
+
+    def __init__(self, path):
+        import onnxruntime as ort
+
+        options = ort.SessionOptions()
+        options.intra_op_num_threads = max(1, (os.cpu_count() or 4) // 2)
+        self.net = ort.InferenceSession(path, options, providers=["CPUExecutionProvider"])
+
+    def predict(self, inputs):
+        x = np.asarray(inputs["image"], np.float32).transpose(2, 0, 1)[None] / 255.0
+        preds, protos = self.net.run(["preds", "protos"], {"image": x})
+        return {"preds": preds, "protos": protos}
+
+
 class FastSAMSegmenter:
     def __init__(self, conf, iou, max_area, model=None):
-        import coremltools as ct
-
         self.size = fastsam_model(model)
         built = fastsam_files(self.size)[1]
+        if sys.platform != "darwin":
+            self.model = OnnxOutliner(built)
+            self.conf, self.iou, self.max_area = conf, iou, max_area
+            return
+        import coremltools as ct
+
         if not os.path.exists(built):
             print("Converting FastSAM to Core ML (one time)...")
             subprocess.run([sys.executable, SCRIPT_PATH, FASTSAM_BUILD_FLAG, self.size],
@@ -59799,11 +59883,7 @@ class _Page:
             return None
         value = self.values.get(self.focus, "")
         if cmd and 32 <= key < 127 and chr(key).lower() == "v":
-            try:
-                pasted = subprocess.run(["pbpaste"], capture_output=True, text=True,
-                                        timeout=2).stdout
-            except Exception:
-                pasted = ""
+            pasted = clipboard_text()
             value = (value + " ".join(pasted.split()))[:self.FIELD_MAX]
         elif cmd:
             return None
@@ -60721,16 +60801,16 @@ class SettingsPage(_Page):
                 self._saved()
                 return self.say("Recordings go to Downloads.")
             os.makedirs(recording_folder(), exist_ok=True)
-            subprocess.Popen(["open", recording_folder()])
+            open_path(recording_folder())
             return self.say(f"Opened {rec_short_folder(recording_folder())} in Finder.")
         if kind == "about":
             what = action[1]
             if what == "file":
-                subprocess.Popen(["open", "-R", SCRIPT_PATH])
+                open_path(SCRIPT_PATH, reveal=True)
             else:
                 folder = DATA_DIR if what == "data" else recording_folder()
                 os.makedirs(folder, exist_ok=True)
-                subprocess.Popen(["open", folder])
+                open_path(folder)
             return self.say("Opened in Finder.")
         if kind == "step":
             row = next((r for r in self.rows if r.key == action[1]), None)
@@ -61506,7 +61586,7 @@ class ErrPage(_Page):
             return None
         if kind == "folder":
             os.makedirs(ERR_CHECKS_DIR, exist_ok=True)
-            subprocess.run(["open", ERR_CHECKS_DIR], check=False)
+            open_path(ERR_CHECKS_DIR)
             return self.say(f"Opened {ERR_CHECKS_DIR}")
         if kind == "goto":
             return self.act(("tab", action[1]))
@@ -68105,7 +68185,7 @@ def ask_for_key(state) -> bool:
     if pid is None:
         return False
     show_notice(state, "Add your API key",
-                f"HOS X needs your {provider_info(pid)['name']} API key to see and plan. Paste it in Settings.")
+                f"HOS X needs your {provider_info(pid)['name'].split(' (')[0]} key to work.")
     state.notice["go"] = "providers"
     return True
 
@@ -68359,6 +68439,25 @@ A3_FACES = {
     "menlo-bold": ("/System/Library/Fonts/Menlo.ttc", 1),
     "lucida-bold": ("/System/Library/Fonts/LucidaGrande.ttc", 1),
 }
+if sys.platform != "darwin":
+    def _first_font(*paths):
+        return next((p for p in paths if os.path.exists(p)), paths[-1])
+
+    _WIN_FONTS = os.path.join(os.environ.get("WINDIR", "C:\\Windows"), "Fonts")
+    _TT = "/usr/share/fonts/truetype/"
+    _a3_bold = _first_font(os.path.join(_WIN_FONTS, "segoeuib.ttf"),
+                           _TT + "liberation/LiberationSans-Bold.ttf",
+                           _TT + "dejavu/DejaVuSans-Bold.ttf")
+    _a3_signs = _first_font(os.path.join(_WIN_FONTS, "seguisym.ttf"),
+                            _TT + "dejavu/DejaVuSans-Bold.ttf")
+    A3_FACES = {
+        "avenir": (_first_font(os.path.join(_WIN_FONTS, "segoeui.ttf"),
+                               _TT + "liberation/LiberationSans-Regular.ttf",
+                               _TT + "dejavu/DejaVuSans.ttf"), 0),
+        "helvetica-bold": (_a3_bold, 0),
+        "menlo-bold": (_a3_signs, 0),
+        "lucida-bold": (_a3_signs, 0),
+    }
 _A3_STAMPS = {}
 A3_LIGHT = {"A3_TEXT": A3_TEXT, "A3_TEXT_DIM": A3_TEXT_DIM}
 A3_DARK = {"A3_TEXT": _bgr("#ececec"), "A3_TEXT_DIM": _bgr("#9a9a9a")}
@@ -70632,7 +70731,7 @@ def pump_events(keys, timeout=0.0):
     if not _pump_available():
         k = cv2.waitKeyEx(max(1, int(timeout * 1000)))
         while k not in (-1, 255):
-            keys.append((k, current_modifiers()))
+            keys.append(portable_key(k) if sys.platform != "darwin" else (k, current_modifiers()))
             k = poll_key()
         return {NSEVENT_TYPE_KEYDOWN} if keys else set()
     seen = set()
@@ -70800,7 +70899,7 @@ def set_macos_app_icon():
 
 def _pasteboard_get() -> str:
     if NSPasteboard is None:
-        return ""
+        return clipboard_text()
     try:
         pb = NSPasteboard.generalPasteboard()
         return str(pb.stringForType_(NSPasteboardTypeString) or "")
@@ -70810,6 +70909,11 @@ def _pasteboard_get() -> str:
 
 def _pasteboard_set(text: str):
     if NSPasteboard is None:
+        try:
+            subprocess.run(["clip"] if sys.platform == "win32" else ["xclip", "-selection", "clipboard", "-i"],
+                           input=text, text=True, timeout=3)
+        except Exception as e:
+            print(f"[app] could not copy: {e}")
         return
     try:
         pb = NSPasteboard.generalPasteboard()
@@ -76294,7 +76398,9 @@ def main():
                      "Gripper offset is the first block on the Gripper card "
                      "and on the Trigonometry card.")
 
-    cv2.namedWindow(WINDOW_NAME, cv2.WINDOW_NORMAL | cv2.WINDOW_KEEPRATIO)
+    cv2.namedWindow(WINDOW_NAME, cv2.WINDOW_NORMAL | (
+        cv2.WINDOW_KEEPRATIO if sys.platform == "darwin"
+        else cv2.WINDOW_FREERATIO | cv2.WINDOW_GUI_NORMAL))
     cv2.resizeWindow(WINDOW_NAME, win_w, win_h)
     cv2.moveWindow(WINDOW_NAME, *window_origin())
     set_mouse_handler(WINDOW_NAME, on_mouse)
@@ -80517,7 +80623,7 @@ class RecordingMode:
         self.main_uid = lambda: MAIN_CAMERA_ID
         self.caption = lambda: ""
         self.save = None
-        self.reveal = lambda path: subprocess.Popen(["open", "-R", path])
+        self.reveal = lambda path: open_path(path, reveal=True)
         self.sound = rec_play_sound
         self.choose_folder = rec_choose_folder
         self._thumbs = {}

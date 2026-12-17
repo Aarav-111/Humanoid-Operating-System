@@ -10,6 +10,7 @@ HOS X, [Sx-SRC.py](../../Sx-SRC.py), finds this folder by itself when you downlo
 | `Vision AI/.coreml_cache/FastSAM-x_640.mlmodelc` | FastSAM-x, the model that outlines the objects on the board, compiled for Apple computers |
 | `Vision AI/.coreml_cache/FastSAM-s_640.mlmodelc` | FastSAM-s, the small and faster choice for the same job, compiled for Apple computers |
 | `Vision AI/FastSAM-s.pt` | The original file of FastSAM-s |
+| `Vision AI/FastSAM-s_640.onnx` | FastSAM-s for the Windows and Linux apps |
 | `Depth AI/` | The settings of Depth Anything V2 Base, the model that measures heights |
 
 ## Outline models

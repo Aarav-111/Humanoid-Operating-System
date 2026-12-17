@@ -21,6 +21,16 @@
 
 ## HOS X is out!
 
+### Download the HOS X app
+
+| Mac | Windows | Linux |
+| --- | --- | --- |
+| [**HOS-X.dmg**](https://github.com/Aarav-111/Humanoid-Operating-System/raw/main/Apps/HOS-X.dmg) | [**HOS-X-Setup.exe**](https://github.com/Aarav-111/Humanoid-Operating-System/raw/main/Apps/HOS-X-Setup.exe) | [**HOS-X.deb**](https://github.com/Aarav-111/Humanoid-Operating-System/raw/main/Apps/HOS-X.deb) |
+| Apple Silicon, macOS 14 or newer | Windows 10 or 11, 64-bit | Ubuntu 22.04 or newer, 64-bit Intel or AMD |
+| [How to install](Apps/Sx-SRC-MacOS.md) | [How to install](Apps/Sx-SRC-Windows.md) | [How to install](Apps/Sx-SRC-Linux.md) |
+
+You need your own OpenAI API key. The app shows you where to paste it.
+
 **17 December 2026.** HOS X is now the current HOS release. You type a task in plain English; HOS X plans it, does it and checks the result, with no operator in the loop.
 
 - **Fully autonomous:** HOS 1.5 needed a human operator alongside the LLM. HOS X does not.
@@ -29,7 +39,6 @@
 - **Zero-shot demos:** every task in the launch videos ran on the first try, with no retakes and no one at the robot.
 - **Built-in check:** it checks its own result before it reports a task as done.
 - **Same low cost:** a laptop (no GPU) and a robot under ₹3,000.
-- **Download the S(x)-SRC app:** [HOS X for Mac](Apps/Sx-SRC-MacOS.md) (Apple Silicon, macOS 14 or newer).
 
 <table>
 <tr>
@@ -363,7 +372,7 @@ cd Humanoid-Operating-System
 git sparse-checkout set "Hardware/3D Models"
 ```
 
-**Get the HOS X app (S(x)-SRC).** Follow the steps for [HOS X for Mac](Apps/Sx-SRC-MacOS.md). You need an Apple Silicon Mac with macOS 14 or newer and your own OpenAI API key. The script itself is [Software/Sx-SRC.py](Software/Sx-SRC.py).
+**Get the HOS X app (S(x)-SRC).** Follow the steps for [Mac](Apps/Sx-SRC-MacOS.md), [Windows](Apps/Sx-SRC-Windows.md) or [Linux](Apps/Sx-SRC-Linux.md). You need your own OpenAI API key. The script itself is [Software/Sx-SRC.py](Software/Sx-SRC.py).
 
 **Run the HOS software (S1.5-SRC).** It needs an Apple Mac running macOS (Apple Silicon recommended); Windows and Linux are not supported in this version. See section 16 of the [hardware documentation v3.0](Hardware/HOS-Documentation-v3.0.pdf) for the full list. Install the packages imported at the top of the file, then start it:
 
@@ -437,7 +446,7 @@ A typical task costs about **$0.006 (about Rs 0.59)** in API calls: about $0.60 
 
 | Folder | What you will find |
 | --- | --- |
-| [Apps](Apps) | S(x)-SRC app downloads for HOS X |
+| [Apps](Apps) | HOS X apps (S(x)-SRC) for Mac, Windows and Linux |
 | [Software](Software) | S1.5-SRC (HOS 1.5), Sx-SRC (HOS X), the HOS X data files and the models |
 | [Hardware](Hardware) | Firmware, the hardware documentation and 3D models |
 | [Simulation/Virtual](Simulation/Virtual) | K5D (the MMRO version), K9D-v1.py (type your own task), K9D-v2 (the code that ran on LIBERO-PRO) and K9D-Sim (K9D-v2 in large cluttered scenes) |

@@ -6,6 +6,19 @@
 
 ## December 2026
 
+### 17 December: HOS X launches
+- **HOS X is live: our biggest launch yet.**
+- **Fully autonomous:** HOS X is fully LLM-operated. HOS 1.5 needed a human operator alongside the LLM.
+- **3D manipulation:** it lifts, grabs, carries and places objects, not just moves them across a table.
+- **98x more accurate** at physical tasks.
+- **59% on HOS-BT** (L2, real hardware), nearly double HOS 1.5, and higher on every hard task.
+- **No GPU:** runs on a normal laptop.
+- **Under ₹3,000** to build the robot.
+- **New hardware, Shell-X:** our own firmware on Arduino Uno + CNC Shield V3, K9D planner, AprilTag camera positioning, custom precision linear gripper, about 30 cm reach.
+- **HOS X Planner:** a live screen showing what the robot sees, plans and does next.
+- **Built-in safety:** no hallucinated actions, so you can leave the room while it works.
+- Launch video: [youtube.com/@prolabsrobotics](https://www.youtube.com/@prolabsrobotics). Launch post: [prolabsrobotics.substack.com](https://prolabsrobotics.substack.com).
+
 ### 14 December: HOS X launch is coming
 - HOS X is getting ready for launch: our biggest launch yet.
 - HOS X adds **3D manipulation**.

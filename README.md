@@ -29,6 +29,7 @@
 - **Zero-shot demos:** every task in the launch videos ran on the first try, with no retakes and no one at the robot.
 - **Built-in check:** it checks its own result before it reports a task as done.
 - **Same low cost:** a laptop (no GPU) and a robot under ₹3,000.
+- **Download the S(x)-SRC app:** from the [Apps](Apps) folder. The app files are being uploaded now.
 
 <table>
 <tr>
@@ -362,6 +363,8 @@ cd Humanoid-Operating-System
 git sparse-checkout set "Hardware/3D Models"
 ```
 
+**Get the HOS X app (S(x)-SRC).** Download it from the [Apps](Apps) folder. The app files are being uploaded now.
+
 **Run the HOS software (S1.5-SRC).** It needs an Apple Mac running macOS (Apple Silicon recommended); Windows and Linux are not supported in this version. See section 16 of the [hardware documentation v3.0](Hardware/HOS-Documentation-v3.0.pdf) for the full list. Install the packages imported at the top of the file, then start it:
 
 ```bash
@@ -434,6 +437,7 @@ A typical task costs about **$0.006 (about Rs 0.59)** in API calls: about $0.60 
 
 | Folder | What you will find |
 | --- | --- |
+| [Apps](Apps) | S(x)-SRC app downloads for HOS X |
 | [Software](Software) | S1.5-SRC (HOS 1.5), the HOS X data files and the models |
 | [Hardware](Hardware) | Firmware, the hardware documentation and 3D models |
 | [Simulation/Virtual](Simulation/Virtual) | K5D (the MMRO version), K9D-v1.py (type your own task), K9D-v2 (the code that ran on LIBERO-PRO) and K9D-Sim (K9D-v2 in large cluttered scenes) |

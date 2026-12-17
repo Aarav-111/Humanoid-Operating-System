@@ -17,7 +17,20 @@
 - **New hardware, Shell-X:** our own firmware on Arduino Uno + CNC Shield V3, K9D planner, AprilTag camera positioning, custom precision linear gripper, about 30 cm reach.
 - **HOS X Planner:** a live screen showing what the robot sees, plans and does next.
 - **Built-in safety:** no hallucinated actions, so you can leave the room while it works.
-- Launch video: [youtube.com/@prolabsrobotics](https://www.youtube.com/@prolabsrobotics). Launch post: [prolabsrobotics.substack.com](https://prolabsrobotics.substack.com).
+- Launch post: [prolabsrobotics.substack.com](https://prolabsrobotics.substack.com).
+
+<table>
+<tr>
+<td align="center" width="50%">
+<a href="https://youtu.be/_G6v7ilG_rI"><img src="https://img.youtube.com/vi/_G6v7ilG_rI/hqdefault.jpg" alt="Introducing HOS X" width="100%"></a>
+<br><b>Introducing HOS X: Our Biggest Launch Yet</b>
+</td>
+<td align="center" width="50%">
+<a href="https://www.youtube.com/watch?v=bWPOxJvruYs"><img src="https://img.youtube.com/vi/bWPOxJvruYs/hqdefault.jpg" alt="HOS-x Task Demos" width="100%"></a>
+<br><b>HOS-x Task Demos</b>
+</td>
+</tr>
+</table>
 
 ### 14 December: HOS X launch is coming
 - HOS X is getting ready for launch: our biggest launch yet.

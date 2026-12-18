@@ -5,6 +5,18 @@
 ---
 
 ## December 2026
+### 🚨 18 December: HOS Invokes "CODE RED"
+- **STATUS: ACTIVE.** For the first time in Prolabs Robotics history, **CODE RED** has been triggered.
+- **The spark:** Physical Intelligence just dropped **PI-1**. The bar has moved—and we are not staying behind it.
+- **The directive:** Drop the fluff. All engineering, firmware, and research firepower is now locked onto one singular obsession: **crushing PI-1 on real-world physical accuracy**—on a normal laptop, with **zero GPUs**, on hardware under **₹3,000**.
+- **Immediate wartime protocol:** Non-stop sprint cycles on Shell-X kinematics, ruthless refinement of the K9D-v2 planner, and relentless daily stress tests on HOS-BT. No shortcuts. No excuses.
+- > **"We will NOT STOP until we have beaten PI-1 in terms of physical accuracy."** — **Aarav J.**, Founder & Lead, Prolabs Robotics & Humanoid Operating System
+
+### 18 December: HOS G2 Gripper Releasing Soon
+- **Next-gen manipulation:** The **HOS G2 gripper** is moving to a modern linear-actuated architecture, replacing our earlier design with tighter tolerances, smoother force modulation, and higher repeatability.
+- **80%+ HOS-BT target:** Combined with HOS X's existing 3D manipulation stack and AprilTag positioning, G2's mechanical precision is projected to push HOS X past **80% on HOS-BT (L2, real hardware)**—up from our launch score of **59%**.
+- **Why it matters:** Most failures in real-world L2 tasks come down to slip, backlash, and approach variance rather than planning. G2 closes that hardware gap while staying true to Shell-X's accessible, low-cost build.
+
 
 ### 17 December: HOS X launches
 - **HOS X is live: our biggest launch yet.**

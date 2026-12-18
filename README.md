@@ -31,6 +31,13 @@
 
 You need your own OpenAI API key. The app shows you where to paste it.
 
+🚨 18 December: HOS Invokes "CODE RED"
+STATUS: ACTIVE. For the first time in Prolabs Robotics history, CODE RED has been triggered.
+The spark: Physical Intelligence just dropped PI-1. The bar has moved—and we are not staying behind it.
+The directive: Drop the fluff. All engineering, firmware, and research firepower is now locked onto one singular obsession: crushing PI-1 on real-world physical accuracy—on a normal laptop, with zero GPUs, on hardware under ₹3,000.
+Immediate wartime protocol: Non-stop sprint cycles on Shell-X kinematics, ruthless refinement of the K9D-v2 planner, and relentless daily stress tests on HOS-BT. No shortcuts. No excuses.
+"We will NOT STOP until we have beaten PI-1 in terms of physical accuracy." — Aarav J., Founder & Lead, Prolabs Robotics & Humanoid Operating System
+
 **17 December 2026.** HOS X is now the current HOS release. You type a task in plain English; HOS X plans it, does it and checks the result, with no operator in the loop.
 
 - **Fully autonomous:** HOS 1.5 needed a human operator alongside the LLM. HOS X does not.

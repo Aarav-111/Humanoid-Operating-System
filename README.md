@@ -31,7 +31,7 @@
 
 You need your own OpenAI API key. The app shows you where to paste it.
 
-🚨 18 December: HOS Invokes "CODE RED"
+## 🚨 18 December: HOS Invokes "CODE RED"
 STATUS: ACTIVE. For the first time in Prolabs Robotics history, CODE RED has been triggered.
 The spark: Physical Intelligence just dropped PI-1. The bar has moved—and we are not staying behind it.
 The directive: Drop the fluff. All engineering, firmware, and research firepower is now locked onto one singular obsession: crushing PI-1 on real-world physical accuracy—on a normal laptop, with zero GPUs, on hardware under ₹3,000.

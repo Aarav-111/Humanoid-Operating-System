@@ -198,6 +198,7 @@ timeline
 | HOS 1.0 | 2026 | Retired 30 Nov 2026 | No more fixes or support |
 | HOS 1.5 | 11 Oct 2026 | Previous | Task compilation, S1.5-SRC, Re-execute. HOS-BT: 25.4% |
 | **HOS X** | 17 Dec 2026 | **Current** | Fully autonomous, 3D manipulation, S(x)-Src. HOS-BT: 59% |
+| **HOS G2 gripper** | 19 Dec 2026 | **Released** | Linear gripper: 5x better pickup accuracy and 2x better positioning |
 | **K9D-v2** | 5 Dec 2026 | **Released** | The planner and skill system: 93.8% on LIBERO-PRO |
 | HOS-BT benchmark | 24 Nov 2026 | Released | Our own benchmark to compare HOS models |
 | Shell-x | 22 Nov 2026 | Current hardware | A4988 on X, Y and Z, with a potentiometer Z sensor |
@@ -207,6 +208,12 @@ timeline
 ---
 
 ## News
+
+### 19 December 2026: HOS G2 linear gripper released
+
+- **5x better pickup accuracy.** The new G2 linear gripper picks objects up far more reliably.
+- **2x better positioning.** It lines up with objects twice as well.
+- It is the next step in our CODE RED push on real-world physical accuracy.
 
 ### 17 December 2026: HOS X released
 

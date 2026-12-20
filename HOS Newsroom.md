@@ -5,6 +5,12 @@
 ---
 
 ## December 2026
+
+### HOS-Pro launches tomorrow! 🚀
+Building on HOS-x, HOS-Pro introduces two major upgrades:
+1. G2 Linear Gripper — Delivers 5× greater task accuracy, with an expected score of ~70% on the HOS-BT benchmark.
+2. Long-Horizon Task Mode — An evolution of Diffusion Mode that enables HOS-Pro to complete complex tasks lasting upto 4 minutes long!
+
 ### 🚨 18 December: HOS Invokes "CODE RED"
 - **STATUS: ACTIVE.** For the first time in Prolabs Robotics history, **CODE RED** has been triggered.
 - **The spark:** Physical Intelligence just dropped **PI-1**. The bar has moved—and we are not staying behind it.

@@ -1,10 +1,10 @@
-# HOS X data files
+# HOS Pro data files
 
-HOS X, [Sx-SRC.py](../../Sx-SRC.py), finds this folder by itself when you download the whole `Software` folder. Include the hidden folder `.coreml_cache`.
+HOS Pro, the `S-Pro-SRC-Preview` file in [Software](../..), finds this folder by itself when you download the whole `Software` folder. Include the hidden folder `.coreml_cache`.
 
 | File or folder | What it is |
 |---|---|
-| `Sx-logo.png` | The app icon. Script versions from before 17 December 2026 look for it under the name `S1-logo.png` |
+| `HOS Pro logo.png` | The app icon |
 | `settings.json` | Timings for the automatic gripper |
 | `planner-skills/` | The skills the task planner loads, one folder per kind of task |
 | `Vision AI/.coreml_cache/FastSAM-x_640.mlmodelc` | FastSAM-x, the model that outlines the objects on the board, compiled for Apple computers |
@@ -15,13 +15,13 @@ HOS X, [Sx-SRC.py](../../Sx-SRC.py), finds this folder by itself when you downlo
 
 ## Outline models
 
-HOS X uses the large model, FastSAM-x, unless you choose the small one under **Settings > Vision AI > Outline model**.
+HOS Pro uses the large model, FastSAM-x, unless you choose the small one under **Settings > Vision AI > Outline model**.
 
 The largest layers of FastSAM-x are stored in 8 bits here, because GitHub does not accept files above 100 MB. On 27 test boards it drew the same outlines as the full version, all 196 of them.
 
 ## Depth model
 
-The depth model itself, `model.safetensors` (390 MB), is larger than GitHub allows. HOS X downloads it the first time it is needed.
+The depth model itself, `model.safetensors` (390 MB), is larger than GitHub allows. HOS Pro downloads it the first time it is needed.
 
 To add it yourself, download [model.safetensors](https://huggingface.co/depth-anything/Depth-Anything-V2-Base-hf/resolve/main/model.safetensors) into `Depth AI/Depth-Anything-V2-Base-hf/`.
 

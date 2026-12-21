@@ -17,6 +17,7 @@ The major and minor changes in HOS, from the first commit (22 December 2025) to 
 | HOS 1.0 | 26 Sep 2026 | Retired 30 Nov 2026 | First full release |
 | HOS 1.5 | 11 Oct 2026 | Current | Task compilation, S1.5-SRC. HOS-BT: 25.4% |
 | HOS X | Dec 2026 | Launching | Real-world applications, S(x)-Src. HOS-BT: 59% |
+| HOS Pro | 20 Dec 2026 | Preview | HOS X with the G2 gripper and Long-Horizon tasks, S-Pro-SRC |
 | K9D-v1 | 30 Nov 2026 | Replaced | Planner and skill system: 88.3% on LIBERO-PRO |
 | K9D-v2 | 5 Dec 2026 | Current | 93.8% on LIBERO-PRO, rank 1 |
 | HOS 2.0 | Late Jan or early Feb 2027 | Planned | Robotic arm, 45 cm reach, NEMA 17 steppers |

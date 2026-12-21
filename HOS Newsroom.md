@@ -10,6 +10,7 @@
 Building on HOS-x, HOS-Pro introduces two major upgrades:
 1. G2 Linear Gripper — Delivers 5× greater task accuracy, with an expected score of ~70% on the HOS-BT benchmark.
 2. Long-Horizon Task Mode — An evolution of Diffusion Mode that enables HOS-Pro to complete complex tasks lasting upto 4 minutes long!
+3. Gripper positioning setting to do 3x more dexterous tasks.
 
 ### 🚨 18 December: HOS Invokes "CODE RED"
 - **STATUS: ACTIVE.** For the first time in Prolabs Robotics history, **CODE RED** has been triggered.

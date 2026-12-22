@@ -7,12 +7,12 @@ start.py
 unins000.dat
 unins000.exe
 version.txt
-SUCCESS: The process with PID 9304 (child process of PID 9876) has been terminated.
-SUCCESS: The process with PID 9312 (child process of PID 9876) has been terminated.
-SUCCESS: The process with PID 9876 (child process of PID 5536) has been terminated.
-SUCCESS: The process with PID 5536 (child process of PID 9812) has been terminated.
+SUCCESS: The process with PID 4068 (child process of PID 8712) has been terminated.
+SUCCESS: The process with PID 6044 (child process of PID 8712) has been terminated.
+SUCCESS: The process with PID 8712 (child process of PID 9184) has been terminated.
+SUCCESS: The process with PID 9184 (child process of PID 3044) has been terminated.
 still running: True
-window: 262666 (26, 26, 942, 665) | in front: True
+window: 327708 (156, 156, 1072, 795) | in front: True
 key listener for Ctrl+C and Ctrl+S: on
 OpenCV's window by itself (no key listener, as in HOS X for Windows): Ctrl+C -> arrived: nothing | text on the clipboard afterwards: ''
 OpenCV's window by itself, one key at a time: Ctrl+1 -> nothing; Ctrl+= -> nothing; Ctrl+[ -> 27; Ctrl+a -> 1

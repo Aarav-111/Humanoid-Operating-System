@@ -69,9 +69,9 @@ Give HOS X a task in plain English. It plans the movements, carries them out and
 
 | Mac | Windows | Linux |
 | --- | --- | --- |
-| [**HOS-X.dmg**](https://github.com/Aarav-111/Humanoid-Operating-System/raw/main/Apps/HOS-X.dmg) | [**HOS-X-Setup.exe**](https://github.com/Aarav-111/Humanoid-Operating-System/raw/main/Apps/HOS-X-Setup.exe) | [**HOS-X.deb**](https://github.com/Aarav-111/Humanoid-Operating-System/raw/main/Apps/HOS-X.deb) |
+| [**HOS-X.dmg**](https://github.com/Aarav-111/Humanoid-Operating-System/raw/main/Apps/HOS-x/HOS-X.dmg) | [**HOS-X-Setup.exe**](https://github.com/Aarav-111/Humanoid-Operating-System/raw/main/Apps/HOS-x/HOS-X-Setup.exe) | [**HOS-X.deb**](https://github.com/Aarav-111/Humanoid-Operating-System/raw/main/Apps/HOS-x/HOS-X.deb) |
 | Apple Silicon, macOS 14 or newer | Windows 10 or 11, 64-bit | Ubuntu 22.04 or newer, 64-bit Intel or AMD |
-| [How to install](Apps/HOS-X-Apps-Guide.md#hos-x-for-mac) | [How to install](Apps/HOS-X-Apps-Guide.md#hos-x-for-windows) | [How to install](Apps/HOS-X-Apps-Guide.md#hos-x-for-linux) |
+| [How to install](Apps/HOS-x/HOS-X-Apps-Guide.md#hos-x-for-mac) | [How to install](Apps/HOS-x/HOS-X-Apps-Guide.md#hos-x-for-windows) | [How to install](Apps/HOS-x/HOS-X-Apps-Guide.md#hos-x-for-linux) |
 
 You need your own OpenAI API key. The app shows you where to paste it.
 
@@ -392,7 +392,7 @@ git sparse-checkout set "Hardware/3D Models"
 
 </details>
 
-**Get the HOS X app (S(x)-SRC).** Follow the steps for [Mac](Apps/HOS-X-Apps-Guide.md#hos-x-for-mac), [Windows](Apps/HOS-X-Apps-Guide.md#hos-x-for-windows) or [Linux](Apps/HOS-X-Apps-Guide.md#hos-x-for-linux). You need your own OpenAI API key. The script itself is [Software/Sx-SRC.py](Software/Sx-SRC.py).
+**Get the HOS X app (S(x)-SRC).** Follow the steps for [Mac](Apps/HOS-x/HOS-X-Apps-Guide.md#hos-x-for-mac), [Windows](Apps/HOS-x/HOS-X-Apps-Guide.md#hos-x-for-windows) or [Linux](Apps/HOS-x/HOS-X-Apps-Guide.md#hos-x-for-linux). You need your own OpenAI API key. The script itself is [Software/Sx-SRC.py](Software/Sx-SRC.py).
 
 <details>
 <summary><b>Run the previous HOS 1.5 software on Mac</b></summary>
@@ -471,7 +471,7 @@ For [HOS 1.5](Software/S1.5-SRC.py), a typical task costs about **$0.006 (about 
 
 | Folder | What you will find |
 | --- | --- |
-| [Apps](Apps) | HOS X apps (S(x)-SRC) for Mac, Windows and Linux |
+| [Apps](Apps) | The apps for Mac, Windows and Linux: [HOS X](Apps/HOS-x) (S(x)-SRC) |
 | [Software](Software) | S1.5-SRC (HOS 1.5), Sx-SRC (HOS X), S-Pro-SRC (HOS-Pro), their data files and the models |
 | [Hardware](Hardware) | Firmware, the hardware documentation and 3D models |
 | [Simulation/Virtual](Simulation/Virtual) | K5D (the MMRO version), K9D Public Use (type your own task), K9D-v2 (the code that ran on LIBERO-PRO) and K9D-Sim (K9D-v2 in large cluttered scenes) |
@@ -487,6 +487,7 @@ For [HOS 1.5](Software/S1.5-SRC.py), a typical task costs about **$0.006 (about 
 
 | Folder | Files |
 | --- | --- |
+| Apps | [HOS X apps](Apps/HOS-x) · [HOS X apps guide](Apps/HOS-x/HOS-X-Apps-Guide.md) |
 | Software | [S1.5-SRC.py](Software/S1.5-SRC.py) · [Sx-SRC.py](Software/Sx-SRC.py) · [HOS X data files](Software/Data%20Files/HOS%20X%20data) · [S-Pro-SRC.py](Software/S-Pro-SRC.py) · [HOS Pro data files](Software/Data%20Files/HOS%20Pro%20data) |
 | Hardware/Firmware | [Shell-Pro.ino](Hardware/Firmware/Shell-Pro.ino) · [Shell_x.ino](Hardware/Firmware/Shell_x.ino) · [Shell_1.5.ino](Hardware/Firmware/Shell_1.5.ino) |
 | Hardware (docs) | [HOS Documentation v3.0, Shell-x (PDF)](Hardware/HOS-Documentation-v3.0.pdf) |

@@ -6,15 +6,9 @@ Version 1.0.0 (17 December 2026). Each app needs your own OpenAI API key.
 
 | Platform | File | Download |
 |---|---|---|
-| Windows | HOS-X-Setup.exe | [Download HOS-X-Setup.exe](https://github.com/Aarav-111/Humanoid-Operating-System/raw/main/Apps/HOS-X-Setup.exe) |
-| Linux | HOS-X.deb | [Download HOS-X.deb](https://github.com/Aarav-111/Humanoid-Operating-System/raw/main/Apps/HOS-X.deb) |
-| Mac | HOS-X.dmg | [Download HOS-X.dmg](https://github.com/Aarav-111/Humanoid-Operating-System/raw/main/Apps/HOS-X.dmg) |
-
-## Setup Guides (Source Files)
-
-- [Sx-SRC-Windows.md](https://github.com/Aarav-111/Humanoid-Operating-System/blob/main/Apps/Sx-SRC-Windows.md)
-- [Sx-SRC-Linux.md](https://github.com/Aarav-111/Humanoid-Operating-System/blob/main/Apps/Sx-SRC-Linux.md)
-- [Sx-SRC-MacOS.md](https://github.com/Aarav-111/Humanoid-Operating-System/blob/main/Apps/Sx-SRC-MacOS.md)
+| Windows | HOS-X-Setup.exe | [Download HOS-X-Setup.exe](https://github.com/Aarav-111/Humanoid-Operating-System/raw/main/Apps/HOS-x/HOS-X-Setup.exe) |
+| Linux | HOS-X.deb | [Download HOS-X.deb](https://github.com/Aarav-111/Humanoid-Operating-System/raw/main/Apps/HOS-x/HOS-X.deb) |
+| Mac | HOS-X.dmg | [Download HOS-X.dmg](https://github.com/Aarav-111/Humanoid-Operating-System/raw/main/Apps/HOS-x/HOS-X.dmg) |
 
 ---
 
@@ -43,6 +37,8 @@ The key is saved only on your PC. To change it later, go to **Settings > Provide
 - This is the first Windows version. It was installed and opened on Windows Server 2022 with a test picture in place of a camera. It has not been tried with a real camera or the robot yet.
 - It uses the small outline model. The large one and Depth AI are not in this app.
 - Settings, the key and saved boards are in `%LOCALAPPDATA%\HOS X Files`.
+- HOS X needs Microsoft's Visual C++ runtime. Most PCs already have it. If HOS X does not open or finds no objects on a new PC, install the X64 one from [Microsoft](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist), then open HOS X again.
+- On a Windows N edition, first add Microsoft's [Media Feature Pack](https://support.microsoft.com/en-us/windows/experience/platform-variants/media-feature-pack-for-windows-n).
 
 ---
 

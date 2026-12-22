@@ -10,7 +10,7 @@ DATA, SCRIPT = os.path.join(HOME, "HOS Pro data"), os.path.join(HOME, "S-Pro-SRC
 MODEL = os.path.join(DATA, "Vision AI", "FastSAM-s_640.onnx")
 REPO = "https://raw.githubusercontent.com/Aarav-111/Humanoid-Operating-System/main/Software/Data%20Files/"
 MODEL_URLS = tuple(REPO + place + "/Vision%20AI/FastSAM-s_640.onnx"
-                   for place in ("HOS%20Pro%20data", "HOS%20X%20data"))
+                   for place in ("HOS%20Pro%20data", "HOS%20X%20data", "Sx-SRC_data"))
 MODEL_SHA = "c026af704fb59b96240e8cdc049e992e8ed381acd1ca0020481e06ca5bd39b1f"
 STATE = re.compile(r'^HOS_PRO_EMBEDDED_STATE_B64 = "[A-Za-z0-9+/=]*"', re.M)
 

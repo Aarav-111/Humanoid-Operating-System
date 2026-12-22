@@ -60,7 +60,19 @@ for f in (glob.glob(site + "/onnxruntime/capi/libonnxruntime.so*") + glob.glob(s
         shutil.rmtree("kept")
     else:
         os.remove("kept")
-if not win:
+if win:
+    sys.path.insert(0, here)
+    from pe_needs import survey
+    have, asked = survey(app)
+    system = os.path.join(os.environ.get("SystemRoot", r"C:\Windows"), "System32")
+    for n in sorted(asked):
+        if n not in have and re.fullmatch(r"(msvcp140|vcruntime140|concrt140|vcomp140|vccorlib140)(_\w+)?\.dll", n):
+            shutil.copy(os.path.join(system, n), py)
+            print("brought along", n, "from Microsoft's C++ runtime: asked for by", len(asked[n]), "of the app's files")
+    have, asked = survey(app)
+    print("left to Windows itself:", " ".join(sorted(n for n in asked if n not in have
+                                                      and not n.startswith(("api-ms-", "ext-ms-")))))
+else:
     for d, _, names in os.walk(py):
         for x in names:
             if ".so" in x and not os.path.islink(os.path.join(d, x)) and ".libs" not in d:
@@ -78,8 +90,8 @@ os.makedirs("out", exist_ok=True)
 
 def package():
     if win:
-        subprocess.check_call([r"C:\Program Files (x86)\Inno Setup 6\ISCC.exe", "/Q", "/O" + os.path.abspath("out"),
-                               shutil.copy(here + "/app.iss", "app.iss")])
+        subprocess.check_call([r"C:\Program Files (x86)\Inno Setup 6\ISCC.exe", "/Q", "/DVersion=" + VERSION,
+                               "/O" + os.path.abspath("out"), shutil.copy(here + "/app.iss", "app.iss")])
         return "out/HOS-Pro-Setup.exe"
     d = "deb"
     shutil.rmtree(d, ignore_errors=True)

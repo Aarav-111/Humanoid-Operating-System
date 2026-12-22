@@ -47,6 +47,25 @@ rgb, r, left, top = m.fastsam_letterbox(pic)
 t2 = time.time()
 outs = seg.outline_letterboxed(rgb, r, left, top, pic.shape[1], pic.shape[0])
 print("outline model ready in", round(t2 - t1, 1), "s; one picture in", round(time.time() - t2, 2), "s; objects outlined:", len(outs))
+if sys.platform == "win32":
+    import ctypes
+    from ctypes import wintypes
+    k = ctypes.WinDLL("kernel32")
+    k.GetModuleHandleW.restype = wintypes.HMODULE
+    k.GetModuleHandleW.argtypes = [wintypes.LPCWSTR]
+    k.GetModuleFileNameW.argtypes = [wintypes.HMODULE, wintypes.LPWSTR, wintypes.DWORD]
+    inside = os.path.normcase(os.path.abspath(app))
+    for name in ("msvcp140.dll", "msvcp140_1.dll", "vcruntime140.dll", "vcruntime140_1.dll"):
+        handle = k.GetModuleHandleW(name)
+        if not handle:
+            print("Microsoft's C++ runtime:", name, "is not in use")
+            continue
+        got = ctypes.create_unicode_buffer(1024)
+        k.GetModuleFileNameW(handle, got, 1024)
+        own = os.path.normcase(os.path.abspath(got.value)).startswith(inside)
+        print("Microsoft's C++ runtime:", name, "from", got.value, "(the app's own)" if own else "(NOT the app's own)")
+        if not own:
+            bad.append(name + " comes from this machine, not from the app")
 state = m.HOS_PRO_EMBEDDED_STATE
 print("saved state:", {k: len(v) for k, v in state.items() if hasattr(v, "__len__")})
 if not m._text_engine_ok():

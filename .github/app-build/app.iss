@@ -1,7 +1,7 @@
 [Setup]
 AppId=HOSPRO-Prolabs
 AppName=HOS Pro
-AppVersion=1.0.0
+AppVersion={#Version}
 AppPublisher=Prolabs Robotics
 DefaultDirName={localappdata}\Programs\HOS Pro
 DisableProgramGroupPage=yes

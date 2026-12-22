@@ -1,9 +1,11 @@
 name: Build the HOS Pro apps
 
-# Builds the Windows installer and the Linux package of HOS Pro from Software/S-Pro-SRC.py,
-# opens each once with a made-up camera picture, and keeps what it saw in
-# .github/app-build/last-result. With "publish: yes" in .github/app-build/BUILD the two apps
-# go to Apps/HOS-Pro. Starts only when that BUILD file changes on main, or by hand.
+# Builds the Windows installer and the Linux package of HOS Pro from Software/S-Pro-SRC.py and
+# opens each once with a made-up camera picture: on the machine that built it, the Linux package
+# also on systems with nothing else installed, the Windows installer also on a newer Windows.
+# What was seen is kept in .github/app-build/last-result. With "publish: yes" in
+# .github/app-build/BUILD, and only when every check passed, the two apps go to Apps/HOS-Pro.
+# Starts only when that BUILD file changes on main, or by hand.
 
 on:
   push:
@@ -70,8 +72,96 @@ jobs:
             out
           retention-days: 3
 
-  keep:
+  fresh:
+    name: Linux app on a bare ${{ matrix.name }}
     needs: build
+    runs-on: ubuntu-22.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Ubuntu-22.04
+            image: "ubuntu:22.04"
+          - name: Ubuntu-24.04
+            image: "ubuntu:24.04"
+          - name: Ubuntu-26.04
+            image: "ubuntu:26.04"
+          - name: Debian-12
+            image: "debian:12"
+          - name: Debian-13
+            image: "debian:13"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: .github/app-build
+      - uses: actions/download-artifact@v4
+        with:
+          name: Linux
+          path: got
+      - name: Install it where nothing else is installed, and open it once
+        run: |
+          mkdir -p result
+          docker run --rm -v "$PWD:/w" -w /w -e DEBIAN_FRONTEND=noninteractive "${{ matrix.image }}" bash -c '
+            set -eo pipefail
+            . /etc/os-release; echo "system: $PRETTY_NAME"
+            apt-get update -qq
+            apt-get install -y -qq ./got/out/HOS-Pro.deb xvfb xauth procps 2>&1 | tail -25
+            echo "installed: $(dpkg-query -W -f "\${Package} \${Version}" hos-pro)"
+            export PYTHONHOME=/opt/hos-pro/python LD_LIBRARY_PATH=/opt/hos-pro/python/lib
+            code=0
+            xvfb-run -a -s "-screen 0 1600x1000x24" /opt/hos-pro/python/bin/python3.13 .github/app-build/look.py hos-pro result/window.png || code=$?
+            tail -40 ~/.local/share/hos-pro/last-run.txt || true
+            exit $code
+          ' 2>&1 | tee result/log.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.name }}
+          path: result
+          retention-days: 3
+
+  again:
+    name: Windows app on Windows Server 2025
+    needs: build
+    runs-on: windows-2025
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: .github/app-build
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/download-artifact@v4
+        with:
+          name: Windows
+          path: got
+      - name: Install it and open it once
+        run: |
+          mkdir -p result
+          python -m pip install -q pillow
+          ./got/out/HOS-Pro-Setup.exe //VERYSILENT //SUPPRESSMSGBOXES; sleep 45
+          A="$LOCALAPPDATA/Programs/HOS Pro"; ls "$A" | tee result/log.txt
+          python .github/app-build/look.py "$A/python/pythonw.exe" "$A/start.py" result/window.png 2>&1 | tee -a result/log.txt
+          tail -80 "$LOCALAPPDATA/HOS Pro Files/last-run.txt" | tee -a result/log.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Windows-Server-2025
+          path: result
+          retention-days: 3
+
+  keep:
+    needs: [build, fresh, again]
     if: always()
     runs-on: ubuntu-22.04
     timeout-minutes: 20
@@ -87,7 +177,9 @@ jobs:
       - name: Keep the result on main
         run: |
           publish=$(grep -i '^publish:' .github/app-build/BUILD | cut -d: -f2 | tr -d ' \r')
-          built="${{ needs.build.result }}"
+          built="${{ needs.build.result }}"; fresh="${{ needs.fresh.result }}"; again="${{ needs.again.result }}"
+          all=failure
+          if [ "$built $fresh $again" = "success success success" ]; then all=success; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           R=.github/app-build/last-result
@@ -95,13 +187,15 @@ jobs:
             git fetch -q --depth 1 origin main
             git reset -q --hard FETCH_HEAD
             rm -rf "$R"; mkdir -p "$R"
-            for os in Linux Windows; do
-              if [ -d "got/$os/result" ]; then mkdir -p "$R/$os"; cp got/$os/result/* "$R/$os/"; fi
+            for d in got/*/; do
+              [ -d "$d" ] || continue
+              n=$(basename "$d"); mkdir -p "$R/$n"
+              if [ -d "${d}result" ]; then cp "${d}result"/* "$R/$n/" || true; else cp "$d"*.txt "$d"*.png "$R/$n/" 2>/dev/null || true; fi
             done
-            { echo "build ${{ github.run_number }}: $built, publish: $publish"; date -u; ls -l got/*/out 2>/dev/null; } > "$R/built.txt"
+            { echo "build ${{ github.run_number }}: $all (built: $built, bare Linux systems: $fresh, newer Windows: $again), publish: $publish"; date -u; ls -l got/*/out 2>/dev/null || true; } > "$R/built.txt"
             git add -A "$R"
-            note="HOS Pro apps: build ${{ github.run_number }} checked ($built)"
-            if [ "$publish" = "yes" ] && [ "$built" = "success" ] && [ -f got/Windows/out/HOS-Pro-Setup.exe ] && [ -f got/Linux/out/HOS-Pro.deb ]; then
+            note="HOS Pro apps: build ${{ github.run_number }} checked ($all)"
+            if [ "$publish" = "yes" ] && [ "$all" = "success" ] && [ -f got/Windows/out/HOS-Pro-Setup.exe ] && [ -f got/Linux/out/HOS-Pro.deb ]; then
               mkdir -p "Apps/HOS-Pro"
               cp got/Windows/out/HOS-Pro-Setup.exe got/Linux/out/HOS-Pro.deb "Apps/HOS-Pro/"
               git add --sparse "Apps/HOS-Pro/HOS-Pro-Setup.exe" "Apps/HOS-Pro/HOS-Pro.deb"

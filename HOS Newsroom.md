@@ -18,6 +18,12 @@
 - **Good to know:** in the launch demos a person helped with some steps. HOS-Pro has not been run on HOS-BT yet.
 - **Next:** HOS 2.0, the robotic arm version.
 
+### 22 December: Our robot gets a name, HOS Cotangent
+- **HOS Cotangent** is the name of the robot hardware that HOS-Pro runs on. Older documents called this frame "HOS Shell-x".
+- **New hardware documentation, v4.0:** [HOS-Cotangent-Documentation-v4.0.pdf](Hardware/HOS-Cotangent-Documentation-v4.0.pdf). 11 pages, with photos of the real robot.
+- **Inside:** the G2 linear gripper, printed parts, bill of materials, wiring and pin map, Shell-Pro v0.52 commands, build steps, a first power-on test and safety notes.
+- **New since v3.0:** the G2 gripper on a fourth motor, a limit switch for Z, a joystick, and smoother Z motion.
+
 ### 🚨 18 December: HOS Invokes "CODE RED"
 - **STATUS: ACTIVE.** For the first time in Prolabs Robotics history, **CODE RED** has been triggered.
 - **The spark:** Physical Intelligence just dropped **PI-1**. The bar has moved—and we are not staying behind it.

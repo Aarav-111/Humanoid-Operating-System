@@ -9,15 +9,39 @@
   <a href="https://huggingface.co/datasets/Aarav111/HOS-LIBERO-Pro-Results"><img src="https://img.shields.io/badge/Data-Hugging%20Face-FFD21E?style=flat-square&logo=huggingface&logoColor=black" alt="Data on Hugging Face"></a>
   <a href="Benchmarks/LIBERO-PRO/K9D-v2/paper/K9D-v2_paper_One_Look_Is_All_You_Need.pdf"><img src="https://img.shields.io/badge/Paper-PDF-b31b1b?style=flat-square" alt="Paper (PDF)"></a>
   <br>
-  <a href="#hos-x"><img src="https://img.shields.io/badge/Latest-HOS%20X-f97316?style=flat-square" alt="Latest: HOS X"></a>
+  <a href="#hos-pro"><img src="https://img.shields.io/badge/Latest-HOS--Pro-f97316?style=flat-square" alt="Latest: HOS-Pro"></a>
   <a href="#hardware"><img src="https://img.shields.io/badge/GPU-not%20needed-16a34a?style=flat-square" alt="No GPU needed"></a>
   <a href="#hardware"><img src="https://img.shields.io/badge/Robot-under%20%E2%82%B93%2C000-0f766e?style=flat-square" alt="Robot assembly under 3,000 rupees"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-6366f1?style=flat-square" alt="License: MIT"></a>
 </p>
 
 <p align="center">
-  <a href="#hos-x"><b>HOS X</b></a> &nbsp;|&nbsp; <a href="#libero-pro-938"><b>LIBERO-PRO</b></a> &nbsp;|&nbsp; <a href="#what-hos-is"><b>About</b></a> &nbsp;|&nbsp; <a href="#how-hos-works"><b>How it works</b></a> &nbsp;|&nbsp; <a href="#releases"><b>Releases</b></a> &nbsp;|&nbsp; <a href="HOS%20Newsroom.md"><b>Newsroom</b></a> &nbsp;|&nbsp; <a href="#demo-videos"><b>Videos</b></a> &nbsp;|&nbsp; <a href="#benchmarks"><b>Benchmarks</b></a> &nbsp;|&nbsp; <a href="#hardware"><b>Hardware</b></a> &nbsp;|&nbsp; <a href="#run-it"><b>Run it</b></a> &nbsp;|&nbsp; <a href="Docs"><b>Docs</b></a> &nbsp;|&nbsp; <a href="Research"><b>Research</b></a> &nbsp;|&nbsp; <a href="#running-cost"><b>Cost</b></a> &nbsp;|&nbsp; <a href="#repository-map"><b>Repo map</b></a> &nbsp;|&nbsp; <a href="#contribute"><b>Contribute</b></a> &nbsp;|&nbsp; <a href="#cite"><b>Cite</b></a>
+  <a href="#hos-pro"><b>HOS-Pro</b></a> &nbsp;|&nbsp; <a href="#hos-x"><b>HOS X</b></a> &nbsp;|&nbsp; <a href="#libero-pro-938"><b>LIBERO-PRO</b></a> &nbsp;|&nbsp; <a href="#what-hos-is"><b>About</b></a> &nbsp;|&nbsp; <a href="#how-hos-works"><b>How it works</b></a> &nbsp;|&nbsp; <a href="#releases"><b>Releases</b></a> &nbsp;|&nbsp; <a href="HOS%20Newsroom.md"><b>Newsroom</b></a> &nbsp;|&nbsp; <a href="#demo-videos"><b>Videos</b></a> &nbsp;|&nbsp; <a href="#benchmarks"><b>Benchmarks</b></a> &nbsp;|&nbsp; <a href="#hardware"><b>Hardware</b></a> &nbsp;|&nbsp; <a href="#run-it"><b>Run it</b></a> &nbsp;|&nbsp; <a href="Docs"><b>Docs</b></a> &nbsp;|&nbsp; <a href="Research"><b>Research</b></a> &nbsp;|&nbsp; <a href="#running-cost"><b>Cost</b></a> &nbsp;|&nbsp; <a href="#repository-map"><b>Repo map</b></a> &nbsp;|&nbsp; <a href="#contribute"><b>Contribute</b></a> &nbsp;|&nbsp; <a href="#cite"><b>Cite</b></a>
 </p>
+
+<a name="hos-pro"></a>
+## 🚀 HOS-Pro is here
+
+<p align="center"><img src="assets/hos-pro-launch.png" alt="HOS-Pro: a breakthrough in robotics. Out now" width="85%"></p>
+
+**Released 22 December 2026. HOS-Pro is our biggest breakthrough yet, in HOS and in general-purpose robotics.**
+
+Most robots do one small job at a time. HOS-Pro is built for long tasks, on a robot that costs under ₹3,000 and needs no GPU.
+
+| What's new | What it means |
+| --- | --- |
+| **G2 linear gripper** | Opens from 0 to 50 mm. It holds a knife and cuts a real banana, and it folds real clothes |
+| **Long-Horizon tasks (beta)** | One switch. It splits one long task into small steps and checks each step before it moves on |
+| **Change your mind mid-task** | Type or say what should change while the robot works. It stops, plans the rest again and carries on |
+| **Pick how it thinks** | Auto, Fast or Thinking, in the sidebar |
+| **Safer pickups** | It checks the limit switch on every pickup and press, and stops with "Check limit switch" if something is off |
+| **Shell-Pro firmware** | New firmware for the G2 gripper, with a self-test that moves nothing |
+
+**Get it:** [S-Pro-SRC.py](Software/S-Pro-SRC.py) · [HOS Pro data files](Software/Data%20Files/HOS%20Pro%20data) · [Shell-Pro.ino](Hardware/Firmware/Shell-Pro.ino) · launch video on [YouTube @prolabsrobotics](https://www.youtube.com/@prolabsrobotics)
+
+> In the launch demos a person helped with some steps. Long-Horizon tasks are in beta. HOS-Pro has not been run on HOS-BT yet.
+
+**[More news in the HOS Newsroom →](HOS%20Newsroom.md)**
 
 <a name="news"></a>
 ## 🚨 CODE RED
@@ -184,7 +208,8 @@ Prolabs Robotics builds HOS in Bengaluru, India, with backing from Maker’s Asy
 | HOS 0.9 | 21 Sep 2026 | Retired 30 Nov 2026 | First public launch |
 | HOS 1.0 | 2026 | Retired 30 Nov 2026 | No more fixes or support |
 | HOS 1.5 | 11 Oct 2026 | Previous | Task compilation, S1.5-SRC, Re-execute. HOS-BT: 25.4% |
-| **HOS X** | 17 Dec 2026 | **Current** | Fully autonomous, 3D manipulation, S(x)-Src. HOS-BT: 59% |
+| **HOS-Pro** | 22 Dec 2026 | **Current** | HOS X with the G2 gripper, Long-Horizon tasks (beta) and task changes mid-run. S-Pro-SRC |
+| HOS X | 17 Dec 2026 | Previous | Fully autonomous, 3D manipulation, S(x)-Src. HOS-BT: 59% |
 | **HOS G2 gripper** | 19 Dec 2026 | **Released** | Linear gripper: 5x better pickup accuracy and 2x better positioning |
 | **K9D-v2** | 5 Dec 2026 | **Released** | The planner and skill system: 93.8% on LIBERO-PRO |
 | HOS-BT benchmark | 24 Nov 2026 | Released | Our own benchmark to compare HOS models |
@@ -445,7 +470,7 @@ For [HOS 1.5](Software/S1.5-SRC.py), a typical task costs about **$0.006 (about 
 | Folder | What you will find |
 | --- | --- |
 | [Apps](Apps) | HOS X apps (S(x)-SRC) for Mac, Windows and Linux |
-| [Software](Software) | S1.5-SRC (HOS 1.5), Sx-SRC (HOS X), the HOS X data files and the models |
+| [Software](Software) | S1.5-SRC (HOS 1.5), Sx-SRC (HOS X), S-Pro-SRC (HOS-Pro), their data files and the models |
 | [Hardware](Hardware) | Firmware, the hardware documentation and 3D models |
 | [Simulation/Virtual](Simulation/Virtual) | K5D (the MMRO version), K9D Public Use (type your own task), K9D-v2 (the code that ran on LIBERO-PRO) and K9D-Sim (K9D-v2 in large cluttered scenes) |
 | [Simulation/Physical](Simulation/Physical) | A3-Terra |
@@ -461,7 +486,7 @@ For [HOS 1.5](Software/S1.5-SRC.py), a typical task costs about **$0.006 (about 
 | Folder | Files |
 | --- | --- |
 | Software | [S1.5-SRC.py](Software/S1.5-SRC.py) · [Sx-SRC.py](Software/Sx-SRC.py) · [HOS X data files](Software/Data%20Files/HOS%20X%20data) · [S-Pro-SRC.py](Software/S-Pro-SRC.py) · [HOS Pro data files](Software/Data%20Files/HOS%20Pro%20data) |
-| Hardware/Firmware | [Shell_x.ino](Hardware/Firmware/Shell_x.ino) · [Shell_1.5.ino](Hardware/Firmware/Shell_1.5.ino) |
+| Hardware/Firmware | [Shell-Pro.ino](Hardware/Firmware/Shell-Pro.ino) · [Shell_x.ino](Hardware/Firmware/Shell_x.ino) · [Shell_1.5.ino](Hardware/Firmware/Shell_1.5.ino) |
 | Hardware (docs) | [HOS Documentation v3.0, Shell-x (PDF)](Hardware/HOS-Documentation-v3.0.pdf) |
 | Hardware/3D Models | [apriltag-connector](Hardware/3D%20Models/apriltag-connector.stl) · [basic-robot](Hardware/3D%20Models/basic-robot.stl) · [gripper-part-1](Hardware/3D%20Models/gripper-part-1.stl) · [gripper-part-2-sponge](Hardware/3D%20Models/gripper-part-2-sponge.stl) · [hub](Hardware/3D%20Models/hub.stl) · [l-bracket](Hardware/3D%20Models/l-bracket.stl) · [legs](Hardware/3D%20Models/legs.stl) · [pulley-mount](Hardware/3D%20Models/pulley-mount.stl) · [xy-interaxis-connector](Hardware/3D%20Models/xy-interaxis-connector.stl) · [y-axis-holder](Hardware/3D%20Models/y-axis-holder.stl) · [z-axis-mounter](Hardware/3D%20Models/z-axis-mounter.stl) |
 | Simulation/Virtual | [K5D.py](Simulation/Virtual/K5D.py) · [K9D Public Use](Simulation/Virtual/K9D-Public-Use-Release-3.py) · [K9D-v2](Simulation/Virtual/K9D-v2) · [K9D-Sim](Simulation/Virtual/K9D-Sim) |

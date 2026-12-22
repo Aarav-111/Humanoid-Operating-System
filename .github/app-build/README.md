@@ -12,8 +12,10 @@ The three HOS Pro apps in [Apps/HOS-Pro](../../Apps/HOS-Pro) carry their own Pyt
 
 1. Put the new `S-Pro-SRC.py` in `Software/`.
 2. Change `date:` (and `version:` for a new release, or the `build:` number to build the same release again) in [BUILD](BUILD) and commit to main. That starts the build.
-3. The build opens each app once with a made-up camera picture: on the machine that built it, the Linux package also on Ubuntu 22.04, 24.04 and 26.04 and Debian 12 and 13 with nothing else installed, and the Windows installer also on Windows Server 2025. Its notes and a picture of each window are kept in `last-result/`.
+3. The build opens each app once with a made-up camera picture and types real keys into it: on the machine that built it, the Linux package also on Ubuntu 22.04, 24.04 and 26.04 and Debian 12 and 13 with nothing else installed, and the Windows installer also on Windows Server 2025. Its notes and a picture of each window are kept in `last-result/`.
 4. With `publish: yes` in `BUILD`, and only when every one of those checks passed, the two apps are then put in `Apps/HOS-Pro`. With `publish: no` nothing is published: use it to check first.
+
+The apps in `Apps/HOS-Pro` are from the last build that ran with `publish: yes`; the commit that put them there names its build number. `last-result/` is from the last build of either kind.
 
 ## The files
 

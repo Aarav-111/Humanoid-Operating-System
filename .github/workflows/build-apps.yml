@@ -68,7 +68,7 @@ jobs:
       - name: Type into it (Linux, with a window manager)
         if: runner.os == 'Linux'
         run: |
-          sudo apt-get install -y -qq xdotool openbox xsel 2>&1 | tail -2
+          sudo apt-get install -y -qq xdotool openbox xsel x11-xkb-utils 2>&1 | tail -2
           xvfb-run -a -s "-screen 0 1600x1000x24" bash -c 'openbox > /dev/null 2>&1 & sleep 3; PYTHONHOME="$PWD/app/python" LD_LIBRARY_PATH="$PWD/app/python/lib" app/python/bin/python3.13 .github/app-build/keys_check.py app' 2>&1 | tee -a result/log.txt
       - name: The app's own notes, also when it did not open
         if: failure()
@@ -129,6 +129,7 @@ jobs:
             tail -40 ~/.local/share/hos-pro/last-run.txt || true
             apt-get install -y -qq xdotool > /dev/null 2>&1 || echo "xdotool could not be installed"
             apt-get install -y -qq xsel > /dev/null 2>&1 || echo "xsel could not be installed"
+            apt-get install -y -qq x11-xkb-utils > /dev/null 2>&1 || echo "x11-xkb-utils could not be installed"
             xvfb-run -a -s "-screen 0 1600x1000x24" /opt/hos-pro/python/bin/python3.13 .github/app-build/keys_check.py /opt/hos-pro || code=$?
             exit $code
           ' 2>&1 | tee result/log.txt

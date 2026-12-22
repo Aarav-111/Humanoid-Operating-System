@@ -256,7 +256,7 @@ class X11Keys:
     def __init__(self, title):
         import atexit
         import ctypes
-        from ctypes import POINTER, c_char_p, c_int, c_long, c_uint, c_ulong, c_void_p
+        from ctypes import POINTER, c_char_p, c_int, c_long, c_ubyte, c_uint, c_ulong, c_void_p
         self.ct, self.title, self.heard = ctypes, title, False
         self.tops, self.look_at, self.everywhere_at = [], 0.0, 0.0
 
@@ -289,6 +289,7 @@ class X11Keys:
                 ("XLookupString", c_int, [POINTER(KeyEvent), c_char_p, c_int, POINTER(c_ulong),
                                           c_void_p]),
                 ("XRefreshKeyboardMapping", c_int, [POINTER(Event)]),
+                ("XkbKeycodeToKeysym", c_ulong, [c_void_p, c_ubyte, c_int, c_int]),
                 ("XSetErrorHandler", c_void_p, [c_void_p])):
             fn = getattr(x, name)
             fn.restype, fn.argtypes = result, args
@@ -392,6 +393,9 @@ class X11Keys:
         if ks in self.SPECIAL:
             return self.SPECIAL[ks], mods
         if ctrl:
+            if not 32 <= ks < 127:
+                ks = next((k for k in (int(self.x.XkbKeycodeToKeysym(self.d, e.keycode, group, 0))
+                                       for group in range(4)) if 32 <= k < 127), 0)
             return (ord(chr(ks).lower()), mods) if 32 <= ks < 127 else None
         if n == 1 and 32 <= text.raw[0] < 127:
             return text.raw[0], mods

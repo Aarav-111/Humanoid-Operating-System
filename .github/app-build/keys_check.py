@@ -35,6 +35,7 @@ def pump(seconds):
 
 plain = []
 if not win:
+    m._X11_KEYS.update(tried=True, reader=None)
     heard_by = m.linux_keys
 
     def listen(title, own):
@@ -112,10 +113,35 @@ else:
         xdo("windowfocus", ids[0])
         xdo("mousemove", "--window", ids[0], "200", "200")
     pump(1.0)
+    xdo("type", "--delay", "60", "Ab1")
+    xdo("key", "--delay", "60", "ctrl+v", "Return", "Up")
+    alone = pump(2.0)
+    print("without the key reader (OpenCV's window alone, as in HOS X for Linux): typed A b 1 Ctrl+v Enter Up -> arrived:",
+          " ".join(("Ctrl+" if mods & CMD else "") + (chr(k) if 32 <= k < 127 else str(k)) for k, mods in alone) or "nothing")
+    del plain[:]
+    m._X11_KEYS.update(tried=False, reader=None, late=(-1, 0.0))
+    pump(3.0)
     xdo("type", "--delay", "60", "Hello World!")
     xdo("key", "--delay", "60", "ctrl+v", "Up", "Down", "Left", "Right", "Return", "shift+Return", "BackSpace",
         "Escape", "Tab", "ctrl+a", "ctrl+shift+v", "Delete", "Home", "ctrl+j", "ctrl+Return", "ctrl+BackSpace")
 got = pump(2.5)
+other_layout = None
+if not win and shutil.which("setxkbmap"):
+    said = subprocess.run(["setxkbmap", "-layout", "ru,us"], capture_output=True, text=True, timeout=30)
+    pump(1.0)
+    xdo("keydown", "Control_L")
+    xdo("key", "55")
+    xdo("keyup", "Control_L")
+    other_layout = pump(1.5)
+    subprocess.run(["setxkbmap", "-layout", "us"], capture_output=True, text=True, timeout=30)
+    pump(0.5)
+    print("Ctrl with the V key while the Russian layout is on:", " ".join(
+        ("Ctrl+" if mods & CMD else "") + (chr(k) if 32 <= k < 127 else str(k)) for k, mods in other_layout) or "nothing",
+        ("| setxkbmap: " + (said.stderr.strip() or said.stdout.strip())) if said.returncode else "")
+    if said.returncode == 0 and [(k, bool(mods & CMD)) for k, mods in other_layout] != [(118, True)]:
+        bad.append("Ctrl+V under another keyboard layout")
+elif not win:
+    print("setxkbmap is not installed: Ctrl+V under another keyboard layout was not tried")
 
 want = [(ord(c), False, None) for c in "Hello World!"] + [
     (118, True, None), (63232, False, None), (63233, False, None), (63234, False, None), (63235, False, None),
@@ -136,7 +162,7 @@ same = len(seen) == len(want) and all(k == wk and c == wc and (ws is None or s =
 if not same:
     bad.append("keys")
 if not win:
-    print("OpenCV's window alone passed on:", " ".join(show(k, bool(mods & CMD), bool(mods & SHIFT)) for k, mods in plain) or "nothing")
+    print("with the key reader on, OpenCV's window still passed on:", " ".join(show(k, bool(mods & CMD), bool(mods & SHIFT)) for k, mods in plain) or "nothing")
     reader = m._X11_KEYS["reader"]
     print("keys came from the X server itself:", bool(reader is not None and reader.heard),
           "| the app's windows found:", len(reader.tops) if reader is not None else 0)

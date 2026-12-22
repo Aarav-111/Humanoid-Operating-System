@@ -1,7 +1,9 @@
 """Real key presses, typed into a window named like HOS Pro's: do they reach the app's key pump
-as the right keys, with Shift and Ctrl? And does the clipboard give back what was copied?
-Run with the app's own Python, on a machine with a screen. Linux: needs xdotool."""
-import importlib.util, os, shutil, subprocess, sys, time
+as the right keys, with Shift and Ctrl? Does the clipboard give back what the app copied, does
+another program see exactly that, and does the app read what another program copied?
+Run with the app's own Python, on a machine with a screen. Linux: needs xdotool; with xsel there,
+it is the other program."""
+import importlib.util, os, re, shutil, subprocess, sys, time
 
 app = os.path.abspath(sys.argv[1])
 home = os.path.abspath("keys-home")
@@ -29,6 +31,17 @@ def pump(seconds):
     while time.time() < end:
         m.pump_events(got, 0.02)
     return got
+
+
+plain = []
+if not win:
+    heard_by = m.linux_keys
+
+    def listen(title, own):
+        plain.extend(own)
+        return heard_by(title, own)
+
+    m.linux_keys = listen
 
 
 def xdo(*args):
@@ -123,22 +136,64 @@ same = len(seen) == len(want) and all(k == wk and c == wc and (ws is None or s =
 if not same:
     bad.append("keys")
 if not win:
+    print("OpenCV's window alone passed on:", " ".join(show(k, bool(mods & CMD), bool(mods & SHIFT)) for k, mods in plain) or "nothing")
     reader = m._X11_KEYS["reader"]
     print("keys came from the X server itself:", bool(reader is not None and reader.heard),
           "| the app's windows found:", len(reader.tops) if reader is not None else 0)
     if reader is None or not reader.heard:
         bad.append("the X server's keys were not used")
 
-for word, must in (("HOS Pro Key-Test 123", True), ("Gr\u00fc\u00dfe \u2713 \u673a\u5668\u4eba", False)):
-    m.copy_to_clipboard(word)
+QUIET = {"stdout": subprocess.DEVNULL, "stderr": subprocess.DEVNULL}
+other = "PowerShell" if win else ("xsel" if shutil.which("xsel") else "")
+
+
+def units(text):
+    data = text.encode("utf-16-le")
+    return [data[i] | data[i + 1] << 8 for i in range(0, len(data), 2)]
+
+
+def other_sees():
+    """The clipboard as another program finds it: UTF-16 numbers on Windows, text on Linux."""
+    if win:
+        done = subprocess.run(["powershell", "-NoProfile", "-Command",
+                               "$t = Get-Clipboard -Raw; if ($null -ne $t) { [Console]::Out.Write((($t.ToCharArray() | "
+                               "ForEach-Object { [int]$_ }) -join ' ')) }"], capture_output=True, text=True, timeout=120)
+        return [int(n) for n in re.findall(r"\d+", done.stdout)]
+    return subprocess.run(["xsel", "--clipboard", "--output"], capture_output=True, timeout=30).stdout.decode("utf-8", "replace")
+
+
+def other_copies(text):
+    if win:
+        numbers = ",".join(str(n) for n in units(text.replace("\n", "\r\n")))
+        subprocess.run(["powershell", "-NoProfile", "-Command", f"Set-Clipboard -Value (-join [char[]]({numbers}))"],
+                       timeout=120, **QUIET)
+    else:
+        subprocess.run(["xsel", "--clipboard", "--input"], input=text.encode("utf-8"), timeout=30, **QUIET)
+
+
+words = ("HOS Pro Key-Test 123", "Key_Test-0123456789abcXYZ", "Gr\u00fc\u00dfe \u2713 \u673a\u5668\u4eba", "two\nlines")
+for word in words:
+    took = m.copy_to_clipboard(word)
     time.sleep(0.6)
     back = m.clipboard_text()
-    print("clipboard:", ascii(word), "->", ascii(back), "OK" if back == word else ("PROBLEM" if must else "differs (not plain letters)"))
-    if back != word and must:
+    print("clipboard:", ascii(word), "->", ascii(back), "OK" if took and back == word else "PROBLEM")
+    if not took or back != word:
         bad.append("clipboard")
-m.copy_to_clipboard("two\nlines")
-time.sleep(0.6)
-print("clipboard, two lines:", ascii(m.clipboard_text()))
+    if other:
+        seen, right = other_sees(), (units(word.replace("\n", "\r\n")) if win else word)
+        print("   ", other, "sees:", "the same" if seen == right else f"{ascii(seen)} in place of {ascii(right)}")
+        if seen != right:
+            bad.append("what the app copied, seen by another program")
+if other:
+    for word in words:
+        other_copies(word)
+        time.sleep(0.6)
+        back = m.clipboard_text()
+        print("copied by", other + ":", ascii(word), "-> the app reads", ascii(back), "OK" if back == word else "PROBLEM")
+        if back != word:
+            bad.append("what another program copied")
+else:
+    print("no other program to compare the clipboard with (xsel is not installed)")
 cv2.destroyAllWindows()
 shutil.rmtree(home, ignore_errors=True)
 print("KEYS:", "ALL OK" if not bad else f"PROBLEMS {bad}")

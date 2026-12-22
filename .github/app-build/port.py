@@ -79,30 +79,110 @@ def open_in_files(path, reveal=False):
         print(f"[app] could not open {path}: {e}")
 
 
-def clipboard_text() -> str:
-    """What was copied last, as text ("" when nothing can be read)."""
-    asked = {"darwin": ["pbpaste"],
-             "win32": ["powershell", "-NoProfile", "-Command",
-                       "[Console]::OutputEncoding=[Text.Encoding]::UTF8; "
-                       "[Console]::Out.Write([string](Get-Clipboard -Raw))"]}.get(
-                 sys.platform, ["xclip", "-selection", "clipboard", "-o"])
-    flags = {"creationflags": 0x08000000} if sys.platform == "win32" else {}
+_WINDOWS_CLIPBOARD = {}
+
+
+def windows_clipboard(text=None):
+    """Windows: the clipboard itself, asked the way every Windows program asks. With
+    `text` puts it there; without, gives the text that is there ("" when it holds none).
+    OSError when another program keeps the clipboard or it does not take the text."""
+    import ctypes
+    from ctypes import wintypes
+    w = _WINDOWS_CLIPBOARD
+    if not w:
+        user, kernel = ctypes.WinDLL("user32"), ctypes.WinDLL("kernel32")
+        for lib, name, gives, takes in (
+                (user, "OpenClipboard", wintypes.BOOL, [wintypes.HWND]),
+                (user, "CloseClipboard", wintypes.BOOL, []),
+                (user, "EmptyClipboard", wintypes.BOOL, []),
+                (user, "GetClipboardData", ctypes.c_void_p, [wintypes.UINT]),
+                (user, "SetClipboardData", ctypes.c_void_p, [wintypes.UINT, ctypes.c_void_p]),
+                (user, "CreateWindowExW", wintypes.HWND,
+                 [wintypes.DWORD, wintypes.LPCWSTR, wintypes.LPCWSTR, wintypes.DWORD,
+                  ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_int,
+                  wintypes.HWND, wintypes.HMENU, wintypes.HINSTANCE, wintypes.LPVOID]),
+                (user, "DestroyWindow", wintypes.BOOL, [wintypes.HWND]),
+                (kernel, "GlobalAlloc", ctypes.c_void_p, [wintypes.UINT, ctypes.c_size_t]),
+                (kernel, "GlobalLock", ctypes.c_void_p, [ctypes.c_void_p]),
+                (kernel, "GlobalUnlock", wintypes.BOOL, [ctypes.c_void_p]),
+                (kernel, "GlobalSize", ctypes.c_size_t, [ctypes.c_void_p]),
+                (kernel, "GlobalFree", ctypes.c_void_p, [ctypes.c_void_p])):
+            call = getattr(lib, name)
+            call.restype, call.argtypes = gives, takes
+            w[name] = call
+
+    def opened(owner):
+        end = time.time() + 1.0
+        while not w["OpenClipboard"](owner):
+            if time.time() > end:
+                raise OSError("another program is using the clipboard")
+            time.sleep(0.02)
+
+    if text is None:
+        opened(None)
+        try:
+            held = w["GetClipboardData"](13)
+            at = w["GlobalLock"](held) if held else None
+            if not at:
+                return ""
+            try:
+                raw = ctypes.string_at(at, w["GlobalSize"](held))
+            finally:
+                w["GlobalUnlock"](held)
+        finally:
+            w["CloseClipboard"]()
+        return raw[:len(raw) // 2 * 2].decode("utf-16-le", "replace").split("\\0", 1)[0]
+    data = str(text).encode("utf-16-le", "replace") + b"\\0\\0"
+    owner = w["CreateWindowExW"](0, "STATIC", None, 0, 0, 0, 0, 0, None, None, None, None)
     try:
-        return subprocess.run(asked, capture_output=True, encoding="utf-8", errors="replace",
-                              timeout=6, **flags).stdout
-    except Exception:
+        opened(owner)
+        try:
+            w["EmptyClipboard"]()
+            held = w["GlobalAlloc"](2, len(data))
+            at = w["GlobalLock"](held) if held else None
+            if not at:
+                if held:
+                    w["GlobalFree"](held)
+                raise OSError("no memory for the clipboard")
+            ctypes.memmove(at, data, len(data))
+            w["GlobalUnlock"](held)
+            if not w["SetClipboardData"](13, held):
+                w["GlobalFree"](held)
+                raise OSError("the clipboard did not take the text")
+        finally:
+            w["CloseClipboard"]()
+    finally:
+        if owner:
+            w["DestroyWindow"](owner)
+    return True
+
+
+def clipboard_text() -> str:
+    """What was copied last, as text ("" when nothing can be read): line ends as the
+    app writes them, and without the unseen mark some programs put in front."""
+    try:
+        if sys.platform == "win32":
+            text = windows_clipboard()
+        else:
+            text = subprocess.run(["pbpaste"] if sys.platform == "darwin"
+                                  else ["xclip", "-selection", "clipboard", "-o"],
+                                  capture_output=True, encoding="utf-8", errors="replace",
+                                  timeout=6).stdout
+    except Exception as e:
+        print(f"[app] could not read the clipboard: {e}")
         return ""
+    return text.replace("\\r\\n", "\\n").replace("\\r", "\\n").lstrip("\\ufeff")
 
 
 def copy_to_clipboard(text) -> bool:
     """Put `text` on the clipboard off macOS -> whether it worked."""
     try:
         if sys.platform == "win32":
-            subprocess.run(["clip"], input=("\\ufeff" + text).encode("utf-16-le"), timeout=3,
-                           creationflags=0x08000000)
+            windows_clipboard(str(text).replace("\\r\\n", "\\n").replace("\\n", "\\r\\n"))
         else:
-            subprocess.run(["xclip", "-selection", "clipboard", "-i"], input=text.encode("utf-8"),
-                           timeout=3)
+            subprocess.run(["xclip", "-selection", "clipboard", "-i"],
+                           input=str(text).encode("utf-8"), timeout=3, check=True,
+                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         return True
     except Exception as e:
         print(f"[app] could not copy: {e}")

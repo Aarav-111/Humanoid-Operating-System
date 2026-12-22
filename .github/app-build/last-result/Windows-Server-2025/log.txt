@@ -1,0 +1,30 @@
+S-Pro-SRC.py
+data
+icon.ico
+icon.png
+python
+start.py
+unins000.dat
+unins000.exe
+version.txt
+SUCCESS: The process with PID 7956 (child process of PID 6152) has been terminated.
+SUCCESS: The process with PID 5104 (child process of PID 6152) has been terminated.
+SUCCESS: The process with PID 6152 (child process of PID 6176) has been terminated.
+SUCCESS: The process with PID 6176 (child process of PID 2784) has been terminated.
+still running: True
+window: 262210 (156, 156, 1072, 795) | in front: True
+typed:   H e l l o   W o r l d ! Ctrl+v Up Down Left Right Enter Shift+Enter Backspace Esc Tab Ctrl+a Ctrl+v Ctrl+j Ctrl+Enter Ctrl+Backspace
+arrived: H e l l o   W o r l d ! Ctrl+v Up Down Left Right Enter Shift+Enter Backspace Esc Tab Ctrl+a Ctrl+v Ctrl+j Ctrl+Enter Ctrl+Backspace
+clipboard: 'HOS Pro Key-Test 123' -> 'HOS Pro Key-Test 123' OK
+    PowerShell sees: the same
+clipboard: 'Key_Test-0123456789abcXYZ' -> 'Key_Test-0123456789abcXYZ' OK
+    PowerShell sees: the same
+clipboard: 'Gr\xfc\xdfe \u2713 \u673a\u5668\u4eba' -> 'Gr\xfc\xdfe \u2713 \u673a\u5668\u4eba' OK
+    PowerShell sees: the same
+clipboard: 'two\nlines' -> 'two\nlines' OK
+    PowerShell sees: the same
+copied by PowerShell: 'HOS Pro Key-Test 123' -> the app reads 'HOS Pro Key-Test 123' OK
+copied by PowerShell: 'Key_Test-0123456789abcXYZ' -> the app reads 'Key_Test-0123456789abcXYZ' OK
+copied by PowerShell: 'Gr\xfc\xdfe \u2713 \u673a\u5668\u4eba' -> the app reads 'Gr\xfc\xdfe \u2713 \u673a\u5668\u4eba' OK
+copied by PowerShell: 'two\nlines' -> the app reads 'two\nlines' OK
+KEYS: ALL OK

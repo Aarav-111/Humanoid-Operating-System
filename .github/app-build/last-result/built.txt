@@ -1,0 +1,9 @@
+build 7: success, publish: no
+Tue Dec 22 07:40:28 UTC 2026
+got/Linux/out:
+total 88352
+-rw-r--r-- 1 runner runner 90470632 Dec 22 07:40 HOS-Pro.deb
+
+got/Windows/out:
+total 89704
+-rw-r--r-- 1 runner runner 91853143 Dec 22 07:40 HOS-Pro-Setup.exe

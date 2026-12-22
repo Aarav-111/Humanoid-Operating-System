@@ -1,0 +1,44 @@
+port: app/S-Pro-SRC.py written (Windows and Linux copy, 19 changes)
+[0;93m2026-12-22 07:36:33.986163071 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+engine ok
+[0;93m2026-12-22 07:36:34.584598837 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+engine ok
+[0;93m2026-12-22 07:36:35.186578276 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+engine ok
+[0;93m2026-12-22 07:36:35.789036687 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+engine ok
+[0;93m2026-12-22 07:36:36.396537622 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+engine ok
+[0;93m2026-12-22 07:36:37.025183042 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+engine ok
+[0;93m2026-12-22 07:36:38.601607942 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+engine ok
+[0;93m2026-12-22 07:36:39.285928835 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+HOS Pro loaded in 1.2 s on linux
+data folder: /home/runner/work/Humanoid-Operating-System/Humanoid-Operating-System/probe-home/HOS Pro data
+fonts: /usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf True | bold: /usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf True
+prompt box fonts: {'avenir': ('/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf', True), 'helvetica-bold': ('/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf', True), 'menlo-bold': ('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', True), 'lucida-bold': ('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', True)}
+text engine: True | serial: True | sound: True | OpenAI: True
+text drawn: 2721 pixels
+keys: (63232, 0) (63232, 0) (118, 1048576) (13, 0) (97, 0) (118, 1048576)
+outline model: small /home/runner/work/Humanoid-Operating-System/Humanoid-Operating-System/probe-home/HOS Pro data/Vision AI/FastSAM-s_640.onnx
+outline model ready in 0.2 s; one picture in 0.25 s; objects outlined: 2
+saved state: {'settings': 10, 'custom_training': 0, 'error_rebounds': 0, 'taught_classes': 0, 'taught_history': 0, 'taught_versions': 0, 'taught_photos': 0, 'judgment_lessons': 0}
+PROBE: ALL OK
+dpkg-deb: building package 'hos-pro' in 'out/HOS-Pro.deb'.
+version 1.0.0 2026-12-22 8167f08132
+left out app/python/lib/python3.13/site-packages/onnxruntime/capi/libonnxruntime.so.1.32.0
+left out app/python/lib/python3.13/site-packages/pillow.libs/libavif-8a7f9d56.so.16.4.2
+left out app/python/lib/python3.13/site-packages/PIL/_avif.pyi
+left out app/python/lib/python3.13/site-packages/PIL/_avif.cpython-313-x86_64-linux-gnu.so
+left out app/python/lib/python3.13/site-packages/onnxruntime/transformers
+the Linux package goes without the outline model (with it, it is over GitHub's size limit): the app gets the model at its first start
+HOS-Pro.deb 90470632 outline model inside: False
+still running: True
+HOS Pro closed.
+
+[0;93m2026-12-22 07:38:40.912916199 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+
+Details: /home/runner/.local/share/hos-pro/last-run.txt
+[log] this run is logged in /home/runner/.local/share/hos-pro/HOS Pro data/logs/hos-pro-20261222-073839.log
+[0;93m2026-12-22 07:38:40.912916199 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m

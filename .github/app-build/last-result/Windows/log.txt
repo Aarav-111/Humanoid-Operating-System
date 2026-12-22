@@ -6,7 +6,7 @@ engine ok
 engine ok
 engine ok
 engine ok
-HOS Pro loaded in 1.1 s on win32
+HOS Pro loaded in 1.2 s on win32
 data folder: D:\a\Humanoid-Operating-System\Humanoid-Operating-System\probe-home\HOS Pro data
 fonts: C:/Windows/Fonts/segoeui.ttf True | bold: C:/Windows/Fonts/seguisb.ttf True
 prompt box fonts: {'avenir': ('C:\\Windows\\Fonts\\segoeui.ttf', True), 'helvetica-bold': ('C:\\Windows\\Fonts\\segoeuib.ttf', True), 'menlo-bold': ('C:\\Windows\\Fonts\\seguisym.ttf', True), 'lucida-bold': ('C:\\Windows\\Fonts\\seguisym.ttf', True)}
@@ -14,14 +14,14 @@ text engine: True | serial: True | sound: True | OpenAI: True
 text drawn: 2338 pixels
 keys: (63232, 0) (63232, 0) (118, 1048576) (13, 0) (97, 0) (118, 1048576)
 outline model: small D:\a\Humanoid-Operating-System\Humanoid-Operating-System\probe-home\HOS Pro data\Vision AI\FastSAM-s_640.onnx
-outline model ready in 0.2 s; one picture in 0.25 s; objects outlined: 2
+outline model ready in 0.4 s; one picture in 0.39 s; objects outlined: 2
 Microsoft's C++ runtime: msvcp140.dll from D:\a\Humanoid-Operating-System\Humanoid-Operating-System\app\python\MSVCP140.dll (the app's own)
 Microsoft's C++ runtime: msvcp140_1.dll from D:\a\Humanoid-Operating-System\Humanoid-Operating-System\app\python\MSVCP140_1.dll (the app's own)
 Microsoft's C++ runtime: vcruntime140.dll from D:\a\Humanoid-Operating-System\Humanoid-Operating-System\app\python\VCRUNTIME140.dll (the app's own)
 Microsoft's C++ runtime: vcruntime140_1.dll from D:\a\Humanoid-Operating-System\Humanoid-Operating-System\app\python\VCRUNTIME140_1.dll (the app's own)
 saved state: {'settings': 10, 'custom_training': 0, 'error_rebounds': 0, 'taught_classes': 0, 'taught_history': 0, 'taught_versions': 0, 'taught_photos': 0, 'judgment_lessons': 0}
 PROBE: ALL OK
-version 1.0.0 2026-12-22 dc010f610c
+version 1.0.0 2026-12-22 39ebb2d0b5
 left out app/python/Lib/site-packages/onnxruntime/capi/onnxruntime.dll
 left out app/python/Lib/site-packages/PIL\_avif.cp313-win_amd64.pyd
 left out app/python/Lib/site-packages/PIL\_avif.pyi
@@ -30,7 +30,7 @@ left out app/python/Lib/site-packages/onnxruntime/transformers
 brought along msvcp140.dll from Microsoft's C++ runtime: asked for by 1 of the app's files
 brought along msvcp140_1.dll from Microsoft's C++ runtime: asked for by 1 of the app's files
 left to Windows itself: advapi32.dll bcrypt.dll bcryptprimitives.dll comctl32.dll comdlg32.dll crypt32.dll d3d11.dll dbghelp.dll dxgi.dll gdi32.dll imm32.dll iphlpapi.dll kernel32.dll mf.dll mfplat.dll mfreadwrite.dll msvcrt.dll netapi32.dll ntdll.dll ole32.dll oleaut32.dll propsys.dll psapi.dll rpcrt4.dll secur32.dll setupapi.dll shell32.dll shlwapi.dll user32.dll userenv.dll version.dll winmm.dll ws2_32.dll wsock32.dll
-HOS-Pro-Setup.exe 91991483 outline model inside: True
+HOS-Pro-Setup.exe 91997041 outline model inside: True
 S-Pro-SRC.py
 data
 icon.ico
@@ -40,12 +40,12 @@ start.py
 unins000.dat
 unins000.exe
 version.txt
-SUCCESS: The process with PID 7736 (child process of PID 2368) has been terminated.
-SUCCESS: The process with PID 1572 (child process of PID 2368) has been terminated.
-SUCCESS: The process with PID 2368 (child process of PID 6932) has been terminated.
-SUCCESS: The process with PID 6932 (child process of PID 8056) has been terminated.
+SUCCESS: The process with PID 6148 (child process of PID 6884) has been terminated.
+SUCCESS: The process with PID 3956 (child process of PID 6884) has been terminated.
+SUCCESS: The process with PID 6884 (child process of PID 5988) has been terminated.
+SUCCESS: The process with PID 5988 (child process of PID 3920) has been terminated.
 still running: True
-window: 393690 (26, 26, 942, 665) | in front: True
+window: 655588 (26, 26, 942, 665) | in front: True
 typed:   H e l l o   W o r l d ! Ctrl+v Up Down Left Right Enter Shift+Enter Backspace Esc Tab Ctrl+a Ctrl+v Ctrl+j Ctrl+Enter Ctrl+Backspace
 arrived: H e l l o   W o r l d ! Ctrl+v Up Down Left Right Enter Shift+Enter Backspace Esc Tab Ctrl+a Ctrl+v Ctrl+j Ctrl+Enter Ctrl+Backspace
 clipboard: 'HOS Pro Key-Test 123' -> 'HOS Pro Key-Test 123' OK

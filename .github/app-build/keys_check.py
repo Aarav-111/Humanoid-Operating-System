@@ -1,0 +1,145 @@
+"""Real key presses, typed into a window named like HOS Pro's: do they reach the app's key pump
+as the right keys, with Shift and Ctrl? And does the clipboard give back what was copied?
+Run with the app's own Python, on a machine with a screen. Linux: needs xdotool."""
+import importlib.util, os, shutil, subprocess, sys, time
+
+app = os.path.abspath(sys.argv[1])
+home = os.path.abspath("keys-home")
+shutil.rmtree(home, ignore_errors=True)
+os.makedirs(home)
+shutil.copy(os.path.join(app, "S-Pro-SRC.py"), home)
+shutil.copytree(os.path.join(app, "data"), os.path.join(home, "HOS Pro data"))
+os.environ["HOS_PRO_NO_VENV"] = "1"
+spec = importlib.util.spec_from_file_location("hos_pro", os.path.join(home, "S-Pro-SRC.py"))
+m = importlib.util.module_from_spec(spec)
+sys.modules["hos_pro"] = m
+spec.loader.exec_module(m)
+import cv2, numpy as np
+
+CMD, SHIFT = m.CHAT_CMD_MASK, m.CHAT_SHIFT_MASK
+win = sys.platform == "win32"
+bad = []
+cv2.namedWindow(m.WINDOW_NAME, cv2.WINDOW_NORMAL | cv2.WINDOW_FREERATIO | cv2.WINDOW_GUI_NORMAL)
+cv2.resizeWindow(m.WINDOW_NAME, 900, 600)
+cv2.imshow(m.WINDOW_NAME, np.full((600, 900, 3), 235, np.uint8))
+
+
+def pump(seconds):
+    got, end = [], time.time() + seconds
+    while time.time() < end:
+        m.pump_events(got, 0.02)
+    return got
+
+
+def xdo(*args):
+    try:
+        done = subprocess.run(["xdotool", *args], capture_output=True, text=True, timeout=30)
+        return done.stdout.strip() or done.stderr.strip()
+    except subprocess.TimeoutExpired:
+        return "(xdotool took too long)"
+
+
+pump(3.0)
+if win:
+    import ctypes
+    from ctypes import wintypes
+    u = ctypes.windll.user32
+    u.FindWindowW.restype = ctypes.c_void_p
+    u.FindWindowW.argtypes = [ctypes.c_wchar_p, ctypes.c_wchar_p]
+    u.GetWindowRect.argtypes = [ctypes.c_void_p, ctypes.POINTER(wintypes.RECT)]
+    u.GetForegroundWindow.restype = ctypes.c_void_p
+    hwnd = u.FindWindowW(None, m.WINDOW_NAME)
+    box = wintypes.RECT()
+    u.GetWindowRect(hwnd, ctypes.byref(box))
+    u.SetCursorPos((box.left + box.right) // 2, (box.top + box.bottom) // 2)
+    u.mouse_event(2, 0, 0, 0, 0)
+    u.mouse_event(4, 0, 0, 0, 0)
+    pump(1.0)
+    print("window:", hwnd, (box.left, box.top, box.right, box.bottom), "| in front:", u.GetForegroundWindow() == hwnd)
+
+    def press(vk, *held, extended=False):
+        for h in held:
+            u.keybd_event(h, 0, 0, 0)
+        u.keybd_event(vk, 0, 1 if extended else 0, 0)
+        u.keybd_event(vk, 0, (1 if extended else 0) | 2, 0)
+        for h in reversed(held):
+            u.keybd_event(h, 0, 2, 0)
+        time.sleep(0.05)
+
+    SH, CT = 0x10, 0x11
+    for ch in "Hello World!":
+        if ch == "!":
+            press(0x31, SH)
+        elif ch == " ":
+            press(0x20)
+        elif ch.isupper():
+            press(ord(ch), SH)
+        else:
+            press(ord(ch.upper()))
+    press(0x56, CT)
+    for vk in (0x26, 0x28, 0x25, 0x27):
+        press(vk, extended=True)
+    press(0x0D)
+    press(0x0D, SH)
+    press(0x08)
+    press(0x1B)
+    press(0x09)
+    press(0x41, CT)
+    press(0x56, CT, SH)
+    press(0x2E, extended=True)
+    press(0x24, extended=True)
+    press(0x4A, CT)
+    press(0x0D, CT)
+    press(0x08, CT)
+else:
+    ids = xdo("search", "--onlyvisible", "--name", "^" + m.WINDOW_NAME + "$").split()
+    print("windows named", m.WINDOW_NAME + ":", ids, "| window manager:", xdo("getactivewindow") or "none")
+    if ids:
+        print("activate:", xdo("windowactivate", "--sync", ids[0]) or "done")
+        xdo("windowfocus", ids[0])
+        xdo("mousemove", "--window", ids[0], "200", "200")
+    pump(1.0)
+    xdo("type", "--delay", "60", "Hello World!")
+    xdo("key", "--delay", "60", "ctrl+v", "Up", "Down", "Left", "Right", "Return", "shift+Return", "BackSpace",
+        "Escape", "Tab", "ctrl+a", "ctrl+shift+v", "Delete", "Home", "ctrl+j", "ctrl+Return", "ctrl+BackSpace")
+got = pump(2.5)
+
+want = [(ord(c), False, None) for c in "Hello World!"] + [
+    (118, True, None), (63232, False, None), (63233, False, None), (63234, False, None), (63235, False, None),
+    (13, False, False), (13, False, True), (8, False, None), (27, False, None), (9, False, None),
+    (97, True, None), (118, True, None), (106, True, None), (13, True, None), (8, True, None)]
+names = {63232: "Up", 63233: "Down", 63234: "Left", 63235: "Right", 13: "Enter", 8: "Backspace", 27: "Esc", 9: "Tab"}
+
+
+def show(key, cmd, shift):
+    return ("Ctrl+" if cmd else "") + ("Shift+" if shift else "") + (names.get(key) or (chr(key) if 32 <= key < 127 else str(key)))
+
+
+seen = [(k, bool(mods & CMD), bool(mods & SHIFT)) for k, mods in got]
+print("typed:  ", " ".join(show(k, c, s) for k, c, s in want))
+print("arrived:", " ".join(show(k, c, s and not 32 <= k < 127) for k, c, s in seen))
+same = len(seen) == len(want) and all(k == wk and c == wc and (ws is None or s == ws)
+                                      for (k, c, s), (wk, wc, ws) in zip(seen, want))
+if not same:
+    bad.append("keys")
+if not win:
+    reader = m._X11_KEYS["reader"]
+    print("keys came from the X server itself:", bool(reader is not None and reader.heard),
+          "| the app's windows found:", len(reader.tops) if reader is not None else 0)
+    if reader is None or not reader.heard:
+        bad.append("the X server's keys were not used")
+
+for word, must in (("HOS Pro Key-Test 123", True), ("Gr\u00fc\u00dfe \u2713 \u673a\u5668\u4eba", False)):
+    m.copy_to_clipboard(word)
+    time.sleep(0.6)
+    back = m.clipboard_text()
+    print("clipboard:", ascii(word), "->", ascii(back), "OK" if back == word else ("PROBLEM" if must else "differs (not plain letters)"))
+    if back != word and must:
+        bad.append("clipboard")
+m.copy_to_clipboard("two\nlines")
+time.sleep(0.6)
+print("clipboard, two lines:", ascii(m.clipboard_text()))
+cv2.destroyAllWindows()
+shutil.rmtree(home, ignore_errors=True)
+print("KEYS:", "ALL OK" if not bad else f"PROBLEMS {bad}")
+sys.exit(1 if bad else 0)

@@ -3,6 +3,8 @@ name: Build the HOS Pro apps
 # Builds the Windows installer and the Linux package of HOS Pro from Software/S-Pro-SRC.py and
 # opens each once with a made-up camera picture: on the machine that built it, the Linux package
 # also on systems with nothing else installed, the Windows installer also on a newer Windows.
+# On each of them real key presses are typed into a window of the app, to see that capitals,
+# Ctrl+V and the clipboard work.
 # What was seen is kept in .github/app-build/last-result. With "publish: yes" in
 # .github/app-build/BUILD, and only when every check passed, the two apps go to Apps/HOS-Pro.
 # Starts only when that BUILD file changes on main, or by hand.
@@ -59,6 +61,15 @@ jobs:
           sudo apt-get update -qq; sudo apt-get install -y -qq xvfb ./out/HOS-Pro.deb 2>&1 | tail -3
           xvfb-run -s "-screen 0 1600x1000x24" python .github/app-build/look.py hos-pro result/window.png 2>&1 | tee -a result/log.txt
           tail -80 ~/.local/share/hos-pro/last-run.txt | tee -a result/log.txt
+      - name: Type into it (Windows)
+        if: runner.os == 'Windows'
+        run: |
+          app/python/python.exe .github/app-build/keys_check.py app 2>&1 | tee -a result/log.txt
+      - name: Type into it (Linux, with a window manager)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get install -y -qq xdotool openbox 2>&1 | tail -2
+          xvfb-run -a -s "-screen 0 1600x1000x24" bash -c 'openbox > /dev/null 2>&1 & sleep 3; PYTHONHOME="$PWD/app/python" LD_LIBRARY_PATH="$PWD/app/python/lib" app/python/bin/python3.13 .github/app-build/keys_check.py app' 2>&1 | tee -a result/log.txt
       - name: The app's own notes, also when it did not open
         if: failure()
         run: |
@@ -116,6 +127,8 @@ jobs:
             code=0
             xvfb-run -a -s "-screen 0 1600x1000x24" /opt/hos-pro/python/bin/python3.13 .github/app-build/look.py hos-pro result/window.png || code=$?
             tail -40 ~/.local/share/hos-pro/last-run.txt || true
+            apt-get install -y -qq xdotool > /dev/null 2>&1 || echo "xdotool could not be installed"
+            xvfb-run -a -s "-screen 0 1600x1000x24" /opt/hos-pro/python/bin/python3.13 .github/app-build/keys_check.py /opt/hos-pro || code=$?
             exit $code
           ' 2>&1 | tee result/log.txt
       - uses: actions/upload-artifact@v4
@@ -153,6 +166,7 @@ jobs:
           A="$LOCALAPPDATA/Programs/HOS Pro"; ls "$A" | tee result/log.txt
           python .github/app-build/look.py "$A/python/pythonw.exe" "$A/start.py" result/window.png 2>&1 | tee -a result/log.txt
           tail -80 "$LOCALAPPDATA/HOS Pro Files/last-run.txt" | tee -a result/log.txt
+          "$A/python/python.exe" .github/app-build/keys_check.py "$A" 2>&1 | tee -a result/log.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:

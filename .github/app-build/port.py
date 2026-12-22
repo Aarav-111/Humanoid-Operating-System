@@ -83,7 +83,8 @@ def clipboard_text() -> str:
     """What was copied last, as text ("" when nothing can be read)."""
     asked = {"darwin": ["pbpaste"],
              "win32": ["powershell", "-NoProfile", "-Command",
-                       "[Console]::OutputEncoding=[Text.Encoding]::UTF8; Get-Clipboard -Raw"]}.get(
+                       "[Console]::OutputEncoding=[Text.Encoding]::UTF8; "
+                       "[Console]::Out.Write([string](Get-Clipboard -Raw))"]}.get(
                  sys.platform, ["xclip", "-selection", "clipboard", "-o"])
     flags = {"creationflags": 0x08000000} if sys.platform == "win32" else {}
     try:
@@ -108,21 +109,270 @@ def copy_to_clipboard(text) -> bool:
         return False
 
 
+def key_is_down(vk) -> bool:
+    """Windows: whether that key was down when the key just read was typed."""
+    if sys.platform != "win32":
+        return False
+    try:
+        import ctypes
+        return bool(ctypes.windll.user32.GetKeyState(vk) & 0x8000)
+    except Exception:
+        return False
+
+
+def held_modifiers() -> int:
+    """Windows: Shift, Ctrl (the Mac's Cmd) and Alt as they were when the key just read
+    was typed, in the Mac's flags. Ctrl with Alt is AltGr, which types a sign: no flag.
+    0 on Linux, where OpenCV's key codes carry no modifiers (see X11Keys)."""
+    shift, ctrl, alt = key_is_down(0x10), key_is_down(0x11), key_is_down(0x12)
+    return ((CHAT_SHIFT_MASK if shift else 0) | (CHAT_CMD_MASK if ctrl and not alt else 0)
+            | ((1 << 19) if alt and not ctrl else 0))
+
+
 def portable_key(key):
-    """(key, modifiers) of one cv2.waitKeyEx answer off macOS, in the codes the
-    app knows from the Mac: the arrows, and Ctrl with a letter as Cmd."""
+    """(key, modifiers) of one cv2.waitKeyEx answer off macOS, in the codes the app
+    knows from the Mac: the arrows, Ctrl with a letter as Cmd, Shift. None for a key
+    the app has no use for, such as Home, F5 or a Shift pressed alone."""
     arrows = {2490368: 63232, 2621440: 63233, 2424832: 63234, 2555904: 63235,
               65362: 63232, 65364: 63233, 65361: 63234, 65363: 63235}
+    held = held_modifiers()
     if key in arrows:
-        return arrows[key], 0
+        return arrows[key], held
+    if key >= 0x10000 and not key & 0xFFFF:
+        return None
     ctrl, low = bool(key & 0x40000), key & 0xFFFF
     if low in arrows:
-        return arrows[low], 0
-    if low in (65288, 65293, 65307, 65421):
-        return {65288: 8, 65293: 13, 65307: 27, 65421: 13}[low], 0
-    if 1 <= low <= 26 and low not in (8, 9, 10, 13):
-        return low + 96, CHAT_CMD_MASK
-    return low, CHAT_CMD_MASK if ctrl else 0
+        return arrows[low], held
+    named = {65288: 8, 65293: 13, 65307: 27, 65421: 13, 65289: 9}
+    if low in named:
+        return named[low], held
+    if low >= 0xFE00 or low == 0 or 28 <= low <= 31:
+        return None
+    if 1 <= low <= 26:
+        real = {8: 0x08, 9: 0x09, 10: 0x0D, 13: 0x0D}.get(low)
+        if real is None or (held & CHAT_CMD_MASK and not key_is_down(real)):
+            return low + 96, held | CHAT_CMD_MASK
+        return (13 if low == 10 else low), held
+    if low == 127 and held & CHAT_CMD_MASK:
+        return 8, held
+    if ctrl:
+        return low, held | CHAT_CMD_MASK
+    return low, (held & ~CHAT_CMD_MASK) if low >= 32 else held
+
+
+class X11Keys:
+    """Linux: the keys typed in the app's window, read from the X server with Shift and Ctrl.
+
+    OpenCV's window there hands on no key that is pressed together with Ctrl, and gives
+    every letter as a small one, so Ctrl+V and capital letters never arrived. This asks
+    the X server, on a connection of its own, for the key presses of the app's own
+    window (same process, same title) and gives them as (key, modifiers) in the codes
+    the app knows from the Mac. It never asks for the keys of another program's window."""
+
+    SPECIAL = {0xFF52: 63232, 0xFF54: 63233, 0xFF51: 63234, 0xFF53: 63235,
+               0xFF97: 63232, 0xFF99: 63233, 0xFF96: 63234, 0xFF98: 63235,
+               0xFF0D: 13, 0xFF8D: 13, 0xFF08: 8, 0xFF1B: 27, 0xFF09: 9, 0xFE20: 9}
+
+    def __init__(self, title):
+        import atexit
+        import ctypes
+        from ctypes import POINTER, c_char_p, c_int, c_long, c_uint, c_ulong, c_void_p
+        self.ct, self.title, self.heard = ctypes, title, False
+        self.tops, self.look_at, self.everywhere_at = [], 0.0, 0.0
+
+        class KeyEvent(ctypes.Structure):
+            _fields_ = [("type", c_int), ("serial", c_ulong), ("send_event", c_int),
+                        ("display", c_void_p), ("window", c_ulong), ("root", c_ulong),
+                        ("subwindow", c_ulong), ("time", c_ulong), ("x", c_int), ("y", c_int),
+                        ("x_root", c_int), ("y_root", c_int), ("state", c_uint),
+                        ("keycode", c_uint), ("same_screen", c_int)]
+
+        class Event(ctypes.Union):
+            _fields_ = [("type", c_int), ("key", KeyEvent), ("pad", c_long * 24)]
+
+        handler = ctypes.CFUNCTYPE(c_int, c_void_p, c_void_p)
+        x = self.x = ctypes.CDLL("libX11.so.6")
+        for name, result, args in (
+                ("XInitThreads", c_int, []),
+                ("XOpenDisplay", c_void_p, [c_char_p]),
+                ("XDefaultRootWindow", c_ulong, [c_void_p]),
+                ("XInternAtom", c_ulong, [c_void_p, c_char_p, c_int]),
+                ("XGetWindowProperty", c_int, [c_void_p, c_ulong, c_ulong, c_long, c_long, c_int,
+                                               c_ulong, POINTER(c_ulong), POINTER(c_int),
+                                               POINTER(c_ulong), POINTER(c_ulong), POINTER(c_void_p)]),
+                ("XQueryTree", c_int, [c_void_p, c_ulong, POINTER(c_ulong), POINTER(c_ulong),
+                                       POINTER(c_void_p), POINTER(c_uint)]),
+                ("XFree", c_int, [c_void_p]),
+                ("XSelectInput", c_int, [c_void_p, c_ulong, c_long]),
+                ("XPending", c_int, [c_void_p]),
+                ("XNextEvent", c_int, [c_void_p, POINTER(Event)]),
+                ("XLookupString", c_int, [POINTER(KeyEvent), c_char_p, c_int, POINTER(c_ulong),
+                                          c_void_p]),
+                ("XRefreshKeyboardMapping", c_int, [POINTER(Event)]),
+                ("XSetErrorHandler", c_void_p, [c_void_p])):
+            fn = getattr(x, name)
+            fn.restype, fn.argtypes = result, args
+        x.XInitThreads()
+        self.d = x.XOpenDisplay(None)
+        if not self.d:
+            raise OSError("no X display to read keys from")
+        self.root = x.XDefaultRootWindow(self.d)
+        self.wm_pid = x.XInternAtom(self.d, b"_NET_WM_PID", 0)
+        self.net_name = x.XInternAtom(self.d, b"_NET_WM_NAME", 0)
+        self.client_list = x.XInternAtom(self.d, b"_NET_CLIENT_LIST", 0)
+        self.event = Event()
+
+        def quiet(display, event):
+            if display == self.d or self.before is None:
+                return 0
+            return self.before(display, event)
+
+        self.before = None
+        self.quiet = handler(quiet)
+        self.before_at = x.XSetErrorHandler(ctypes.cast(self.quiet, c_void_p))
+        self.before = handler(self.before_at) if self.before_at else None
+        atexit.register(lambda: x.XSetErrorHandler(self.before_at))
+
+    def _prop(self, w, atom, length=1024):
+        """A window property: a list of numbers, bytes, or None when there is none."""
+        ct = self.ct
+        kind, fmt, n, left, data = ct.c_ulong(), ct.c_int(), ct.c_ulong(), ct.c_ulong(), ct.c_void_p()
+        if self.x.XGetWindowProperty(self.d, w, atom, 0, length, 0, 0, ct.byref(kind), ct.byref(fmt),
+                                     ct.byref(n), ct.byref(left), ct.byref(data)) != 0 or not data.value:
+            return None
+        try:
+            if fmt.value == 32:
+                return [int(v) for v in ct.cast(data, ct.POINTER(ct.c_ulong))[:n.value]]
+            if fmt.value == 8:
+                return ct.string_at(data, n.value)
+            return None
+        finally:
+            self.x.XFree(data)
+
+    def _inside(self, w):
+        """The windows directly inside `w`; None when `w` is gone."""
+        ct = self.ct
+        root, parent, kids, n = ct.c_ulong(), ct.c_ulong(), ct.c_void_p(), ct.c_uint()
+        if not self.x.XQueryTree(self.d, w, ct.byref(root), ct.byref(parent), ct.byref(kids),
+                                 ct.byref(n)):
+            return None
+        if not kids.value:
+            return []
+        try:
+            return [int(v) for v in ct.cast(kids, ct.POINTER(ct.c_ulong))[:n.value]]
+        finally:
+            self.x.XFree(kids)
+
+    def _title(self, w) -> str:
+        for atom in (self.net_name, 39):
+            got = self._prop(w, atom)
+            if isinstance(got, bytes) and got:
+                return got.decode("utf-8", "replace")
+        return ""
+
+    def _look(self, everywhere):
+        """Find the app's own windows and ask for the key presses in them and in
+        everything inside them."""
+        if everywhere:
+            listed = self._prop(self.root, self.client_list, 4096)
+            if not isinstance(listed, list) or not listed:
+                listed = []
+                for w in self._inside(self.root) or []:
+                    listed.append(w)
+                    listed.extend(self._inside(w) or [])
+            me = os.getpid()
+            self.tops = [w for w in listed
+                         if self._prop(w, self.wm_pid) == [me] and self._title(w) == self.title]
+        alive = []
+        for top in self.tops:
+            pending, seen = [(top, 0)], set()
+            while pending:
+                w, depth = pending.pop()
+                kids = None if w in seen else self._inside(w)
+                if kids is None:
+                    continue
+                seen.add(w)
+                self.x.XSelectInput(self.d, w, 1)
+                if depth < 6:
+                    pending.extend((k, depth + 1) for k in kids)
+            if top in seen:
+                alive.append(top)
+        self.tops = alive
+        if not alive:
+            self.heard = False
+
+    def _key(self, e):
+        ct = self.ct
+        text, sym = ct.create_string_buffer(8), ct.c_ulong()
+        n = self.x.XLookupString(ct.byref(e), text, 8, ct.byref(sym), None)
+        ks, state = int(sym.value), int(e.state)
+        ctrl, alt = bool(state & 4), bool(state & 8)
+        mods = ((CHAT_SHIFT_MASK if state & 1 else 0) | (CHAT_CMD_MASK if ctrl else 0)
+                | ((1 << 19) if alt else 0))
+        if ks in self.SPECIAL:
+            return self.SPECIAL[ks], mods
+        if ctrl:
+            return (ord(chr(ks).lower()), mods) if 32 <= ks < 127 else None
+        if n == 1 and 32 <= text.raw[0] < 127:
+            return text.raw[0], mods
+        return None
+
+    def read(self):
+        """The keys typed since the last call; None as long as no key press has been
+        heard this way (the app then goes by OpenCV's keys, as before)."""
+        now = time.time()
+        if now >= self.look_at:
+            everywhere = not self.tops or now >= self.everywhere_at
+            if everywhere:
+                self.everywhere_at = now + 10.0
+            self._look(everywhere)
+            self.look_at = now + (2.0 if self.tops else 1.0)
+        ct, out = self.ct, []
+        while self.x.XPending(self.d) > 0:
+            self.x.XNextEvent(self.d, ct.byref(self.event))
+            if self.event.type == 34:
+                self.x.XRefreshKeyboardMapping(ct.byref(self.event))
+            elif self.event.type == 2:
+                self.heard = True
+                key = self._key(self.event.key)
+                if key is not None:
+                    out.append(key)
+        return out if self.heard and self.tops else None
+
+
+_X11_KEYS = {"tried": False, "reader": None, "late": (-1, 0.0)}
+
+
+def linux_keys(title, own):
+    """The keys of this round on Linux: the X server's (see X11Keys) once a key has been
+    heard that way, else OpenCV's `own`."""
+    box = _X11_KEYS
+    if not box["tried"]:
+        box["tried"] = True
+        try:
+            box["reader"] = X11Keys(title)
+        except Exception as e:
+            print(f"[app] keys are read from the window only: {e}")
+    reader = box["reader"]
+    if reader is None:
+        return own
+    try:
+        typed = reader.read()
+    except Exception as e:
+        print(f"[app] keys are read from the window only from now on: {e}")
+        box["reader"] = None
+        return own
+    now = time.time()
+    if typed is None:
+        if own:
+            box["late"] = (own[-1][0], now)
+        return own
+    same = lambda k: k + 32 if 65 <= k <= 90 else k
+    last, at = box["late"]
+    if typed and now - at < 0.3 and same(typed[0][0]) == same(last):
+        typed = typed[1:]
+    box["late"] = (-1, 0.0)
+    return typed
 
 
 _CAMERA_DEVICES = None
@@ -246,8 +496,25 @@ if sys.platform != "darwin":
     }
 ''')
 
-edit("keys", '''            keys.append((k, current_modifiers()))
-''', '''            keys.append(portable_key(k) if sys.platform != "darwin" else (k, current_modifiers()))
+edit("keys", '''        k = cv2.waitKeyEx(max(1, int(timeout * 1000)))
+        while k not in (-1, 255):
+            keys.append((k, current_modifiers()))
+            k = poll_key()
+        return {NSEVENT_TYPE_KEYDOWN} if keys else set()
+''', '''        k = cv2.waitKeyEx(max(1, int(timeout * 1000)))
+        own = []
+        while k not in (-1, 255):
+            got = (k, current_modifiers()) if sys.platform == "darwin" else portable_key(k)
+            if got is not None:
+                own.append(got)
+            k = poll_key()
+        keys.extend(linux_keys(WINDOW_NAME, own) if sys.platform.startswith("linux") else own)
+        return {NSEVENT_TYPE_KEYDOWN} if keys else set()
+''')
+
+edit("the key field's hint", '''                             "Paste the API key here (Cmd+V), then Save key", mouse)
+''', '''                             "Paste the API key here (Cmd+V), then Save key" if sys.platform == "darwin"
+                             else "Paste the API key here (Ctrl+V), then Save key", mouse)
 ''')
 
 edit("paste into the prompt box", '''def _pasteboard_get() -> str:

@@ -80,12 +80,22 @@ def fetch_model():
     return False
 
 
+def window_system(env):
+    """Linux: HOS Pro's window can only be an X11 one (on a Wayland desktop it goes through
+    XWayland), because the Qt inside the app has no other kind. A desktop that tells Qt
+    programs to use Wayland and nothing else would stop HOS Pro from opening, so that
+    one setting is put back to X11 for HOS Pro alone."""
+    if sys.platform.startswith("linux") and "xcb" not in env.get("QT_QPA_PLATFORM", "xcb"):
+        env["QT_QPA_PLATFORM"] = "xcb"
+    return env
+
+
 def main():
     install()
     if not fetch_model():
         return
-    env = dict(os.environ, HOS_PRO_NO_VENV="1", PYTHONDONTWRITEBYTECODE="1", PYTHONUTF8="1",
-               PYTHONNOUSERSITE="1")
+    env = window_system(dict(os.environ, HOS_PRO_NO_VENV="1", PYTHONDONTWRITEBYTECODE="1", PYTHONUTF8="1",
+                             PYTHONNOUSERSITE="1"))
     python, flags = sys.executable, {}
     if sys.platform == "win32":
         env.setdefault("OPENCV_VIDEOIO_MSMF_ENABLE_HW_TRANSFORMS", "0")

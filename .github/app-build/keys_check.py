@@ -38,6 +38,9 @@ def pump(seconds):
 
 plain = []
 if not win:
+    kinds = os.path.join(os.path.dirname(cv2.__file__), "qt", "plugins", "platforms")
+    print("window systems the Qt inside the app can use:",
+          " ".join(sorted(os.listdir(kinds))) if os.path.isdir(kinds) else "none found in " + kinds)
     m._X11_KEYS.update(tried=True, reader=None)
     heard_by = m.linux_keys
 

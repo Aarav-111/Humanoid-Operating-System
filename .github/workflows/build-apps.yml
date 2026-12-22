@@ -61,6 +61,9 @@ jobs:
           sudo apt-get update -qq; sudo apt-get install -y -qq xvfb ./out/HOS-Pro.deb 2>&1 | tail -3
           xvfb-run -s "-screen 0 1600x1000x24" python .github/app-build/look.py hos-pro result/window.png 2>&1 | tee -a result/log.txt
           tail -80 ~/.local/share/hos-pro/last-run.txt | tee -a result/log.txt
+          echo "--- once more, as on a desktop that tells Qt programs to use Wayland and nothing else" | tee -a result/log.txt
+          QT_QPA_PLATFORM=wayland xvfb-run -a -s "-screen 0 1600x1000x24" python .github/app-build/look.py hos-pro "$RUNNER_TEMP/window-wayland.png" 2>&1 | tee -a result/log.txt
+          tail -5 ~/.local/share/hos-pro/last-run.txt | tee -a result/log.txt
       - name: Type into it (Windows)
         if: runner.os == 'Windows'
         run: |

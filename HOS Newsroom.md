@@ -14,7 +14,7 @@
 - **Change the task mid-run:** type or say what should change. The robot stops, plans the rest again and carries on.
 - **Pick how it thinks:** Auto, Fast or Thinking.
 - **New firmware:** [Shell-Pro.ino](Hardware/Firmware/Shell-Pro.ino) for the G2 gripper.
-- **Get it:** [S-Pro-SRC.py](Software/S-Pro-SRC.py). Launch video on [YouTube @prolabsrobotics](https://www.youtube.com/@prolabsrobotics).
+- **Get it:** [S-Pro-SRC.py](Software/S-Pro-SRC.py). [Watch the launch video](https://youtu.be/SLbisxgTdQc).
 - **Good to know:** in the launch demos a person helped with some steps. HOS-Pro has not been run on HOS-BT yet.
 - **Next:** HOS 2.0, the robotic arm version.
 

@@ -22,7 +22,7 @@
 <a name="hos-pro"></a>
 ## 🚀 HOS-Pro is HERE. Our biggest breakthrough yet.
 
-<p align="center"><img src="assets/hos-pro-launch.png" alt="HOS-Pro: a breakthrough in robotics. Out now" width="85%"></p>
+<p align="center"><a href="https://youtu.be/SLbisxgTdQc"><img src="assets/hos-pro-launch.png" alt="Watch the HOS-Pro launch video" width="85%"></a><br><b><a href="https://youtu.be/SLbisxgTdQc">▶ Watch the HOS-Pro launch video</a></b></p>
 
 **22 December 2026: HOS-Pro is OUT. This is the biggest breakthrough ever in HOS, and in general-purpose robotics.**
 
@@ -39,7 +39,7 @@ Most robots do one small job at a time. HOS-Pro does the real thing: long, messy
 | **Safer pickups** | It checks the limit switch on every pickup and press, and stops with "Check limit switch" if something is off |
 | **Shell-Pro firmware** | New firmware for the G2 gripper, with a self-test that moves nothing |
 
-**Get it:** [S-Pro-SRC.py](Software/S-Pro-SRC.py) · [HOS Pro data files](Software/Data%20Files/HOS%20Pro%20data) · [Shell-Pro.ino](Hardware/Firmware/Shell-Pro.ino) · launch video on [YouTube @prolabsrobotics](https://www.youtube.com/@prolabsrobotics)
+**Get it:** [S-Pro-SRC.py](Software/S-Pro-SRC.py) · [HOS Pro data files](Software/Data%20Files/HOS%20Pro%20data) · [Shell-Pro.ino](Hardware/Firmware/Shell-Pro.ino) · [launch video](https://youtu.be/SLbisxgTdQc)
 
 > In the launch demos a person helped with some steps. Long-Horizon tasks are in beta. HOS-Pro has not been run on HOS-BT yet.
 
@@ -225,7 +225,7 @@ Prolabs Robotics builds HOS in Bengaluru, India, with backing from Maker’s Asy
 
 ## Demo Videos
 
-[Introducing HOS X](https://youtu.be/_G6v7ilG_rI) · [HOS X task demos](https://www.youtube.com/watch?v=bWPOxJvruYs) · [All videos](https://www.youtube.com/@prolabsrobotics)
+[Launching HOS-Pro](https://youtu.be/SLbisxgTdQc) · [Introducing HOS X](https://youtu.be/_G6v7ilG_rI) · [HOS X task demos](https://www.youtube.com/watch?v=bWPOxJvruYs) · [All videos](https://www.youtube.com/@prolabsrobotics)
 
 <details>
 <summary><b>HOS 1.5, A3-Terra and HOS 0.9 videos</b></summary>

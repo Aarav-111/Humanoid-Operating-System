@@ -35,6 +35,7 @@ The key is saved only on your PC. To change it later, go to **Settings > Provide
 ### Good to know
 
 - This is the first Windows version. It was installed and opened on Windows Server 2022 with a test picture in place of a camera. It has not been tried with a real camera or the robot yet.
+- Shortcuts that HOS X shows with **Cmd** use **Ctrl** on Windows. Some do not reach HOS X there: **Ctrl+C** copies a picture of the window, which replaces what you had copied, **Ctrl+S** opens a window to save a picture, **Ctrl+[** acts as Esc, and Ctrl with a digit or another sign (such as Ctrl+1 or Ctrl+=) does nothing. Use the buttons for these. In [HOS Pro for Windows](../HOS-Pro/HOS-Pro-Apps-Guide.md#hos-pro-for-windows) these keys work.
 - It uses the small outline model. The large one and Depth AI are not in this app.
 - Settings, the key and saved boards are in `%LOCALAPPDATA%\HOS X Files`.
 - HOS X needs Microsoft's Visual C++ runtime. Most PCs already have it. If HOS X does not open or finds no objects on a new PC, install the X64 one from [Microsoft](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist), then open HOS X again.
@@ -64,16 +65,25 @@ The key is saved only on your PC. To change it later, go to **Settings > Provide
 
 ### Add your API key
 
-1. Without a key, HOS X shows **Add your API key**.
-2. Click **Paste API key**, paste the key and press **Save key**.
-3. Make a key at [platform.openai.com/api-keys](https://platform.openai.com/api-keys).
+Pasting with **Ctrl+V** does not work in HOS X on Linux. Save your key in a text file instead:
 
-The key is saved only on your PC. To change it later, go to **Settings > Providers and keys**.
+1. Make a key at [platform.openai.com/api-keys](https://platform.openai.com/api-keys).
+2. In a terminal, run this with your key in place of `YOUR-KEY`:
+
+   ```bash
+   mkdir -p ~/.local/share/hos-x/S1-data
+   echo "YOUR-KEY" > ~/.local/share/hos-x/S1-data/openai.txt
+   ```
+
+3. Open HOS X. If it was open, close it and open it again.
+
+The key is saved only on your PC. To change it later, change that file.
 
 ### Good to know
 
 - The first start needs the internet: HOS X downloads its outline model (24 MB).
 - This is the first Linux version. It was installed and opened on Ubuntu 22.04 with a test picture in place of a camera. It has not been tried with a real camera or the robot yet.
+- In HOS X on Linux, capital letters arrive as small ones, shortcuts with **Cmd** or **Ctrl** do not arrive, and a letter can get lost when you type fast. Use the buttons and **More actions** in place of shortcuts. In [HOS Pro for Linux](../HOS-Pro/HOS-Pro-Apps-Guide.md#hos-pro-for-linux) every key arrives.
 - It uses the small outline model. The large one and Depth AI are not in this app.
 - Settings, the key and saved boards are in `~/.local/share/hos-x`.
 

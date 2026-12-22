@@ -38,7 +38,7 @@ The key is saved only on your PC. To change it later, go to **Settings > Provide
 
 ### Good to know
 
-- This is the first Windows version. It was installed and opened on Windows Server 2022 and on Windows Server 2025, with a test picture in place of a camera. It has not been tried with a real camera or the robot yet.
+- This is the first Windows version. It was installed and opened on Windows Server 2022 and on Windows Server 2025, with a test picture in place of a camera. Typing, the keys used with Ctrl, and copy and paste were checked there with real key presses. It has not been tried with a real camera or the robot yet.
 - Shortcuts that HOS Pro shows with **Cmd** use **Ctrl** on Windows.
 - On a Windows N edition, first add Microsoft's [Media Feature Pack](https://support.microsoft.com/en-us/windows/experience/platform-variants/media-feature-pack-for-windows-n).
 - It uses the small outline model. The large one and Depth AI are not in this app.
@@ -68,25 +68,25 @@ The key is saved only on your PC. To change it later, go to **Settings > Provide
 
 ### Add your API key
 
-In this version, pasting with **Ctrl+V** does not work in HOS Pro on Linux. Save your key in a text file instead:
+1. Without a key, HOS Pro shows **Add your API key**.
+2. Click **Paste API key**, paste the key with **Ctrl+V** and press **Save key**.
+3. Make a key at [platform.openai.com/api-keys](https://platform.openai.com/api-keys).
 
-1. Make a key at [platform.openai.com/api-keys](https://platform.openai.com/api-keys).
-2. In a terminal, run this with your key in place of `YOUR-KEY`:
+The key is saved only on your PC. To change it later, go to **Settings > Providers and keys**.
 
-   ```bash
-   mkdir -p ~/.local/share/hos-pro/"HOS Pro data"
-   echo "YOUR-KEY" > ~/.local/share/hos-pro/"HOS Pro data"/openai.txt
-   ```
+If the key does not appear when you paste it, save it in a text file instead. Run this in a terminal with your key in place of `YOUR-KEY`, then open HOS Pro again:
 
-3. Open HOS Pro. If it was open, close it and open it again.
-
-The key is saved only on your PC. To change it later, change that file.
+```bash
+mkdir -p ~/.local/share/hos-pro/"HOS Pro data"
+echo "YOUR-KEY" > ~/.local/share/hos-pro/"HOS Pro data"/openai.txt
+```
 
 ### Good to know
 
 - The first start needs the internet: HOS Pro downloads its outline model (24 MB).
-- This is the first Linux version. It was installed and opened on Ubuntu 22.04, 24.04 and 26.04 and on Debian 12 and 13, each with nothing else installed, with a test picture in place of a camera. It has not been tried with a real camera or the robot yet.
-- Capital letters and shortcuts with **Cmd** or **Ctrl** do not reach HOS Pro on Linux yet. Type tasks in small letters, and use the buttons and **More actions** in place of shortcuts.
+- This is the first Linux version. It was installed and opened on Ubuntu 22.04, 24.04 and 26.04 and on Debian 12 and 13, each with nothing else installed, with a test picture in place of a camera. Typing, the keys used with Ctrl, and copy and paste were checked there with real key presses. It has not been tried with a real camera or the robot yet.
+- Shortcuts that HOS Pro shows with **Cmd** use **Ctrl** on Linux.
+- HOS Pro's window is an X11 window. On a Wayland desktop it runs through XWayland. The checks ran on X11 only: a Wayland desktop was not tried.
 - It uses the small outline model. The large one and Depth AI are not in this app.
 - Settings, the key and saved boards are in `~/.local/share/hos-pro`.
 

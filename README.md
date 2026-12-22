@@ -83,7 +83,7 @@ Give HOS X a task in plain English. It plans the movements, carries them out and
 | Apple Silicon, macOS 14 or newer | Windows 10 or 11, 64-bit | Ubuntu 22.04 or newer, 64-bit Intel or AMD |
 | [How to install](Apps/HOS-x/HOS-X-Apps-Guide.md#hos-x-for-mac) | [How to install](Apps/HOS-x/HOS-X-Apps-Guide.md#hos-x-for-windows) | [How to install](Apps/HOS-x/HOS-X-Apps-Guide.md#hos-x-for-linux) |
 
-You need your own OpenAI API key. The app shows you where to paste it.
+You need your own OpenAI API key. The app shows you where to paste it. On Linux, HOS X reads the key from a text file: see [How to install](Apps/HOS-x/HOS-X-Apps-Guide.md#hos-x-for-linux).
 
 - **Fully autonomous:** HOS 1.5 needed a human operator alongside the LLM. HOS X does not.
 - **3D manipulation:** it lifts, grabs, carries and places objects.

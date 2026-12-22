@@ -189,6 +189,70 @@ def copy_to_clipboard(text) -> bool:
         return False
 
 
+_WINDOWS_KEYS = {}
+
+
+def windows_keys_first():
+    """Windows: the keys typed with Ctrl that never reached the app, or reached it wrong.
+
+    OpenCV's window keeps Ctrl+C (it copies a picture of the window) and Ctrl+S (it opens
+    a window to save one) to itself. Windows turns Ctrl with a digit or a sign into no key
+    at all, or into another one (Ctrl+[ arrives as Esc). So copying text, saving with
+    Ctrl+S and shortcuts such as Ctrl+1 or Ctrl+= did not work. This listens, on the app's
+    own thread only, for these key presses in an OpenCV window and hands each on as a key
+    typed with Ctrl. It hears no other program's keys."""
+    if _WINDOWS_KEYS:
+        return
+    _WINDOWS_KEYS["hook"] = None
+    try:
+        import atexit
+        import ctypes
+        from ctypes import wintypes
+        user, kernel = ctypes.WinDLL("user32"), ctypes.WinDLL("kernel32")
+        result = ctypes.c_ssize_t
+        kind = ctypes.WINFUNCTYPE(result, ctypes.c_int, wintypes.WPARAM, wintypes.LPARAM)
+        for call, gives, takes in (
+                (user.SetWindowsHookExW, ctypes.c_void_p,
+                 [ctypes.c_int, kind, ctypes.c_void_p, wintypes.DWORD]),
+                (user.UnhookWindowsHookEx, wintypes.BOOL, [ctypes.c_void_p]),
+                (user.CallNextHookEx, result,
+                 [ctypes.c_void_p, ctypes.c_int, wintypes.WPARAM, wintypes.LPARAM]),
+                (user.GetKeyState, ctypes.c_short, [ctypes.c_int]),
+                (user.MapVirtualKeyW, wintypes.UINT, [wintypes.UINT, wintypes.UINT]),
+                (user.GetFocus, wintypes.HWND, []),
+                (user.GetClassNameW, ctypes.c_int, [wintypes.HWND, wintypes.LPWSTR, ctypes.c_int]),
+                (user.PostMessageW, wintypes.BOOL,
+                 [wintypes.HWND, wintypes.UINT, wintypes.WPARAM, wintypes.LPARAM]),
+                (kernel.GetCurrentThreadId, wintypes.DWORD, [])):
+            call.restype, call.argtypes = gives, takes
+
+        def heard(code, key, flags):
+            try:
+                if (code == 0 and not flags & 0x80000000
+                        and user.GetKeyState(0x11) < 0 and user.GetKeyState(0x12) >= 0):
+                    sign = user.MapVirtualKeyW(key, 2)
+                    send = (key - 0x40 if key in (0x43, 0x53)
+                            else 0x40000 | sign if 33 <= sign <= 126 and not 65 <= sign <= 90
+                            else 0)
+                    at, name = user.GetFocus(), ctypes.create_unicode_buffer(64)
+                    if (send and at and user.GetClassNameW(at, name, 64)
+                            and "HighGUI" in name.value
+                            and user.PostMessageW(at, 0x0102, send, flags)):
+                        return 1
+            except Exception:
+                pass
+            return user.CallNextHookEx(None, code, key, flags)
+
+        _WINDOWS_KEYS["heard"] = kind(heard)
+        hook = user.SetWindowsHookExW(2, _WINDOWS_KEYS["heard"], None, kernel.GetCurrentThreadId())
+        if not hook:
+            raise OSError("Windows did not take the key listener")
+        _WINDOWS_KEYS["hook"] = hook
+        atexit.register(lambda: user.UnhookWindowsHookEx(hook))
+    except Exception as e:
+        print(f"[app] Ctrl+C, Ctrl+S and Ctrl with a digit or sign are not heard: {e}")
+
+
 def key_is_down(vk) -> bool:
     """Windows: whether that key was down when the key just read was typed."""
     if sys.platform != "win32":
@@ -585,7 +649,9 @@ edit("keys", '''        k = cv2.waitKeyEx(max(1, int(timeout * 1000)))
             keys.append((k, current_modifiers()))
             k = poll_key()
         return {NSEVENT_TYPE_KEYDOWN} if keys else set()
-''', '''        k = cv2.waitKeyEx(max(1, int(timeout * 1000)))
+''', '''        if sys.platform == "win32" and not _WINDOWS_KEYS:
+            windows_keys_first()
+        k = cv2.waitKeyEx(max(1, int(timeout * 1000)))
         own = []
         while k not in (-1, 255):
             got = (k, current_modifiers()) if sys.platform == "darwin" else portable_key(k)

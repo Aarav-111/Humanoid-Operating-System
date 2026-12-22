@@ -26,7 +26,7 @@ The apps in `Apps/HOS-Pro` are from the last build that ran with `publish: yes`;
 | `make.py` | Puts Python, the packages, the script and the data files together, then makes the installer or the package |
 | `start.py` | What the app runs first: sets up HOS Pro's files in the user's own folder, then starts it |
 | `probe.py`, `look.py`, `sitecustomize.py` | The checks: HOS Pro loads and outlines a picture, and its window opens |
-| `keys_check.py` | Types real key presses into a window of the app: capitals, Ctrl+V, the arrows and Shift+Enter must arrive. Copies to the clipboard and back, also to and from another program |
+| `keys_check.py` | Types real key presses into a window of the app: capitals, Ctrl+V, Ctrl+C, Ctrl+S, the arrows and Shift+Enter must arrive. Copies to the clipboard and back, also to and from another program. It also notes what OpenCV's window hands on by itself, without the port's key code |
 | `pe_needs.py` | Finds which Windows system files the app's parts ask for, so `make.py` can put Microsoft's C++ runtime inside the app: a PC without it can then still run HOS Pro |
 | `app.iss` | The Windows installer's settings |
 

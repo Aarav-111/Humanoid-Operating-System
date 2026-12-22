@@ -3,7 +3,7 @@ as the right keys, with Shift and Ctrl? Does the clipboard give back what the ap
 another program see exactly that, and does the app read what another program copied?
 Run with the app's own Python, on a machine with a screen. Linux: needs xdotool; with xsel there,
 it is the other program."""
-import importlib.util, os, re, shutil, subprocess, sys, time
+import importlib.util, os, re, shutil, subprocess, sys, threading, time
 
 app = os.path.abspath(sys.argv[1])
 home = os.path.abspath("keys-home")
@@ -21,6 +21,9 @@ import cv2, numpy as np
 CMD, SHIFT = m.CHAT_CMD_MASK, m.CHAT_SHIFT_MASK
 win = sys.platform == "win32"
 bad = []
+stuck = threading.Timer(420, lambda: (print("KEYS: the check did not finish in 7 minutes", flush=True), os._exit(7)))
+stuck.daemon = True
+stuck.start()
 cv2.namedWindow(m.WINDOW_NAME, cv2.WINDOW_NORMAL | cv2.WINDOW_FREERATIO | cv2.WINDOW_GUI_NORMAL)
 cv2.resizeWindow(m.WINDOW_NAME, 900, 600)
 cv2.imshow(m.WINDOW_NAME, np.full((600, 900, 3), 235, np.uint8))
@@ -81,6 +84,59 @@ if win:
         time.sleep(0.05)
 
     SH, CT = 0x10, 0x11
+    own_windows = []
+
+    def close_own_windows():
+        """A save window of OpenCV would stop everything: note it and close it."""
+        u.FindWindowExW.restype = ctypes.c_void_p
+        u.FindWindowExW.argtypes = [ctypes.c_void_p, ctypes.c_void_p, ctypes.c_wchar_p, ctypes.c_wchar_p]
+        u.GetWindowThreadProcessId.argtypes = [ctypes.c_void_p, ctypes.POINTER(wintypes.DWORD)]
+        u.PostMessageW.argtypes = [ctypes.c_void_p, wintypes.UINT, wintypes.WPARAM, wintypes.LPARAM]
+        while True:
+            found = None
+            while True:
+                found = u.FindWindowExW(None, found, "#32770", None)
+                if not found:
+                    break
+                owner = wintypes.DWORD()
+                u.GetWindowThreadProcessId(found, ctypes.byref(owner))
+                if owner.value == os.getpid():
+                    own_windows.append(found)
+                    u.PostMessageW(found, 0x0010, 0, 0)
+            time.sleep(0.3)
+
+    threading.Thread(target=close_own_windows, daemon=True).start()
+
+    def by_itself(seconds):
+        got, end = [], time.time() + seconds
+        while time.time() < end:
+            k = cv2.waitKeyEx(20)
+            while k not in (-1, 255):
+                got.append(chr(k) if 32 <= k < 127 else str(k))
+                k = cv2.pollKey()
+        return " ".join(got) or "nothing"
+
+    listener = m._WINDOWS_KEYS.get("hook")
+    print("key listener for Ctrl+C and Ctrl+S:", "on" if listener else "NOT ON")
+    if not listener:
+        bad.append("the key listener is not on")
+    else:
+        u.UnhookWindowsHookEx.argtypes = [ctypes.c_void_p]
+        u.UnhookWindowsHookEx(listener)
+        m.copy_to_clipboard("copied before")
+        press(0x43, CT)
+        arrived = by_itself(0.8)
+        print("OpenCV's window by itself (no key listener, as in HOS X for Windows): Ctrl+C -> arrived:", arrived,
+              "| text on the clipboard afterwards:", ascii(m.clipboard_text()))
+        alone = []
+        for name, vk in (("Ctrl+1", 0x31), ("Ctrl+=", 0xBB), ("Ctrl+[", 0xDB), ("Ctrl+a", 0x41)):
+            press(vk, CT)
+            alone.append(f"{name} -> {by_itself(0.5)}")
+        print("OpenCV's window by itself, one key at a time:", "; ".join(alone))
+        m._WINDOWS_KEYS.clear()
+        pump(0.5)
+        print("key listener back on:", bool(m._WINDOWS_KEYS.get("hook")))
+    m.copy_to_clipboard("copied before")
     for ch in "Hello World!":
         if ch == "!":
             press(0x31, SH)
@@ -105,6 +161,11 @@ if win:
     press(0x4A, CT)
     press(0x0D, CT)
     press(0x08, CT)
+    press(0x43, CT)
+    press(0x53, CT)
+    press(0x31, CT)
+    press(0xBB, CT)
+    press(0xDB, CT)
 else:
     ids = xdo("search", "--onlyvisible", "--name", "^" + m.WINDOW_NAME + "$").split()
     print("windows named", m.WINDOW_NAME + ":", ids, "| window manager:", xdo("getactivewindow") or "none")
@@ -135,10 +196,19 @@ else:
     del plain[:]
     m._X11_KEYS.update(tried=False, reader=None, late=(-1, 0.0))
     pump(3.0)
+    m.copy_to_clipboard("copied before")
     xdo("type", "--delay", "60", "Hello World!")
     xdo("key", "--delay", "60", "ctrl+v", "Up", "Down", "Left", "Right", "Return", "shift+Return", "BackSpace",
-        "Escape", "Tab", "ctrl+a", "ctrl+shift+v", "Delete", "Home", "ctrl+j", "ctrl+Return", "ctrl+BackSpace")
+        "Escape", "Tab", "ctrl+a", "ctrl+shift+v", "Delete", "Home", "ctrl+j", "ctrl+Return", "ctrl+BackSpace",
+        "ctrl+c", "ctrl+s", "ctrl+1", "ctrl+equal", "ctrl+bracketleft")
 got = pump(2.5)
+kept = m.clipboard_text()
+print("text on the clipboard after Ctrl+C and Ctrl+S were typed:", ascii(kept), "OK" if kept == "copied before" else "PROBLEM")
+if kept != "copied before":
+    bad.append("the window changed the clipboard on Ctrl+C")
+if win and own_windows:
+    print("a window of OpenCV's own opened on Ctrl+S, and was closed:", len(set(own_windows)))
+    bad.append("OpenCV's save window opened")
 other_layout = None
 if not win and shutil.which("setxkbmap"):
     said = subprocess.run(["setxkbmap", "-layout", "ru,us"], capture_output=True, text=True, timeout=30)
@@ -160,7 +230,8 @@ elif not win:
 want = [(ord(c), False, None) for c in "Hello World!"] + [
     (118, True, None), (63232, False, None), (63233, False, None), (63234, False, None), (63235, False, None),
     (13, False, False), (13, False, True), (8, False, None), (27, False, None), (9, False, None),
-    (97, True, None), (118, True, None), (106, True, None), (13, True, None), (8, True, None)]
+    (97, True, None), (118, True, None), (106, True, None), (13, True, None), (8, True, None),
+    (99, True, None), (115, True, None), (49, True, None), (61, True, None), (91, True, None)]
 names = {63232: "Up", 63233: "Down", 63234: "Left", 63235: "Right", 13: "Enter", 8: "Backspace", 27: "Esc", 9: "Tab"}
 
 

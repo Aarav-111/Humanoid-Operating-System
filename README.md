@@ -20,13 +20,15 @@
 </p>
 
 <a name="hos-pro"></a>
-## 🚀 HOS-Pro is here
+## 🚀 HOS-Pro is HERE. Our biggest breakthrough yet.
 
 <p align="center"><img src="assets/hos-pro-launch.png" alt="HOS-Pro: a breakthrough in robotics. Out now" width="85%"></p>
 
-**Released 22 December 2026. HOS-Pro is our biggest breakthrough yet, in HOS and in general-purpose robotics.**
+**22 December 2026: HOS-Pro is OUT. This is the biggest breakthrough ever in HOS, and in general-purpose robotics.**
 
-Most robots do one small job at a time. HOS-Pro is built for long tasks, on a robot that costs under ₹3,000 and needs no GPU.
+It cuts. It folds. It handles long tasks. And you can change your mind while it works. All of this on a robot that costs under ₹3,000, with a normal laptop and **zero GPUs**.
+
+Most robots do one small job at a time. HOS-Pro does the real thing: long, messy, everyday chores.
 
 | What's new | What it means |
 | --- | --- |

@@ -6,8 +6,9 @@
 
 ## December 2026
 
-### 🚀 22 December: HOS-Pro is out. Our biggest breakthrough yet
-- **HOS-Pro is live.** It is the biggest breakthrough so far in HOS and in general-purpose robotics: long, real chores on a robot under ₹3,000, with no GPU.
+### 🚀 22 December: HOS-Pro is HERE. Our biggest breakthrough yet!
+- **HOS-Pro is LIVE.** This is the biggest breakthrough ever in HOS and in general-purpose robotics: long, real chores on a robot under ₹3,000, with zero GPUs.
+- **It cuts. It folds. It handles long tasks.** And you can change your mind while it works.
 - **G2 linear gripper:** opens from 0 to 50 mm. With it, HOS-Pro cuts a real banana with a knife and folds real clothes.
 - **Long-Horizon tasks (beta):** one switch splits a long task into small steps, checks each one, and tries a failed step once more at the end.
 - **Change the task mid-run:** type or say what should change. The robot stops, plans the rest again and carries on.

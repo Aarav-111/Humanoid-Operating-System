@@ -1,6 +1,6 @@
 # HOS Pro data files
 
-HOS Pro, the `S-Pro-SRC-Preview` file in [Software](../..), finds this folder by itself when you download the whole `Software` folder. Include the hidden folder `.coreml_cache`.
+HOS Pro, the `S-Pro-SRC.py` file in [Software](../..), finds this folder by itself when you download the whole `Software` folder. Include the hidden folder `.coreml_cache`.
 
 | File or folder | What it is |
 |---|---|

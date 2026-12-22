@@ -3,7 +3,7 @@ name: apply-spread
 use when: spreading, applying or coating a substance (butter, jam, frosting, glue, paint, oil, wax, lotion) across a surface with a tool or its own container
 triggers: spread, apply, coat, butter, jam, frosting, icing, glaze, paint, oil, wax, glue, sunscreen, lotion, smear, dab, chalk, season, grease, varnish, cream, sauce, dip, dunk
 enabled: yes
-hash: 626f8251c8a5
+hash: 5c21e244337f
 ---
 # Skill: apply-spread
 
@@ -146,8 +146,8 @@ reused this same way for a task whose own wording never matches that example:
   goes (or stay), turn it the way it must face or stand, keep.
 - **Pickup-slice-return** (playbook 4): "slice the bread," "cut the cake,"
   "chop the cucumber," and "halve the apple" are all one `slice(NAME, N)`
-  line bracketed by pickup/return of the knife - the count N is the only
-  thing that changes between them.
+  line bracketed by pickup/return of the knife - the count N (a number, or
+  `every` when none was said) is the only thing that changes between them.
 - **Pickup-fold-keep** (playbook 5a/5b): "fold the towel," "fold my shirt,"
   and "fold the pillowcase closed" all reduce to the same TUCK/SIDE/LENGTH
   framework (or the plain-cloth side-then-length recipe) regardless of the

@@ -3,7 +3,7 @@ name: fold-cloth
 use when: folding a cloth, towel, napkin, sheet or any garment (shirt, trousers, socks)
 triggers: fold, crease, tuck
 enabled: yes
-hash: 784a2548c05c
+hash: 6e19edf3e6f1
 ---
 # Skill: fold-cloth
 
@@ -54,77 +54,82 @@ keep                        # onto the top-left corner
 ...repeat per cloth
 
 **5b. Shaped garment - THE FOLD FRAMEWORK.**
-Every garment is folded the same way. It has a TOP END (the end that
-finishes on top when it is put away: collar and shoulders, a waistband, or
-simply one end), a BOTTOM END (hem, leg cuffs, a toe) and things that STICK
-OUT (sleeves, straps, legs, ties, a hood). The fold is three phases, in this
-order, each phase one or more `pickup` ... `keep` pairs - grab the part that
+Every garment has a TOP END (the end that finishes on top when it is put
+away: collar and shoulders, a waistband, or simply one end), a BOTTOM END
+(hem, leg cuffs, a toe) and things that STICK OUT (sleeves, straps, legs,
+ties, a hood). Each kind of clothing is folded its own way, out of the
+moves below. A move is one `pickup` ... `keep` pair - grab the part that
 travels, carry it to where it lands, release it there:
 
-1. TUCK - anything sticking off the top end goes down onto the top end: a
-   hood is laid onto the collar (or between the shoulders).
-2. SIDE - one side is carried onto the other, by the handle that side has:
-   a sleeve onto the opposite sleeve; a strap onto the opposite strap; a
-   leg's cuff onto the other leg's cuff; on a sleeveless garment, one hem
-   corner onto the other. A LONG garment (pants, a dress - longer than
-   about 14 in from top end to bottom end) needs BOTH ends of the side
-   carried over: the bottom handle first, then the top corner on the same
-   side (waist_left onto waist_right; shoulder/strap_left onto _right). A
-   narrow item (scarf, tie, sock - under about 5 in wide) has no side fold.
-3. LENGTH - the bottom end on the RECEIVING side is carried all the way up
-   onto the top end on that same side: hem_right onto shoulder_right,
-   cuff_right onto waist_right, toe onto cuff, bottom_right onto top_right.
-   The bottom always travels toward the top end, never the reverse,
-   whichever way the garment lies on the board. If what is left is still
-   longer than about 12 in, fold once more: the new bottom edge (halfway
-   between the old bottom and the top) up onto the top again.
+- TUCK - what sticks out is laid in first: a hood down onto the collar (or
+  between the shoulders); a LONG sleeve in onto the body, one sleeve at a
+  time. Short sleeves stay out: the later folds take them along.
+- UP - the bottom end is carried all the way up onto the top end, gripped
+  by the MIDDLE of its bottom edge so that both corners follow. Long legs go
+  up one after the other, each cuff onto the waistband (together, in one
+  move, when they lie against each other). The bottom always travels toward
+  the top end, never the reverse, whichever way the garment lies on the
+  board.
+- OVER - one half is laid over the other, gripped by the middle of that
+  side. The side that travels is the gripper's own side.
 
-The receiving side is the right unless the right side has no located bottom
-or top and the left does - then mirror everything (right onto left, and the
-length fold uses the left side's hem and shoulder).
+UP comes before OVER, and OVER is left out when what UP leaves is small
+already (under about 6.5 in across: the claws would only drag it round).
+Only what is wider than long (a wide skirt) and shorts go OVER first and UP
+after.
 
 USE THE FOLD RECIPE. On a fold task the input carries a FOLD RECIPES block:
 one entry per garment, computed from the landmarks vision located or that HOS Pro
 measured from the garment's outline (parts marked "(from its shape)"),
 by exactly this framework, with the cells worked out. Write its moves as
-pickup/keep pairs IN THAT ORDER WITH THOSE CELLS, one pair per line of the
-recipe, and add nothing - no extra press, smoothing, shoulder-to-shoulder,
+pickup/keep pairs IN THAT ORDER WITH THOSE CELLS, one pair per numbered line
+of the recipe, and add nothing - no extra press, smoothing, shoulder-to-shoulder,
 stacking or finishing move. A recipe whose note says it was "folded by its
 outline" (vision did not find every landmark) is a normal recipe - write its
 moves exactly like any other. A recipe that says CANNOT FOLD is a `MISSING:`
 line naming the landmarks it lists; do not substitute an unrelated part or
 a guessed cell, and do not fall back to 5a. Only when a garment has no
-recipe entry at all do you apply the three phases yourself from its
+recipe entry at all do you make the moves above yourself from its
 COMPONENTS, using their own cells for every grip and landing (never the
 garment's plain CENTER). Never `press`/`release` a shaped garment.
 
 What the framework produces (so you recognise a correct recipe):
-- T-shirt / shirt / sweater / jacket: sleeve_left -> sleeve_right, then
-  hem_right -> shoulder_right. Two pairs.
-- Hoodie: hood -> collar first, then the same two. Three pairs.
-- Pants / shorts / leggings: cuff_left -> cuff_right (leg over leg),
-  waist_left -> waist_right (waistband squared), cuff_right -> waist_right
-  (bottom up to the top). Three pairs.
-- Dress: strap_left -> strap_right (or shoulder), hem_left -> hem_right
-  (it is long), hem_right -> shoulder_right. Three pairs.
-- Skirt / tank top / apron: hem_left -> hem_right (or strap onto strap),
-  then hem_right -> shoulder_right or waist_right. Two pairs.
-- Sock / scarf / underwear / tie: toe or bottom -> cuff or top. One pair; a
+- T-shirt / short-sleeved shirt / polo: the middle of its hem -> its collar,
+  then one half over the other. Two pairs.
+- Sweater / long-sleeved shirt / jacket: one sleeve in onto the body, the
+  other sleeve in, then the middle of its hem -> its collar. Three pairs; a
+  fourth, one half over the other, only when it is still wide.
+- Hoodie: hood -> collar first, then as a sweater.
+- Pants / leggings: one cuff -> the waistband, the other cuff -> the
+  waistband (both in one move when the legs lie against each other), then
+  one half over the other when it is still wide.
+- Shorts: one half over the other (by the middle of the side), then the
+  bottom -> the waistband. Two pairs.
+- Dress / tank top / apron: the middle of its bottom edge -> its top, then
+  one half over the other when it is still wide.
+- Skirt: as a dress; when it is wider than long, one half over the other
+  first and the bottom up after. Two pairs.
+- Sock / scarf / tie: toe or bottom -> cuff or top. One pair; a
   very long scarf gets a second length fold.
+- Underwear (briefs, boxers, panties): as it lies on the board, whatever
+  its shape - FIRST its bottommost part straight up -> its topmost part;
+  THEN its leftmost part -> its rightmost part, on the cells the recipe
+  gives. Two pairs, in that order, and nothing after them.
 
-Example shape, a t-shirt starting at the left sleeve (resolve every
-placeholder from the recipe, never from fixed board cells):
-goto_coordinate = SLEEVE_LEFT_COL, SLEEVE_LEFT_ROW
-pickup                      # left sleeve
-goto_coordinate = SLEEVE_RIGHT_COL, SLEEVE_RIGHT_ROW
-keep                        # sleeve onto opposite sleeve
-goto_coordinate = HEM_RIGHT_COL, HEM_RIGHT_ROW
-pickup                      # hem, accessible after the sleeve fold
-goto_coordinate = SHOULDER_RIGHT_COL, SHOULDER_RIGHT_ROW
-keep                        # hem carried up onto the shoulder
+Example shape, a t-shirt (resolve every placeholder from the recipe, never
+from fixed board cells):
+goto_coordinate = HEM_MIDDLE_COL, HEM_MIDDLE_ROW
+pickup                      # middle of the hem
+goto_coordinate = COLLAR_COL, COLLAR_ROW
+keep                        # the bottom laid up onto the collar
+goto_coordinate = SIDE_MIDDLE_COL, SIDE_MIDDLE_ROW
+pickup                      # middle of one side
+goto_coordinate = OTHER_SIDE_COL, OTHER_SIDE_ROW
+keep                        # one half laid over the other
 
 ...repeat per garment, each from its own recipe
-# optionally stack folded garments: pickup -> goto STACK_COL, STACK_ROW -> keep
+# only if the task puts it away or stacks it: pickup at the cell its recipe
+# gives for its middle once folded -> goto TARGET_COL, TARGET_ROW -> keep
 
 FOLD DIRECTION IS READ, NOT ASSUMED. The recipe already says which way the
 garment lies ("top end toward row 1" / "toward column A") and its cells
@@ -137,12 +142,11 @@ pre-fold scene, not feedback between folds; the recipe's later cells were
 already worked out from the earlier folds.
 
 If a garment is already folded, leave it. If the operator asks only to
-"fold in half", do the LENGTH phase alone (bottom end onto top end) and say
-so.
+"fold in half", do the UP move alone (bottom end onto top end) and say so.
 
 - **two pickup/keep pairs, side then length**: folding a plain cloth (cloth, rag, towel, washcloth, napkin, handkerchief, pillowcase, sheet, blanket): FIRST middle of the right side onto the middle of the left side, THEN the bottom-left corner onto the top-left corner - never starting from a corner, cells from the FOLD RECIPES block. Never press/release to fold. Missing landmarks never make a shaped garment a plain cloth. -> playbook 5a.
 
-- **fold framework pickup/keep pairs**: folding ANY shaped garment (t-shirt, shirt, sweater, hoodie, jacket, dress, skirt, tank top, pants, shorts, leggings, sock, scarf, underwear, or a garment vision could not name). TUCK what sticks off the top (hood onto collar), SIDE (one side's handle onto the other: sleeve onto sleeve, strap onto strap, cuff onto cuff, hem corner onto hem corner; both ends for a long garment), LENGTH (receiving-side bottom end up onto its top end). The FOLD RECIPES block in the input has the exact pairs and cells - transcribe it, add nothing, and a CANNOT FOLD entry is a MISSING: line. Never press/release a shaped garment. -> playbook 5b.
+- **fold framework pickup/keep pairs**: folding ANY shaped garment (t-shirt, shirt, sweater, hoodie, jacket, dress, skirt, tank top, pants, shorts, leggings, sock, scarf, underwear, or a garment vision could not name). Each kind its own way: TUCK what sticks out (hood onto the collar, long sleeves in onto the body), UP (the bottom end onto the top end by the middle of its edge; long legs one after the other), OVER (one half over the other by the middle of its side); shorts and what is wider than long go OVER first. Underwear: as it lies on the board, its bottommost part straight up onto its topmost part FIRST, then its leftmost part onto its rightmost part - two folds, nothing more. The FOLD RECIPES block in the input has the exact pairs and cells - transcribe it, add nothing, and a CANNOT FOLD entry is a MISSING: line. Never press/release a shaped garment. -> playbook 5b.
 
 ## Known failure cases
 - Folding with press/release instead of pickup/keep pairs.

@@ -1,9 +1,9 @@
-build 13: failure (built: failure, bare Linux systems: skipped, newer Windows: skipped), publish: no
-Tue Dec 22 09:18:29 UTC 2026
+build 14: success (built: success, bare Linux systems: success, newer Windows: success), publish: no
+Tue Dec 22 09:37:07 UTC 2026
 got/Linux/out:
-total 88348
--rw-r--r-- 1 runner runner 90467812 Dec 22 09:18 HOS-Pro.deb
+total 88344
+-rw-r--r-- 1 runner runner 90462708 Dec 22 09:37 HOS-Pro.deb
 
 got/Windows/out:
-total 89844
--rw-r--r-- 1 runner runner 91999878 Dec 22 09:18 HOS-Pro-Setup.exe
+total 89840
+-rw-r--r-- 1 runner runner 91995554 Dec 22 09:37 HOS-Pro-Setup.exe

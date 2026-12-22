@@ -6,7 +6,7 @@ engine ok
 engine ok
 engine ok
 engine ok
-HOS Pro loaded in 1.2 s on win32
+HOS Pro loaded in 1.4 s on win32
 data folder: D:\a\Humanoid-Operating-System\Humanoid-Operating-System\probe-home\HOS Pro data
 fonts: C:/Windows/Fonts/segoeui.ttf True | bold: C:/Windows/Fonts/seguisb.ttf True
 prompt box fonts: {'avenir': ('C:\\Windows\\Fonts\\segoeui.ttf', True), 'helvetica-bold': ('C:\\Windows\\Fonts\\segoeuib.ttf', True), 'menlo-bold': ('C:\\Windows\\Fonts\\seguisym.ttf', True), 'lucida-bold': ('C:\\Windows\\Fonts\\seguisym.ttf', True)}
@@ -14,14 +14,14 @@ text engine: True | serial: True | sound: True | OpenAI: True
 text drawn: 2338 pixels
 keys: (63232, 0) (63232, 0) (118, 1048576) (13, 0) (97, 0) (118, 1048576)
 outline model: small D:\a\Humanoid-Operating-System\Humanoid-Operating-System\probe-home\HOS Pro data\Vision AI\FastSAM-s_640.onnx
-outline model ready in 0.3 s; one picture in 0.4 s; objects outlined: 2
+outline model ready in 0.4 s; one picture in 0.48 s; objects outlined: 2
 Microsoft's C++ runtime: msvcp140.dll from D:\a\Humanoid-Operating-System\Humanoid-Operating-System\app\python\MSVCP140.dll (the app's own)
 Microsoft's C++ runtime: msvcp140_1.dll from D:\a\Humanoid-Operating-System\Humanoid-Operating-System\app\python\MSVCP140_1.dll (the app's own)
 Microsoft's C++ runtime: vcruntime140.dll from D:\a\Humanoid-Operating-System\Humanoid-Operating-System\app\python\VCRUNTIME140.dll (the app's own)
 Microsoft's C++ runtime: vcruntime140_1.dll from D:\a\Humanoid-Operating-System\Humanoid-Operating-System\app\python\VCRUNTIME140_1.dll (the app's own)
 saved state: {'settings': 10, 'custom_training': 0, 'error_rebounds': 0, 'taught_classes': 0, 'taught_history': 0, 'taught_versions': 0, 'taught_photos': 0, 'judgment_lessons': 0}
 PROBE: ALL OK
-version 1.0.0 2026-12-22 e7fd1ae0c7
+version 1.0.0 2026-12-22 0f7f794e73
 left out app/python/Lib/site-packages/onnxruntime/capi/onnxruntime.dll
 left out app/python/Lib/site-packages/PIL\_avif.cp313-win_amd64.pyd
 left out app/python/Lib/site-packages/PIL\_avif.pyi
@@ -30,7 +30,7 @@ left out app/python/Lib/site-packages/onnxruntime/transformers
 brought along msvcp140.dll from Microsoft's C++ runtime: asked for by 1 of the app's files
 brought along msvcp140_1.dll from Microsoft's C++ runtime: asked for by 1 of the app's files
 left to Windows itself: advapi32.dll bcrypt.dll bcryptprimitives.dll comctl32.dll comdlg32.dll crypt32.dll d3d11.dll dbghelp.dll dxgi.dll gdi32.dll imm32.dll iphlpapi.dll kernel32.dll mf.dll mfplat.dll mfreadwrite.dll msvcrt.dll netapi32.dll ntdll.dll ole32.dll oleaut32.dll propsys.dll psapi.dll rpcrt4.dll secur32.dll setupapi.dll shell32.dll shlwapi.dll user32.dll userenv.dll version.dll winmm.dll ws2_32.dll wsock32.dll
-HOS-Pro-Setup.exe 91999878 outline model inside: True
+HOS-Pro-Setup.exe 91995554 outline model inside: True
 S-Pro-SRC.py
 data
 icon.ico
@@ -40,19 +40,19 @@ start.py
 unins000.dat
 unins000.exe
 version.txt
-SUCCESS: The process with PID 1008 (child process of PID 3804) has been terminated.
-SUCCESS: The process with PID 5180 (child process of PID 3804) has been terminated.
-SUCCESS: The process with PID 3804 (child process of PID 6208) has been terminated.
-SUCCESS: The process with PID 6208 (child process of PID 3012) has been terminated.
+SUCCESS: The process with PID 7104 (child process of PID 8172) has been terminated.
+SUCCESS: The process with PID 7256 (child process of PID 8172) has been terminated.
+SUCCESS: The process with PID 8172 (child process of PID 6504) has been terminated.
+SUCCESS: The process with PID 6504 (child process of PID 1804) has been terminated.
 still running: True
-window: 655912 (26, 26, 942, 665) | in front: True
+window: 1835190 (156, 156, 1072, 795) | in front: True
 key listener for Ctrl+C and Ctrl+S: on
 OpenCV's window by itself (no key listener, as in HOS X for Windows): Ctrl+C -> arrived: nothing | text on the clipboard afterwards: ''
 OpenCV's window by itself, one key at a time: Ctrl+1 -> nothing; Ctrl+= -> nothing; Ctrl+[ -> 27; Ctrl+a -> 1
 key listener back on: True
 text on the clipboard after Ctrl+C and Ctrl+S were typed: 'copied before' OK
-typed:   H e l l o   W o r l d ! Ctrl+v Up Down Left Right Enter Shift+Enter Backspace Esc Tab Ctrl+a Ctrl+v Ctrl+j Ctrl+Enter Ctrl+Backspace Ctrl+c Ctrl+s Ctrl+1 Ctrl+= Ctrl+[
-arrived: H e l l o   W o r l d ! Ctrl+v Up Down Left Right Enter Shift+Enter Backspace Esc Tab Ctrl+a Ctrl+v Ctrl+j Ctrl+Enter Ctrl+Backspace Ctrl+c Ctrl+s 1073 1085 1115
+typed:   H e l l o   W o r l d ! Ctrl+v Up Down Left Right Enter Shift+Enter Backspace Esc Tab Ctrl+a Ctrl+v Ctrl+j Ctrl+Enter Ctrl+Backspace Ctrl+c Ctrl+s Ctrl+1 Ctrl+= Ctrl+[ x Ctrl+- y
+arrived: H e l l o   W o r l d ! Ctrl+v Up Down Left Right Enter Shift+Enter Backspace Esc Tab Ctrl+a Ctrl+v Ctrl+j Ctrl+Enter Ctrl+Backspace Ctrl+c Ctrl+s Ctrl+1 Ctrl+= Ctrl+[ x Ctrl+- y
 clipboard: 'HOS Pro Key-Test 123' -> 'HOS Pro Key-Test 123' OK
     PowerShell sees: the same
 clipboard: 'Key_Test-0123456789abcXYZ' -> 'Key_Test-0123456789abcXYZ' OK
@@ -65,4 +65,5 @@ copied by PowerShell: 'HOS Pro Key-Test 123' -> the app reads 'HOS Pro Key-Test 
 copied by PowerShell: 'Key_Test-0123456789abcXYZ' -> the app reads 'Key_Test-0123456789abcXYZ' OK
 copied by PowerShell: 'Gr\xfc\xdfe \u2713 \u673a\u5668\u4eba' -> the app reads 'Gr\xfc\xdfe \u2713 \u673a\u5668\u4eba' OK
 copied by PowerShell: 'two\nlines' -> the app reads 'two\nlines' OK
-KEYS: PROBLEMS ['keys']
+OpenCV's window by itself (no key listener, as in HOS X for Windows): Ctrl+S -> arrived: nothing | a save window of OpenCV's own opened: yes, and was closed
+KEYS: ALL OK

@@ -113,11 +113,25 @@ else:
         xdo("windowfocus", ids[0])
         xdo("mousemove", "--window", ids[0], "200", "200")
     pump(1.0)
-    xdo("type", "--delay", "60", "Ab1")
-    xdo("key", "--delay", "60", "ctrl+v", "Return", "Up")
-    alone = pump(2.0)
-    print("without the key reader (OpenCV's window alone, as in HOS X for Linux): typed A b 1 Ctrl+v Enter Up -> arrived:",
-          " ".join(("Ctrl+" if mods & CMD else "") + (chr(k) if 32 <= k < 127 else str(k)) for k, mods in alone) or "nothing")
+
+    def by_itself(seconds):
+        """What OpenCV's window hands on with no key reader, read the way the app reads it."""
+        got, end = [], time.time() + seconds
+        while time.time() < end:
+            k = cv2.waitKeyEx(20)
+            while k not in (-1, 255):
+                got.append(chr(k) if 32 <= k < 127 else str(k))
+                k = cv2.pollKey()
+        return " ".join(got) or "nothing"
+
+    alone = []
+    for name, keys in (("A", "shift+a"), ("b", "b"), ("1", "1"), ("!", "shift+1"), ("Ctrl+v", "ctrl+v"),
+                       ("Enter", "Return"), ("Shift+Enter", "shift+Return"), ("Up", "Up")):
+        xdo("key", keys)
+        alone.append(f"{name} -> {by_itself(0.5)}")
+    print("OpenCV's window by itself (no key reader, as in HOS X for Linux), one key at a time:", "; ".join(alone))
+    xdo("type", "--delay", "60", "abc")
+    print("OpenCV's window by itself, a b c typed before the app looks:", by_itself(0.6))
     del plain[:]
     m._X11_KEYS.update(tried=False, reader=None, late=(-1, 0.0))
     pump(3.0)

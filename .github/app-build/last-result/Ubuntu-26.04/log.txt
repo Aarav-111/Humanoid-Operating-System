@@ -38,18 +38,19 @@ Setting up xvfb (2:21.1.22-1ubuntu1.3) ...
 Processing triggers for libc-bin (2.43-2ubuntu2.7) ...
 installed: hos-pro 1.0.0
 still running: True
-[log] this run is logged in /root/.local/share/hos-pro/HOS Pro data/logs/hos-pro-20261222-085728.log
-[0;93m2026-12-22 08:57:29.916416773 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+[log] this run is logged in /root/.local/share/hos-pro/HOS Pro data/logs/hos-pro-20261222-091033.log
+[0;93m2026-12-22 09:10:35.548713669 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
 HOS Pro closed.
 
-[0;93m2026-12-22 08:57:29.916416773 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+[0;93m2026-12-22 09:10:35.548713669 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
 
 Details: /root/.local/share/hos-pro/last-run.txt
 windows named HOS Pro: ['2097158'] | window manager: Your windowmanager claims not to support _NET_ACTIVE_WINDOW, so the attempt to query the active window aborted.
 xdo_get_active_window reported an error
 activate: Your windowmanager claims not to support _NET_ACTIVE_WINDOW, so the attempt to activate the window was aborted.
 xdo_activate_window on window:2097158 reported an error
-without the key reader (OpenCV's window alone, as in HOS X for Linux): typed A b 1 Ctrl+v Enter Up -> arrived: 63232
+OpenCV's window by itself (no key reader, as in HOS X for Linux), one key at a time: A -> a; b -> b; 1 -> 1; ! -> !; Ctrl+v -> nothing; Enter -> 13; Shift+Enter -> 13; Up -> 65362
+OpenCV's window by itself, a b c typed before the app looks: c
 Ctrl with the V key while the Russian layout is on: Ctrl+v 
 typed:   H e l l o   W o r l d ! Ctrl+v Up Down Left Right Enter Shift+Enter Backspace Esc Tab Ctrl+a Ctrl+v Ctrl+j Ctrl+Enter Ctrl+Backspace
 arrived: H e l l o   W o r l d ! Ctrl+v Up Down Left Right Enter Shift+Enter Backspace Esc Tab Ctrl+a Ctrl+v Ctrl+j Ctrl+Enter Ctrl+Backspace

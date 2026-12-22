@@ -199,11 +199,14 @@ def windows_keys_first():
     a window to save one) to itself. Windows turns Ctrl with a digit or a sign into no key
     at all, or into another one (Ctrl+[ arrives as Esc). So copying text, saving with
     Ctrl+S and shortcuts such as Ctrl+1 or Ctrl+= did not work. This listens, on the app's
-    own thread only, for these key presses in an OpenCV window and hands each on as a key
-    typed with Ctrl. It hears no other program's keys."""
+    own thread only, for these key presses in an OpenCV window, keeps each from that window
+    and notes it as a key typed with Ctrl (windows_keys_heard hands them to the app). The
+    key is noted here and not posted to the window as a typed sign: on its way there
+    Windows reads the upper half of the sign's code as a second sign, so no mark for Ctrl
+    can ride on it (1 with such a mark arrived as 1073). It hears no other program's keys."""
     if _WINDOWS_KEYS:
         return
-    _WINDOWS_KEYS["hook"] = None
+    _WINDOWS_KEYS.update(hook=None, typed=[])
     try:
         import atexit
         import ctypes
@@ -221,8 +224,6 @@ def windows_keys_first():
                 (user.MapVirtualKeyW, wintypes.UINT, [wintypes.UINT, wintypes.UINT]),
                 (user.GetFocus, wintypes.HWND, []),
                 (user.GetClassNameW, ctypes.c_int, [wintypes.HWND, wintypes.LPWSTR, ctypes.c_int]),
-                (user.PostMessageW, wintypes.BOOL,
-                 [wintypes.HWND, wintypes.UINT, wintypes.WPARAM, wintypes.LPARAM]),
                 (kernel.GetCurrentThreadId, wintypes.DWORD, [])):
             call.restype, call.argtypes = gives, takes
 
@@ -231,13 +232,14 @@ def windows_keys_first():
                 if (code == 0 and not flags & 0x80000000
                         and user.GetKeyState(0x11) < 0 and user.GetKeyState(0x12) >= 0):
                     sign = user.MapVirtualKeyW(key, 2)
-                    send = (key - 0x40 if key in (0x43, 0x53)
-                            else 0x40000 | sign if 33 <= sign <= 126 and not 65 <= sign <= 90
-                            else 0)
+                    typed = (key + 0x20 if key in (0x43, 0x53)
+                             else sign if 33 <= sign <= 126 and not 65 <= sign <= 90
+                             else 0)
                     at, name = user.GetFocus(), ctypes.create_unicode_buffer(64)
-                    if (send and at and user.GetClassNameW(at, name, 64)
-                            and "HighGUI" in name.value
-                            and user.PostMessageW(at, 0x0102, send, flags)):
+                    if (typed and at and user.GetClassNameW(at, name, 64)
+                            and "HighGUI" in name.value):
+                        _WINDOWS_KEYS["typed"].append((typed, CHAT_CMD_MASK | (
+                            CHAT_SHIFT_MASK if user.GetKeyState(0x10) < 0 else 0)))
                         return 1
             except Exception:
                 pass
@@ -251,6 +253,17 @@ def windows_keys_first():
         atexit.register(lambda: user.UnhookWindowsHookEx(hook))
     except Exception as e:
         print(f"[app] Ctrl+C, Ctrl+S and Ctrl with a digit or sign are not heard: {e}")
+
+
+def windows_keys_heard() -> list:
+    """Windows: the keys the listener kept from OpenCV's window since the last look, as
+    (key, modifiers) in the Mac's codes, oldest first. [] anywhere else."""
+    typed = _WINDOWS_KEYS.get("typed")
+    if not typed:
+        return []
+    heard = typed[:]
+    del typed[:len(heard)]
+    return heard
 
 
 def key_is_down(vk) -> bool:
@@ -652,12 +665,13 @@ edit("keys", '''        k = cv2.waitKeyEx(max(1, int(timeout * 1000)))
 ''', '''        if sys.platform == "win32" and not _WINDOWS_KEYS:
             windows_keys_first()
         k = cv2.waitKeyEx(max(1, int(timeout * 1000)))
-        own = []
+        own = windows_keys_heard()
         while k not in (-1, 255):
             got = (k, current_modifiers()) if sys.platform == "darwin" else portable_key(k)
             if got is not None:
                 own.append(got)
             k = poll_key()
+            own.extend(windows_keys_heard())
         keys.extend(linux_keys(WINDOW_NAME, own) if sys.platform.startswith("linux") else own)
         return {NSEVENT_TYPE_KEYDOWN} if keys else set()
 ''')

@@ -101,6 +101,8 @@ if win:
                 owner = wintypes.DWORD()
                 u.GetWindowThreadProcessId(found, ctypes.byref(owner))
                 if owner.value == os.getpid():
+                    if found in own_windows:
+                        u.PostMessageW(found, 0x0111, 2, 0)
                     own_windows.append(found)
                     u.PostMessageW(found, 0x0010, 0, 0)
             time.sleep(0.3)
@@ -166,6 +168,9 @@ if win:
     press(0x31, CT)
     press(0xBB, CT)
     press(0xDB, CT)
+    press(0x58)
+    press(0xBD, CT)
+    press(0x59)
 else:
     ids = xdo("search", "--onlyvisible", "--name", "^" + m.WINDOW_NAME + "$").split()
     print("windows named", m.WINDOW_NAME + ":", ids, "| window manager:", xdo("getactivewindow") or "none")
@@ -200,7 +205,7 @@ else:
     xdo("type", "--delay", "60", "Hello World!")
     xdo("key", "--delay", "60", "ctrl+v", "Up", "Down", "Left", "Right", "Return", "shift+Return", "BackSpace",
         "Escape", "Tab", "ctrl+a", "ctrl+shift+v", "Delete", "Home", "ctrl+j", "ctrl+Return", "ctrl+BackSpace",
-        "ctrl+c", "ctrl+s", "ctrl+1", "ctrl+equal", "ctrl+bracketleft")
+        "ctrl+c", "ctrl+s", "ctrl+1", "ctrl+equal", "ctrl+bracketleft", "x", "ctrl+minus", "y")
 got = pump(2.5)
 kept = m.clipboard_text()
 print("text on the clipboard after Ctrl+C and Ctrl+S were typed:", ascii(kept), "OK" if kept == "copied before" else "PROBLEM")
@@ -231,7 +236,8 @@ want = [(ord(c), False, None) for c in "Hello World!"] + [
     (118, True, None), (63232, False, None), (63233, False, None), (63234, False, None), (63235, False, None),
     (13, False, False), (13, False, True), (8, False, None), (27, False, None), (9, False, None),
     (97, True, None), (118, True, None), (106, True, None), (13, True, None), (8, True, None),
-    (99, True, None), (115, True, None), (49, True, None), (61, True, None), (91, True, None)]
+    (99, True, None), (115, True, None), (49, True, None), (61, True, None), (91, True, None),
+    (120, False, None), (45, True, None), (121, False, None)]
 names = {63232: "Up", 63233: "Down", 63234: "Left", 63235: "Right", 13: "Enter", 8: "Backspace", 27: "Esc", 9: "Tab"}
 
 
@@ -305,6 +311,27 @@ if other:
             bad.append("what another program copied")
 else:
     print("no other program to compare the clipboard with (xsel is not installed)")
+if win and m._WINDOWS_KEYS.get("hook"):
+    u.SetCursorPos((box.left + box.right) // 2, (box.top + box.bottom) // 2)
+    u.mouse_event(2, 0, 0, 0, 0)
+    u.mouse_event(4, 0, 0, 0, 0)
+    pump(1.0)
+    if u.GetForegroundWindow() != hwnd:
+        print("OpenCV's window by itself: Ctrl+S was not tried, the window is not in front any more")
+    else:
+        before = len(own_windows)
+        give_up = threading.Timer(30, lambda: (
+            print("OpenCV's window by itself (no key listener, as in HOS X for Windows): Ctrl+S -> a window opened "
+                  "and did not close; the check ends here", flush=True),
+            print("KEYS:", "ALL OK" if not bad else f"PROBLEMS {bad}", flush=True), os._exit(1 if bad else 0)))
+        give_up.daemon = True
+        give_up.start()
+        u.UnhookWindowsHookEx(m._WINDOWS_KEYS["hook"])
+        press(0x53, CT)
+        arrived = by_itself(2.0)
+        give_up.cancel()
+        print("OpenCV's window by itself (no key listener, as in HOS X for Windows): Ctrl+S -> arrived:", arrived,
+              "| a save window of OpenCV's own opened:", "yes, and was closed" if len(own_windows) > before else "no")
 cv2.destroyAllWindows()
 shutil.rmtree(home, ignore_errors=True)
 print("KEYS:", "ALL OK" if not bad else f"PROBLEMS {bad}")

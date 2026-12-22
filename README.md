@@ -41,6 +41,16 @@ Most robots do one small job at a time. HOS-Pro does the real thing: long, messy
 
 **Get it:** [S-Pro-SRC.py](Software/S-Pro-SRC.py) · [HOS Pro data files](Software/Data%20Files/HOS%20Pro%20data) · [Shell-Pro.ino](Hardware/Firmware/Shell-Pro.ino) · [launch video](https://youtu.be/SLbisxgTdQc)
 
+### Download the HOS-Pro app
+
+| Mac | Windows | Linux |
+| --- | --- | --- |
+| [**HOS-Pro.dmg**](https://github.com/Aarav-111/Humanoid-Operating-System/raw/main/Apps/HOS-Pro/HOS-Pro.dmg) | [**HOS-Pro-Setup.exe**](https://github.com/Aarav-111/Humanoid-Operating-System/raw/main/Apps/HOS-Pro/HOS-Pro-Setup.exe) | [**HOS-Pro.deb**](https://github.com/Aarav-111/Humanoid-Operating-System/raw/main/Apps/HOS-Pro/HOS-Pro.deb) |
+| Apple Silicon, macOS 14 or newer | Windows 10 or 11, 64-bit | Ubuntu 22.04 or newer, 64-bit Intel or AMD |
+| [How to install](Apps/HOS-Pro/HOS-Pro-Apps-Guide.md#hos-pro-for-mac) | [How to install](Apps/HOS-Pro/HOS-Pro-Apps-Guide.md#hos-pro-for-windows) | [How to install](Apps/HOS-Pro/HOS-Pro-Apps-Guide.md#hos-pro-for-linux) |
+
+You need your own OpenAI API key. The app shows you where to paste it. Python is included.
+
 > In the launch demos a person helped with some steps. Long-Horizon tasks are in beta. HOS-Pro has not been run on HOS-BT yet.
 
 **[More news in the HOS Newsroom →](HOS%20Newsroom.md)**
@@ -392,6 +402,8 @@ git sparse-checkout set "Hardware/3D Models"
 
 </details>
 
+**Get the HOS-Pro app (S-Pro-SRC).** Follow the steps for [Mac](Apps/HOS-Pro/HOS-Pro-Apps-Guide.md#hos-pro-for-mac), [Windows](Apps/HOS-Pro/HOS-Pro-Apps-Guide.md#hos-pro-for-windows) or [Linux](Apps/HOS-Pro/HOS-Pro-Apps-Guide.md#hos-pro-for-linux). You need your own OpenAI API key. The script itself is [Software/S-Pro-SRC.py](Software/S-Pro-SRC.py).
+
 **Get the HOS X app (S(x)-SRC).** Follow the steps for [Mac](Apps/HOS-x/HOS-X-Apps-Guide.md#hos-x-for-mac), [Windows](Apps/HOS-x/HOS-X-Apps-Guide.md#hos-x-for-windows) or [Linux](Apps/HOS-x/HOS-X-Apps-Guide.md#hos-x-for-linux). You need your own OpenAI API key. The script itself is [Software/Sx-SRC.py](Software/Sx-SRC.py).
 
 <details>
@@ -471,7 +483,7 @@ For [HOS 1.5](Software/S1.5-SRC.py), a typical task costs about **$0.006 (about 
 
 | Folder | What you will find |
 | --- | --- |
-| [Apps](Apps) | The apps for Mac, Windows and Linux: [HOS X](Apps/HOS-x) (S(x)-SRC) |
+| [Apps](Apps) | The apps for Mac, Windows and Linux: [HOS-Pro](Apps/HOS-Pro) (S-Pro-SRC) and [HOS X](Apps/HOS-x) (S(x)-SRC) |
 | [Software](Software) | S1.5-SRC (HOS 1.5), Sx-SRC (HOS X), S-Pro-SRC (HOS-Pro), their data files and the models |
 | [Hardware](Hardware) | Firmware, the hardware documentation and 3D models |
 | [Simulation/Virtual](Simulation/Virtual) | K5D (the MMRO version), K9D Public Use (type your own task), K9D-v2 (the code that ran on LIBERO-PRO) and K9D-Sim (K9D-v2 in large cluttered scenes) |
@@ -487,7 +499,7 @@ For [HOS 1.5](Software/S1.5-SRC.py), a typical task costs about **$0.006 (about 
 
 | Folder | Files |
 | --- | --- |
-| Apps | [HOS X apps](Apps/HOS-x) · [HOS X apps guide](Apps/HOS-x/HOS-X-Apps-Guide.md) |
+| Apps | [HOS-Pro apps](Apps/HOS-Pro) · [HOS-Pro apps guide](Apps/HOS-Pro/HOS-Pro-Apps-Guide.md) · [HOS X apps](Apps/HOS-x) · [HOS X apps guide](Apps/HOS-x/HOS-X-Apps-Guide.md) |
 | Software | [S1.5-SRC.py](Software/S1.5-SRC.py) · [Sx-SRC.py](Software/Sx-SRC.py) · [HOS X data files](Software/Data%20Files/HOS%20X%20data) · [S-Pro-SRC.py](Software/S-Pro-SRC.py) · [HOS Pro data files](Software/Data%20Files/HOS%20Pro%20data) |
 | Hardware/Firmware | [Shell-Pro.ino](Hardware/Firmware/Shell-Pro.ino) · [Shell_x.ino](Hardware/Firmware/Shell_x.ino) · [Shell_1.5.ino](Hardware/Firmware/Shell_1.5.ino) |
 | Hardware (docs) | [HOS Documentation v3.0, Shell-x (PDF)](Hardware/HOS-Documentation-v3.0.pdf) |

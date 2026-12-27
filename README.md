@@ -22,6 +22,8 @@
 <a name="hos-pro"></a>
 ## 🚀 HOS-Pro is HERE. Our biggest breakthrough yet.
 
+### Better than π1: up to 10-minute tasks at 90% success (π1: 6 min 53 s at 50%)
+
 <p align="center"><a href="https://youtu.be/SLbisxgTdQc"><img src="assets/hos-pro-launch.png" alt="Watch the HOS-Pro launch video" width="85%"></a><br><b><a href="https://youtu.be/SLbisxgTdQc">▶ Watch the HOS-Pro launch video</a></b></p>
 
 **22 December 2026: HOS-Pro is OUT. This is the biggest breakthrough ever in HOS, and in general-purpose robotics.**

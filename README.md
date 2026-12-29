@@ -53,7 +53,7 @@ Most robots do one small job at a time. HOS-Pro does the real thing: long, messy
 
 You need your own OpenAI API key. The app shows you where to paste it. Python is included.
 
-> In the launch demos a person helped with some steps. Long-Horizon tasks are in beta. HOS-Pro has not been run on HOS-BT yet.
+> In the launch demos a person helped with some steps. Long-Horizon tasks are in beta. HOS-Pro HOS-BT results: [9 of 10 tasks reported](Benchmarks/HOS-BT/Score-Justification-and-Calculation/HOS-Pro.md), Cooking re-test pending, no overall score yet.
 
 **[More news in the HOS Newsroom →](HOS%20Newsroom.md)**
 
@@ -299,6 +299,7 @@ HOS scored 99% on MMRO, the best benchmark for a robot's thinking. But MMRO does
 | --- | :-: |
 | HOS 1.5 | **25.4%** |
 | HOS X | **59%** |
+| HOS-Pro | [9 of 10 tasks](Benchmarks/HOS-BT/Score-Justification-and-Calculation/HOS-Pro.md), overall pending |
 | HOS 2.0 | Not yet run |
 
 <details>

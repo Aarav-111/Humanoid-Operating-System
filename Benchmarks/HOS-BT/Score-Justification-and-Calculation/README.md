@@ -6,6 +6,7 @@ This folder holds the working behind every HOS-BT score, one file per HOS model.
 | --- | --- | --- |
 | HOS 1.5 | Current release (11 October 2026). **Scored 25.4%** | [HOS-1.5.md](HOS-1.5.md) |
 | HOS X | Launched December 2026. **Scored 59%*** | [HOS-X.md](HOS-X.md) |
+| HOS-Pro | Launched December 2026. 9 of 10 tasks reported, Cooking re-test pending | [HOS-Pro.md](HOS-Pro.md) |
 | HOS 2.0 | Planned for late January or early February 2027 | [HOS-2.0.md](HOS-2.0.md) |
 
 HOS 1.0 and earlier retire on 30 November 2026 and are not scored.

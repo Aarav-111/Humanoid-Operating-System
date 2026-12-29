@@ -15,7 +15,7 @@
 - **Pick how it thinks:** Auto, Fast or Thinking.
 - **New firmware:** [Shell-Pro.ino](Hardware/Firmware/Shell-Pro.ino) for the G2 gripper.
 - **Get it:** [S-Pro-SRC.py](Software/S-Pro-SRC.py). [Watch the launch video](https://youtu.be/SLbisxgTdQc).
-- **Good to know:** in the launch demos a person helped with some steps. HOS-Pro has not been run on HOS-BT yet.
+- **Good to know:** in the launch demos a person helped with some steps. HOS-Pro HOS-BT results: 9 of 10 tasks [reported](Benchmarks/HOS-BT/Score-Justification-and-Calculation/HOS-Pro.md), Cooking re-test pending.
 - **Next:** HOS 2.0, the robotic arm version.
 
 ### 22 December: Our robot gets a name, HOS Cotangent

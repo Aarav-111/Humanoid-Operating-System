@@ -24,6 +24,8 @@
 
 ### Better than π1 by Physical Intelligence: fully autonomous on tasks up to 10 minutes at 80% success (π1: 6 min 53 s at 50%)
 
+**Without a depth camera, K9D-v2.2 scored 92.1% on LIBERO-PRO.** [See the results](Benchmarks/LIBERO-PRO/K9D-v2.2-RGB-only/README.md)
+
 <p align="center"><a href="https://youtu.be/SLbisxgTdQc"><img src="assets/hos-pro-launch.png" alt="Watch the HOS-Pro launch video" width="85%"></a><br><b><a href="https://youtu.be/SLbisxgTdQc">▶ Watch the HOS-Pro launch video</a></b></p>
 
 **22 December 2026: HOS-Pro is OUT. This is the biggest breakthrough ever in HOS, and in general-purpose robotics.**

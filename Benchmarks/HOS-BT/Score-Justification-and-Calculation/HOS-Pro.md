@@ -16,7 +16,7 @@
 | T1 | Sweeping | Hard | **90%** |
 | T2 | Mopping | Hard | **60%** |
 | T3 | Washing utensils | Super hard | **55%** |
-| T4 | Cooking | Near-impossible | Re-test pending |
+| T4 | Cooking | Near-impossible | **67%** |
 | T5 | Washing clothes by machine | Hard | **80%** |
 | T6 | Folding and ironing clothes | Near-impossible | **45%** |
 | T7 | Sorting clothes into black and white | Hard | **97%** |

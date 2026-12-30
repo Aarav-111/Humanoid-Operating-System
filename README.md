@@ -20,7 +20,7 @@
 </p>
 
 <a name="hos-pro"></a>
-## 🚀 HOS-Pro is HERE. Our biggest breakthrough yet.
+## 🚀 HOS-Pro is HERE. Our biggest breakthrough yet. - 71% on HOS-BT!
 
 ### Better than π1 by Physical Intelligence: fully autonomous on tasks up to 10 minutes at 80% success (π1: 6 min 53 s at 50%)
 

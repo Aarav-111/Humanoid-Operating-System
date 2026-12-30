@@ -1,0 +1,137 @@
+[2026-12-29 12:58:14] files as listed: first frames 400, task files 320, environment task files 80
+[2026-12-29 12:58:14] part C: 67 tasks x 50 episodes, 67 tasks not complete, commit 83e65b499bec1649102743ca8484258316463aae, workers 4
+[2026-12-29 12:58:14] start libero_10_lan-4 at episode 0
+[2026-12-29 12:58:14] start libero_10_lan-0 at episode 0
+[2026-12-29 12:58:14] start libero_10_object-0 at episode 0
+[2026-12-29 12:58:14] start libero_10_object-8 at episode 0
+[2026-12-29 14:09:47] libero_10_object-8 complete
+[2026-12-29 14:09:47] start libero_10_task-7 at episode 0
+[2026-12-29 14:10:18] libero_10_object-0 complete
+[2026-12-29 14:10:18] start libero_goal_env-8 at episode 0
+[2026-12-29 14:10:33] libero_10_lan-0 complete
+[2026-12-29 14:10:33] start libero_object_lan-1 at episode 0
+[2026-12-29 14:16:11] libero_10_lan-4 complete
+[2026-12-29 14:16:11] start libero_goal_lan-1 at episode 0
+[2026-12-29 14:50:20] libero_object_lan-1 complete
+[2026-12-29 14:50:20] start libero_object_swap-8 at episode 0
+[2026-12-29 14:51:32] libero_goal_env-8 complete
+[2026-12-29 14:51:32] start libero_spatial_lan-3 at episode 0
+[2026-12-29 14:52:39] libero_goal_lan-1 complete
+[2026-12-29 14:52:39] start libero_object_object-4 at episode 0
+[2026-12-29 15:16:07] libero_10_task-7 complete
+[2026-12-29 15:16:07] start libero_spatial_lan-7 at episode 0
+[2026-12-29 15:33:53] libero_object_swap-8 complete
+[2026-12-29 15:33:53] start libero_spatial_object-8 at episode 0
+[2026-12-29 15:36:09] libero_object_object-4 complete
+[2026-12-29 15:36:09] start libero_object_task-7 at episode 0
+[2026-12-29 15:42:36] libero_spatial_lan-3 complete
+[2026-12-29 15:42:37] start libero_object_object-5 at episode 0
+[2026-12-29 16:09:24] libero_spatial_lan-7 complete
+[2026-12-29 16:09:24] start libero_spatial_object-9 at episode 0
+[2026-12-29 16:20:54] libero_spatial_object-8 complete
+[2026-12-29 16:20:55] start libero_spatial_env-4 at episode 0
+[2026-12-29 16:24:36] libero_object_task-7 complete
+[2026-12-29 16:24:36] start libero_spatial_swap-9 at episode 0
+[2026-12-29 16:25:54] libero_object_object-5 complete
+[2026-12-29 16:25:55] start libero_goal_env-7 at episode 0
+[2026-12-29 16:59:49] libero_spatial_object-9 complete
+[2026-12-29 16:59:50] start libero_object_swap-4 at episode 0
+[2026-12-29 17:03:32] libero_spatial_env-4 complete
+[2026-12-29 17:03:33] start libero_goal_lan-5 at episode 0
+[2026-12-29 17:07:20] libero_goal_env-7 complete
+[2026-12-29 17:07:20] start libero_goal_swap-8 at episode 0
+[2026-12-29 17:15:12] libero_spatial_swap-9 complete
+[2026-12-29 17:15:12] start libero_object_lan-7 at episode 0
+[2026-12-29 17:38:50] libero_goal_lan-5 complete
+[2026-12-29 17:38:50] start libero_object_env-1 at episode 0
+[2026-12-29 17:39:21] libero_object_swap-4 complete
+[2026-12-29 17:39:21] start libero_10_lan-3 at episode 0
+[2026-12-29 17:52:05] libero_goal_swap-8 complete
+[2026-12-29 17:52:06] start libero_10_object-7 at episode 0
+[2026-12-29 17:59:14] libero_object_lan-7 complete
+[2026-12-29 17:59:14] start libero_spatial_object-2 at episode 0
+[2026-12-29 18:19:35] libero_object_env-1 complete
+[2026-12-29 18:19:35] start libero_goal_lan-8 at episode 0
+[2026-12-29 18:24:30] libero_10_lan-3 complete
+[2026-12-29 18:24:30] start libero_10_object-5 at episode 0
+[2026-12-29 18:47:37] libero_spatial_object-2 complete
+[2026-12-29 18:47:38] start libero_spatial_task-8 at episode 0
+[2026-12-29 18:57:02] libero_10_object-7 complete
+[2026-12-29 18:57:02] start libero_object_object-1 at episode 0
+[2026-12-29 19:07:33] libero_goal_lan-8 complete
+[2026-12-29 19:07:33] start libero_spatial_swap-2 at episode 0
+[2026-12-29 19:14:10] libero_10_object-5 complete
+[2026-12-29 19:14:10] start libero_spatial_lan-6 at episode 0
+[2026-12-29 19:38:14] libero_object_object-1 complete
+[2026-12-29 19:38:14] start libero_spatial_object-5 at episode 0
+[2026-12-29 19:40:15] libero_spatial_task-8 complete
+[2026-12-29 19:40:15] start libero_object_object-2 at episode 0
+[2026-12-29 19:55:18] libero_spatial_swap-2 complete
+[2026-12-29 19:55:18] start libero_goal_lan-3 at episode 0
+[2026-12-29 19:58:28] libero_spatial_lan-6 complete
+[2026-12-29 19:58:29] start libero_goal_swap-1 at episode 0
+[2026-12-29 20:21:31] libero_object_object-2 complete
+[2026-12-29 20:21:32] start libero_goal_swap-0 at episode 0
+[2026-12-29 20:25:27] libero_spatial_object-5 complete
+[2026-12-29 20:25:27] start libero_goal_object-2 at episode 0
+[2026-12-29 20:39:01] libero_goal_swap-1 complete
+[2026-12-29 20:39:01] start libero_object_object-9 at episode 0
+[2026-12-29 20:42:40] libero_goal_swap-0 complete
+[2026-12-29 20:42:40] start libero_goal_env-3 at episode 0
+[2026-12-29 20:45:46] libero_goal_lan-3 complete
+[2026-12-29 20:45:46] start libero_10_object-9 at episode 0
+[2026-12-29 21:06:50] libero_goal_object-2 complete
+[2026-12-29 21:06:51] start libero_10_swap-5 at episode 0
+[2026-12-29 21:23:10] libero_object_object-9 complete
+[2026-12-29 21:23:10] start libero_object_lan-4 at episode 0
+[2026-12-29 21:31:55] libero_10_object-9 complete
+[2026-12-29 21:31:55] start libero_object_env-5 at episode 0
+[2026-12-29 21:34:03] libero_goal_env-3 complete
+[2026-12-29 21:34:03] start libero_10_object-2 at episode 0
+[2026-12-29 22:04:37] libero_10_swap-5 complete
+[2026-12-29 22:04:37] start libero_10_env-7 at episode 0
+[2026-12-29 22:08:17] libero_object_lan-4 complete
+[2026-12-29 22:08:17] start libero_goal_lan-9 at episode 0
+[2026-12-29 22:18:26] libero_object_env-5 complete
+[2026-12-29 22:18:27] start libero_goal_env-1 at episode 0
+[2026-12-29 22:31:22] libero_10_object-2 complete
+[2026-12-29 22:31:23] start libero_object_env-7 at episode 0
+[2026-12-29 22:55:46] libero_goal_lan-9 complete
+[2026-12-29 22:55:46] start libero_goal_lan-2 at episode 0
+[2026-12-29 22:56:31] libero_goal_env-1 complete
+[2026-12-29 22:56:31] start libero_10_lan-7 at episode 0
+[2026-12-29 23:07:34] libero_10_env-7 complete
+[2026-12-29 23:07:35] start libero_10_env-5 at episode 0
+[2026-12-29 23:19:06] libero_object_env-7 complete
+[2026-12-29 23:19:07] start libero_10_task-1 at episode 0
+[2026-12-29 23:38:47] libero_goal_lan-2 complete
+[2026-12-29 23:38:48] start libero_goal_lan-0 at episode 0
+[2026-12-29 23:56:08] libero_10_lan-7 complete
+[2026-12-29 23:56:08] start libero_goal_object-5 at episode 0
+[2026-12-30 00:00:32] libero_goal_lan-0 complete
+[2026-12-30 00:00:32] start libero_object_task-5 at episode 0
+[2026-12-30 00:12:06] libero_10_env-5 complete
+[2026-12-30 00:12:06] start libero_object_task-0 at episode 0
+[2026-12-30 00:28:30] libero_10_task-1 complete
+[2026-12-30 00:28:31] start libero_goal_object-9 at episode 0
+[2026-12-30 00:29:44] libero_goal_object-5 complete
+[2026-12-30 00:29:45] start libero_10_task-2 at episode 0
+[2026-12-30 00:41:05] libero_object_task-5 complete
+[2026-12-30 00:41:05] start libero_10_env-6 at episode 0
+[2026-12-30 00:49:47] libero_object_task-0 complete
+[2026-12-30 00:49:48] start libero_object_task-1 at episode 0
+[2026-12-30 01:12:31] libero_goal_object-9 complete
+[2026-12-30 01:12:31] start libero_spatial_env-5 at episode 0
+[2026-12-30 01:31:00] libero_object_task-1 complete
+[2026-12-30 01:31:01] start libero_spatial_task-2 at episode 0
+[2026-12-30 01:37:15] libero_10_task-2 complete
+[2026-12-30 01:37:16] start libero_spatial_swap-8 at episode 0
+[2026-12-30 01:40:42] libero_10_env-6 complete
+[2026-12-30 01:40:42] start libero_spatial_swap-7 at episode 0
+[2026-12-30 01:55:04] libero_spatial_env-5 complete
+[2026-12-30 01:55:04] start libero_10_task-0 at episode 0
+[2026-12-30 02:15:03] libero_spatial_task-2 complete
+[2026-12-30 02:18:30] libero_spatial_swap-8 complete
+[2026-12-30 02:22:14] libero_spatial_swap-7 complete
+[2026-12-30 02:57:26] libero_10_task-0 complete
+[2026-12-30 02:57:26] PART C DONE

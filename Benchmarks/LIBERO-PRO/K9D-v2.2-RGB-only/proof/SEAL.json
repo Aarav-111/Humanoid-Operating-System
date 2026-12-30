@@ -1,0 +1,16 @@
+{
+ "sealed": "2026-12-20 04:52:18 UTC",
+ "code_commit": "d1351f8cc0e45e9e045a3864ffa4391fbb606b16",
+ "code_clean": true,
+ "samples_received_sha256": "e10d21407429090ed0988959a3de13e9fb7c62ef0c3729e32a422d7a8ceb1cc1",
+ "samples_sha256": "e10d21407429090ed0988959a3de13e9fb7c62ef0c3729e32a422d7a8ceb1cc1",
+ "plans_sha256": "97b5071d3a66614da3fa7d684c6bb8beb7c1d3937303431f951869fe0ad1570f",
+ "first_frames_all_sha256": "9e3ec735d3a5b4de7939ffe4266d8d0bd62b6e9c5a7e84c4ae10b75180497551",
+ "env_tasks_sha256": "d89f27fcca4c090404600660d02ecfca9aa7062e6ff22e0378f4438113eb832c",
+ "planner": "claude-sonnet-5-5, answers as received, majority vote with --samples 1 --max 1 (no further calls)",
+ "answers_per_task": {
+  "1": 40,
+  "2": 160
+ },
+ "K9D_RGB_ONLY": 1
+}

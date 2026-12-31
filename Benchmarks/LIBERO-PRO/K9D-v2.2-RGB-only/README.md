@@ -221,7 +221,9 @@ All four are inside the headline 92.07%.
    setup, seconds, commit, finishing time in UTC).
 3. Read any episode: `logs/episode_logs.tar.gz` has one log per task with all 50 episodes, step by step.
 4. Compare a run of your own: `python3 rerun/compare_results.py YOUR_RUN_FOLDER`, where the folder has
-   `tasks/SUITE-TASK.jsonl` files in the same form.
+   `tasks/SUITE-TASK.jsonl` files in the same form. It shows how many of the expected
+   episodes, tasks and cells the run holds, says PARTIAL when some are missing, and gives the coverage of the full grid.
+   For less than whole cells, add the scope, for example `--suites libero_goal --sets sem --episodes 0-9`.
 
 **How the files were made from the run's raw files.** The run wrote one result file and two log files per task, 600
 files in all. They are packed as they are in `logs/eval_logs.tar.gz` and `logs/episode_logs.tar.gz`, and

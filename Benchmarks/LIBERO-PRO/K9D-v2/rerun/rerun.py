@@ -12,7 +12,8 @@ Run it from Benchmarks/LIBERO-PRO/K9D-v2. WORK is any empty folder. It does what
                               or your own copy with --task-files DIR (a folder holding bddl_files/ and init_files/)
   3. first frames             regenerates the planner's first frames and compares them with the sealed hashes
   4. episodes                 official_run.py with the sealed plans (no model call, no API key)
-  5. comparison               rerun/compare_results.py, your result against the official one, episode by episode
+  5. comparison               rerun/compare_results.py, your result against the official one, episode by episode,
+                              and how many of the expected episodes, tasks and cells it covers
 Setup and the task files are skipped when they are already in WORK, so the command can be run again after a stop.
 Needs Linux, Python 3.10 (set PYTHON=/path/to/python3.10 if it is not on the path), git, unzip and the EGL
 libraries (Ubuntu: sudo apt install libegl1 libgl1 libgles2).
@@ -78,7 +79,8 @@ def main():
        f"--practice {shlex.quote(ff)} --out {shlex.quote(out)} --keys {','.join(keys)} --episodes {a.episodes} "
        f"--workers {a.workers}", in_env=True, cwd=code)
     # 5. comparison
-    sh(f"python {shlex.quote(os.path.join(HERE, 'compare_results.py'))} {shlex.quote(out)}", in_env=True)
+    sh(f"python {shlex.quote(os.path.join(HERE, 'compare_results.py'))} {shlex.quote(out)} "
+       f"--keys {','.join(keys)} --episodes {a.episodes}", in_env=True)
     print("\nDone. Please send the comparison above, good or bad, to aaravjaisingh@gmail.com.")
 
 

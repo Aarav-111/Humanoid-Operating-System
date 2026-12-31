@@ -119,7 +119,9 @@ python /path/to/K9D-v2/rerun/compare_results.py ../run_mine
 ```
 
 It prints, per suite and overall, your success rate, the official rate for the same episodes, and how many
-episodes ended the same way. Please send us the output, good or bad: we publish every outside result unchanged
+episodes ended the same way. It then shows how many of the expected episodes, tasks and cells your run holds, says
+PARTIAL when some are missing, and gives the coverage of the full 200-task grid. If you ran less than whole cells, give
+the scope too, for example `--suites libero_goal --sets sem --episodes 0-9`. Please send us the output, good or bad: we publish every outside result unchanged
 next to ours.
 
 ## 7. One thing the records do not show

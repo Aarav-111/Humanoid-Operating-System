@@ -5,7 +5,7 @@
 <p align="center">
   <a href="#libero-pro-938"><img src="assets/badges/libero-pro-v2-total.svg" alt="LIBERO-PRO (K9D-v2): 93.8%"></a><!-- libero-pro:badge -->
   <a href="#mmro"><img src="assets/badges/hos-mmro.svg" alt="MMRO (K5D): 99%"></a>
-  <a href="#hos-bt"><img src="https://img.shields.io/badge/HOS--BT-HOS%20X%2059%25-8b5cf6?style=flat-square" alt="HOS-BT: HOS X 59%"></a>
+  <a href="#hos-bt"><img src="https://img.shields.io/badge/HOS--BT-10%20household%20tasks-8b5cf6?style=flat-square" alt="HOS-BT: 10 household tasks"></a>
   <a href="https://huggingface.co/datasets/Aarav111/HOS-LIBERO-Pro-Results"><img src="https://img.shields.io/badge/Data-Hugging%20Face-FFD21E?style=flat-square&logo=huggingface&logoColor=black" alt="Data on Hugging Face"></a>
   <a href="Benchmarks/LIBERO-PRO/K9D-v2/paper/K9D-v2_paper_One_Look_Is_All_You_Need.pdf"><img src="https://img.shields.io/badge/Paper-PDF-b31b1b?style=flat-square" alt="Paper (PDF)"></a>
   <br>
@@ -16,7 +16,7 @@
 </p>
 
 <p align="center">
-  <a href="#k9d"><b>K9D</b></a> &nbsp;|&nbsp; <a href="#a4-astra"><b>A4 Astra</b></a> &nbsp;|&nbsp; <a href="#hos-pro"><b>HOS-Pro</b></a> &nbsp;|&nbsp; <a href="#hos-x"><b>HOS X</b></a> &nbsp;|&nbsp; <a href="#libero-pro-938"><b>LIBERO-PRO</b></a> &nbsp;|&nbsp; <a href="#what-hos-is"><b>About</b></a> &nbsp;|&nbsp; <a href="#how-hos-works"><b>How it works</b></a> &nbsp;|&nbsp; <a href="#releases"><b>Releases</b></a> &nbsp;|&nbsp; <a href="HOS%20Newsroom.md"><b>Newsroom</b></a> &nbsp;|&nbsp; <a href="#demo-videos"><b>Videos</b></a> &nbsp;|&nbsp; <a href="#benchmarks"><b>Benchmarks</b></a> &nbsp;|&nbsp; <a href="#hardware"><b>Hardware</b></a> &nbsp;|&nbsp; <a href="#run-it"><b>Run it</b></a> &nbsp;|&nbsp; <a href="Docs"><b>Docs</b></a> &nbsp;|&nbsp; <a href="Research"><b>Research</b></a> &nbsp;|&nbsp; <a href="#running-cost"><b>Cost</b></a> &nbsp;|&nbsp; <a href="#repository-map"><b>Repo map</b></a> &nbsp;|&nbsp; <a href="#contribute"><b>Contribute</b></a> &nbsp;|&nbsp; <a href="#cite"><b>Cite</b></a>
+  <a href="#k9d"><b>K9D</b></a> &nbsp;|&nbsp; <a href="#a4-astra"><b>A4 Astra</b></a> &nbsp;|&nbsp; <a href="#hos-pro"><b>HOS-Pro</b></a> &nbsp;|&nbsp; <a href="#libero-pro-938"><b>LIBERO-PRO</b></a> &nbsp;|&nbsp; <a href="#what-hos-is"><b>About</b></a> &nbsp;|&nbsp; <a href="#how-hos-works"><b>How it works</b></a> &nbsp;|&nbsp; <a href="#releases"><b>Releases</b></a> &nbsp;|&nbsp; <a href="HOS%20Newsroom.md"><b>Newsroom</b></a> &nbsp;|&nbsp; <a href="#demo-videos"><b>Videos</b></a> &nbsp;|&nbsp; <a href="#benchmarks"><b>Benchmarks</b></a> &nbsp;|&nbsp; <a href="#hardware"><b>Hardware</b></a> &nbsp;|&nbsp; <a href="#run-it"><b>Run it</b></a> &nbsp;|&nbsp; <a href="Docs"><b>Docs</b></a> &nbsp;|&nbsp; <a href="Research"><b>Research</b></a> &nbsp;|&nbsp; <a href="#running-cost"><b>Cost</b></a> &nbsp;|&nbsp; <a href="#repository-map"><b>Repo map</b></a> &nbsp;|&nbsp; <a href="#contribute"><b>Contribute</b></a> &nbsp;|&nbsp; <a href="#cite"><b>Cite</b></a>
 </p>
 
 <a name="k9d"></a>
@@ -81,21 +81,13 @@ It cuts. It folds. It handles long tasks. All on a robot that costs under ₹3,0
 
 **[See more details in the HOS Newsroom →](HOS%20Newsroom.md)**
 
-## Download the apps
+## Download the app
 
 | App | Mac | Windows | Linux | Guide |
 | --- | --- | --- | --- | --- |
 | **HOS-Pro** (latest) | [HOS-Pro.dmg](https://github.com/Aarav-111/Humanoid-Operating-System/raw/main/Apps/HOS-Pro/HOS-Pro.dmg) | [HOS-Pro-Setup.exe](https://github.com/Aarav-111/Humanoid-Operating-System/raw/main/Apps/HOS-Pro/HOS-Pro-Setup.exe) | [HOS-Pro.deb](https://github.com/Aarav-111/Humanoid-Operating-System/raw/main/Apps/HOS-Pro/HOS-Pro.deb) | [How to install](Apps/HOS-Pro/HOS-Pro-Apps-Guide.md) |
-| **HOS X** | [HOS-X.dmg](https://github.com/Aarav-111/Humanoid-Operating-System/raw/main/Apps/HOS-x/HOS-X.dmg) | [HOS-X-Setup.exe](https://github.com/Aarav-111/Humanoid-Operating-System/raw/main/Apps/HOS-x/HOS-X-Setup.exe) | [HOS-X.deb](https://github.com/Aarav-111/Humanoid-Operating-System/raw/main/Apps/HOS-x/HOS-X.deb) | [How to install](Apps/HOS-x/HOS-X-Apps-Guide.md) |
 
 Mac needs Apple Silicon and macOS 14 or newer. Windows needs 10 or 11, 64-bit. Linux needs Ubuntu 22.04 or newer, 64-bit Intel or AMD. You also need your own OpenAI API key.
-
-<a name="hos-x-is-out"></a>
-## HOS X
-
-Give HOS X a task in plain English. It plans the movements, carries them out and checks the result. It is fully autonomous and scored **59% on HOS-BT**, up from 25.4% for HOS 1.5.
-
-[Launch video](https://youtu.be/_G6v7ilG_rI) · [Task demos](https://www.youtube.com/watch?v=bWPOxJvruYs) · [More in the Newsroom](HOS%20Newsroom.md) · [Website](https://sites.google.com/view/prolabsrobotics/HOS)
 
 ## At a glance
 
@@ -103,7 +95,7 @@ Give HOS X a task in plain English. It plans the movements, carries them out and
 | --- | --- | --- |
 | **LIBERO-PRO** | **93.8%** for K9D-v2: all 10,000 official episodes, every task counted. | [Write-up](Benchmarks/LIBERO-PRO/K9D-v2/README.md) · [Data](https://huggingface.co/datasets/Aarav111/HOS-LIBERO-Pro-Results) |
 | **MMRO** | **99%** for K5D (a self-administered run in the K5D simulator) | [Questions](Benchmarks/MMRO/Dataset/MMRO_Questions.json) · [Answers](Benchmarks/MMRO/Dataset/K5D_Answers.json) |
-| **HOS-BT** | **59%** for HOS X and **25.4%** for HOS 1.5, on our own physical benchmark | [Score files](Benchmarks/HOS-BT/Score-Justification-and-Calculation) |
+| **HOS-BT** | **25.4%** for HOS 1.5, on our own physical benchmark. HOS-Pro: [9 of 10 tasks](Benchmarks/HOS-BT/Score-Justification-and-Calculation/HOS-Pro.md) reported | [Score files](Benchmarks/HOS-BT/Score-Justification-and-Calculation) |
 | **Cost** | A laptop and the robot assembly, which costs under ₹3,000 (about US$31). No GPU | [Hardware docs](Hardware/HOS-Documentation-v3.0.pdf) |
 
 ---
@@ -215,8 +207,7 @@ Prolabs Robotics builds HOS in Bengaluru, India, with backing from Maker’s Asy
 | HOS 0.9 | 21 Sep 2026 | Retired 30 Nov 2026 | First public launch |
 | HOS 1.0 | 2026 | Retired 30 Nov 2026 | No more fixes or support |
 | HOS 1.5 | 11 Oct 2026 | Previous | Task compilation, S1.5-SRC, Re-execute. HOS-BT: 25.4% |
-| **HOS-Pro** | 22 Dec 2026 | **Current** | HOS X with the G2 gripper, Long-Horizon tasks (beta) and task changes mid-run. S-Pro-SRC |
-| HOS X | 17 Dec 2026 | Previous | Fully autonomous, 3D manipulation, S(x)-Src. HOS-BT: 59% |
+| **HOS-Pro** | 22 Dec 2026 | **Current** | The G2 gripper, Long-Horizon tasks (beta) and task changes mid-run. S-Pro-SRC |
 | **HOS G2 gripper** | 19 Dec 2026 | **Released** | Linear gripper: 5x better pickup accuracy and 2x better positioning |
 | **K9D-v2** | 5 Dec 2026 | **Released** | The planner and skill system: 93.8% on LIBERO-PRO |
 | HOS-BT benchmark | 24 Nov 2026 | Released | Our own benchmark to compare HOS models |
@@ -230,7 +221,7 @@ Prolabs Robotics builds HOS in Bengaluru, India, with backing from Maker’s Asy
 
 ## Demo Videos
 
-[Launching HOS-Pro](https://youtu.be/SLbisxgTdQc) · [Introducing HOS X](https://youtu.be/_G6v7ilG_rI) · [HOS X task demos](https://www.youtube.com/watch?v=bWPOxJvruYs) · [All videos](https://www.youtube.com/@prolabsrobotics)
+[Launching HOS-Pro](https://youtu.be/SLbisxgTdQc) · [All videos](https://www.youtube.com/@prolabsrobotics)
 
 <details>
 <summary><b>HOS 1.5, A3-Terra and HOS 0.9 videos</b></summary>
@@ -285,7 +276,6 @@ HOS scored 99% on MMRO, the best benchmark for a robot's thinking. But MMRO does
 | Model | HOS-BT score (L2, real hardware) |
 | --- | :-: |
 | HOS 1.5 | **25.4%** |
-| HOS X | **59%** |
 | HOS-Pro | [9 of 10 tasks](Benchmarks/HOS-BT/Score-Justification-and-Calculation/HOS-Pro.md), overall pending |
 | HOS 2.0 | Not yet run |
 
@@ -394,8 +384,6 @@ git sparse-checkout set "Hardware/3D Models"
 
 **Get the HOS-Pro app (S-Pro-SRC).** Follow the steps for [Mac](Apps/HOS-Pro/HOS-Pro-Apps-Guide.md#hos-pro-for-mac), [Windows](Apps/HOS-Pro/HOS-Pro-Apps-Guide.md#hos-pro-for-windows) or [Linux](Apps/HOS-Pro/HOS-Pro-Apps-Guide.md#hos-pro-for-linux). You need your own OpenAI API key. The script itself is [Software/S-Pro-SRC.py](Software/S-Pro-SRC.py).
 
-**Get the HOS X app (S(x)-SRC).** Follow the steps for [Mac](Apps/HOS-x/HOS-X-Apps-Guide.md#hos-x-for-mac), [Windows](Apps/HOS-x/HOS-X-Apps-Guide.md#hos-x-for-windows) or [Linux](Apps/HOS-x/HOS-X-Apps-Guide.md#hos-x-for-linux). You need your own OpenAI API key. The script itself is [Software/Sx-SRC.py](Software/Sx-SRC.py).
-
 <details>
 <summary><b>Run the previous HOS 1.5 software on Mac</b></summary>
 
@@ -473,8 +461,8 @@ For [HOS 1.5](Software/S1.5-SRC.py), a typical task costs about **$0.006 (about 
 
 | Folder | What you will find |
 | --- | --- |
-| [Apps](Apps) | The apps for Mac, Windows and Linux: [HOS-Pro](Apps/HOS-Pro) (S-Pro-SRC) and [HOS X](Apps/HOS-x) (S(x)-SRC) |
-| [Software](Software) | S1.5-SRC (HOS 1.5), Sx-SRC (HOS X), S-Pro-SRC (HOS-Pro), their data files and the models |
+| [Apps](Apps) | The [HOS-Pro](Apps/HOS-Pro) app (S-Pro-SRC) for Mac, Windows and Linux |
+| [Software](Software) | S1.5-SRC (HOS 1.5), S-Pro-SRC (HOS-Pro), their data files and the models |
 | [Hardware](Hardware) | Firmware, the hardware documentation and 3D models |
 | [Simulation/Virtual](Simulation/Virtual) | K5D (the MMRO version), K9D Public Use (type your own task), K9D-v2 (the code that ran on LIBERO-PRO) and K9D-Sim (K9D-v2 in large cluttered scenes) |
 | [Simulation/Physical](Simulation/Physical) | A3-Terra |
@@ -489,8 +477,8 @@ For [HOS 1.5](Software/S1.5-SRC.py), a typical task costs about **$0.006 (about 
 
 | Folder | Files |
 | --- | --- |
-| Apps | [HOS-Pro apps](Apps/HOS-Pro) · [HOS-Pro apps guide](Apps/HOS-Pro/HOS-Pro-Apps-Guide.md) · [HOS X apps](Apps/HOS-x) · [HOS X apps guide](Apps/HOS-x/HOS-X-Apps-Guide.md) |
-| Software | [S1.5-SRC.py](Software/S1.5-SRC.py) · [Sx-SRC.py](Software/Sx-SRC.py) · [HOS X data files](Software/Data%20Files/HOS%20X%20data) · [S-Pro-SRC.py](Software/S-Pro-SRC.py) · [HOS Pro data files](Software/Data%20Files/HOS%20Pro%20data) |
+| Apps | [HOS-Pro apps](Apps/HOS-Pro) · [HOS-Pro apps guide](Apps/HOS-Pro/HOS-Pro-Apps-Guide.md) |
+| Software | [S1.5-SRC.py](Software/S1.5-SRC.py) · [S-Pro-SRC.py](Software/S-Pro-SRC.py) · [HOS Pro data files](Software/Data%20Files/HOS%20Pro%20data) |
 | Hardware/Firmware | [Shell-Pro.ino](Hardware/Firmware/Shell-Pro.ino) · [Shell_x.ino](Hardware/Firmware/Shell_x.ino) · [Shell_1.5.ino](Hardware/Firmware/Shell_1.5.ino) |
 | Hardware (docs) | [HOS Documentation v3.0, Shell-x (PDF)](Hardware/HOS-Documentation-v3.0.pdf) |
 | Hardware/3D Models | [apriltag-connector](Hardware/3D%20Models/apriltag-connector.stl) · [basic-robot](Hardware/3D%20Models/basic-robot.stl) · [gripper-part-1](Hardware/3D%20Models/gripper-part-1.stl) · [gripper-part-2-sponge](Hardware/3D%20Models/gripper-part-2-sponge.stl) · [hub](Hardware/3D%20Models/hub.stl) · [l-bracket](Hardware/3D%20Models/l-bracket.stl) · [legs](Hardware/3D%20Models/legs.stl) · [pulley-mount](Hardware/3D%20Models/pulley-mount.stl) · [xy-interaxis-connector](Hardware/3D%20Models/xy-interaxis-connector.stl) · [y-axis-holder](Hardware/3D%20Models/y-axis-holder.stl) · [z-axis-mounter](Hardware/3D%20Models/z-axis-mounter.stl) |
@@ -511,7 +499,7 @@ For [HOS 1.5](Software/S1.5-SRC.py), a typical task costs about **$0.006 (about 
 <summary><b>Planned software and hardware versions</b></summary>
 
 <p align="center">
-  <img src="assets/hos-roadmap.svg" alt="Roadmap: done, now and next, with HOS X and HOS 2.0" width="80%">
+  <img src="assets/hos-roadmap.svg" alt="Roadmap: done, now and next" width="80%">
 </p>
 
 <p align="center">

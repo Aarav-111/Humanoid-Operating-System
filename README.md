@@ -16,11 +16,58 @@
 </p>
 
 <p align="center">
-  <a href="#hos-pro"><b>HOS-Pro</b></a> &nbsp;|&nbsp; <a href="#hos-x"><b>HOS X</b></a> &nbsp;|&nbsp; <a href="#libero-pro-938"><b>LIBERO-PRO</b></a> &nbsp;|&nbsp; <a href="#what-hos-is"><b>About</b></a> &nbsp;|&nbsp; <a href="#how-hos-works"><b>How it works</b></a> &nbsp;|&nbsp; <a href="#releases"><b>Releases</b></a> &nbsp;|&nbsp; <a href="HOS%20Newsroom.md"><b>Newsroom</b></a> &nbsp;|&nbsp; <a href="#demo-videos"><b>Videos</b></a> &nbsp;|&nbsp; <a href="#benchmarks"><b>Benchmarks</b></a> &nbsp;|&nbsp; <a href="#hardware"><b>Hardware</b></a> &nbsp;|&nbsp; <a href="#run-it"><b>Run it</b></a> &nbsp;|&nbsp; <a href="Docs"><b>Docs</b></a> &nbsp;|&nbsp; <a href="Research"><b>Research</b></a> &nbsp;|&nbsp; <a href="#running-cost"><b>Cost</b></a> &nbsp;|&nbsp; <a href="#repository-map"><b>Repo map</b></a> &nbsp;|&nbsp; <a href="#contribute"><b>Contribute</b></a> &nbsp;|&nbsp; <a href="#cite"><b>Cite</b></a>
+  <a href="#k9d"><b>K9D</b></a> &nbsp;|&nbsp; <a href="#a4-astra"><b>A4 Astra</b></a> &nbsp;|&nbsp; <a href="#hos-pro"><b>HOS-Pro</b></a> &nbsp;|&nbsp; <a href="#hos-x"><b>HOS X</b></a> &nbsp;|&nbsp; <a href="#libero-pro-938"><b>LIBERO-PRO</b></a> &nbsp;|&nbsp; <a href="#what-hos-is"><b>About</b></a> &nbsp;|&nbsp; <a href="#how-hos-works"><b>How it works</b></a> &nbsp;|&nbsp; <a href="#releases"><b>Releases</b></a> &nbsp;|&nbsp; <a href="HOS%20Newsroom.md"><b>Newsroom</b></a> &nbsp;|&nbsp; <a href="#demo-videos"><b>Videos</b></a> &nbsp;|&nbsp; <a href="#benchmarks"><b>Benchmarks</b></a> &nbsp;|&nbsp; <a href="#hardware"><b>Hardware</b></a> &nbsp;|&nbsp; <a href="#run-it"><b>Run it</b></a> &nbsp;|&nbsp; <a href="Docs"><b>Docs</b></a> &nbsp;|&nbsp; <a href="Research"><b>Research</b></a> &nbsp;|&nbsp; <a href="#running-cost"><b>Cost</b></a> &nbsp;|&nbsp; <a href="#repository-map"><b>Repo map</b></a> &nbsp;|&nbsp; <a href="#contribute"><b>Contribute</b></a> &nbsp;|&nbsp; <a href="#cite"><b>Cite</b></a>
 </p>
 
+<a name="k9d"></a>
+## 🚀 K9D is COMING. Public release in the first week of January 2027!
+
+<p align="center"><img src="assets/k9d-launch-banner.svg" alt="K9D, a fully 3D robot simulator with an agentic loop: look, think, act, check. Coming in the first week of January 2027" width="100%"></p>
+
+### Our biggest jump since K5D. One arm. Whole chores. Fully 3D.
+
+**Real robots get no shortcuts. Neither does K9D.** The simulator never tells it where things are. It gets two cameras, and it works from what it sees.
+
+| | K5D | K9D |
+| --- | --- | --- |
+| **World** | Flat | **Fully 3D** |
+| **What it does** | Short moves | **Whole chores** |
+| **How it knows where things are** | It was told | **It sees for itself** |
+
+#### Introducing the agentic loop
+
+This is how K9D gets a job done on its own:
+
+1. **Look:** it sees the table through its cameras.
+2. **Think:** it goes through the steps on a copy of the table first.
+3. **Act:** the arm does the step.
+4. **Check:** it looks again to see if the step worked.
+
+Then it goes round again, until the job is done.
+
+#### What is inside
+
+| First look | What it means |
+| --- | --- |
+| **3D manipulation** | It stacks, sorts, mops and tidies in full 3D, with a real arm shape and real reach |
+| **Work from anywhere** | Use it wherever you are |
+| **10 household tasks** | Sweeping, mopping, washing utensils, cooking noodles, the washing machine, ironing and folding, sorting clothes, cleaning the bathroom, dusting and tidying up |
+| **Handles change** | Put something new on the table mid-task. K9D is built to spot it and put it away |
+| **Better homing** | In our crooked-camera demo, in simulation, it cut its hand error from 5.9 mm to 0.2 mm |
+| **Almost 500 objects** | One big library, from a banana to a clothes iron |
+| **New G3 gripper** | Made for K9D. Virtual for now |
+
+**The goal: go past π1.** We are building K9D for tasks up to **30 minutes long at 90% success**. That is our target, not a result yet. π1's published mark is 6 min 53 s at 50%.
+
+**[The full K9D preview is in the HOS Newsroom →](HOS%20Newsroom.md)**
+
+<a name="a4-astra"></a>
+## 🔥 A4 Astra: our new flagship physical simulator. Releasing soon.
+
+K9D is the virtual side. **A4 Astra is the physical side.** It follows K9D, the way A3-Terra followed K5D.
+
 <a name="hos-pro"></a>
-## 🚀 HOS-Pro is HERE. Our biggest breakthrough yet. - 71% on HOS-BT!
+## HOS-Pro is HERE. 71% on HOS-BT!
 
 ### Better than π1 by Physical Intelligence: fully autonomous on tasks up to 10 minutes at 80% success (π1: 6 min 53 s at 50%)
 
@@ -28,88 +75,27 @@
 
 <p align="center"><a href="https://youtu.be/SLbisxgTdQc"><img src="assets/hos-pro-launch.png" alt="Watch the HOS-Pro launch video" width="85%"></a><br><b><a href="https://youtu.be/SLbisxgTdQc">▶ Watch the HOS-Pro launch video</a></b></p>
 
-**22 December 2026: HOS-Pro is OUT. This is the biggest breakthrough ever in HOS, and in general-purpose robotics.**
-
-It cuts. It folds. It handles long tasks. And you can change your mind while it works. All of this on a robot that costs under ₹3,000, with a normal laptop and **zero GPUs**.
-
-Most robots do one small job at a time. HOS-Pro does the real thing: long, messy, everyday chores.
-
-| What's new | What it means |
-| --- | --- |
-| **G2 linear gripper** | Opens from 0 to 50 mm. It holds a knife and cuts a real banana, and it folds real clothes |
-| **Long-Horizon tasks (beta)** | One switch. It splits one long task into small steps and checks each step before it moves on |
-| **Change your mind mid-task** | Type or say what should change while the robot works. It stops, plans the rest again and carries on |
-| **Pick how it thinks** | Auto, Fast or Thinking, in the sidebar |
-| **Safer pickups** | It checks the limit switch on every pickup and press, and stops with "Check limit switch" if something is off |
-| **Shell-Pro firmware** | New firmware for the G2 gripper, with a self-test that moves nothing |
-
-**Get it:** [S-Pro-SRC.py](Software/S-Pro-SRC.py) · [HOS Pro data files](Software/Data%20Files/HOS%20Pro%20data) · [Shell-Pro.ino](Hardware/Firmware/Shell-Pro.ino) · [launch video](https://youtu.be/SLbisxgTdQc)
-
-### Download the HOS-Pro app
-
-| Mac | Windows | Linux |
-| --- | --- | --- |
-| [**HOS-Pro.dmg**](https://github.com/Aarav-111/Humanoid-Operating-System/raw/main/Apps/HOS-Pro/HOS-Pro.dmg) | [**HOS-Pro-Setup.exe**](https://github.com/Aarav-111/Humanoid-Operating-System/raw/main/Apps/HOS-Pro/HOS-Pro-Setup.exe) | [**HOS-Pro.deb**](https://github.com/Aarav-111/Humanoid-Operating-System/raw/main/Apps/HOS-Pro/HOS-Pro.deb) |
-| Apple Silicon, macOS 14 or newer | Windows 10 or 11, 64-bit | Ubuntu 22.04 or newer, 64-bit Intel or AMD |
-| [How to install](Apps/HOS-Pro/HOS-Pro-Apps-Guide.md#hos-pro-for-mac) | [How to install](Apps/HOS-Pro/HOS-Pro-Apps-Guide.md#hos-pro-for-windows) | [How to install](Apps/HOS-Pro/HOS-Pro-Apps-Guide.md#hos-pro-for-linux) |
-
-You need your own OpenAI API key. The app shows you where to paste it. Python is included.
+It cuts. It folds. It handles long tasks. All on a robot that costs under ₹3,000, with a normal laptop and **zero GPUs**.
 
 > In the launch demos a person helped with some steps. Long-Horizon tasks are in beta. HOS-Pro HOS-BT results: [9 of 10 tasks reported](Benchmarks/HOS-BT/Score-Justification-and-Calculation/HOS-Pro.md), Cooking re-test pending, no overall score yet.
 
-**[More news in the HOS Newsroom →](HOS%20Newsroom.md)**
+**[See more details in the HOS Newsroom →](HOS%20Newsroom.md)**
 
-<a name="news"></a>
-## 🚨 CODE RED
+## Download the apps
 
-**Active since 18 December 2026.** For the first time in Prolabs Robotics history, CODE RED has been triggered.
+| App | Mac | Windows | Linux | Guide |
+| --- | --- | --- | --- | --- |
+| **HOS-Pro** (latest) | [HOS-Pro.dmg](https://github.com/Aarav-111/Humanoid-Operating-System/raw/main/Apps/HOS-Pro/HOS-Pro.dmg) | [HOS-Pro-Setup.exe](https://github.com/Aarav-111/Humanoid-Operating-System/raw/main/Apps/HOS-Pro/HOS-Pro-Setup.exe) | [HOS-Pro.deb](https://github.com/Aarav-111/Humanoid-Operating-System/raw/main/Apps/HOS-Pro/HOS-Pro.deb) | [How to install](Apps/HOS-Pro/HOS-Pro-Apps-Guide.md) |
+| **HOS X** | [HOS-X.dmg](https://github.com/Aarav-111/Humanoid-Operating-System/raw/main/Apps/HOS-x/HOS-X.dmg) | [HOS-X-Setup.exe](https://github.com/Aarav-111/Humanoid-Operating-System/raw/main/Apps/HOS-x/HOS-X-Setup.exe) | [HOS-X.deb](https://github.com/Aarav-111/Humanoid-Operating-System/raw/main/Apps/HOS-x/HOS-X.deb) | [How to install](Apps/HOS-x/HOS-X-Apps-Guide.md) |
 
-The spark: Physical Intelligence just dropped PI-1. The bar has moved—and we are not staying behind it.
-
-The directive: Drop the fluff. All engineering, firmware, and research firepower is now locked onto one singular obsession: crushing PI-1 on real-world physical accuracy—on a normal laptop, with zero GPUs, on hardware under ₹3,000.
-
-Immediate wartime protocol: Non-stop sprint cycles on Shell-X kinematics, ruthless refinement of the K9D-v2 planner, and relentless daily stress tests on HOS-BT. No shortcuts. No excuses.
-
-> "We will NOT STOP until we have beaten PI-1 in terms of physical accuracy." — Aarav J., Founder & Lead, Prolabs Robotics & Humanoid Operating System
-
-**[More news in the HOS Newsroom →](HOS%20Newsroom.md)**
+Mac needs Apple Silicon and macOS 14 or newer. Windows needs 10 or 11, 64-bit. Linux needs Ubuntu 22.04 or newer, 64-bit Intel or AMD. You also need your own OpenAI API key.
 
 <a name="hos-x-is-out"></a>
 ## HOS X
 
-Give HOS X a task in plain English. It plans the movements, carries them out and checks the result.
+Give HOS X a task in plain English. It plans the movements, carries them out and checks the result. It is fully autonomous and scored **59% on HOS-BT**, up from 25.4% for HOS 1.5.
 
-### Download the HOS X app
-
-| Mac | Windows | Linux |
-| --- | --- | --- |
-| [**HOS-X.dmg**](https://github.com/Aarav-111/Humanoid-Operating-System/raw/main/Apps/HOS-x/HOS-X.dmg) | [**HOS-X-Setup.exe**](https://github.com/Aarav-111/Humanoid-Operating-System/raw/main/Apps/HOS-x/HOS-X-Setup.exe) | [**HOS-X.deb**](https://github.com/Aarav-111/Humanoid-Operating-System/raw/main/Apps/HOS-x/HOS-X.deb) |
-| Apple Silicon, macOS 14 or newer | Windows 10 or 11, 64-bit | Ubuntu 22.04 or newer, 64-bit Intel or AMD |
-| [How to install](Apps/HOS-x/HOS-X-Apps-Guide.md#hos-x-for-mac) | [How to install](Apps/HOS-x/HOS-X-Apps-Guide.md#hos-x-for-windows) | [How to install](Apps/HOS-x/HOS-X-Apps-Guide.md#hos-x-for-linux) |
-
-You need your own OpenAI API key. The app shows you where to paste it. On Linux, HOS X reads the key from a text file: see [How to install](Apps/HOS-x/HOS-X-Apps-Guide.md#hos-x-for-linux).
-
-- **Fully autonomous:** HOS 1.5 needed a human operator alongside the LLM. HOS X does not.
-- **3D manipulation:** it lifts, grabs, carries and places objects.
-- **HOS-BT:** 59%, up from 25.4% for HOS 1.5.
-- **Zero-shot demos:** every task in the launch videos ran on the first try, with no retakes and no one at the robot.
-- **Built-in check:** it checks its own result before it reports a task as done.
-- **Same low cost:** a laptop (no GPU) and a robot under ₹3,000.
-
-<table>
-<tr>
-<td align="center" width="50%">
-<a href="https://youtu.be/_G6v7ilG_rI"><img src="https://img.youtube.com/vi/_G6v7ilG_rI/hqdefault.jpg" alt="Introducing HOS X" width="100%"></a>
-<br><b>Introducing HOS X</b>
-</td>
-<td align="center" width="50%">
-<a href="https://www.youtube.com/watch?v=bWPOxJvruYs"><img src="https://img.youtube.com/vi/bWPOxJvruYs/hqdefault.jpg" alt="HOS X task demos" width="100%"></a>
-<br><b>HOS X task demos</b>
-</td>
-</tr>
-</table>
-
-**Website:** [sites.google.com/view/prolabsrobotics/HOS](https://sites.google.com/view/prolabsrobotics/HOS) &nbsp;|&nbsp; **Robot test videos:** [YouTube @prolabsrobotics](https://www.youtube.com/@prolabsrobotics)
+[Launch video](https://youtu.be/_G6v7ilG_rI) · [Task demos](https://www.youtube.com/watch?v=bWPOxJvruYs) · [More in the Newsroom](HOS%20Newsroom.md) · [Website](https://sites.google.com/view/prolabsrobotics/HOS)
 
 ## At a glance
 
@@ -149,7 +135,8 @@ You need your own OpenAI API key. The app shows you where to paste it. On Linux,
 
 > **Not like-for-like:** K9D-v2 is a planner-plus-skills system that also uses the depth channel of the two cameras. The VLAs above are end-to-end policies trained on demonstrations, using colour only. Section 12 of the [write-up](Benchmarks/LIBERO-PRO/K9D-v2/README.md#12-comparison-with-published-results-and-why-it-is-not-like-for-like) lists every difference. Five tasks scored 0 (three have defective task files, two were never solved), and a first official run was stopped after 877 episodes. Both are explained in the write-up.
 
-### Verify every number yourself
+<details>
+<summary><b>Verify every number yourself</b></summary>
 
 | What | Where |
 | --- | --- |
@@ -162,6 +149,8 @@ You need your own OpenAI API key. The app shows you where to paste it. On Linux,
 | A step-by-step check | [How to check it](Benchmarks/LIBERO-PRO/K9D-v2/README.md#14-how-to-check-it) |
 
 The files on Hugging Face are byte-for-byte the same as the ones here, and their SHA-256 hashes are listed in its `SHA256SUMS.txt`.
+
+</details>
 
 **Paper:** *One Look Is All You Need: Robot Manipulation Without Memorization: 93.8% on LIBERO-PRO*, by Aarav Jaisingh ([PDF](Benchmarks/LIBERO-PRO/K9D-v2/paper/K9D-v2_paper_One_Look_Is_All_You_Need.pdf), [Markdown](Benchmarks/LIBERO-PRO/K9D-v2/paper/K9D-v2_paper_One_Look_Is_All_You_Need.md), [LaTeX source](Benchmarks/LIBERO-PRO/K9D-v2/paper/K9D-v2_paper_One_Look_Is_All_You_Need_LaTeX_source.zip)). Also in [Research](Research).
 
@@ -221,6 +210,8 @@ Prolabs Robotics builds HOS in Bengaluru, India, with backing from Maker’s Asy
 
 | Version | Date | Status | What it is |
 | --- | --- | --- | --- |
+| **K9D Public Use** | First week of January 2027 | **Coming** | Fully 3D simulator with an agentic loop and 3D manipulation |
+| **A4 Astra** | To be announced | **Coming soon** | New flagship physical simulator |
 | HOS 0.9 | 21 Sep 2026 | Retired 30 Nov 2026 | First public launch |
 | HOS 1.0 | 2026 | Retired 30 Nov 2026 | No more fixes or support |
 | HOS 1.5 | 11 Oct 2026 | Previous | Task compilation, S1.5-SRC, Re-execute. HOS-BT: 25.4% |
@@ -274,12 +265,6 @@ The video of every LIBERO-PRO episode is in [videos/episodes](Benchmarks/LIBERO-
 ---
 
 ## Benchmarks
-
-| Benchmark | What it tests | Best HOS result |
-| --- | --- | :-: |
-| [LIBERO-PRO](#libero-pro-938) | Robot manipulation when the positions, objects, scene, wording or task change (simulation) | **93.8%** (K9D-v2) |
-| [MMRO](#mmro) | A robot's reasoning | **99%** (K5D, self-administered) |
-| [HOS-BT](#hos-bt) | 10 real household tasks, scored on the physical result | **59%** (HOS X) |
 
 ### MMRO
 

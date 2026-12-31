@@ -6,15 +6,38 @@
 
 ## December 2026
 
+### 🚀 31 December: K9D is COMING. Public release in the first week of January 2027!
+
+<p align="center"><img src="assets/k9d-launch-banner.svg" alt="K9D, a fully 3D robot simulator with an agentic loop" width="100%"></p>
+
+- **K9D Public Use lands in the first week of January 2027.** It is our biggest jump since K5D: from flat to fully 3D, from short moves to whole chores.
+- **Introducing the agentic loop:** K9D looks at the table, thinks through the steps on a copy of it, acts, then checks if the step worked. It goes round again and again until the job is done.
+- **3D manipulation:** it stacks, sorts, mops and tidies in full 3D, with a real arm shape and real reach.
+- **Work from anywhere:** use it wherever you are.
+- **No shortcuts:** K5D was told where things are. K9D sees for itself, with two cameras. That is all it gets.
+- **Change the scene mid-task:** put something new on the table. K9D is built to spot it and put it away.
+- **It checks its own work:** by sight, when the job is done.
+- **10 household tasks:** sweeping, mopping, washing utensils, cooking noodles, the washing machine, ironing and folding, sorting clothes, cleaning the bathroom, dusting and tidying up.
+- **Almost 500 objects** to work with, in one big library.
+- **Better homing:** in our crooked-camera demo, in simulation, K9D cut its hand error from 5.9 mm to 0.2 mm.
+- **New G3 gripper:** open, come down, grip. Virtual for now.
+- **The goal: go past π1.** We are building K9D for tasks up to **30 minutes long at 90% success**. That is our target, not a result yet. π1's published mark is 6 min 53 s at 50%.
+
+### 🔥 31 December: A4 Astra, our new flagship physical simulator, is releasing soon
+- **A4 Astra** is the new flagship of our physical simulator line.
+- **It follows K9D**, the way A3-Terra followed K5D: first the virtual simulator, then the physical one.
+- More details soon.
+
 ### 🚀 22 December: HOS-Pro is HERE. Our biggest breakthrough yet!
 - **HOS-Pro is LIVE.** This is the biggest breakthrough ever in HOS and in general-purpose robotics: long, real chores on a robot under ₹3,000, with zero GPUs.
 - **It cuts. It folds. It handles long tasks.** And you can change your mind while it works.
 - **G2 linear gripper:** opens from 0 to 50 mm. With it, HOS-Pro cuts a real banana with a knife and folds real clothes.
 - **Long-Horizon tasks (beta):** one switch splits a long task into small steps, checks each one, and tries a failed step once more at the end.
 - **Change the task mid-run:** type or say what should change. The robot stops, plans the rest again and carries on.
-- **Pick how it thinks:** Auto, Fast or Thinking.
-- **New firmware:** [Shell-Pro.ino](Hardware/Firmware/Shell-Pro.ino) for the G2 gripper.
-- **Get it:** [S-Pro-SRC.py](Software/S-Pro-SRC.py). [Watch the launch video](https://youtu.be/SLbisxgTdQc).
+- **Pick how it thinks:** Auto, Fast or Thinking, in the sidebar.
+- **Safer pickups:** it checks the limit switch on every pickup and press, and stops with "Check limit switch" if something is off.
+- **New firmware:** [Shell-Pro.ino](Hardware/Firmware/Shell-Pro.ino) for the G2 gripper, with a self-test that moves nothing.
+- **Get it:** [S-Pro-SRC.py](Software/S-Pro-SRC.py), [HOS Pro data files](Software/Data%20Files/HOS%20Pro%20data) and the [HOS-Pro apps](Apps/HOS-Pro) for Mac, Windows and Linux. [Watch the launch video](https://youtu.be/SLbisxgTdQc).
 - **Good to know:** in the launch demos a person helped with some steps. HOS-Pro HOS-BT results: 9 of 10 tasks [reported](Benchmarks/HOS-BT/Score-Justification-and-Calculation/HOS-Pro.md), Cooking re-test pending.
 - **Next:** HOS 2.0, the robotic arm version.
 
@@ -46,6 +69,8 @@
 - **No GPU:** runs on a normal laptop.
 - **Under ₹3,000** to build the robot.
 - **New hardware, Shell-X:** our own firmware on Arduino Uno + CNC Shield V3, K9D planner, AprilTag camera positioning, custom precision linear gripper, about 30 cm reach.
+- **Zero-shot demos:** every task in the launch videos ran on the first try, with no retakes and no one at the robot.
+- **Built-in check:** it checks its own result before it reports a task as done.
 - **HOS X Planner:** a live screen showing what the robot sees, plans and does next.
 - **Built-in safety:** no hallucinated actions, so you can leave the room while it works.
 - Launch post: [prolabsrobotics.substack.com](https://prolabsrobotics.substack.com).
@@ -159,4 +184,4 @@
 
 ---
 
-<p align="center"><b>Next up:</b> HOS X launch (December 2026) and HOS 2.0, a 45 cm reach robotic arm on NEMA 17 steppers (late January or early February 2027).</p>
+<p align="center"><b>Next up:</b> K9D (first week of January 2027), then A4 Astra, then HOS 2.0, a 45 cm reach robotic arm on NEMA 17 steppers.</p>

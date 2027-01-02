@@ -33,6 +33,10 @@ python3 rerun/rerun.py WORK --all           # all 200 tasks
 python3 rerun/rerun.py WORK --dry-run       # print the steps, run nothing
 ```
 
+**Env tasks (added 2 January 2027):** the Hugging Face dataset has no Env files, and the 40 that our run used were
+generated with LIBERO-PRO's own code and are not published here. So `--set env` and `--all` need Env files of your own,
+and their setups can differ from ours. The 160 Obj, Pos, Sem and Task tasks are not affected.
+
 `rerun.py` runs `setup.sh`, downloads the task files from Hugging Face (or takes your copy with
 `--task-files DIR`), regenerates and compares the first frames, runs the episodes with the sealed plans and compares
 them with the official run. **So far `rerun.py` has been tested only as a dry run** (13 Dec 2026): the machine it was
@@ -52,7 +56,7 @@ The same rerun, one step at a time.
 
 ## 2. Get the LIBERO-PRO task files
 
-The official run used the task files published by the LIBERO-PRO team on Hugging Face
+For the 160 Obj, Pos, Sem and Task tasks, the official run used the task files published by the LIBERO-PRO team on Hugging Face
 ([zhouxueyang/LIBERO-Pro](https://huggingface.co/datasets/zhouxueyang/LIBERO-Pro)), as their README says.
 Download the `bddl_files` and `init_files` folders now. Step 3 clones LIBERO-PRO; after it, move them in as the
 LIBERO-PRO README says:
@@ -129,7 +133,7 @@ next to ours.
 The run manifest says `libero_pro_dirty: true`. That flag was computed as "git status shows any change" in the
 LIBERO-PRO checkout, and the list of changed files was not saved. Downloading the Hugging Face task files into the
 checkout (step 2) is enough to set it. The run protocol (`proof/OFFICIAL_RUN_PROTOCOL.md`) says the task files were
-used as published, and the only change to the environment was depth from the two cameras (`camera_depths=True`,
+used as published (correct for 160 tasks; the 40 Env files were generated, see above), and the only change to the environment was depth from the two cameras (`camera_depths=True`,
 done in the frozen code, not in LIBERO-PRO). The repaired task files live outside the checkout and are used only
 with `K9D_REPAIRED=1`. We cannot prove from the records alone that nothing else changed. Step 4 is the check:
 if your first-frame hashes match the sealed list, your task files and simulator give the same scenes.

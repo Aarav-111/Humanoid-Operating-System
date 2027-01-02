@@ -11,7 +11,7 @@
 # K9D-v2 on LIBERO-PRO: 93.80% under the official protocol
 
 **Total (the benchmark's own metric, the mean of its 20 suite × perturbation cells): 93.80%**, over all 10,000
-episodes, with every task counted, including three tasks whose published files are defective. The run used the
+episodes, with every task counted, including three tasks whose files are defective. The run used the
 simulator's depth images as well as colour, and its planner was called 69 times before the run; please read
 ["Read this first"](#read-this-first-depth-model-calls-and-how-the-skills-were-made) below.
 
@@ -110,7 +110,9 @@ LIBERO fall to between 40% and 53% here, and close to zero when the objects are 
 
 | Item | What we did |
 | --- | --- |
-| Benchmark code | LIBERO-PRO at commit `eafdb809426b`, the 200 task files and starting setups exactly as published |
+| Benchmark code | LIBERO-PRO at commit `eafdb809426b` |
+| Task files, 160 tasks | the Obj, Pos, Sem and Task files and starting setups exactly as published |
+| Task files, 40 tasks | the Env files are not in LIBERO-PRO's published dataset, so they were generated with LIBERO-PRO's own code; their seeds and hashes were not recorded (corrected 2 January 2027, see section 13, note 7) |
 | Episodes | 200 tasks × 50 official starting setups; trial k uses setup k; 10,000 in all |
 | Environment | `OffScreenRenderEnv`, 256 × 256 cameras with depth turned on (`camera_depths=True`), `env.seed(0)` per task |
 | Start of each episode | 10 waiting steps with the dummy action, as in the official evaluation |
@@ -426,6 +428,9 @@ score, the episode counts and all the hashes correct. It also found these gaps i
    ([zhouxueyang/LIBERO-Pro](https://huggingface.co/datasets/zhouxueyang/LIBERO-Pro)), not from commit
    `eafdb809426b`. The manifest also records the LIBERO-PRO checkout as changed (`libero_pro_dirty: true`, from
    `git status --porcelain`, which also counts files git does not track) without listing which files.
+   **Correction (2 January 2027):** earlier versions of this page, the run protocol and the paper say that all 200 task
+   files were used as published. That holds for the 160 Obj, Pos, Sem and Task files. The dataset has no Env files, so
+   the 40 Env tasks were generated with LIBERO-PRO's own code. Another team's Env setups can differ from ours.
 
 ## 14. How to check it
 
